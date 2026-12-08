@@ -44,7 +44,10 @@ anything in this file that it contradicts. Things that hold regardless:
 
 - **Remote means remote from Germany.** "Remote" on its own proves nothing. Look for the country list,
   "EU"/"Europe"/"CET±n", a German entity, or an employer of record. "Remote (US)", "remote within the
-  UK", and "remote, 3 days a week in Berlin" are all drops.
+  UK", and "remote, 3 days a week in Berlin" are all drops. The one exception is hybrid near Munich, up
+  to 2 office days a week (`profile.md`, *Hybrid near Munich*). Record the office city in
+  `remote.office` and the office days in `remote.onsite_days_per_quarter` (2 days a week = 26), so the
+  report can show how often and where the owner would be onsite.
 - **The AI lane has an honest edge.** LLM application work, agentic tooling, developer productivity and
   AI enablement fit. ML research, model training and "PhD preferred" do not; say so in `gap` or drop the
   posting as `ml-research`. Never stretch the CV to cover it.

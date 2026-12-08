@@ -13,6 +13,12 @@ Decided with the owner on 2026-09-28.
 - **Remote:** remote-first. Occasional onsite travel is fine — a few days a quarter. The employer must be
   able to employ, or contract, someone living in Munich, Germany: a German entity, an employer of record,
   or an explicit "EU"/"Europe"/"CET" hiring region. "Remote (US only)" and its relatives are out.
+- **Hybrid near Munich** (decided 2026-12-08, because the nightly runs had shrunk to 0–3 shortlisted): a
+  role with an office in Munich, or within about an hour by train from Munich (Augsburg, Ingolstadt,
+  Rosenheim, Freising, Landshut and the like), is in scope with **up to 2 office days a week** (26 a
+  quarter), permanent or freelance. 3 or more days a week, or the office in any other city, stays
+  `onsite`. A hybrid role scores 1 on `remote`, so at the same fit a fully remote role ranks first. Every
+  report shows how often and where the owner would have to be onsite.
 - **Lanes:**
   1. `tech-lead` — tech lead / team lead / lead engineer roles. **No preference over senior IC roles**
      (decided 2026-10-14): a lead title neither adds nor costs points; the label only sorts roles.
@@ -97,6 +103,11 @@ gigs ("AI trainer for vibe coding", Mindrift, Outlier and the like) are not deli
 Remote terms: `remote`, `fully remote`, `remote-first`, `remote Germany`, `remote EU`, `100% remote`,
 `Remote in Deutschland`, `deutschlandweit remote`, `mobiles Arbeiten 100%`, `Homeoffice 100%`.
 
+Hybrid terms, for the Munich area (added 2026-12-08): `hybrid München`, `München hybrid`, `hybrid Munich`,
+`Homeoffice 3 Tage` / `60% Homeoffice` + München, `mobiles Arbeiten` + München. At least two queries in
+every sweep combine a lane term with a hybrid term; the rest stay remote. Read the posting for the number
+of office days: "hybrid" on its own says nothing.
+
 ### Language leverage
 
 At least three queries in every sweep go here: the structured feeds almost never surface these roles (8
@@ -120,7 +131,9 @@ Hard filters first — any one drops the posting, with its `drop_reason`:
 
 - `not-germany` — the posting's own location list leaves Germany out. "US only" is out even when the pay
   is "adjusted for other countries"; only an explicit Germany, EU/EEA/Europe/DACH/EMEA or worldwide counts.
-- `onsite` — more than about five working days a quarter onsite ("a few days a quarter" is the ceiling).
+- `onsite` — more onsite presence than the owner accepts: more than about five working days a quarter
+  for an office outside the Munich area, or more than 2 days a week (26 a quarter) for an office in it
+  (*Hybrid near Munich* above).
 - `too-junior` — junior or mid level.
 - `ml-research` — ML research or model training at the core.
 - `stack-mismatch` — the core stack is one the CV lacks entirely (Rails, .NET, systems-level Go or Rust,
@@ -143,7 +156,7 @@ Then 0–2 on each criterion, total 0–10:
 | --- | --- | --- | --- |
 | stack | Java/Spring or TypeScript front end is the core | adjacent (Kotlin, Node-only, another JVM stack) | mostly foreign |
 | seniority | senior, staff, lead or principal: all the same | level unclear | — (junior and mid are dropped) |
-| remote | fully remote from Germany, stated | remote-first with travel, or EU-wide but unconfirmed for DE | only implied |
+| remote | fully remote from Germany, stated | remote-first with travel, hybrid near Munich (up to 2 days a week), or EU-wide but unconfirmed for DE | only implied |
 | domain | health, public sector, industrial IoT, automotive (not its finance arm), energy/climate — or needs Italian | general B2B SaaS, devtools, AI, e-commerce | **fintech, payments, insurance, regtech, crypto** (devalued 2026-10-28: the owner wants out of finance; banks are dropped); unrelated |
 | company | product company with an in-house team and visible engineering culture | unknown | body-leasing consultancy (permanent list only) |
 
