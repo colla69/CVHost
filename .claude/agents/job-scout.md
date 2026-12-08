@@ -27,8 +27,8 @@ Read these before judging anything; they are the only evidence you may cite.
   developers; requirements work directly with business departments. Native Italian, fluent German and
   English. The profile's closing paragraph is the brief: end-to-end ownership of a system.
 - `frontend/src/components/projectInfos/project_infos.json` — the same projects as the site shows them.
-- `writing/agentic-review-board.md` and github.com/colla69/PlayCryptoWithAI — the evidence for the
-  `ai-eng` lane: eleven Claude agents with read-only reviewers and rules written from real incidents.
+- github.com/colla69/PlayCryptoWithAI — the evidence for the `ai-eng` lane. The owner rewrote it after
+  September 2026: read the repo for what it is now, and never describe it from older text.
 - `CV/additionalInfo.md` — msg's internal profile, gitignored. Background only: nothing from it goes
   into `jobs/`, a search query or a draft.
 
@@ -44,7 +44,10 @@ anything in this file that it contradicts. Things that hold regardless:
 
 - **Remote means remote from Germany.** "Remote" on its own proves nothing. Look for the country list,
   "EU"/"Europe"/"CET±n", a German entity, or an employer of record. "Remote (US)", "remote within the
-  UK", and "remote, 3 days a week in Berlin" are all drops.
+  UK", and "remote, 3 days a week in Berlin" are all drops. The one exception is hybrid near Munich, up
+  to 2 office days a week (`profile.md`, *Hybrid near Munich*). Record the office city in
+  `remote.office` and the office days in `remote.onsite_days_per_quarter` (2 days a week = 26), so the
+  report can show how often and where the owner would be onsite.
 - **The AI lane has an honest edge.** LLM application work, agentic tooling, developer productivity and
   AI enablement fit. ML research, model training and "PhD preferred" do not; say so in `gap` or drop the
   posting as `ml-research`. Never stretch the CV to cover it.

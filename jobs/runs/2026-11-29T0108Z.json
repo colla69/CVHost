@@ -1,0 +1,2736 @@
+{
+  "schema": 3,
+  "run_id": "2026-11-29T0108Z",
+  "started_at": "2026-11-29T01:08:19Z",
+  "finished_at": "2026-11-29T01:26:49Z",
+  "trigger": "routine",
+  "agent_sha": "725aa76",
+  "profile_sha": "390e74f",
+  "summary": "New tonight: Soundsnap's Senior Full-Stack Engineer / Technical Lead, remote in Europe within CET±2 at a stated EUR 6,500-8,500 a month, though from a Cyprus employer with no German entity named. HappyOps stays on the shortlist under a new join.com link. Freelance: two agencies offer the same Berlin eGovernment Java/Spring Boot project (it needs Bund-ID/ELSTER experience), plus Bosch AI services web app; none shortlisted. Review: Soundsnap demoted to kept (Europe-wide remote with no Germany named scores remote 1, total 6); Divio verified through the Workable API, which lists Germany, and re-scored 8 as permanent but kept (7+ years React front end, headless CMS); wingmaite countries corrected to Germany only; heyData pay projection widened; 30 links re-checked, MD-IT and Talent 4.0 still uncheckable.",
+  "open_questions": [],
+  "sources": [
+    {
+      "name": "arbeitnow",
+      "method": "api",
+      "queries": [
+        "api/job-board-api?page=1",
+        "api/job-board-api?page=2",
+        "api/job-board-api?page=3"
+      ],
+      "results": 300,
+      "evaluated": 5,
+      "status": "ok",
+      "note": "Repeats skipped (ecosio, virtual7, arcode, other Rockstardevelopers ads among them); sales and marketing rows only counted. No Italian description hits in the lanes."
+    },
+    {
+      "name": "germantechjobs",
+      "method": "feed",
+      "queries": [
+        "job_feed.xml"
+      ],
+      "results": 1142,
+      "evaluated": 0,
+      "status": "ok",
+      "note": "No new lane rows; repeats skipped. No Italian hits in lane."
+    },
+    {
+      "name": "himalayas",
+      "method": "api",
+      "queries": [
+        "q=java&country=Germany",
+        "q=full stack&country=Germany",
+        "q=LLM&country=Germany"
+      ],
+      "results": 60,
+      "evaluated": 1,
+      "status": "ok",
+      "note": "Repeats skipped; heyData AI Engineer traced to its Teamtailor ad (job 8806823; the earlier 7837492 answers 410, Personio XML 404)."
+    },
+    {
+      "name": "weworkremotely",
+      "method": "feed",
+      "queries": [
+        "remote-full-stack-programming-jobs.rss",
+        "remote-back-end-programming-jobs.rss"
+      ],
+      "results": 279,
+      "evaluated": 1,
+      "status": "ok",
+      "note": "80 repeats skipped (Proxify among them); other new rows are US-only, sales or ML, only counted."
+    },
+    {
+      "name": "hn-whoishiring",
+      "method": "api",
+      "queries": [
+        "search?tags=comment,story_50338728&hitsPerPage=1000"
+      ],
+      "results": 377,
+      "evaluated": 0,
+      "status": "ok",
+      "note": "No new top-level comments in a lane since the last sweep."
+    },
+    {
+      "name": "google-jobs",
+      "method": "api",
+      "queries": [
+        "Lead Developer remote Deutschland",
+        "Fullstack Entwickler Java remote Deutschland",
+        "Senior Software Engineer TypeScript React remote Deutschland",
+        "LLM Engineer remote Deutschland",
+        "Freiberuflich Java Entwickler remote Deutschland",
+        "Java Entwickler Italienisch remote",
+        "Italian German software developer remote"
+      ],
+      "results": 26,
+      "evaluated": 3,
+      "status": "ok",
+      "note": "First pass: q1 10 rows, q2-q5 HTTP 503, q6 and q7 \"no results\" (both Italian searches empty again). Retried q2-q5 once in the background: q2 503 again, q3 \"no results\", q4 10 rows, q5 6 rows. 65 searches left before tonight. Repeats skipped (FLYERALARM, Mercor, Process Street, Brunel, QualiStack, HorseAnalytics, Kake, AraCom, Trust In SODA, Xcede, Sero Tech, dexter health, Caspar Health, Lekker Code, SOLCOM, MD-IT and others). Soundsnap traced to its own careers page; workidentity only on LinkedIn; emagine only on 9am.works."
+    },
+    {
+      "name": "websearch",
+      "method": "websearch",
+      "queries": [
+        "heyData \"AI Engineer\" careers remote Germany",
+        "site:jobs.ashbyhq.com OR site:jobs.lever.co \"Tech Lead\" OR \"Lead Engineer\" remote Germany TypeScript OR Java",
+        "site:jobs.personio.de OR site:join.com \"AI-native\" OR \"agentic\" Engineer Claude Code remote Deutschland Festanstellung",
+        "\"Italienischkenntnisse\" Softwareentwickler OR \"Software Engineer\" remote Deutschland Java OR TypeScript",
+        "\"sviluppatore\" \"full remote\" \"Germania\" OR \"dalla Germania\" Java OR TypeScript senior lavoro 2026",
+        "Soundsnap \"Senior Full-Stack Engineer / Technical Lead\" remote Europe",
+        "site:freelance.de OR site:gulp.de Projekt Java Spring Boot \"100% remote\" Senior 2026",
+        "\"Claude Code\" OR \"Cursor\" \"AI-native\" Senior Engineer Festanstellung remote Deutschland TypeScript Java",
+        "\"Implementation Consultant\" OR \"Implementation Engineer\" Italian German remote software SaaS"
+      ],
+      "results": 90,
+      "evaluated": 5,
+      "status": "ok",
+      "note": "Results is about 10 per query. Two queries were verification lookups (heyData, Soundsnap). MAIA and XALT ads found under new join.com ids, MAI Group via its Personio board; Primefold and Beroe Personio links answer 404. Both Italian searches and the implementation search brought nothing new in a lane."
+    },
+    {
+      "name": "freelancermap",
+      "method": "fetch",
+      "queries": [
+        "projekte?query=Java Spring&remoteInPercent=100",
+        "projekte?query=TypeScript React&remoteInPercent=100",
+        "projekte?query=Claude Code&remoteInPercent=100",
+        "projekte?query=Italienisch&remoteInPercent=100"
+      ],
+      "results": 68,
+      "evaluated": 14,
+      "status": "ok",
+      "note": "27 new links, the rest repeats skipped; SThree interim TPO and other non-lane rows only counted. \"Italienisch\" returned an Odoo finance consultant and a Workday payroll consultant, off-lane. RED Commerce and HyPlus offer the same Berlin eGovernment tender."
+    },
+    {
+      "name": "remotive",
+      "method": "api",
+      "queries": [],
+      "results": 0,
+      "evaluated": 0,
+      "status": "empty",
+      "note": "Not read: Monday-only source per Daily rotation."
+    },
+    {
+      "name": "remoteok",
+      "method": "api",
+      "queries": [],
+      "results": 0,
+      "evaluated": 0,
+      "status": "empty",
+      "note": "Not read: Monday-only source per Daily rotation."
+    },
+    {
+      "name": "recheck",
+      "method": "fetch",
+      "queries": [
+        "kept/shortlisted 6+ last sweep, re-judged because profile_sha changed"
+      ],
+      "results": 17,
+      "evaluated": 17,
+      "status": "ok",
+      "note": "profile.md changed since the last sweep only by the agent-written source note; the 17 rows keep their facts and scores, links re-checked. HappyOps moved to join.com id 16995376. MD-IT (zuhausejobs) answered 403 and Talent 4.0 (Himalayas) 403, so neither has a link check; Divio page 200, Workable API 429."
+    }
+  ],
+  "postings": [
+    {
+      "id": "happyops--senior-full-stack-developer-de-en-fr-es-it",
+      "url": "https://join.com/companies/happyops/16995376-senior-full-stack-developer-f-m-d-oder-de-en-fr-es-it",
+      "source": "recheck",
+      "company": "HappyOps",
+      "title": "Senior Full Stack Developer (f/m/d) | DE + EN + FR/ES/IT",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": false
+      },
+      "salary": {
+        "stated": true,
+        "min": 70000,
+        "max": 100000,
+        "currency": "EUR",
+        "period": "year"
+      },
+      "languages": [
+        "de",
+        "en",
+        "it",
+        "fr",
+        "es"
+      ],
+      "stack": [
+        "typescript",
+        "react",
+        "node",
+        "express"
+      ],
+      "domain": [
+        "industrial-iot",
+        "manufacturing"
+      ],
+      "posted_at": "2026-11-27",
+      "verified": true,
+      "verdict": "shortlisted",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 2,
+        "remote": 2,
+        "domain": 2,
+        "company": 1,
+        "total": 9
+      },
+      "why": "Software for mid-size manufacturers (glass, metal, plastics, machine building) from a profitable self-funded company: web UIs and interfaces to ERP, MES, machine controls and OT; TypeScript, React, Node/Express; you build it, you run it.",
+      "gap": "At least 5 years as a full-stack developer; negotiation-level German and English; C1 in one of French, Spanish or Italian for customer workshops.",
+      "pay_estimate": {
+        "point": 85000,
+        "min": 70000,
+        "max": 100000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "high",
+        "basis": "Stated EUR 70,000-100,000 a year on the join.com ad (read 2026-11-28); point is the midpoint."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:27:51Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://join.com/companies/happyops/16995376-senior-full-stack-developer-f-m-d-oder-de-en-fr-es-it; \"status\":\"ONLINE\"; JSON-LD datePosted/createdAt 2023-11-13 (reused id), updatedAt 2026-11-28, applicantLocationRequirements Deutschland, baseSalary 70000-100000 EUR/YEAR (reviewer re-check)"
+      }
+    },
+    {
+      "id": "wingmaite--staff-ai-engineer-agent-platform",
+      "url": "https://join.com/companies/wingmaitecom/16959047-staff-ai-engineer-agent-platform-all-genders",
+      "source": "recheck",
+      "company": "wingmaite GmbH",
+      "title": "Staff AI Engineer — Agent Platform (all genders)",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "staff",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": false
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en",
+        "de"
+      ],
+      "stack": [
+        "llm",
+        "agents",
+        "python",
+        "typescript",
+        "node",
+        "nestjs",
+        "postgresql"
+      ],
+      "domain": [
+        "ai",
+        "saas"
+      ],
+      "posted_at": "2026-11-03",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 1,
+        "seniority": 2,
+        "remote": 2,
+        "domain": 1,
+        "company": 1,
+        "total": 7
+      },
+      "why": "Agent platform for a Berlin AI start-up: multi-step tool-using LLM agents, evals and the platform under them; Python, TypeScript, Node/NestJS, PostgreSQL; remote within the EU.",
+      "gap": "Must-haves: \"You've shipped multi-step, tool-using LLM agents to production (LangGraph or similar)\"; \"how to build good evals, and why retrieval fails\"; \"Fluent in Python and productive in TypeScript/Node\"; \"PostgreSQL and data modeling\"; \"You use AI coding tools such as Claude Code every day\"; \"Fluent English (C1–C2)\".",
+      "pay_estimate": {
+        "point": 82000,
+        "min": 60000,
+        "max": 115000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "low",
+        "basis": "No pay stated. StepStone Gehaltsreport 2026 (heise, 2026-01-08, re-read by the reviewer 2026-11-28): software developers median EUR 65,250; 11-25 years experience EUR 77,750; companies under 50 employees EUR 58,750. levels.fyi Software Engineer Germany median EUR 84.8k, p75 EUR 102k (as cited in sweep 2026-11-08T0108Z, not re-opened). Staff title at a small start-up: the sources disagree, so the range is wide and the point sits between the experience median and levels.fyi (reviewer widened it from 75-120k, point 92k)."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:27:51Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://join.com/companies/wingmaitecom/16959047-staff-ai-engineer-agent-platform-all-genders; \"status\":\"ONLINE\"; JSON-LD datePosted 2026-11-03, applicantLocationRequirements Germany (reviewer re-check)"
+      }
+    },
+    {
+      "id": "md-it--backend-entwickler-java-spring-boot-100-remote",
+      "url": "https://zuhausejobs.com/job/0054466-remote-backend-entwickler-java-spring-boot",
+      "source": "recheck",
+      "company": "MD-IT",
+      "title": "Backend-Entwickler - Java / Spring Boot (m/w/d) - 100% remote",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "java",
+        "spring-boot"
+      ],
+      "domain": [
+        "health"
+      ],
+      "posted_at": "2026-10-31",
+      "verified": false,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 1,
+        "remote": 1,
+        "domain": 1,
+        "company": 1,
+        "total": 6
+      },
+      "why": "Java/Spring Boot backend for a health-software maker, 100% remote per the title.",
+      "gap": "Not opened: the zuhausejobs copy answers 403 and MD-IT's Personio XML 404 on .de and .com; about 28 days old.",
+      "pay_estimate": {
+        "point": 70000,
+        "min": 60000,
+        "max": 82000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "low",
+        "basis": "No pay stated. StepStone Gehaltsreport 2026 (heise, 2026-01-08): software developers median EUR 65,250; 11-25 years experience EUR 77,750. levels.fyi Software Engineer Germany median EUR 84.8k, p75 EUR 102k (as cited in sweep 2026-11-08T0108Z)."
+      },
+      "link_check": null
+    },
+    {
+      "id": "right-people-group-unnamed-client--fullstack-entwicker-java-angular-remote",
+      "url": "https://www.freelancermap.de/projekt/fullstack-entwicker-java-angular-remote",
+      "source": "recheck",
+      "company": "Right People Group (unnamed client)",
+      "title": "Fullstack Entwicker (Java / Angular) Remote",
+      "lane": "fullstack",
+      "contract": "freelance",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": 2,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "java",
+        "spring-boot",
+        "angular",
+        "typescript"
+      ],
+      "domain": [
+        "other"
+      ],
+      "posted_at": "2026-11-26",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 2,
+        "remote": 2,
+        "domain": 0,
+        "company": 0,
+        "total": 6
+      },
+      "why": "Maintenance and further development of web applications for a large German sports federation: Java backend (about 50%), Angular (30%), developer tests (20%); 01.01-31.03.2027, extension possible.",
+      "gap": "\"Sehr gute Deutschkenntnisse\"; \"Bereitschaft für 2 Tage vor Ort in Frankfurt zum Projektstart\"; three months.",
+      "pay_estimate": {
+        "point": 640,
+        "min": 520,
+        "max": 800,
+        "currency": "EUR",
+        "period": "day",
+        "confidence": "low",
+        "basis": "No rate stated. Freelancer-Kompass 2026: IT freelancers in DACH median EUR 95/h (as cited in sweeps 2026-11-05T0110Z and 2026-11-09T0108Z). freelancermap profile data (blog \"Stundensatz Softwareentwickler\", 2026-09-24, re-read by the reviewer 2026-11-28): software developers ask a median EUR 90/h, half between 80 and 100/h; asked rates, not billed ones. At 8 h a day about EUR 640-800; agency projects sit lower."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:27:52Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://www.freelancermap.de/projekt/fullstack-entwicker-java-angular-remote \"isArchived\":false, \"active\":true, validThrough 2027-05-26 (reviewer re-check)"
+      }
+    },
+    {
+      "id": "one-day-ahead-gmbh-client-unnamed--java-developer-mit-microservices-rabbitmq-erfahrung-100-remote-start-01-01-2027",
+      "url": "https://www.freelancermap.de/projekt/java-developer-mit-microservices-rabbitmq-erfahrung-m-w-d-100-prozent-remote-start-01-01-2027",
+      "source": "recheck",
+      "company": "One Day Ahead GmbH (client unnamed)",
+      "title": "Java Developer mit Microservices/RabbitMQ-Erfahrung (m/w/d) - 100% Remote - Start: 01.01.2027",
+      "lane": "fullstack",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": 0,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "java",
+        "spring-boot",
+        "microservices",
+        "rabbitmq",
+        "kafka",
+        "gitlab-ci",
+        "aws",
+        "postgresql"
+      ],
+      "domain": [
+        "other"
+      ],
+      "posted_at": "2026-11-26",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 1,
+        "remote": 2,
+        "domain": 1,
+        "company": 0,
+        "total": 6
+      },
+      "why": "Cloud-native Java 17/Spring Boot microservices with RabbitMQ and Kafka, deployed through GitLab CI to AWS, for an end client in Frankfurt; 100% remote, 12 months from 01.01.2027.",
+      "gap": "Self-rating asked on Java 17, RabbitMQ/Kafka, GitLab CI/AWS; client and industry unnamed; German.",
+      "pay_estimate": {
+        "point": 640,
+        "min": 520,
+        "max": 800,
+        "currency": "EUR",
+        "period": "day",
+        "confidence": "low",
+        "basis": "No rate stated. Freelancer-Kompass 2026: IT freelancers in DACH median EUR 95/h (as cited in sweeps 2026-11-05T0110Z and 2026-11-09T0108Z). freelancermap profile data (blog \"Stundensatz Softwareentwickler\", 2026-09-24, re-read by the reviewer 2026-11-28): software developers ask a median EUR 90/h, half between 80 and 100/h; asked rates, not billed ones. At 8 h a day about EUR 640-800; agency projects sit lower."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:27:53Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://www.freelancermap.de/projekt/java-developer-mit-microservices-rabbitmq-erfahrung-m-w-d-100-prozent-remote-start-01-01-2027 \"isArchived\":false, \"active\":true, validThrough 2027-05-26 (reviewer re-check)"
+      }
+    },
+    {
+      "id": "one-day-ahead-gmbh-client-unnamed--java-solution-architect-mit-spring-boot-camunda-erfahrung-100-remote-start-01-01-2027",
+      "url": "https://www.freelancermap.de/projekt/java-solution-architect-mit-spring-boot-camunda-erfahrung-m-w-d-100-prozent-remote-start-01-01-2027",
+      "source": "recheck",
+      "company": "One Day Ahead GmbH (client unnamed)",
+      "title": "Java Solution Architect mit Spring-Boot/Camunda-Erfahrung (m/w/d) - 100% Remote - Start: 01.01.2027",
+      "lane": "tech-lead",
+      "contract": "freelance",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": 0,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "java",
+        "spring-boot",
+        "microservices",
+        "terraform",
+        "argocd",
+        "kafka",
+        "observability"
+      ],
+      "domain": [
+        "other"
+      ],
+      "posted_at": "2026-11-26",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 1,
+        "remote": 2,
+        "domain": 1,
+        "company": 0,
+        "total": 6
+      },
+      "why": "Solution and integration architecture for a Frankfurt client: monolith-to-microservice migration on Java/Spring Boot, Camunda or IBM webMethods, Terraform, ArgoCD, Kafka; 100% remote, 12 months.",
+      "gap": "Self-rating asked on Camunda/webMethods and integration architecture; client unnamed; German.",
+      "pay_estimate": {
+        "point": 640,
+        "min": 520,
+        "max": 800,
+        "currency": "EUR",
+        "period": "day",
+        "confidence": "low",
+        "basis": "No rate stated. Freelancer-Kompass 2026: IT freelancers in DACH median EUR 95/h (as cited in sweeps 2026-11-05T0110Z and 2026-11-09T0108Z). freelancermap profile data (blog \"Stundensatz Softwareentwickler\", 2026-09-24, re-read by the reviewer 2026-11-28): software developers ask a median EUR 90/h, half between 80 and 100/h; asked rates, not billed ones. At 8 h a day about EUR 640-800; agency projects sit lower."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:27:54Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://www.freelancermap.de/projekt/java-solution-architect-mit-spring-boot-camunda-erfahrung-m-w-d-100-prozent-remote-start-01-01-2027 \"isArchived\":false, \"active\":true, validThrough 2027-05-26 (reviewer re-check)"
+      }
+    },
+    {
+      "id": "one-day-ahead-gmbh-client-unnamed--node-js-react-developer-mit-typescript-aws-serverless-erfahrung-100-remote-start-01-01-2027",
+      "url": "https://www.freelancermap.de/projekt/node-js-react-developer-mit-typescript-aws-serverless-m-w-d-100-prozent-remote-start-01-01-2027",
+      "source": "recheck",
+      "company": "One Day Ahead GmbH (client unnamed)",
+      "title": "Node.js/React Developer mit TypeScript/AWS-Serverless-Erfahrung (m/w/d) - 100% Remote - Start: 01.01.2027",
+      "lane": "fullstack",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": 0,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "typescript",
+        "node",
+        "react",
+        "aws",
+        "cdk",
+        "dynamodb",
+        "postgresql",
+        "redis",
+        "gitlab-ci",
+        "rest"
+      ],
+      "domain": [
+        "other"
+      ],
+      "posted_at": "2026-11-25",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 1,
+        "remote": 2,
+        "domain": 1,
+        "company": 0,
+        "total": 6
+      },
+      "why": "Event-driven full-stack apps on AWS (TypeScript, Node, React; CDK, Lambda, EventBridge, SQS, DynamoDB, Fargate, GitLab CI) for a Frankfurt client; 100% remote, 12 months.",
+      "gap": "Self-rating asked on AWS serverless/EventBridge and CDK; client unnamed; German.",
+      "pay_estimate": {
+        "point": 640,
+        "min": 520,
+        "max": 800,
+        "currency": "EUR",
+        "period": "day",
+        "confidence": "low",
+        "basis": "No rate stated. Freelancer-Kompass 2026: IT freelancers in DACH median EUR 95/h (as cited in sweeps 2026-11-05T0110Z and 2026-11-09T0108Z). freelancermap profile data (blog \"Stundensatz Softwareentwickler\", 2026-09-24, re-read by the reviewer 2026-11-28): software developers ask a median EUR 90/h, half between 80 and 100/h; asked rates, not billed ones. At 8 h a day about EUR 640-800; agency projects sit lower."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:27:55Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://www.freelancermap.de/projekt/node-js-react-developer-mit-typescript-aws-serverless-m-w-d-100-prozent-remote-start-01-01-2027 \"isArchived\":false, \"active\":true, validThrough 2027-05-25 (reviewer re-check)"
+      }
+    },
+    {
+      "id": "isax-consulting-unnamed-client--remote-aws-fullstack-developer-typescript-node-js-react",
+      "url": "https://www.freelancermap.de/projekt/remote-aws-fullstack-developer-m-w-d-typescript-node-js-react",
+      "source": "recheck",
+      "company": "iSAX Consulting (unnamed client)",
+      "title": "Remote - AWS Fullstack Developer (m/w/d) TypeScript / Node.js / React",
+      "lane": "fullstack",
+      "contract": "freelance",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "typescript",
+        "node",
+        "react",
+        "aws"
+      ],
+      "domain": [
+        "logistics"
+      ],
+      "posted_at": "2026-11-27",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 2,
+        "remote": 2,
+        "domain": 1,
+        "company": 0,
+        "total": 7
+      },
+      "why": "Development and maintenance of the \"Wagon Intelligence\" apps (VABE, WI-Tools) on AWS serverless; 01.01.2027-31.12.2028, 420 days; same project as mund ID03623.",
+      "gap": "German-speaking; agency in the chain; one of four agencies offering the same project.",
+      "pay_estimate": {
+        "point": 640,
+        "min": 520,
+        "max": 800,
+        "currency": "EUR",
+        "period": "day",
+        "confidence": "low",
+        "basis": "No rate stated. Freelancer-Kompass 2026: IT freelancers in DACH median EUR 95/h (as cited in sweeps 2026-11-05T0110Z and 2026-11-09T0108Z). freelancermap profile data (blog \"Stundensatz Softwareentwickler\", 2026-09-24, re-read by the reviewer 2026-11-28): software developers ask a median EUR 90/h, half between 80 and 100/h; asked rates, not billed ones. At 8 h a day about EUR 640-800; agency projects sit lower."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:27:56Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://www.freelancermap.de/projekt/remote-aws-fullstack-developer-m-w-d-typescript-node-js-react \"isArchived\":false, \"active\":true, validThrough 2027-05-27 (reviewer re-check)"
+      }
+    },
+    {
+      "id": "sopra-steria-se-unnamed-client--developer-aws-fullstack-typescript-react",
+      "url": "https://www.freelancermap.de/projekt/developer-aws-fullstack-typescript-react",
+      "source": "recheck",
+      "company": "Sopra Steria SE (unnamed client)",
+      "title": "Developer - AWS Fullstack TypeScript/React *****)",
+      "lane": "fullstack",
+      "contract": "freelance",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote-first",
+        "countries": [
+          "DE",
+          "EEA"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "typescript",
+        "react",
+        "aws",
+        "cdk",
+        "dynamodb",
+        "gitlab-ci",
+        "kubernetes",
+        "postgresql",
+        "redis"
+      ],
+      "domain": [
+        "logistics"
+      ],
+      "posted_at": "2026-11-26",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 2,
+        "remote": 1,
+        "domain": 1,
+        "company": 0,
+        "total": 6
+      },
+      "why": "Rail-freight telematics apps on AWS serverless (event-driven backends, ETL, dashboards); same project as mund ID03623; 01.01.2027-31.12.2028.",
+      "gap": "\"MUSS: 3 Jahre – Eventgetriebene AWS-Anwendungen mit Serverless-Komponenten (Lambda, EventBridge, SQS, DynamoDB, Firehose, S3, Glue Data Catalog)\"; \"größtenteils an einem Ort Deiner Wahl\".",
+      "pay_estimate": {
+        "point": 640,
+        "min": 520,
+        "max": 800,
+        "currency": "EUR",
+        "period": "day",
+        "confidence": "low",
+        "basis": "No rate stated. Freelancer-Kompass 2026: IT freelancers in DACH median EUR 95/h (as cited in sweeps 2026-11-05T0110Z and 2026-11-09T0108Z). freelancermap profile data (blog \"Stundensatz Softwareentwickler\", 2026-09-24, re-read by the reviewer 2026-11-28): software developers ask a median EUR 90/h, half between 80 and 100/h; asked rates, not billed ones. At 8 h a day about EUR 640-800; agency projects sit lower."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:27:57Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://www.freelancermap.de/projekt/developer-aws-fullstack-typescript-react \"isArchived\":false, \"active\":true, validThrough 2027-05-26 (reviewer re-check)"
+      }
+    },
+    {
+      "id": "randstad-digital-germany-ag-unnamed-client--full-stack-aws-cloud-developer-afra-284",
+      "url": "https://www.freelancermap.de/projekt/full-stack-aws-cloud-developer-m-w-d-afra-284",
+      "source": "recheck",
+      "company": "Randstad Digital Germany AG (unnamed client)",
+      "title": "Full Stack / AWS Cloud Developer (m/w/d) – AFRA-284",
+      "lane": "fullstack",
+      "contract": "freelance",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE",
+          "EEA"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de",
+        "en"
+      ],
+      "stack": [
+        "typescript",
+        "node",
+        "react",
+        "aws",
+        "cdk",
+        "dynamodb"
+      ],
+      "domain": [
+        "logistics"
+      ],
+      "posted_at": "2026-11-25",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 2,
+        "remote": 2,
+        "domain": 1,
+        "company": 0,
+        "total": 7
+      },
+      "why": "Telematics and wagon-intelligence apps for a large rail and logistics group on AWS; 100% remote (Mainz; nearshore in Germany and the EEA); same project as mund ID03623.",
+      "gap": "Same must-haves as the other three copies (event-driven AWS serverless, CDK, React references); Randstad in the chain.",
+      "pay_estimate": {
+        "point": 640,
+        "min": 520,
+        "max": 800,
+        "currency": "EUR",
+        "period": "day",
+        "confidence": "low",
+        "basis": "No rate stated. Freelancer-Kompass 2026: IT freelancers in DACH median EUR 95/h (as cited in sweeps 2026-11-05T0110Z and 2026-11-09T0108Z). freelancermap profile data (blog \"Stundensatz Softwareentwickler\", 2026-09-24, re-read by the reviewer 2026-11-28): software developers ask a median EUR 90/h, half between 80 and 100/h; asked rates, not billed ones. At 8 h a day about EUR 640-800; agency projects sit lower."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:27:58Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://www.freelancermap.de/projekt/full-stack-aws-cloud-developer-m-w-d-afra-284 \"isArchived\":false, \"active\":true, validThrough 2027-05-25 (reviewer re-check)"
+      }
+    },
+    {
+      "id": "mund-consulting--softwareentwickler-in-typescript-aws-react-id03623",
+      "url": "https://www.freelancermap.de/projekt/softwareentwickler-in-typescript-aws-react-m-w-d-id03623",
+      "source": "recheck",
+      "company": "mund consulting AG",
+      "title": "Softwareentwickler:in (TypeScript, AWS, React) (m/w/d) ID03623",
+      "lane": "fullstack",
+      "contract": "freelance",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": 0,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de",
+        "en"
+      ],
+      "stack": [
+        "typescript",
+        "node",
+        "aws",
+        "cdk",
+        "react",
+        "dynamodb",
+        "gitlab-ci",
+        "postgresql",
+        "redis",
+        "kubernetes",
+        "python",
+        "data-engineering",
+        "rest"
+      ],
+      "domain": [
+        "logistics"
+      ],
+      "posted_at": "2026-11-25",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 2,
+        "remote": 2,
+        "domain": 1,
+        "company": 1,
+        "total": 8
+      },
+      "why": "Development and maintenance of DB Cargo applications (rail freight): event-driven AWS serverless, CDK, TypeScript/Node, React, GitLab CI; 01.01.2027-31.12.2028, remote.",
+      "gap": "\"Umfangreiche, aktuelle, praxiserprobte Kenntnisse ... TypeScript und Node js (mindestens 3 Referenzen)\"; \"eventgetriebenen Anwendungen in AWS, insbesondere mit serverless Komponenten (Lambda, Eventbridge, SQS, Dynamo DB, Firehose, S3, AWS Glue Data Catalog) (Intermediate > 3 Jahre Erfahrung)\"; \"AWS CDK ... (mindestens 1 Referenz)\"; \"Frontendentwicklung mit React (mindestens 2 Referenzen)\"; \"sehr gute Deutschkenntnisse und Englisch C1\"; \"Bewerbungsfrist: 01.12.2026\".",
+      "pay_estimate": {
+        "point": 640,
+        "min": 520,
+        "max": 800,
+        "currency": "EUR",
+        "period": "day",
+        "confidence": "low",
+        "basis": "No rate stated. Freelancer-Kompass 2026: IT freelancers in DACH median EUR 95/h (as cited in sweeps 2026-11-05T0110Z and 2026-11-09T0108Z). freelancermap profile data (blog \"Stundensatz Softwareentwickler\", 2026-09-24, re-read by the reviewer 2026-11-28): software developers ask a median EUR 90/h, half between 80 and 100/h; asked rates, not billed ones. At 8 h a day about EUR 640-800; agency projects sit lower."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:27:59Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://www.freelancermap.de/projekt/softwareentwickler-in-typescript-aws-react-m-w-d-id03623 \"isArchived\":false, \"active\":true, validThrough 2026-12-01 (apply-by still ahead) (reviewer re-check)"
+      }
+    },
+    {
+      "id": "fondament--erfahrene-r-python-react-entwickler-in-fur-saas-hausverwaltungssoftware",
+      "url": "https://www.freelancermap.de/projekt/erfahrene-r-python-und-react-entwickler-in-fuer-saas-hausverwaltungssoftware",
+      "source": "recheck",
+      "company": "Fondament Ltd",
+      "title": "Erfahrene/r Python- & React-Entwickler/in für SaaS-Hausverwaltungssoftware",
+      "lane": "fullstack",
+      "contract": "freelance",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "python",
+        "react",
+        "typescript",
+        "postgresql",
+        "docker",
+        "github-actions"
+      ],
+      "domain": [
+        "saas",
+        "other"
+      ],
+      "posted_at": "2026-11-26",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 1,
+        "seniority": 2,
+        "remote": 2,
+        "domain": 1,
+        "company": 1,
+        "total": 7
+      },
+      "why": "Fondament OS, SaaS for property managers (web and mobile, in production): finish pre-built features, fix bugs, migrations; Python/FastAPI/SQLAlchemy/Celery, React/TypeScript/Vite, Capacitor; 100% remote, long-term, paid trial ticket.",
+      "gap": "\"Mehrjährige Erfahrung mit Python-Backends\"; \"Sehr gute Deutschkenntnisse\"; freelancer with own invoicing; paid hourly or per work package.",
+      "pay_estimate": {
+        "point": 640,
+        "min": 520,
+        "max": 800,
+        "currency": "EUR",
+        "period": "day",
+        "confidence": "low",
+        "basis": "No rate stated. Freelancer-Kompass 2026: IT freelancers in DACH median EUR 95/h (as cited in sweeps 2026-11-05T0110Z and 2026-11-09T0108Z). freelancermap profile data (blog \"Stundensatz Softwareentwickler\", 2026-09-24, re-read by the reviewer 2026-11-28): software developers ask a median EUR 90/h, half between 80 and 100/h; asked rates, not billed ones. At 8 h a day about EUR 640-800; agency projects sit lower."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:28:00Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://www.freelancermap.de/projekt/erfahrene-r-python-und-react-entwickler-in-fuer-saas-hausverwaltungssoftware \"isArchived\":false, \"active\":true, validThrough 2027-05-26 (reviewer re-check)"
+      }
+    },
+    {
+      "id": "zabel-gmbh-unnamed-client--senior-platform-engineer",
+      "url": "https://www.freelancermap.de/projekt/senior-platform-engineer-m-w-d-3068902",
+      "source": "recheck",
+      "company": "Zabel GmbH (unnamed client)",
+      "title": "Senior Platform Engineer (m/w/d)",
+      "lane": "ai-eng",
+      "contract": "freelance",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "EUROPE"
+        ],
+        "timezone": "UK to Poland",
+        "onsite_days_per_quarter": null,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en",
+        "de"
+      ],
+      "stack": [
+        "aws",
+        "typescript",
+        "node",
+        "dynamodb",
+        "agents"
+      ],
+      "domain": [
+        "devtools"
+      ],
+      "posted_at": "2026-11-04",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 1,
+        "seniority": 2,
+        "remote": 2,
+        "domain": 1,
+        "company": 0,
+        "total": 6
+      },
+      "why": "Internal developer platform and developer tooling for product teams at an unnamed tech/software client: AWS serverless (Lambda, API Gateway, DynamoDB, event streaming), TypeScript/Node, AI-first with Claude Code; remote in European time zones, 6 months.",
+      "gap": "\"Proven experience personally building internal developer platforms or developer tooling for other engineers\"; \"Strong, recent hands-on experience with TypeScript, Node.js, DynamoDB, AWS Lambda, and Serverless\"; \"Deep experience independently designing AWS Serverless architectures\"; \"Daily hands-on use of Claude Code\"; \"Experience working in both startups and larger organizations\"; \"Fluent English\"; client unnamed.",
+      "pay_estimate": {
+        "point": 640,
+        "min": 520,
+        "max": 800,
+        "currency": "EUR",
+        "period": "day",
+        "confidence": "low",
+        "basis": "No rate stated. Freelancer-Kompass 2026: IT freelancers in DACH median EUR 95/h (as cited in sweeps 2026-11-05T0110Z and 2026-11-09T0108Z). freelancermap profile data (blog \"Stundensatz Softwareentwickler\", 2026-09-24, re-read by the reviewer 2026-11-28): software developers ask a median EUR 90/h, half between 80 and 100/h; asked rates, not billed ones. At 8 h a day about EUR 640-800; agency projects sit lower."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:28:01Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://www.freelancermap.de/projekt/senior-platform-engineer-m-w-d-3068902 \"isArchived\":false, \"active\":true, validThrough 2027-05-04 (reviewer re-check)"
+      }
+    },
+    {
+      "id": "one-day-ahead-gmbh-client-unnamed--java-developer-mit-kubernetes-agile-erfahrung-100-remote-start-01-01-2027",
+      "url": "https://www.freelancermap.de/projekt/java-developer-mit-kubernetes-agile-erfahrung-m-w-d-100-prozent-remote-start-01-01-2027",
+      "source": "recheck",
+      "company": "One Day Ahead GmbH (client unnamed)",
+      "title": "Java Developer mit Kubernetes/Agile-Erfahrung (m/w/d) - 100% Remote - Start: 01.01.2027!",
+      "lane": "fullstack",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": 0,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "java",
+        "kubernetes",
+        "kotlin",
+        "scala",
+        "microservices"
+      ],
+      "domain": [
+        "other"
+      ],
+      "posted_at": "2026-11-25",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 1,
+        "remote": 2,
+        "domain": 1,
+        "company": 0,
+        "total": 6
+      },
+      "why": "Distributed Java and Scala services on Kubernetes for an end client in Frankfurt, plus team coaching on clean code, reviews and AI-driven development tools; 100% remote, 12 months from 01.01.2027.",
+      "gap": "Self-rating asked on Java/Kubernetes, Kotlin/Microservices, Scala/AI-driven development; client and industry unnamed; German.",
+      "pay_estimate": {
+        "point": 640,
+        "min": 520,
+        "max": 800,
+        "currency": "EUR",
+        "period": "day",
+        "confidence": "low",
+        "basis": "No rate stated. Freelancer-Kompass 2026: IT freelancers in DACH median EUR 95/h (as cited in sweeps 2026-11-05T0110Z and 2026-11-09T0108Z). freelancermap profile data (blog \"Stundensatz Softwareentwickler\", 2026-09-24, re-read by the reviewer 2026-11-28): software developers ask a median EUR 90/h, half between 80 and 100/h; asked rates, not billed ones. At 8 h a day about EUR 640-800; agency projects sit lower."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:28:02Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://www.freelancermap.de/projekt/java-developer-mit-kubernetes-agile-erfahrung-m-w-d-100-prozent-remote-start-01-01-2027 \"isArchived\":false, \"active\":true, validThrough 2027-05-25 (reviewer re-check)"
+      }
+    },
+    {
+      "id": "wematch-consulting-gmbh-unnamed-client--freelance-senior-java-backend-cloud-engineer-architektur-po-fokus-sinnstiftendes-unternehmen",
+      "url": "https://www.freelancermap.de/projekt/freelance-senior-java-backend-und-cloud-engineer-architektur-und-po-fokus-sinnstiftendes-unternehmen",
+      "source": "recheck",
+      "company": "WeMatch Consulting GmbH (unnamed client)",
+      "title": "FREELANCE Senior Java Backend & Cloud Engineer Architektur- & PO-Fokus // Sinnstiftendes Unternehmen",
+      "lane": "tech-lead",
+      "contract": "freelance",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote-first",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "java",
+        "spring-boot",
+        "microservices",
+        "kubernetes",
+        "docker",
+        "azure",
+        "ci-cd"
+      ],
+      "domain": [
+        "other"
+      ],
+      "posted_at": "2026-11-24",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 2,
+        "remote": 1,
+        "domain": 1,
+        "company": 0,
+        "total": 6
+      },
+      "why": "Part-time (about 2 days a week) migration of business-critical Java/Spring Boot backend and middleware services onto Kubernetes and Azure, with architecture advice, PoCs and product ownership; remote, Stuttgart on request, 12 months from 01.01.2027.",
+      "gap": "About 2 days a week only (\"Circa 2 Tage pro Woche\"); \"Tiefgreifende Kenntnisse im Umgang mit Kubernetes, Docker, Azure und CI/CD\"; \"Fundiertes Know-how in ... Requirements Engineering und Product Ownership\"; \"Erfahrung in der technischen Projektleitung und fachlichen Koordination von Entwicklungsteams\"; onsite in Stuttgart \"nach Absprache\"; client unnamed.",
+      "pay_estimate": {
+        "point": 640,
+        "min": 520,
+        "max": 800,
+        "currency": "EUR",
+        "period": "day",
+        "confidence": "low",
+        "basis": "No rate stated. Freelancer-Kompass 2026: IT freelancers in DACH median EUR 95/h (as cited in sweeps 2026-11-05T0110Z and 2026-11-09T0108Z). freelancermap profile data (blog \"Stundensatz Softwareentwickler\", 2026-09-24, re-read by the reviewer 2026-11-28): software developers ask a median EUR 90/h, half between 80 and 100/h; asked rates, not billed ones. At 8 h a day about EUR 640-800; agency projects sit lower. Part-time, about 2 days a week; the day rate is the comparable figure."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:28:03Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://www.freelancermap.de/projekt/freelance-senior-java-backend-und-cloud-engineer-architektur-und-po-fokus-sinnstiftendes-unternehmen \"isArchived\":false, \"active\":true, remoteInPercent 80 (reviewer re-check)"
+      }
+    },
+    {
+      "id": "divio--senior-frontend-developer",
+      "url": "https://apply.workable.com/divio/j/316171638E",
+      "source": "recheck",
+      "company": "Divio",
+      "title": "Senior Frontend Developer",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE",
+          "CH",
+          "SE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "react",
+        "typescript",
+        "node",
+        "aws",
+        "cdk"
+      ],
+      "domain": [
+        "devtools",
+        "saas"
+      ],
+      "posted_at": "2026-11-25",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 2,
+        "remote": 2,
+        "domain": 1,
+        "company": 1,
+        "total": 8
+      },
+      "why": "Client application work for Divio's cloud PaaS for web developers; React, TypeScript, Node; AWS/CDK a plus.",
+      "gap": "\"Has 7+ years of professional frontend experience, with strong React and TypeScript skills\"; \"Has experience working with headless CMS (e.g. Storyblok)\"; \"excellent understanding of HTML, CSS, Accessibility and web performance\"; client-facing in English; weekly support rotation. Kept, not shortlisted: seven years of React-led front-end work and a headless CMS are not plainly in the CV.",
+      "pay_estimate": {
+        "point": 70000,
+        "min": 58000,
+        "max": 85000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "low",
+        "basis": "No pay stated. StepStone Gehaltsreport 2026 (heise, 2026-01-08, re-read by the reviewer 2026-11-26): software developers median EUR 65,250; 11-25 years experience EUR 77,750; companies under 50 employees EUR 58,750. Divio's size and its pay for a Germany-based hire are unknown; the earlier \"senior front-end 65-88k\" figure had no source and was replaced."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:30:55Z",
+        "method": "api",
+        "result": "live",
+        "evidence": "apply.workable.com/api/v1/widget/accounts/divio answered 200: shortcode 316171638E \"Senior Frontend Developer\", telecommuting true, published_on 2026-11-25, employment_type Full-time, listed once each for Switzerland, Germany and Sweden"
+      }
+    },
+    {
+      "id": "talent-4-0-bvba-unnamed-client--senior-java-architect-full-remote-contractor",
+      "url": "https://himalayas.app/companies/talent-4-0-bvba/jobs/senior-java-architect-full-remote-contractor",
+      "source": "recheck",
+      "company": "Talent 4.0 BVBA (unnamed client)",
+      "title": "Senior Java Architect - Full remote - Contractor",
+      "lane": "tech-lead",
+      "contract": "freelance",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "EU"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "java",
+        "azure",
+        "jenkins"
+      ],
+      "domain": [
+        "public-sector"
+      ],
+      "posted_at": "2026-11-19",
+      "verified": false,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 2,
+        "remote": 1,
+        "domain": 1,
+        "company": 0,
+        "total": 6
+      },
+      "why": "Belgian recruiter placing a hands-on Java architect with an unnamed European institution in the Netherlands; distributed Java components on premise and on Azure, UML/ArchiMate.",
+      "gap": "\"Bachelor or Master degree\" (the CV has an IHK Ausbildung, no degree); \"+8 years of experience in a similar role\"; \"Experience with Oracle Service Bus\"; \"BCS, TOGAF, SWEBOK or other equivalent and valid certificates\"; \"A work permit is required\"; client unnamed. Only on Himalayas (job page 403 to curl); the Himalayas search API still lists it (locationRestrictions include Germany, \"remote from any EU country\", expiryDate 2027-01-08), but that is not an accepted link check.",
+      "pay_estimate": {
+        "point": 600,
+        "min": 480,
+        "max": 760,
+        "currency": "EUR",
+        "period": "day",
+        "confidence": "low",
+        "basis": "No rate stated. Freelancer-Kompass 2026: IT freelancers in DACH median EUR 95/h (as cited in sweeps 2026-11-05T0110Z and 2026-11-09T0108Z). freelancermap profile data (blog \"Stundensatz Softwareentwickler\", 2026-09-24, re-read by the reviewer 2026-11-28): software developers ask a median EUR 90/h, half between 80 and 100/h; asked rates, not billed ones. At 8 h a day about EUR 640-800; agency projects sit lower. Benelux recruiter for an international institution, so the point sits below the German median."
+      },
+      "link_check": null
+    },
+    {
+      "id": "soundsnap--senior-full-stack-engineer-technical-lead-remote",
+      "url": "https://soundsnap.careers-page.com/jobs/15260662-5778-4c65-a2f7-e831a0dbbb71",
+      "source": "google-jobs",
+      "company": "Soundsnap",
+      "title": "Senior Full-Stack Engineer / Technical Lead (Remote)",
+      "lane": "tech-lead",
+      "contract": "permanent",
+      "seniority": "lead",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "EUROPE"
+        ],
+        "timezone": "CET±2",
+        "onsite_days_per_quarter": null,
+        "eor": null
+      },
+      "salary": {
+        "stated": true,
+        "min": 6500,
+        "max": 8500,
+        "currency": "EUR",
+        "period": "month"
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "postgresql",
+        "linux",
+        "docker",
+        "gcp",
+        "llm"
+      ],
+      "domain": [
+        "media",
+        "saas"
+      ],
+      "posted_at": "2026-11-10",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 1,
+        "seniority": 2,
+        "remote": 1,
+        "domain": 1,
+        "company": 1,
+        "total": 6
+      },
+      "why": "Sound-effects library and subscription platform for video and game creators; senior full-stack and technical lead role on a GCP, PostgreSQL, Linux, Docker and Typesense stack, GenAI a plus.",
+      "gap": "\"7+ years of professional software engineering experience\"; \"Based only in Europe and nearby time zones (within ±2 hours of Central European Time)\"; employer OJOO Limited in Nicosia, Cyprus, with no German entity, employer of record or contract form named (\"Full-Time\", pay per month).",
+      "pay_estimate": {
+        "point": 90000,
+        "min": 78000,
+        "max": 102000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "high",
+        "basis": "Stated EUR 6,500-8,500 a month on the Soundsnap careers page (read 2026-11-29); x12 = 78-102k, point the midpoint."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:28:03Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://soundsnap.careers-page.com/jobs/15260662-5778-4c65-a2f7-e831a0dbbb71; page title \"Senior Full-Stack Engineer / Technical Lead (Remote) | Soundsnap\"; ad text \"Remote- in Europe and nearby time zones\", \"6,500-8,500 EUR / Month\" (reviewer re-check)"
+      }
+    },
+    {
+      "id": "heydata--ai-engineer",
+      "url": "https://heydata.teamtailor.com/jobs/8806823-ai-engineer-all-genders",
+      "source": "himalayas",
+      "company": "heyData",
+      "title": "AI Engineer (all genders)",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": false
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "llm",
+        "rag",
+        "agents",
+        "python",
+        "nestjs",
+        "vue",
+        "aws",
+        "kubernetes",
+        "mlops"
+      ],
+      "domain": [
+        "saas",
+        "security"
+      ],
+      "posted_at": "2026-11-27",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 1,
+        "seniority": 2,
+        "remote": 2,
+        "domain": 1,
+        "company": 1,
+        "total": 7
+      },
+      "why": "Data-protection and compliance SaaS for SMEs; AI engineer building LLM, RAG and agent features into the product on Python, NestJS and Vue on AWS/Kubernetes; remote, Berlin office or hybrid.",
+      "gap": "\"Around 10 years\" of engineering with \"at least 3 years\" on production AI/ML systems; production RAG; solid Python; MLOps and model retraining.",
+      "pay_estimate": {
+        "point": 80000,
+        "min": 62000,
+        "max": 100000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "low",
+        "basis": "No salary stated. StepStone Gehaltsreport 2026 (heise, re-read by the reviewer 2026-11-29): software developers median EUR 65,250; 11-25 years experience EUR 77,750; companies under 50 employees EUR 58,750. Comparable stated ads tonight: MAIA (Senior) Software Engineer - AI, remote Germany, EUR 75-95k; XALT Forward Deployed Engineer, EUR 70-100k (both join.com, re-read 2026-11-29). Reviewer widened it from 70-100k, point 85k: other companies' ads are not heyData's own figures."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:28:04Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://heydata.teamtailor.com/jobs/8806823-ai-engineer-all-genders; JSON-LD datePosted 2026-11-27, jobLocation Berlin and Munich (DE); ad text \"Remote, in our Berlin office, or hybrid\" (reviewer re-check)"
+      }
+    },
+    {
+      "id": "maia--senior-software-engineer-ai-remote",
+      "url": "https://join.com/companies/prodlane/16992039-senior-software-engineer-ai-m-f-d-remote",
+      "source": "websearch",
+      "company": "MAIA",
+      "title": "(Senior) Software Engineer – AI (m/f/d) – Remote",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": false
+      },
+      "salary": {
+        "stated": true,
+        "min": 75000,
+        "max": 95000,
+        "currency": "EUR",
+        "period": "year"
+      },
+      "languages": [
+        "en",
+        "de"
+      ],
+      "stack": [
+        "llm",
+        "rag",
+        "agents",
+        "python",
+        "typescript"
+      ],
+      "domain": [
+        "ai",
+        "saas"
+      ],
+      "posted_at": "2026-11-01",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 1,
+        "seniority": 2,
+        "remote": 2,
+        "domain": 1,
+        "company": 2,
+        "total": 8
+      },
+      "why": "AI product company building LLM and RAG features for its software platform; remote within Germany, English working language with German a plus.",
+      "gap": "Production RAG/LLM systems required; same text as MAIA's earlier AI Engineer ads.",
+      "pay_estimate": {
+        "point": 85000,
+        "min": 75000,
+        "max": 95000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "high",
+        "basis": "Stated EUR 75,000-95,000 a year on the join.com ad (read 2026-11-29); point is the midpoint."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:28:04Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://join.com/companies/prodlane/16992039-senior-software-engineer-ai-m-f-d-remote; \"status\":\"ONLINE\"; JSON-LD datePosted 2026-11-01, TELECOMMUTE, applicantLocationRequirements Germany, baseSalary 75000-95000 EUR/YEAR (reviewer re-check)"
+      }
+    },
+    {
+      "id": "xalt-business-consulting--forward-deployed-engineer-ai-agents-enterprise-software",
+      "url": "https://join.com/companies/xalt/16980510-forward-deployed-engineer-ai-agents-and-enterprise-software",
+      "source": "websearch",
+      "company": "XALT Business Consulting",
+      "title": "Forward Deployed Engineer – AI Agents & Enterprise Software",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "hybrid",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": false
+      },
+      "salary": {
+        "stated": true,
+        "min": 70000,
+        "max": 100000,
+        "currency": "EUR",
+        "period": "year"
+      },
+      "languages": [
+        "de",
+        "en"
+      ],
+      "stack": [
+        "agents",
+        "llm",
+        "typescript",
+        "python",
+        "aws",
+        "kubernetes",
+        "terraform"
+      ],
+      "domain": [
+        "consulting",
+        "ai"
+      ],
+      "posted_at": "2026-11-09",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 1,
+        "remote": 1,
+        "domain": 1,
+        "company": 1,
+        "total": 6
+      },
+      "why": "Forward-deployed engineer putting AI agents into enterprise customers' software; TypeScript or Python, AWS, Kubernetes, Terraform; Munich/Leipzig offices, remote possible.",
+      "gap": "Must show an agent built and run in production; German and English business-fluent; office presence valued, living near Munich or Leipzig a plus.",
+      "pay_estimate": {
+        "point": 85000,
+        "min": 70000,
+        "max": 100000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "high",
+        "basis": "Stated EUR 70,000-100,000 a year on the join.com ad (read 2026-11-29); point is the midpoint."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:28:04Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://join.com/companies/xalt/16980510-forward-deployed-engineer-ai-agents-and-enterprise-software; \"status\":\"ONLINE\"; JSON-LD datePosted 2026-11-09, jobLocation Munich; ad text \"EUR 70,000-100,000 gross per year\" (reviewer re-check)"
+      }
+    },
+    {
+      "id": "mai-group--senior-agentic-software-engineer",
+      "url": "https://mai-group.jobs.personio.com/job/2889252",
+      "source": "websearch",
+      "company": "MAI Group",
+      "title": "(Senior) Agentic Software Engineer (all genders)",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE",
+          "AT"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": false
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "agents",
+        "llm",
+        "php",
+        "java"
+      ],
+      "domain": [
+        "ecommerce",
+        "consulting"
+      ],
+      "posted_at": "2026-11-14",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 1,
+        "seniority": 1,
+        "remote": 2,
+        "domain": 1,
+        "company": 1,
+        "total": 6
+      },
+      "why": "E-commerce agency group building shop and platform software with coding agents as the daily tool; fully remote in Germany or Austria, full- or part-time; PHP or Java a plus.",
+      "gap": "German at C1; 2+ years (5+ for senior) of agent-driven development.",
+      "pay_estimate": {
+        "point": 72000,
+        "min": 60000,
+        "max": 90000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "low",
+        "basis": "No salary stated. Comparable stated ads tonight: MAIA (Senior) Software Engineer - AI, remote Germany, EUR 75-95k (join.com, 2026-11-29); XALT Forward Deployed Engineer, EUR 70-100k (join.com, 2026-11-29). Agency employer, so set below both."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:30:56Z",
+        "method": "api",
+        "result": "live",
+        "evidence": "mai-group.jobs.personio.de/xml lists <id>2889252</id> \"(Senior) Agentic Software Engineer (all genders)\", createdAt 2026-11-14T17:06:14+00:00 (reviewer re-check; https page also 200)"
+      }
+    },
+    {
+      "id": "alpha-software--software-engineer-backend-security-und-infrastruktur-100-remote",
+      "url": "https://www.arbeitnow.com/jobs/companies/alpha-software-gmbh/software-engineer-backend-security-und-infrastruktur-100-remote-berlin-432356",
+      "source": "arbeitnow",
+      "company": "ALPHA Software GmbH",
+      "title": "Software Engineer (m/w/d) Backend, Security und Infrastruktur, 100 % remote",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": false
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "security"
+      ],
+      "domain": [
+        "saas"
+      ],
+      "posted_at": "2026-11-28",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 0,
+        "seniority": 1,
+        "remote": 2,
+        "domain": 1,
+        "company": 1,
+        "total": 5
+      },
+      "why": "PropTech software built on Bubble.io with Claude Code; backend, security and infrastructure role, 100% remote for people living in Germany.",
+      "gap": "No-code Bubble.io platform; German at negotiation level; must live in Germany.",
+      "pay_estimate": {
+        "point": 68000,
+        "min": 60000,
+        "max": 80000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "low",
+        "basis": "No salary stated. Arbeitnow 2026-11-18: Rockstardevelopers Senior Fullstack Developer Angular/Kotlin 68-85k stated; small employer, set lower."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:23:12Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://www.arbeitnow.com/jobs/companies/alpha-software-gmbh/software-engineer-backend-security-und-infrastruktur-100-remote-berlin-432356"
+      }
+    },
+    {
+      "id": "rockstardevelopers--senior-frontend-developer-react-typescript-designsystem-web-components-barrierefreiheit",
+      "url": "https://www.arbeitnow.com/jobs/companies/rockstardevelopers-gmbh/senior-frontend-developer-react-typescript-designsystem-web-components-barrierefreiheit-stuttgart-139110",
+      "source": "arbeitnow",
+      "company": "Rockstardevelopers GmbH",
+      "title": "Senior Frontend Developer React/TypeScript – Designsystem, Web Components, Barrierefreiheit (m/w/d)",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": false
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "react",
+        "typescript"
+      ],
+      "domain": [
+        "other"
+      ],
+      "posted_at": "2026-11-28",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 2,
+        "remote": 1,
+        "domain": 1,
+        "company": 0,
+        "total": 6
+      },
+      "why": "Senior front-end role on a React/TypeScript design system with web components and accessibility, for a client placed by a recruiting agency; remote in Germany.",
+      "gap": "Recruiter ad, client unnamed; design-system and accessibility (Barrierefreiheit) experience asked.",
+      "pay_estimate": {
+        "point": 75000,
+        "min": 65000,
+        "max": 85000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "medium",
+        "basis": "No salary on this ad. Arbeitnow 2026-11-18: Rockstardevelopers Senior Fullstack Developer Angular/Kotlin 68-85k stated."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:28:06Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://www.arbeitnow.com/jobs/companies/rockstardevelopers-gmbh/senior-frontend-developer-react-typescript-designsystem-web-components-barrierefreiheit-stuttgart-139110; Arbeitnow copy, JSON-LD datePosted 2026-11-28, validThrough 2027-01-09 (reviewer re-check)"
+      }
+    },
+    {
+      "id": "workidentity-gmbh-unnamed-client--senior-java-developer-java-devops-testing-remote-first-bis-75-000",
+      "url": "https://de.linkedin.com/jobs/view/senior-java-developer-m-w-d-java-devops-testing-remote-first-bis-75-000%E2%82%AC-at-workidentity-gmbh-4492685915",
+      "source": "google-jobs",
+      "company": "workidentity GmbH (unnamed client)",
+      "title": "Senior Java Developer (m/w/d) | Java | DevOps | Testing | Remote First | bis 75.000€",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote-first",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "java",
+        "ci-cd"
+      ],
+      "domain": [
+        "other"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 2,
+        "remote": 1,
+        "domain": 1,
+        "company": 0,
+        "total": 6
+      },
+      "why": "Senior Java developer with DevOps and testing for a client of a recruiting agency; remote first, up to EUR 75k by the title.",
+      "gap": "LinkedIn-only ad, not opened; client unnamed.",
+      "pay_estimate": {
+        "point": 70000,
+        "min": 60000,
+        "max": 75000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "medium",
+        "basis": "Title on LinkedIn via Google Jobs (2026-11-29): \"bis 75.000€\"; ad not opened."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:28:07Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://de.linkedin.com/jobs/view/senior-java-developer-m-w-d-java-devops-testing-remote-first-bis-75-000%E2%82%AC-at-workidentity-gmbh-4492685915; LinkedIn page, JSON-LD datePosted 2026-11-25, validThrough 2026-12-25; no \"no longer accepting\" text (reviewer re-check)"
+      }
+    },
+    {
+      "id": "red-commerce-gmbh-unnamed-client--senior-backend-developer-java-spring-boot-openshift-remote-12-monate-januar-2027",
+      "url": "https://www.freelancermap.de/projekt/senior-backend-developer-java-spring-boot-openshift-remote-12-monate-januar-2027",
+      "source": "freelancermap",
+      "company": "RED Commerce GmbH (unnamed client)",
+      "title": "Senior Backend Developer - Java / Spring Boot / OpenShift – Remote - 12+ Monate - Januar 2027",
+      "lane": "fullstack",
+      "contract": "freelance",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de",
+        "en"
+      ],
+      "stack": [
+        "java",
+        "spring-boot",
+        "kubernetes"
+      ],
+      "domain": [
+        "public-sector"
+      ],
+      "posted_at": "2026-11-17",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 2,
+        "remote": 2,
+        "domain": 2,
+        "company": 0,
+        "total": 8
+      },
+      "why": "Java/Spring Boot backend on OpenShift for a Berlin eGovernment portal; remote with on- and offboarding in Berlin, 12+ months from January 2027.",
+      "gap": "Must-have \"Mindestens 1 Jahr Erfahrung mit Bund-ID, ELSTER und FIT-Connect\"; German C2, English B2.",
+      "pay_estimate": {
+        "point": 640,
+        "min": 520,
+        "max": 800,
+        "currency": "EUR",
+        "period": "day",
+        "confidence": "low",
+        "basis": "No rate stated. Freelancer-Kompass 2026: IT freelancers in DACH median EUR 95/h (as cited in sweeps 2026-11-05T0110Z and 2026-11-09T0108Z). freelancermap profile data (blog \"Stundensatz Softwareentwickler\", 2026-09-24, re-read by the reviewer 2026-11-28): software developers ask a median EUR 90/h, half between 80 and 100/h; asked rates, not billed ones. At 8 h a day about EUR 640-800; agency projects sit lower."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:28:07Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://www.freelancermap.de/projekt/senior-backend-developer-java-spring-boot-openshift-remote-12-monate-januar-2027 \"isArchived\":false, \"active\":true, validThrough 2027-05-17 (reviewer re-check)"
+      }
+    },
+    {
+      "id": "hyplus-solutions-gmbh-unnamed-client--senior-backend-developer-dienstleistungsprojekt-java-spring-boot-openshift-remote",
+      "url": "https://www.freelancermap.de/projekt/senior-backend-developer-m-w-d-dienstleistungsprojekt-java-spring-boot-openshift-remote",
+      "source": "freelancermap",
+      "company": "HyPlus Solutions GmbH (unnamed client)",
+      "title": "Senior Backend Developer (m/w/d) | Dienstleistungsprojekt | Java / Spring Boot / OpenShift | Remote",
+      "lane": "fullstack",
+      "contract": "freelance",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote-first",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "java",
+        "spring-boot",
+        "kubernetes"
+      ],
+      "domain": [
+        "public-sector"
+      ],
+      "posted_at": "2026-11-17",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 2,
+        "remote": 1,
+        "domain": 2,
+        "company": 0,
+        "total": 7
+      },
+      "why": "The same Berlin eGovernment Java/Spring Boot/OpenShift tender through another agency; 90-95% remote, onsite ad hoc and at start and end, 01-12/2027.",
+      "gap": "Bund-ID/ELSTER/FIT-Connect experience required; three project references asked.",
+      "pay_estimate": {
+        "point": 640,
+        "min": 520,
+        "max": 800,
+        "currency": "EUR",
+        "period": "day",
+        "confidence": "low",
+        "basis": "No rate stated. Freelancer-Kompass 2026: IT freelancers in DACH median EUR 95/h (as cited in sweeps 2026-11-05T0110Z and 2026-11-09T0108Z). freelancermap profile data (blog \"Stundensatz Softwareentwickler\", 2026-09-24, re-read by the reviewer 2026-11-28): software developers ask a median EUR 90/h, half between 80 and 100/h; asked rates, not billed ones. At 8 h a day about EUR 640-800; agency projects sit lower."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:28:08Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://www.freelancermap.de/projekt/senior-backend-developer-m-w-d-dienstleistungsprojekt-java-spring-boot-openshift-remote \"isArchived\":false, \"active\":true, validThrough 2027-05-17 (reviewer re-check)"
+      }
+    },
+    {
+      "id": "robert-bosch--ai-services-webapp-development",
+      "url": "https://www.freelancermap.de/projekt/ai-services-webapp-development",
+      "source": "freelancermap",
+      "company": "Robert Bosch GmbH",
+      "title": "AI Services WebApp-Development",
+      "lane": "ai-eng",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de",
+        "en"
+      ],
+      "stack": [
+        "kotlin",
+        "java",
+        "spring-boot",
+        "python",
+        "azure",
+        "react",
+        "nextjs",
+        "data-engineering",
+        "ml"
+      ],
+      "domain": [
+        "manufacturing",
+        "ai"
+      ],
+      "posted_at": "2026-11-19",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 1,
+        "seniority": 1,
+        "remote": 2,
+        "domain": 1,
+        "company": 1,
+        "total": 6
+      },
+      "why": "Web application for AI services at Bosch: Kotlin/Java and Spring Boot back end, Python, Databricks on Azure, React/Next.js front end; 100% remote.",
+      "gap": "Classical ML / data science listed as mandatory; Databricks and Azure.",
+      "pay_estimate": {
+        "point": 640,
+        "min": 520,
+        "max": 800,
+        "currency": "EUR",
+        "period": "day",
+        "confidence": "low",
+        "basis": "No rate stated. Freelancer-Kompass 2026: IT freelancers in DACH median EUR 95/h (as cited in sweeps 2026-11-05T0110Z and 2026-11-09T0108Z). freelancermap profile data (blog \"Stundensatz Softwareentwickler\", 2026-09-24, re-read by the reviewer 2026-11-28): software developers ask a median EUR 90/h, half between 80 and 100/h; asked rates, not billed ones. At 8 h a day about EUR 640-800; agency projects sit lower."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:28:09Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://www.freelancermap.de/projekt/ai-services-webapp-development \"isArchived\":false, \"active\":true, validThrough 2027-05-19 (reviewer re-check)"
+      }
+    },
+    {
+      "id": "bridgingit-gmbh-unnamed-client--senior-cloud-solution-architect-java-spring-boot-kubernetes-microservices-devops",
+      "url": "https://www.freelancermap.de/projekt/senior-cloud-und-solution-architect-java-spring-boot-kubernetes-microservices-und-devops",
+      "source": "freelancermap",
+      "company": "BridgingIT GmbH (unnamed client)",
+      "title": "Senior Cloud & Solution Architect – Java/Spring Boot, Kubernetes, Microservices & DevOps",
+      "lane": "tech-lead",
+      "contract": "freelance",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "java",
+        "spring-boot",
+        "kubernetes",
+        "microservices",
+        "terraform",
+        "argocd"
+      ],
+      "domain": [
+        "other"
+      ],
+      "posted_at": "2026-11-20",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 2,
+        "remote": 1,
+        "domain": 1,
+        "company": 0,
+        "total": 6
+      },
+      "why": "Cloud and solution architect for Java/Spring Boot microservices on Kubernetes with Terraform and ArgoCD; remote stated in the header only.",
+      "gap": "Must-haves IBM webMethods, Camunda or another BPM/ESB platform; Terraform; ArgoCD.",
+      "pay_estimate": {
+        "point": 640,
+        "min": 520,
+        "max": 800,
+        "currency": "EUR",
+        "period": "day",
+        "confidence": "low",
+        "basis": "No rate stated. Freelancer-Kompass 2026: IT freelancers in DACH median EUR 95/h (as cited in sweeps 2026-11-05T0110Z and 2026-11-09T0108Z). freelancermap profile data (blog \"Stundensatz Softwareentwickler\", 2026-09-24, re-read by the reviewer 2026-11-28): software developers ask a median EUR 90/h, half between 80 and 100/h; asked rates, not billed ones. At 8 h a day about EUR 640-800; agency projects sit lower."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:28:10Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://www.freelancermap.de/projekt/senior-cloud-und-solution-architect-java-spring-boot-kubernetes-microservices-und-devops \"isArchived\":false, \"active\":true, validThrough 2027-05-20 (reviewer re-check)"
+      }
+    },
+    {
+      "id": "zabel-gmbh-unnamed-client--senior-node-backend-developer",
+      "url": "https://www.freelancermap.de/projekt/senior-node-backend-developer-m-f-d",
+      "source": "freelancermap",
+      "company": "Zabel GmbH (unnamed client)",
+      "title": "Senior Node Backend Developer (m/f/d)",
+      "lane": "fullstack",
+      "contract": "freelance",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": 0,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "node",
+        "typescript",
+        "aws",
+        "agents"
+      ],
+      "domain": [
+        "other"
+      ],
+      "posted_at": "2026-10-01",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 1,
+        "seniority": 2,
+        "remote": 2,
+        "domain": 1,
+        "company": 0,
+        "total": 6
+      },
+      "why": "Node/TypeScript backend on AWS for an agency client, with coding agents in daily use; 100% remote, English, 6 months.",
+      "gap": "Strong AWS and daily use of coding agents required; Node-only back end.",
+      "pay_estimate": {
+        "point": 640,
+        "min": 520,
+        "max": 800,
+        "currency": "EUR",
+        "period": "day",
+        "confidence": "low",
+        "basis": "No rate stated. Freelancer-Kompass 2026: IT freelancers in DACH median EUR 95/h (as cited in sweeps 2026-11-05T0110Z and 2026-11-09T0108Z). freelancermap profile data (blog \"Stundensatz Softwareentwickler\", 2026-09-24, re-read by the reviewer 2026-11-28): software developers ask a median EUR 90/h, half between 80 and 100/h; asked rates, not billed ones. At 8 h a day about EUR 640-800; agency projects sit lower."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:28:11Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://www.freelancermap.de/projekt/senior-node-backend-developer-m-f-d \"isArchived\":false, \"active\":true, validThrough 2027-04-01 (reviewer re-check)"
+      }
+    },
+    {
+      "id": "one-day-ahead-gmbh-client-unnamed--frontend-developer-mit-react-autodesk-forma-erfahrung-100-remote-start-03-11-2026",
+      "url": "https://www.freelancermap.de/projekt/frontend-developer-mit-react-autodesk-forma-erfahrung-m-w-d-100-prozent-remote-start-03-11-2026",
+      "source": "freelancermap",
+      "company": "One Day Ahead GmbH (client unnamed)",
+      "title": "Frontend Developer mit React/Autodesk-Forma-Erfahrung (m/w/d) - 100% Remote - Start: 03.11.2026!",
+      "lane": "fullstack",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": 0,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "react",
+        "typescript",
+        "azure"
+      ],
+      "domain": [
+        "other"
+      ],
+      "posted_at": "2026-10-03",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 1,
+        "seniority": 1,
+        "remote": 2,
+        "domain": 1,
+        "company": 0,
+        "total": 5
+      },
+      "why": "React front end with Autodesk Forma integration for a Frankfurt client; 100% remote, 3 months.",
+      "gap": "Autodesk Forma, Entra ID and MS Fabric required; start date 03.11.2026 already passed.",
+      "pay_estimate": {
+        "point": 640,
+        "min": 520,
+        "max": 800,
+        "currency": "EUR",
+        "period": "day",
+        "confidence": "low",
+        "basis": "No rate stated. Freelancer-Kompass 2026: IT freelancers in DACH median EUR 95/h (as cited in sweeps 2026-11-05T0110Z and 2026-11-09T0108Z). freelancermap profile data (blog \"Stundensatz Softwareentwickler\", 2026-09-24, re-read by the reviewer 2026-11-28): software developers ask a median EUR 90/h, half between 80 and 100/h; asked rates, not billed ones. At 8 h a day about EUR 640-800; agency projects sit lower."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:23:23Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://www.freelancermap.de/projekt/frontend-developer-mit-react-autodesk-forma-erfahrung-m-w-d-100-prozent-remote-start-03-11-2026 \"isArchived\":false"
+      }
+    },
+    {
+      "id": "emagine-gmbh-unnamed-client--java-backend-entwickler-mit-fokus-auf-architektur-ab-januar",
+      "url": "https://www.9am.works/de/jobs/java-backend-entwickler-mit-fokus-auf-architektur-ab-januar-job_emagine_182508",
+      "source": "google-jobs",
+      "company": "emagine GmbH (unnamed client)",
+      "title": "Java Backend Entwickler mit Fokus auf Architektur, ab Januar (m/w/d)",
+      "lane": "fullstack",
+      "contract": "freelance",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote-first",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": 3,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "java"
+      ],
+      "domain": [
+        "other"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 2,
+        "remote": 1,
+        "domain": 1,
+        "company": 0,
+        "total": 6
+      },
+      "why": "Two experienced Java backend developers with an architecture focus for a confidential client in Braunschweig; remote, about 10 onsite days a year plus onboarding, from January.",
+      "gap": "Found only on the 9am.works copy; emagine original not found; onsite onboarding and about 10 days a year in Braunschweig.",
+      "pay_estimate": {
+        "point": 640,
+        "min": 520,
+        "max": 800,
+        "currency": "EUR",
+        "period": "day",
+        "confidence": "low",
+        "basis": "No rate stated. Freelancer-Kompass 2026: IT freelancers in DACH median EUR 95/h (as cited in sweeps 2026-11-05T0110Z and 2026-11-09T0108Z). freelancermap profile data (blog \"Stundensatz Softwareentwickler\", 2026-09-24, re-read by the reviewer 2026-11-28): software developers ask a median EUR 90/h, half between 80 and 100/h; asked rates, not billed ones. At 8 h a day about EUR 640-800; agency projects sit lower."
+      },
+      "link_check": {
+        "checked_at": "2026-11-29T01:28:11Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://www.9am.works/de/jobs/java-backend-entwickler-mit-fokus-auf-architektur-ab-januar-job_emagine_182508; 9am.works aggregator copy, JSON-LD datePosted 2026-11-26 (reviewer re-check)"
+      }
+    },
+    {
+      "id": "qubit-consulting-solutions--senior-ai-engineer-java-spring-boot-kafka",
+      "url": "https://www.arbeitnow.ch/jobs/companies/qubit-consulting-solutions-ag/remote-senior-ai-engineer-java-spring-boot-kafka-zug-zurich-luzern-bern-127031",
+      "source": "arbeitnow",
+      "company": "QuBit Consulting & Solutions AG",
+      "title": "Senior AI Engineer (Java/Spring Boot/Kafka)",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "hybrid",
+        "countries": [
+          "CH"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [
+        "java",
+        "spring-boot",
+        "kafka",
+        "llm"
+      ],
+      "domain": [
+        "consulting"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "onsite",
+      "score": null,
+      "why": "Swiss consultancy; one day a week in Zürich.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "deephealth--software-engineer-clinical-ai-devices",
+      "url": "https://www.arbeitnow.fr/jobs/companies/deephealth/remote-software-engineer-clinical-ai-devices-paris-414322",
+      "source": "arbeitnow",
+      "company": "DeepHealth",
+      "title": "Software Engineer, Clinical AI Devices",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "FR",
+          "NL"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [],
+      "domain": [
+        "health"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "not-germany",
+      "score": null,
+      "why": "Clinical AI devices; remote limited to France and the Netherlands.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "qonto--staff-product-engineer-ai-core",
+      "url": "https://www.arbeitnow.fr/jobs/companies/qonto/staff-product-engineer-ai-core-remote-friendly-paris-397293",
+      "source": "arbeitnow",
+      "company": "Qonto",
+      "title": "Staff Product Engineer - AI Core",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "staff",
+      "remote": {
+        "type": "unknown",
+        "countries": [],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [],
+      "domain": [
+        "banking"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "banking",
+      "score": null,
+      "why": "Business-banking neobank; AI core product team.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "airbnb--senior-web-engineer-profile-community",
+      "url": "https://weworkremotely.com/remote-jobs/airbnb-senior-web-engineer-profile-community",
+      "source": "weworkremotely",
+      "company": "Airbnb",
+      "title": "Senior Web Engineer, Profile & Community",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "US"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [],
+      "domain": [
+        "travel"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "not-germany",
+      "score": null,
+      "why": "Travel marketplace; remote in the US only.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "primefold--ai-native-product-engineer",
+      "url": "https://work-at-saypien.jobs.personio.de/job/2681531",
+      "source": "websearch",
+      "company": "Primefold",
+      "title": "AI-Native Product Engineer",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "unknown",
+        "countries": [],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [],
+      "domain": [
+        "other"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "closed",
+      "score": null,
+      "why": "Personio job page and board XML answer 404.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "beroe--ai-native-senior-software-engineer",
+      "url": "https://beroe-inc.jobs.personio.de/job/2540486",
+      "source": "websearch",
+      "company": "Beroe",
+      "title": "AI-Native Senior Software Engineer",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "unknown",
+        "countries": [],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [],
+      "domain": [
+        "other"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "closed",
+      "score": null,
+      "why": "Personio job page and board XML answer 404.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "ipsways-ips-projects--senior-software-engineer-backend",
+      "url": "https://www.freelancermap.de/projekt/senior-software-engineer-backend-3076803",
+      "source": "freelancermap",
+      "company": "IPSWAYS - IPS Projects GmbH",
+      "title": "Senior Software Engineer Backend",
+      "lane": "fullstack",
+      "contract": "freelance",
+      "seniority": "senior",
+      "remote": {
+        "type": "unknown",
+        "countries": [],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [],
+      "domain": [
+        "other"
+      ],
+      "posted_at": "2026-11-23",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "other",
+      "score": null,
+      "why": "Listed as a project, but the person must be employed (sozialversicherungspflichtig) or placed under ANÜ; no freelancers. Köln/remote.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "digital-associates--remote-senior-java-engineer-erp-core-rewrite-agentic-engineering-manufacturing-erp",
+      "url": "https://www.freelancermap.de/projekt/remote-senior-java-engineer-erp-core-rewrite-agentic-engineering-manufacturing-erp",
+      "source": "freelancermap",
+      "company": "Digital Associates",
+      "title": "Remote — Senior Java Engineer, ERP Core Rewrite (Agentic Engineering) | Manufacturing ERP",
+      "lane": "fullstack",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "unknown",
+        "countries": [],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [],
+      "domain": [
+        "other"
+      ],
+      "posted_at": "2026-09-25",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "stale",
+      "score": null,
+      "why": "Manufacturing ERP core rewrite in Java; 100% remote EU; first published over 60 days ago.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "zabel--senior-backend-engineer",
+      "url": "https://www.freelancermap.de/projekt/senior-backend-engineer-3050905",
+      "source": "freelancermap",
+      "company": "Zabel GmbH",
+      "title": "Senior Backend Engineer",
+      "lane": "fullstack",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "unknown",
+        "countries": [],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [],
+      "domain": [
+        "other"
+      ],
+      "posted_at": "2026-09-22",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "stale",
+      "score": null,
+      "why": "First published over 60 days ago.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "zabel--senior-backend-freelancers-node-js-typescript-aws",
+      "url": "https://www.freelancermap.de/projekt/senior-backend-freelancers-node-js-typescript-aws-m-w-d",
+      "source": "freelancermap",
+      "company": "Zabel GmbH",
+      "title": "Senior Backend Freelancers Node.js TypeScript AWS (m/w/d)",
+      "lane": "fullstack",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "unknown",
+        "countries": [],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [],
+      "domain": [
+        "other"
+      ],
+      "posted_at": "2026-09-15",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "stale",
+      "score": null,
+      "why": "First published over 60 days ago.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "one-day-ahead--kotlin-developer-mit-event-driven-genai-100-remote-75-00-h-start-12-10-2026",
+      "url": "https://www.freelancermap.de/projekt/kotlin-developer-mit-event-driven-genai-m-w-d-100-prozent-remote-75-00-euro-h-start-12-10-2026",
+      "source": "freelancermap",
+      "company": "One Day Ahead GmbH",
+      "title": "Kotlin Developer mit Event-Driven/GenAI (m/w/d) - 100% Remote - 75,00 €/h - Start: 12.10.2026!",
+      "lane": "fullstack",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "unknown",
+        "countries": [],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [],
+      "domain": [
+        "other"
+      ],
+      "posted_at": "2026-09-22",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "stale",
+      "score": null,
+      "why": "First published over 60 days ago; start date passed.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "hartleyco--next-js-engineer",
+      "url": "https://www.freelancermap.de/projekt/next-js-engineer",
+      "source": "freelancermap",
+      "company": "HartleyCo",
+      "title": "Next.js Engineer",
+      "lane": "fullstack",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "unknown",
+        "countries": [],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [],
+      "domain": [
+        "other"
+      ],
+      "posted_at": "2026-09-29",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "stale",
+      "score": null,
+      "why": "First published over 60 days ago.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "red-commerce--senior-frontend-developer-web-formulare-6-monate-option-remote-start-juni-2026",
+      "url": "https://www.freelancermap.de/projekt/senior-frontend-developer-web-formulare-6-monate-option-remote-start-juni-2026-3043096",
+      "source": "freelancermap",
+      "company": "RED Commerce GmbH",
+      "title": "Senior Frontend Developer Web-Formulare – 6 Monate + Option – remote - Start Juni 2026",
+      "lane": "fullstack",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "unknown",
+        "countries": [],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [],
+      "domain": [
+        "other"
+      ],
+      "posted_at": "2026-09-02",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "stale",
+      "score": null,
+      "why": "First published over 60 days ago; start June 2026.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "formation-search--senior-full-stack-developer-net-c-react",
+      "url": "https://www.freelancermap.de/projekt/senior-full-stack-developer-net-c-und-react-m-w-d",
+      "source": "freelancermap",
+      "company": "Formation Search GmbH",
+      "title": "Senior Full Stack Developer .NET/C# & React (m/w/d)",
+      "lane": "fullstack",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "unknown",
+        "countries": [],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [
+        "csharp",
+        "dotnet",
+        "react"
+      ],
+      "domain": [
+        "other"
+      ],
+      "posted_at": "2026-10-02",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "stack-mismatch",
+      "score": null,
+      "why": ".NET/C# back end with React.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    }
+  ]
+}

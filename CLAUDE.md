@@ -49,7 +49,6 @@ what failed, so the output stays out of the session.
 | `scripts/` | `deploy.sh` (content out), `aws-infra.sh` (read-only diagnostics) | `scripts/deploy.sh` |
 | `CV/` | The master CV, its German and Italian versions, the PDF pipeline | `CV/CV.md`, `CV/build-pdf.sh` |
 | `jobs/` | The job search and its full history | `jobs/README.md`, `jobs/tools/ingest.py` |
-| `writing/` | One standalone essay; the site does not render it | — |
 
 Docs: `DEPLOYMENT.md` (publish and roll back), `infra/README.md` (architecture), `jobs/README.md`,
 `STRATO-EXIT.md` (the history of leaving the old host).

@@ -61,7 +61,7 @@ what is left. Its prompt, kept here so the repo shows what it does (editing this
 Manage it with `/schedule list`, `/schedule run` (a sweep now) and `/schedule update`, or at
 claude.ai/code/routines.
 
-## A sweep: `runs/<run_id>.json`, schema 3
+## A sweep: `runs/<run_id>.json`, schema 4
 
 `run_id` is the UTC start time as `YYYY-MM-DDTHHMMZ`, so file names sort chronologically. After writing a
 new sweep, run
@@ -77,7 +77,7 @@ anything. It refuses to rewrite a sweep that is already committed.
 
 ```jsonc
 {
-  "schema": 3,
+  "schema": 4,
   "run_id": "2026-10-01T0507Z",
   "started_at": "2026-10-01T05:07:00Z",
   "finished_at": "2026-10-01T05:41:00Z",
@@ -109,7 +109,9 @@ anything. It refuses to rewrite a sweep that is already committed.
       "countries": ["DE", "EU"],        // ISO 3166 alpha-2, or vocab: regions
       "timezone": "CET±2",              // free text or null
       "onsite_days_per_quarter": 2,     // null when the posting does not say
-      "eor": false                      // hires abroad through an employer of record; null if unknown
+      "eor": false,                     // hires abroad through an employer of record; null if unknown
+      "office": null                    // schema 4: the city of the office the role needs, e.g. "München";
+                                        // null when fully remote. The report shows it with the onsite days
     },
     "salary": { "stated": true, "min": 85000, "max": 100000, "currency": "EUR", "period": "year" },
                                         // or just { "stated": false } — with verified: true that means the
@@ -187,6 +189,9 @@ summary says so. Never rename or remove a value: older sweeps use it.
 
 ## Changing the schema
 
+- **Schema 4** (2026-12-08) adds `remote.office`, the city of the office a hybrid role needs. Hybrid roles
+  near Munich, up to 2 days a week, came into scope that day; the report's **Onsite** line shows how often
+  and where. Schema 1–3 sweeps are still read as they are.
 - **Schema 3** (2026-10-14) adds `link_check`. `ingest.py` refuses a shortlisted posting without one from
   the same day, or whose check is only a fetched `page`: a fetched page can be a cached copy of a job that
   is already gone.

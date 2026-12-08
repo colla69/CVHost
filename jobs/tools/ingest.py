@@ -19,8 +19,8 @@ JOBS = Path(__file__).resolve().parent.parent
 RUNS = JOBS / 'runs'
 INDEX = JOBS / 'postings.jsonl'
 VOCAB = json.loads((JOBS / 'vocab.json').read_text())
-SCHEMA = 3
-READABLE = (1, 2, 3)
+SCHEMA = 4
+READABLE = (1, 2, 3, 4)
 
 RUN_ID = re.compile(r'^\d{4}-\d{2}-\d{2}T\d{4}Z$')
 COUNTRY = re.compile(r'^[A-Z]{2}$')
@@ -43,6 +43,8 @@ LINK_CHECK_KEYS = ('checked_at', 'method', 'result', 'evidence')
 # on 2026-10-14 it showed Recare's role as open while the real page was a 404.
 SHORTLIST_CHECKS = ('http', 'api')
 REMOTE_KEYS = ('type', 'countries', 'timezone', 'onsite_days_per_quarter', 'eor')
+# Schema 4 (2026-12-08): hybrid roles near Munich came into scope, so the office city is recorded too.
+REMOTE_KEYS_V4 = REMOTE_KEYS + ('office',)
 SALARY_KEYS = ('stated', 'min', 'max', 'currency', 'period')
 SCORE_KEYS = ('stack', 'seniority', 'remote', 'domain', 'company', 'total')
 ESTIMATE_KEYS = ('point', 'min', 'max', 'currency', 'period', 'confidence', 'basis')
@@ -75,6 +77,10 @@ def posting_keys(run):
     return POSTING_KEYS_V3 if schema >= 3 else POSTING_KEYS_V2 if schema >= 2 else POSTING_KEYS
 
 
+def remote_keys(run):
+    return REMOTE_KEYS_V4 if run.get('schema', SCHEMA) >= 4 else REMOTE_KEYS
+
+
 def normalise(run):
     for posting in run.get('postings', []):
         if isinstance(posting.get('company'), str) and isinstance(posting.get('title'), str):
@@ -83,7 +89,7 @@ def normalise(run):
     postings = []
     for posting in run.get('postings', []):
         posting = ordered(posting, posting_keys(run))
-        for key, keys in (('remote', REMOTE_KEYS), ('salary', SALARY_KEYS), ('score', SCORE_KEYS),
+        for key, keys in (('remote', remote_keys(run)), ('salary', SALARY_KEYS), ('score', SCORE_KEYS),
                           ('pay_estimate', ESTIMATE_KEYS), ('link_check', LINK_CHECK_KEYS)):
             if isinstance(posting.get(key), dict):
                 posting[key] = ordered(posting[key], keys)
@@ -154,7 +160,7 @@ def check(run, name):
         enum(p['verdict'], 'verdict', where)
 
         remote = p['remote']
-        if isinstance(remote, dict) and keys(remote, REMOTE_KEYS, f'{where} remote'):
+        if isinstance(remote, dict) and keys(remote, remote_keys(run), f'{where} remote'):
             enum(remote['type'], 'remote_type', f'{where} remote')
             for place in remote['countries']:
                 if not (COUNTRY.match(place) or place in VOCAB['regions']):
@@ -162,6 +168,9 @@ def check(run, name):
             onsite = remote['onsite_days_per_quarter']
             if onsite is not None and (not isinstance(onsite, (int, float)) or onsite < 0):
                 err(f'{where}: onsite_days_per_quarter must be a number or null')
+            office = remote.get('office')
+            if office is not None and (not isinstance(office, str) or not office.strip()):
+                err(f'{where}: remote.office must be a city name or null')
         elif not isinstance(remote, dict):
             err(f'{where}: remote must be an object')
 
@@ -311,11 +320,24 @@ def remote_text(remote):
     parts = [remote['type']]
     if remote['countries']:
         parts.append(', '.join(remote['countries']))
-    if remote['onsite_days_per_quarter']:
-        parts.append(f'{remote["onsite_days_per_quarter"]:g} days a quarter onsite')
     if remote['eor']:
         parts.append('through an employer of record')
     return ', '.join(parts)
+
+
+def onsite_text(remote):
+    """How often and where the owner would have to be in an office; asked for on 2026-12-08."""
+    days = remote['onsite_days_per_quarter']
+    office = remote.get('office')
+    if days is None:
+        text = 'not stated in the posting'
+    elif days == 0:
+        text = 'none'
+    elif days >= 13:
+        text = f'about {days / 13:.2g} days a week ({days:g} a quarter)'
+    else:
+        text = f'{days:g} days a quarter'
+    return f'{text}, in {office}' if office and days != 0 else text
 
 
 def salary_text(salary):
@@ -393,7 +415,8 @@ def render(run, first_seen):
                 f'- **Company:** {cell(p["company"])}',
                 f'- **Industry:** {cell(", ".join(p["domain"])) or "unknown"}',
                 f'- **Contract:** {p["contract"]}',
-                f'- **Remote:** {cell(remote_text(p["remote"]))}']
+                f'- **Remote:** {cell(remote_text(p["remote"]))}',
+                f'- **Onsite:** {cell(onsite_text(p["remote"]))}']
         if pay(p):
             out.append(f'- **Pay:** {pay(p)}')
             if p.get('pay_estimate') and not p['salary']['stated']:
