@@ -25,8 +25,9 @@ Decided with the owner on 2026-09-28.
   2. `fullstack` — senior full-stack engineer, Java/Spring (or Jakarta EE) plus TypeScript with React,
      Angular or Vue. The core of thirteen years.
   3. `ai-eng` — AI-assisted engineering: developer productivity, AI enablement, LLM application and
-     agentic tooling. Evidence: the eleven-agent review board around PlayCryptoWithAI
-     (`writing/agentic-review-board.md`) and Copilot/Claude as a standing part of client delivery. Not
+     agentic tooling. Evidence: PlayCryptoWithAI, an agentic system built with Claude Code
+     (github.com/colla69/PlayCryptoWithAI; the owner rewrote it after September 2026, so read the repo for what it is now)
+     and Copilot/Claude as a standing part of client delivery. Not
      ML research, not model training. **Vibe coding is part of this lane** (added 2026-11-08 at the
      owner's request): permanent roles and freelance gigs that build software mainly by prompting coding
      agents (Cursor, Claude Code, Copilot, Lovable, Bolt), "AI-native" engineer roles, and gigs that take

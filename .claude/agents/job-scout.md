@@ -27,8 +27,8 @@ Read these before judging anything; they are the only evidence you may cite.
   developers; requirements work directly with business departments. Native Italian, fluent German and
   English. The profile's closing paragraph is the brief: end-to-end ownership of a system.
 - `frontend/src/components/projectInfos/project_infos.json` — the same projects as the site shows them.
-- `writing/agentic-review-board.md` and github.com/colla69/PlayCryptoWithAI — the evidence for the
-  `ai-eng` lane: eleven Claude agents with read-only reviewers and rules written from real incidents.
+- github.com/colla69/PlayCryptoWithAI — the evidence for the `ai-eng` lane. The owner rewrote it after
+  September 2026: read the repo for what it is now, and never describe it from older text.
 - `CV/additionalInfo.md` — msg's internal profile, gitignored. Background only: nothing from it goes
   into `jobs/`, a search query or a draft.
 
