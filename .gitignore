@@ -16,3 +16,7 @@ __pycache__/
 
 # Local secrets (SERPAPI_KEY for job-scout). Never committed: this repo is public.
 .env
+
+# The owner's interviews and anything drawn from them, such as tailored CVs. Private by the owner's
+# decision on 2026-12-11; they exist only on the owner's PC.
+CV/private/

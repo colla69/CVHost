@@ -1,28 +1,44 @@
 <template>
   <div class="home">
 
-    <!-- ── Hero ──────────────────────────────────────────────── -->
+    <!-- ── Who I am ──────────────────────────────────────────── -->
     <section class="hero lg-page">
       <div class="lg-inner">
         <p class="lg-eyebrow">{{ t.eyebrow }}</p>
         <h1 class="lg-display hero-name">Andrea Colarieti&nbsp;Tosti</h1>
-        <!-- Hand-authored copy from COPY below; never external input. -->
-        <p class="lg-prose hero-pitch" v-html="t.pitch(yearsEngineering)"></p>
-        <p class="lg-prose hero-ai" v-html="t.agents"></p>
-        <p class="lg-prose hero-seeking">{{ t.seeking(yearsConsulting) }}</p>
-        <div class="hero-cta">
-          <v-btn :href="$lang.language.cv" download size="large" variant="flat" color="primary">
-            {{ t.downloadCv }}
-          </v-btn>
-          <v-btn
-            href="mailto:a.colarietitosti@googlemail.com"
-            size="large"
-            variant="outlined"
-            class="btn-quiet"
-          >
-            {{ t.getInTouch }}
-          </v-btn>
+        <p class="lg-prose hero-pitch">{{ t.introLead(yearsEngineering) }}</p>
+        <p class="lg-prose hero-ai">{{ t.introPast }}</p>
+        <p class="lg-prose hero-ai">{{ t.introGames }}</p>
+        <p class="lg-prose hero-ai">{{ t.introNow }}</p>
+        <p class="lg-prose hero-seeking">{{ t.motto }}</p>
+      </div>
+    </section>
+
+    <!-- ── Now ───────────────────────────────────────────────── -->
+    <section class="band lg-page">
+      <div class="lg-inner">
+        <div class="band-head">
+          <h2 class="lg-heading">{{ t.nowHeading }}</h2>
         </div>
+        <p class="lg-prose now-intro">{{ t.nowIntro }}</p>
+
+        <ul class="nowlist">
+          <li v-for="item in now" :key="item.name" class="now">
+            <a v-if="item.href" :href="item.href" target="_blank" rel="noopener noreferrer" class="now-name">{{ $tr(item.label || item.name) }}</a>
+            <span v-else class="now-name">{{ $tr(item.label || item.name) }}</span>
+            <span class="now-text">{{ $tr(item.text) }}</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── Work ──────────────────────────────────────────────── -->
+    <section class="band lg-page">
+      <div class="lg-inner">
+        <div class="band-head">
+          <h2 class="lg-heading">{{ t.workHeading }}</h2>
+        </div>
+        <p class="lg-prose work-intro">{{ t.workIntro(yearsConsulting) }}</p>
       </div>
     </section>
 
@@ -119,23 +135,33 @@ import news from '@/components/news/news.json'
 const CAREER_START = 2013
 const CONSULTING_START = 2021
 
-// pitch and agents are HTML (rendered with v-html); the rest is plain text.
 const COPY = {
   en: {
-    eyebrow: 'Senior IT Consultant · Tech Lead · München',
-    pitch: n => '<b>' + n + ' years</b> building software, and most of it comes down to one ' +
-      'habit: I learn a system well enough to see its structure, then encode that structure ' +
-      'once, so nobody has to do the manual work or keep watch over it again.',
-    agents: 'I replaced hand-assembled releases with an automated delivery system. A one-off ' +
-      'cloud migration also gave me a reusable template for every migration after it. I handed ' +
-      'recurring engineering work to <b>a set of agents that now do it</b>.',
-    seeking: n => 'I have spent ' + n + ' of those years as a consultant for Porsche, BMW ' +
-      'Financial Services, Volkswagen Financial Services, Krones and a public-sector client in ' +
-      'healthcare. Now I am looking for work with end-to-end ownership of a system, where ' +
-      'whoever designs it stays responsible for it, and where making the right thing automatic is part of the ' +
-      'job rather than something done in the gaps.',
+    eyebrow: 'Software engineer · builder · München',
+    introLead: n => 'I build things, mostly because I want to know how they work. I have done it ' +
+      'all my life; for the last ' + n + ' years it has also been my job. I never studied much: I ' +
+      'learned the way I learned everything else, by building until it worked.',
+    introPast: 'In the beginning there was triathlon. Then the mountains: year after year, friends ' +
+      'and I built a treehouse out of scraps, each one better than the last. The final one had ' +
+      'twenty square metres and lasted through the winters. Around it came skiing and ' +
+      'snowboarding, longboard, BMX and rollerblades, and three years of gymnastics. Later, at ' +
+      'university, a year of practice got a Rubik\'s cube under two minutes.',
+    introGames: 'One thing has run through all of it: games and computers. I hopped from one Linux ' +
+      'distribution to the next, because Linux gives a builder the freedom to take anything ' +
+      'apart, and I gamed on it long before Steam made that easy.',
+    introNow: 'Today most of what I build is software that grows on its own. Working with AI ' +
+      'agents feels less like construction and more like gardening: you set up the conditions, ' +
+      'watch what comes up, and prune.',
+    motto: 'If you do something, do it well and aim high. Where is the fun otherwise?',
+    nowHeading: 'What I am doing now',
+    nowIntro: 'Raising a toddler, meditating again, and running more experiments with AI agents ' +
+      'than is strictly reasonable, because I want to know what this technology can do and make ' +
+      'it mine. Most of it lives on GitHub.',
+    workHeading: 'Work',
+    workIntro: n => 'Senior IT Consultant at msg for banking in Munich. ' + n + ' years as a ' +
+      'consultant for Porsche, BMW Financial Services, Volkswagen Financial Services, Krones and ' +
+      'a public-sector client in healthcare; before that, eight years of product development.',
     downloadCv: 'Download CV',
-    getInTouch: 'Get in touch',
     deliveredFor: 'Delivered for',
     yearsEngineering: 'Years engineering',
     yearsConsulting: 'Years consulting',
@@ -145,27 +171,38 @@ const COPY = {
     allProjects: n => 'All ' + n + ' projects',
     latestNotes: 'Latest notes',
     allNotes: 'All notes',
-    closerHeading: 'Hiring for a tech lead role?',
+    closerHeading: 'Get in touch',
     closerText: 'The full CV is one download, in English, German or Italian. Certificates and ' +
       'references are on the site as well.'
   },
   de: {
-    eyebrow: 'Senior IT Consultant · Tech Lead · München',
-    pitch: n => '<b>' + n + ' Jahre</b> Softwareentwicklung, und fast immer läuft es auf ' +
-      'dieselbe Gewohnheit hinaus: Ich arbeite mich so weit in ein System ein, dass ich seine ' +
-      'Struktur sehe, und schreibe sie einmal fest, damit danach niemand mehr von Hand arbeiten ' +
-      'oder aufpassen muss.',
-    agents: 'Von Hand zusammengestellte Releases habe ich durch ein automatisiertes ' +
-      'Auslieferungssystem ersetzt. Aus einer einmaligen Cloud-Migration habe ich zusätzlich ' +
-      'eine wiederverwendbare Vorlage für jede weitere gewonnen. Wiederkehrende ' +
-      'Entwicklungsarbeit habe ich <b>Agenten übergeben, die sie heute erledigen</b>.',
-    seeking: n => n + ' dieser Jahre war ich Consultant für Porsche, BMW Financial Services, ' +
-      'Volkswagen Financial Services, Krones und einen öffentlichen Auftraggeber im ' +
-      'Gesundheitswesen. Jetzt suche ich Arbeit mit End-to-End-Verantwortung für ein System: Wer ' +
-      'es entwirft, bleibt dafür zuständig, und dafür zu sorgen, dass das Richtige automatisch ' +
-      'passiert, gehört zur Aufgabe und läuft nicht nebenbei.',
+    eyebrow: 'Softwareentwickler · Tüftler · München',
+    introLead: n => 'Ich baue Dinge, meistens weil ich wissen will, wie sie funktionieren. Das ' +
+      'mache ich mein ganzes Leben schon; seit ' + n + ' Jahren ist es auch mein Beruf. Viel ' +
+      'gepaukt habe ich nie: Ich habe gelernt, wie ich alles andere gelernt habe, indem ich so ' +
+      'lange gebaut habe, bis es funktionierte.',
+    introPast: 'Am Anfang war der Triathlon. Dann die Berge: Jahr für Jahr haben Freunde und ich ' +
+      'aus Resten ein Baumhaus gebaut, jedes besser als das vorige. Das letzte hatte zwanzig ' +
+      'Quadratmeter und hat die Winter überstanden. Dazu kamen Skifahren und Snowboarden, ' +
+      'Longboard, BMX und Inliner und drei Jahre Turnen. Später, an der Uni, hat mich ein ' +
+      'Jahr Übung mit dem Zauberwürfel unter zwei Minuten gebracht.',
+    introGames: 'Eines zieht sich durch alles: Spiele und Computer. Ich bin von einer ' +
+      'Linux-Distribution zur nächsten gewechselt, weil Linux einem Tüftler die Freiheit gibt, ' +
+      'alles auseinanderzunehmen, und ich habe darauf gespielt, lange bevor Steam das einfach ' +
+      'gemacht hat.',
+    introNow: 'Heute ist das meiste, was ich baue, Software, die von selbst wächst. Die Arbeit ' +
+      'mit KI-Agenten fühlt sich weniger nach Bauen an und mehr nach Gärtnern: Man schafft die ' +
+      'Bedingungen, schaut, was aufgeht, und schneidet zurück.',
+    motto: 'Wenn man etwas macht, dann gut und mit hohen Zielen. Wo bliebe sonst der Spaß?',
+    nowHeading: 'Was ich gerade mache',
+    nowIntro: 'Ein Kleinkind großziehen, wieder meditieren und mehr Experimente mit KI-Agenten ' +
+      'machen, als streng genommen vernünftig ist, weil ich wissen will, was diese Technologie ' +
+      'kann, und sie mir zu eigen machen möchte. Das meiste davon liegt auf GitHub.',
+    workHeading: 'Arbeit',
+    workIntro: n => 'Senior IT Consultant bei msg for banking in München. ' + n + ' Jahre als ' +
+      'Consultant für Porsche, BMW Financial Services, Volkswagen Financial Services, Krones und ' +
+      'einen öffentlichen Auftraggeber im Gesundheitswesen; davor acht Jahre Produktentwicklung.',
     downloadCv: 'Lebenslauf herunterladen',
-    getInTouch: 'Kontakt aufnehmen',
     deliveredFor: 'Projekte für',
     yearsEngineering: 'Jahre Entwicklung',
     yearsConsulting: 'Jahre Beratung',
@@ -175,26 +212,38 @@ const COPY = {
     allProjects: n => 'Alle ' + n + ' Projekte',
     latestNotes: 'Neueste Notizen',
     allNotes: 'Alle Notizen',
-    closerHeading: 'Sie suchen einen Tech Lead?',
+    closerHeading: 'Kontakt aufnehmen',
     closerText: 'Den vollständigen Lebenslauf können Sie mit einem Klick auf Englisch, Deutsch oder Italienisch ' +
       'herunterladen. Zeugnisse und Zertifikate finden Sie ebenfalls hier auf der Website.'
   },
   it: {
-    eyebrow: 'Senior IT Consultant · Tech Lead · Monaco di Baviera',
-    pitch: n => '<b>' + n + ' anni</b> di sviluppo software e quasi sempre la stessa abitudine: ' +
-      'capisco un sistema abbastanza a fondo da vederne la struttura, poi la scrivo una volta ' +
-      'sola, così nessuno deve più lavorare a mano o restare di guardia.',
-    agents: 'Ho sostituito le release assemblate a mano con un sistema di consegna automatico. ' +
-      'Da una migrazione cloud una tantum ho ricavato anche un modello riutilizzabile per tutte ' +
-      'quelle successive. Il lavoro di sviluppo ricorrente l’ho affidato ad <b>agenti che oggi ' +
-      'lo svolgono</b>.',
-    seeking: n => 'Per ' + n + ' di quegli anni ho lavorato come consulente per Porsche, BMW ' +
-      'Financial Services, Volkswagen Financial Services, Krones e un committente pubblico nella ' +
-      'sanità. Ora cerco lavoro con responsabilità end-to-end su un sistema: chi lo progetta ' +
-      'continua a occuparsene, e fare in modo che la cosa giusta avvenga in automatico fa parte ' +
-      'del mestiere, non dei ritagli di tempo.',
+    eyebrow: 'Sviluppatore software · smanettone · Monaco di Baviera',
+    introLead: n => 'Costruisco cose, soprattutto perché voglio capire come funzionano. L’ho ' +
+      'sempre fatto; da ' + n + ' anni è anche il mio lavoro. Non ho mai studiato molto: ho ' +
+      'imparato come ho imparato tutto il resto, costruendo finché non funzionava.',
+    introPast: 'All’inizio c’era il triathlon. Poi la montagna: anno dopo anno, con alcuni amici ' +
+      'abbiamo costruito una casa sull’albero con materiale di recupero, ognuna migliore della ' +
+      'precedente. L’ultima era di venti metri quadrati e ha retto agli inverni. Intorno sono ' +
+      'arrivati sci e snowboard, longboard, BMX e rollerblade, e tre anni di ginnastica. ' +
+      'Più tardi, all’università, un anno di pratica mi ha portato a risolvere il cubo di Rubik ' +
+      'in meno di due minuti.',
+    introGames: 'Una cosa ha attraversato tutto: i videogiochi e i computer. Sono passato da ' +
+      'una distribuzione Linux all’altra, perché Linux dà a chi costruisce la libertà di ' +
+      'smontare qualsiasi cosa, e ci giocavo molto prima che Steam lo rendesse facile.',
+    introNow: 'Oggi gran parte di ciò che costruisco è software che cresce da solo. Lavorare con ' +
+      'agenti IA somiglia meno a un cantiere e più al giardinaggio: si preparano le condizioni, ' +
+      'si guarda che cosa spunta e si pota.',
+    motto: 'Se si fa qualcosa, va fatta bene, puntando in alto. Altrimenti che gusto c’è?',
+    nowHeading: 'Cosa sto facendo adesso',
+    nowIntro: 'Crescere un bambino piccolo, tornare a meditare e fare più esperimenti con agenti ' +
+      'IA di quanto sia strettamente ragionevole, perché voglio sapere che cosa sa fare questa ' +
+      'tecnologia e farla mia. Quasi tutto è su GitHub.',
+    workHeading: 'Lavoro',
+    workIntro: n => 'Senior IT Consultant presso msg for banking a Monaco di Baviera. ' + n +
+      ' anni come consulente per Porsche, BMW Financial Services, Volkswagen Financial ' +
+      'Services, Krones e un committente pubblico nella sanità; prima ancora, otto anni di ' +
+      'sviluppo prodotto.',
     downloadCv: 'Scarica il CV',
-    getInTouch: 'Mi contatti',
     deliveredFor: 'Progetti per',
     yearsEngineering: 'Anni di sviluppo',
     yearsConsulting: 'Anni di consulenza',
@@ -204,11 +253,90 @@ const COPY = {
     allProjects: n => 'Tutti i ' + n + ' progetti',
     latestNotes: 'Note recenti',
     allNotes: 'Tutte le note',
-    closerHeading: 'Sta cercando un Tech Lead?',
+    closerHeading: 'Mi contatti',
     closerText: 'Può scaricare il CV completo con un clic in inglese, tedesco o italiano. Sul sito trova ' +
       'anche certificati e referenze.'
   }
 }
+
+// What the owner is working on now, from the persona interview of 2026-12-11.
+// Private repositories appear only as what they do, never by name (owner's rule).
+const NOW = [
+  {
+    name: 'minion-army',
+    href: 'https://github.com/colla69/minion-army',
+    text: {
+      en: 'Claude agents that take GitHub issues to merged pull requests on my own projects. ' +
+      'A separate agent reviews every change; none of them can merge its own work or change the ' +
+      'rules that check it.',
+      de: 'Claude-Agenten, die in meinen eigenen Projekten GitHub-Issues bis zum gemergten Pull ' +
+      'Request bringen. Ein eigener Agent prüft jede Änderung; keiner von ihnen kann seine ' +
+      'eigene Arbeit mergen oder die Regeln ändern, nach denen sie geprüft wird.',
+      it: 'Agenti Claude che, nei miei progetti, portano le issue di GitHub fino al merge della ' +
+      'pull request. Un agente separato revisiona ogni modifica; nessuno di loro può fare il ' +
+      'merge del proprio lavoro né cambiare le regole che lo controllano.'
+    }
+  },
+  {
+    name: 'personal-claude-plugin-marketplace',
+    label: { en: 'Plugin marketplace', de: 'Plugin-Marktplatz', it: 'Marketplace di plugin' },
+    href: 'https://github.com/colla69/personal-claude-plugin-marketplace',
+    text: {
+      en: 'Engineering standards for coding agents, installed into every project as plugins. ' +
+      'A rule stays only while a measurement shows it changes what the agents do.',
+      de: 'Entwicklungsstandards für Coding-Agenten, als Plugins in jedes Projekt installiert. ' +
+      'Eine Regel bleibt nur, solange eine Messung zeigt, dass sie verändert, was die Agenten tun.',
+      it: 'Standard di sviluppo per agenti di coding, installati come plugin in ogni progetto. ' +
+      'Una regola resta solo finché una misurazione mostra che cambia ciò che fanno gli agenti.'
+    }
+  },
+  {
+    name: 'makeMyTaxes',
+    href: 'https://github.com/colla69/makeMyTaxes',
+    text: {
+      en: 'A local app for German income tax returns, built end to end by agents, with a ' +
+      'browser test for every feature.',
+      de: 'Eine lokale App für die deutsche Einkommensteuererklärung, von Anfang bis Ende von ' +
+      'Agenten gebaut, mit einem Browsertest für jede Funktion.',
+      it: 'Un’app locale per la dichiarazione dei redditi tedesca, costruita da cima a fondo da ' +
+      'agenti, con un test nel browser per ogni funzionalità.'
+    }
+  },
+  {
+    name: 'game',
+    label: { en: 'A video game', de: 'Ein Videospiel', it: 'Un videogioco' },
+    text: {
+      en: 'Because I can, and because my agent tooling needs real work to get better on.',
+      de: 'Weil ich es kann, und weil meine Agenten-Werkzeuge echte Arbeit brauchen, an der sie ' +
+      'besser werden.',
+      it: 'Perché posso, e perché i miei strumenti per agenti hanno bisogno di lavoro vero su cui ' +
+      'migliorare.'
+    }
+  },
+  {
+    name: 'PlayCryptoWithAI',
+    href: 'https://github.com/colla69/PlayCryptoWithAI',
+    text: {
+      en: 'A crypto trading system and my first large agent project, since rewritten from scratch.',
+      de: 'Ein Krypto-Handelssystem und mein erstes großes Agentenprojekt, inzwischen von Grund ' +
+      'auf neu geschrieben.',
+      it: 'Un sistema di trading di criptovalute e il mio primo grande progetto con agenti, nel ' +
+      'frattempo riscritto da zero.'
+    }
+  },
+  {
+    name: 'tools',
+    label: { en: 'Smaller tools', de: 'Kleinere Werkzeuge', it: 'Strumenti più piccoli' },
+    text: {
+      en: 'For my own use: hooks that keep reviewing agents read-only, a search index over ' +
+      'my own archive, and whatever else at home I want automated.',
+      de: 'Für den Eigenbedarf: Hooks, die prüfende Agenten auf Lesezugriff beschränken, ein ' +
+      'Suchindex über mein eigenes Archiv und was ich zu Hause sonst noch automatisieren will.',
+      it: 'Per uso personale: hook che tengono in sola lettura gli agenti di revisione, un indice ' +
+      'di ricerca sul mio archivio e qualsiasi altra cosa che voglio automatizzare in casa.'
+    }
+  }
+]
 
 export default {
   name: 'Home',
@@ -219,6 +347,7 @@ export default {
       yearsConsulting: thisYear - CONSULTING_START,
       projectCount: projects.length,
       contactLabel: pageLabel('/contact'),
+      now: NOW,
       clients: [
         'Porsche',
         'BMW Financial Services',
@@ -283,19 +412,9 @@ export default {
   margin: 0 0 1rem;
 }
 
-.hero-pitch :deep(b) {
-  color: var(--lg-ink);
-  font-weight: 600;
-}
-
 .hero-ai {
   font-size: clamp(0.9375rem, 1.9vw, 1.0625rem);
   margin: 0 0 1.25rem;
-}
-
-.hero-ai :deep(b) {
-  color: var(--lg-accent);
-  font-weight: 600;
 }
 
 .hero-seeking {
@@ -314,6 +433,62 @@ export default {
 .btn-quiet {
   border-color: var(--lg-rule-strong);
   color: var(--lg-ink);
+}
+
+/* ── Now ──────────────────────────────────────────────────── */
+
+.now-intro,
+.work-intro {
+  margin: 0 0 1.5rem;
+  max-width: 62ch;
+}
+
+.nowlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.now {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.25rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--lg-rule);
+}
+
+.now:first-child {
+  border-top: none;
+}
+
+@media (min-width: 800px) {
+  .now {
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: baseline;
+  }
+}
+
+.now-name {
+  font-weight: 600;
+  color: var(--lg-ink);
+  font-size: 1.0625rem;
+  overflow-wrap: anywhere;
+}
+
+a.now-name {
+  color: var(--lg-accent);
+  text-decoration: none;
+}
+
+a.now-name:hover {
+  opacity: 0.72;
+}
+
+.now-text {
+  color: var(--lg-muted, inherit);
+  font-size: 0.9375rem;
+  line-height: 1.55;
 }
 
 /* ── Client strip ─────────────────────────────────────────── */

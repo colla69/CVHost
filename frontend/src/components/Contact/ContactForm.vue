@@ -51,7 +51,7 @@ import { LANGUAGES, pick } from '@/i18n'
 
 const COPY = {
   en: {
-    eyebrow: 'Open to tech lead and team lead roles',
+    eyebrow: 'Happy to talk',
     heading: 'Get in touch',
     intro: 'Email is the quickest way to reach me, and I answer every message that is not a ' +
       'mailshot. If you are hiring, the CV below has the detail this site summarises.',
@@ -60,7 +60,7 @@ const COPY = {
       'public page: address, phone number and date of birth.'
   },
   de: {
-    eyebrow: 'Offen für Rollen als Tech Lead und Teamleiter',
+    eyebrow: 'Offen für ein Gespräch',
     heading: 'Kontakt aufnehmen',
     intro: 'Per E-Mail erreichen Sie mich am schnellsten, und ich beantworte jede Nachricht, die ' +
       'keine Massenmail ist. Wenn Sie eine Stelle besetzen, finden Sie im Lebenslauf unten die ' +
@@ -70,7 +70,7 @@ const COPY = {
       'auf dieser öffentlichen Seite bewusst weglasse: Adresse, Telefonnummer und Geburtsdatum.'
   },
   it: {
-    eyebrow: 'Disponibile per ruoli da Tech Lead e Team Leader',
+    eyebrow: 'Disponibile per una chiacchierata',
     heading: 'Mi contatti',
     intro: 'L’e-mail è il modo più rapido per raggiungermi, e rispondo a ogni messaggio che non ' +
       'sia un invio di massa. Se sta assumendo, il CV qui sotto contiene i dettagli che questo ' +

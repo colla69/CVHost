@@ -68,10 +68,6 @@ export default {
           value: 'andrea-colarieti',
           href: 'https://www.linkedin.com/in/andrea-colarieti-662032197/',
           external: true
-        },
-        {
-          name: { en: 'Open to', de: 'Offen für', it: 'Disponibile per' },
-          value: { en: 'Tech lead and team lead roles', de: 'Rollen als Tech Lead und Teamleiter', it: 'Ruoli da Tech Lead e Team Leader' }
         }
       ]
     }
