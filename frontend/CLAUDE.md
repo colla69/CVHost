@@ -5,7 +5,8 @@ with no backend, so a "feature" is usually a component or a data edit. What a ne
 every text exists in three languages, and the content lives in JSON, not in markup.
 
 **Start here:** `src/main.js` (8 lines), then `src/router.js`. `src/components/Home.vue` is the largest
-page and uses every pattern: `COPY`/`pick`, `v-html` copy, both content files, `$lang.language.cv`.
+page and uses every pattern: `COPY`/`pick`, both content files, `$lang.language.cv`. For
+`v-html` copy, see `src/components/CV/AboutMe.vue`.
 
 ## Map
 
