@@ -49,7 +49,7 @@ import { PAGES } from '@/nav'
 // Page names come from PAGES in src/nav.js, shared with the app bar.
 const COPY = {
   en: {
-    role: 'Senior IT Consultant · Tech Lead · München',
+    role: 'Senior IT Consultant · München',
     pages: 'Pages',
     elsewhere: 'Elsewhere',
     email: 'Email',
@@ -58,7 +58,7 @@ const COPY = {
       'No trackers, no cookies, no third-party fonts.'
   },
   de: {
-    role: 'Senior IT Consultant · Tech Lead · München',
+    role: 'Senior IT Consultant · München',
     pages: 'Seiten',
     elsewhere: 'Anderswo',
     email: 'E-Mail',
@@ -67,7 +67,7 @@ const COPY = {
       'Keine Tracker, keine Cookies, keine Schriften von Drittanbietern.'
   },
   it: {
-    role: 'Senior IT Consultant · Tech Lead · Monaco di Baviera',
+    role: 'Senior IT Consultant · Monaco di Baviera',
     pages: 'Pagine',
     elsewhere: 'Altrove',
     email: 'E-mail',

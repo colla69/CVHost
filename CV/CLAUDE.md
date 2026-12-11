@@ -28,6 +28,8 @@ updated together: a change in the master that is not carried into both is an unf
   courtesy translation.
 - `CV/additionalInfo.md` is the employer's internal profile, gitignored. Background only: never commit it,
   never quote it into `jobs/` or the site.
+- `CV/private/` (gitignored, on the owner's PC only) holds the persona interviews and tailored CVs.
+  Read it for who the owner is. Never commit it or quote it into a public file without asking.
 
 ## The PDFs
 
