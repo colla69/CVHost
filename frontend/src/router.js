@@ -21,7 +21,7 @@ const router = createRouter({
   // A page's tab title is its menu label, read from nav.js, except where the
   // two deliberately differ (the home page and the contact page).
   routes: [
-    { path: '/', component: Home, meta: { title: { en: 'Senior IT Consultant & Tech Lead', de: 'Senior IT Consultant & Tech Lead', it: 'Senior IT Consultant & Tech Lead' } } },
+    { path: '/', component: Home, meta: { title: { en: 'Software engineer and builder', de: 'Softwareentwickler und Tüftler', it: 'Sviluppatore software e smanettone' } } },
     { path: '/aboutMe', component: aboutMe, meta: { title: pageLabel('/aboutMe') } },
     { path: '/experience', component: experienceAndEducation, meta: { title: pageLabel('/experience') } },
     { path: '/projectInfos', component: projectInfos, meta: { title: pageLabel('/projectInfos') } },
