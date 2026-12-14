@@ -50,7 +50,7 @@ export default {
       infos: [
         {
           name: { en: 'Based in', de: 'Standort', it: 'Con base a' },
-          value: { en: 'München, Germany', de: 'München, Deutschland', it: 'Monaco di Baviera, Germania' }
+          value: { en: 'Munich, Germany', de: 'München, Deutschland', it: 'Monaco di Baviera, Germania' }
         },
         {
           name: { en: 'Email', de: 'E-Mail', it: 'E-mail' },
@@ -65,8 +65,8 @@ export default {
         },
         {
           name: 'LinkedIn',
-          value: 'andrea-colarieti',
-          href: 'https://www.linkedin.com/in/andrea-colarieti-662032197/',
+          value: 'actosti',
+          href: 'https://www.linkedin.com/in/actosti/',
           external: true
         }
       ]

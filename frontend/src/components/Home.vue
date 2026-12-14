@@ -137,7 +137,7 @@ const CONSULTING_START = 2021
 
 const COPY = {
   en: {
-    eyebrow: 'Software engineer · builder · München',
+    eyebrow: 'Software engineer · builder · Munich',
     introLead: n => 'I build things, mostly because I want to know how they work. I have done it ' +
       'all my life; for the last ' + n + ' years it has also been my job. I never studied much: I ' +
       'learned the way I learned everything else, by building until it worked.',
@@ -261,6 +261,8 @@ const COPY = {
 
 // What the owner is working on now, from the persona interview of 2026-12-11.
 // Private repositories appear only as what they do, never by name (owner's rule).
+// The owner wants this list and the project list in the GitHub profile README (repo colla69/colla69)
+// kept in sync: change one, change the other (2026-12-14).
 const NOW = [
   {
     name: 'minion-army',
@@ -303,14 +305,15 @@ const NOW = [
     }
   },
   {
-    name: 'game',
-    label: { en: 'A video game', de: 'Ein Videospiel', it: 'Un videogioco' },
+    name: 'seedborn',
+    href: 'https://github.com/colla69/seedborn',
     text: {
-      en: 'Because I can, and because my agent tooling needs real work to get better on.',
-      de: 'Weil ich es kann, und weil meine Agenten-Werkzeuge echte Arbeit brauchen, an der sie ' +
-      'besser werden.',
-      it: 'Perché posso, e perché i miei strumenti per agenti hanno bisogno di lavoro vero su cui ' +
-      'migliorare.'
+      en: 'My first video game, made because I can, and because my agent tooling needs real ' +
+      'work to get better on.',
+      de: 'Mein erstes Videospiel, gemacht, weil ich es kann, und weil meine Agenten-Werkzeuge ' +
+      'echte Arbeit brauchen, an der sie besser werden.',
+      it: 'Il mio primo videogioco, fatto perché posso, e perché i miei strumenti per agenti hanno ' +
+      'bisogno di lavoro vero su cui migliorare.'
     }
   },
   {
