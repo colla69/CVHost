@@ -8,11 +8,11 @@
 
       <section class="intro">
         <img
-          :src="portrait"
+          src="/img/portrait.jpg"
           alt="Andrea Colarieti Tosti"
           class="portrait"
-          width="742"
-          height="900"
+          width="200"
+          height="200"
         >
         <div class="bio">
           <p class="lg-prose bio-lead">{{ t.bioLead }}</p>
@@ -50,7 +50,6 @@
 import { pick } from '@/i18n'
 import PersonalInfo from '@/components/CV/PersonalInfo'
 import Languages from '@/components/CV/Languages'
-import portrait from '@/assets/foto.jpg'
 
 // One key per bio paragraph, so each falls back to English on its own.
 // bioAi is HTML (rendered with v-html); the rest is plain text.
@@ -161,7 +160,6 @@ export default {
   components: { Languages, PersonalInfo },
   data () {
     return {
-      portrait,
       // Lists made only of product names stay plain strings; anything with
       // words in it is a { en, de, it } map.
       skills: [
@@ -257,7 +255,7 @@ export default {
 
 @media (min-width: 800px) {
   .intro {
-    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
     gap: 3rem;
     align-items: start;
   }
@@ -266,11 +264,15 @@ export default {
 .portrait {
   display: block;
   width: 100%;
-  max-width: 17rem;
+  /* The same photo and round frame as the Home hero (2026-12-14). It is 200px, so it is never shown
+     larger than 12rem. */
+  max-width: 12rem;
   height: auto;
-  border: 1px solid var(--lg-rule);
-  border-radius: 3px;
-  background: var(--lg-sunk);
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--lg-surface), 0 0 50px 12px var(--lg-halo);
 }
 
 .bio-lead {

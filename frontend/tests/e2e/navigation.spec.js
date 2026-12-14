@@ -36,4 +36,17 @@ test.describe('at phone width', () => {
       await expectArrivedAt(page, path, startTitle)
     })
   }
+
+  // On 2026-12-14 the bar's CV button left, and its `.cta` rule nearly went with it, though the
+  // drawer buttons still use the class.
+  test('the drawer buttons keep their bold weight', async ({ page }) => {
+    await page.goto('/contact')
+    await expect(page.locator('main .lg-page').first()).toBeVisible()
+    await page.locator('.v-app-bar-nav-icon').click()
+    const buttons = page.locator('.v-navigation-drawer .cta')
+    await expect(buttons).toHaveCount(2)
+    for (const button of await buttons.all()) {
+      await expect(button).toHaveCSS('font-weight', '600')
+    }
+  })
 })

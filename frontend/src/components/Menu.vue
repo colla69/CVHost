@@ -59,17 +59,6 @@
       :aria-label="dark ? t.toLight : t.toDark"
       @click="toggleTheme"
     ></v-btn>
-
-    <v-btn
-      v-if="!compact"
-      :href="$lang.language.cv"
-      download
-      class="cta ml-3 mr-1"
-      variant="flat"
-      color="primary"
-    >
-      {{ t.downloadCv }}
-    </v-btn>
   </v-app-bar>
 
   <v-navigation-drawer v-model="drawer" temporary location="start" width="272">
@@ -160,8 +149,8 @@ export default {
     t () {
       return pick(COPY)
     },
-    // Seven links plus the brand and CTA still fit at 1280px; below that the
-    // bar crowds, so it collapses into the drawer.
+    // Seven links plus the brand fit in the 56rem column at 1280px; below that
+    // the bar crowds, so it collapses into the drawer.
     compact () {
       return this.$vuetify.display.mdAndDown
     },
@@ -201,10 +190,16 @@ export default {
   border-bottom: 1px solid var(--lg-rule);
 }
 
+/* The bar's contents line up with the 56rem page column (.lg-inner in App.vue); only the background
+   runs full width (2026-12-14, the owner found the edge-to-edge bar too wide). */
+.lg-bar :deep(.v-toolbar__content) {
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
 .brand {
   display: flex;
   text-decoration: none;
-  margin-left: 0.5rem;
   min-width: 0;
 }
 
