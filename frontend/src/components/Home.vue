@@ -99,7 +99,7 @@ const COPY = {
       'agents feels less like construction and more like gardening: you set up the conditions, ' +
       'watch what comes up, and prune.',
     nowHeading: 'Now',
-    nowAlso: 'Also: a video game and meditating again.',
+    nowAlso: 'Also: a video game, a toddler, and meditating again.',
     workHeading: 'Work',
     workIntro: n => 'Senior IT Consultant at msg for banking. ' + n + ' years as a consultant for ' +
       'Porsche, BMW Financial Services, Volkswagen Financial Services and Krones; before that, ' +
@@ -122,7 +122,7 @@ const COPY = {
       'mit KI-Agenten fühlt sich weniger nach Bauen an und mehr nach Gärtnern: Man schafft die ' +
       'Bedingungen, schaut, was aufgeht, und schneidet zurück.',
     nowHeading: 'Jetzt',
-    nowAlso: 'Außerdem: ein Videospiel und wieder Meditation.',
+    nowAlso: 'Außerdem: ein Videospiel, ein Kleinkind und wieder Meditation.',
     workHeading: 'Arbeit',
     workIntro: n => 'Senior IT Consultant bei msg for banking. ' + n + ' Jahre als Consultant für ' +
       'Porsche, BMW Financial Services, Volkswagen Financial Services und Krones; davor acht Jahre ' +
@@ -144,7 +144,7 @@ const COPY = {
       'agenti IA somiglia meno a un cantiere e più al giardinaggio: si preparano le condizioni, ' +
       'si guarda che cosa spunta e si pota.',
     nowHeading: 'Adesso',
-    nowAlso: 'E poi: un videogioco e di nuovo la meditazione.',
+    nowAlso: 'E poi: un videogioco, un bambino piccolo e di nuovo la meditazione.',
     workHeading: 'Lavoro',
     workIntro: n => 'Senior IT Consultant presso msg for banking. ' + n + ' anni come consulente ' +
       'per Porsche, BMW Financial Services, Volkswagen Financial Services e Krones; prima ancora, ' +
