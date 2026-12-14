@@ -17,7 +17,7 @@ page and uses every pattern: `COPY`/`pick`, both content files, `$lang.language.
 | Language module | `src/i18n.js`; rules in `.claude/rules/trilingual-site.md` |
 | Design tokens, fonts, utility classes | `src/app.css`; `lg-page` and `lg-inner` are in the unscoped `<style>` of `App.vue` |
 | Vuetify palettes and component defaults | `src/plugins/vuetify.js` (full component and directive import: `<v-*>` needs no import; icons are MDI) |
-| "Selected work" table on Home | `Home.vue`: filters `featured`, then **sorts by `start_date`**, newest first |
+| Home "Now" cards | `NOW` in `Home.vue`; kept in sync with the GitHub profile README |
 | Newest-first news and projects | `news/news.vue`, `projectInfos/projectInfos.vue`: `data.slice().reverse()` |
 | Certificates | `qualifications` in `data()` of `CV/Qualifications.vue`; `source()` and `thumb()` build the paths |
 | Contact page | `Contact/ContactForm.vue` has no form, only links. The file name is a leftover |
@@ -52,7 +52,7 @@ Adding a news post or a project is a data edit, and needs all three languages.
 - **Projects** → `src/components/projectInfos/project_infos.json`. `description` and `role_name` are
   `{ en, de, it }`, as are `client`, `lang`, `Name` and `company_name` where they are words, not names.
   `client` is the end customer, not the employer (`company_name`); leave it out where no source states it.
-  `featured: true` puts an entry in "Selected work": a flag selects, the date orders.
+  The `featured` flag has had no reader since Home dropped "Selected work" (#100, 2026-12-14).
 - **Images** → local under `public/img/`, credited in `public/img/CREDITS.md`. Add a CREDITS row for each.
 - **Certificates** → an entry in `qualifications` needs `filename` (a PDF in `public/data/`), `issuer`,
   `year`, `group`, and a thumbnail at `public/img/certs/<name>.jpg`. Render it with

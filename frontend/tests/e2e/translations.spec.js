@@ -90,7 +90,7 @@ test('every project on the Work page reads in English, German and Italian', () =
   ])).toEqual([])
 })
 
-for (const [page, file] of [['Experience', 'components/CV/ExperienceAndEducation.vue'], ['About', 'components/CV/AboutMe.vue']]) {
+for (const [page, file] of [['Home', 'components/Home.vue'], ['Experience', 'components/CV/ExperienceAndEducation.vue'], ['About', 'components/CV/AboutMe.vue']]) {
   test(`every text on the ${page} page reads in English, German and Italian`, () => {
     const files = [...componentFiles(file)]
     expect(files.length).toBeGreaterThan(1)
