@@ -36,7 +36,10 @@ page and uses every pattern: `COPY`/`pick`, both content files, `$lang.language.
 - Layout is mobile-first, measured at 320px and 390px with no horizontal overflow. There is deliberately
   no `overflow-x: hidden` guard, so a regression shows up instead of being masked.
 - The look, "Ledger": a ruled document, hairline bands, a 2px ink rule above each section heading.
-  Archivo for display, Public Sans for prose, JetBrains Mono for labels and figures, one petrol accent.
+  Archivo for display, Public Sans for prose, JetBrains Mono for labels and figures. Since 2026-12-14 the
+  palette is deep blue, matching the LinkedIn banner and GitHub profile: a blue accent, an orange
+  `--lg-accent-2` for small highlights, two soft page glows (`--lg-glow-*`, `App.vue`) and a nearly opaque
+  app bar. The Home hero carries the owner's photo and the seeded dot network of `HeroNet.vue`.
 - The router uses `createWebHistory`. Every route path must be **extensionless**: the edge treats a last
   segment with a dot as a file (`infra/CLAUDE.md`).
 

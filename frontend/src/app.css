@@ -48,34 +48,44 @@
 	--lg-measure: 68ch;
 }
 
+/* Deep blue since 2026-12-14, the look of the LinkedIn banner and the
+   GitHub profile: blue accent, orange for the small dots, soft glows. */
 .v-theme--ledgerLight {
-	--lg-paper: #f5f6f4;
+	--lg-paper: #f3f5fa;
 	--lg-surface: #ffffff;
-	--lg-sunk: #eceeeb;
-	--lg-ink: #14181b;
-	--lg-muted: #5d666b;
-	--lg-faint: #8a9296;
-	--lg-rule: #d6dad8;
-	--lg-rule-strong: #b9bfbc;
-	--lg-accent: #12464c;
-	--lg-accent-ink: #f5f6f4;
-	--lg-accent-soft: #e4ecea;
-	--lg-shadow: 0 1px 2px rgba(20, 24, 27, 0.05), 0 10px 28px -18px rgba(20, 24, 27, 0.35);
+	--lg-sunk: #e9edf5;
+	--lg-ink: #0b1638;
+	--lg-muted: #4a5878;
+	--lg-faint: #6e7a98;
+	--lg-rule: #dde2ee;
+	--lg-rule-strong: #c3cadb;
+	--lg-accent: #2450b8;
+	--lg-accent-ink: #ffffff;
+	--lg-accent-soft: #e6edfb;
+	--lg-accent-2: #d9822b;
+	--lg-glow-1: rgba(88, 140, 255, 0.12);
+	--lg-glow-2: rgba(40, 200, 210, 0.08);
+	--lg-halo: rgba(80, 130, 255, 0.3);
+	--lg-shadow: 0 1px 2px rgba(11, 22, 56, 0.05), 0 8px 24px rgba(11, 22, 56, 0.08);
 }
 
 .v-theme--ledgerDark {
-	--lg-paper: #101314;
-	--lg-surface: #171b1c;
-	--lg-sunk: #1e2325;
-	--lg-ink: #e7eae9;
-	--lg-muted: #99a2a5;
-	--lg-faint: #6e797c;
-	--lg-rule: #282e30;
-	--lg-rule-strong: #3a4245;
-	--lg-accent: #6fbfc7;
-	--lg-accent-ink: #0b1416;
-	--lg-accent-soft: #16292b;
-	--lg-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px -18px rgba(0, 0, 0, 0.8);
+	--lg-paper: #050a1c;
+	--lg-surface: #0b1430;
+	--lg-sunk: #0a1228;
+	--lg-ink: #e8eefc;
+	--lg-muted: #9fb0d4;
+	--lg-faint: #7385ab;
+	--lg-rule: #1a2650;
+	--lg-rule-strong: #2a3a68;
+	--lg-accent: #8db8ff;
+	--lg-accent-ink: #050a1c;
+	--lg-accent-soft: #0f1d40;
+	--lg-accent-2: #f0a65a;
+	--lg-glow-1: rgba(88, 140, 255, 0.16);
+	--lg-glow-2: rgba(40, 200, 210, 0.08);
+	--lg-halo: rgba(110, 160, 255, 0.45);
+	--lg-shadow: inset 0 0 0 1px rgba(140, 170, 255, 0.14), 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
 /* ── Base ────────────────────────────────────────────────────────
