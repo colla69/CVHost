@@ -38,12 +38,12 @@ export default {
 
 <style>
 .v-application {
-  /* Two soft glows over the paper, as on the LinkedIn banner; fixed, so they stay put while scrolling. */
+  /* Two soft glows over the paper, as on the LinkedIn banner. They scroll with the page: a fixed
+     background repaints the whole page on every scroll, and the owner did not need them fixed (2026-12-14). */
   background:
     radial-gradient(34rem 24rem at 80% 8rem, var(--lg-glow-1), transparent 70%),
     radial-gradient(40rem 30rem at 0% 95%, var(--lg-glow-2), transparent 70%),
     var(--lg-paper) !important;
-  background-attachment: fixed !important;
 }
 
 /* The page gutter every view shares, so bands can still run full-bleed. */
