@@ -27,8 +27,9 @@ const router = createRouter({
     { path: '/news', component: news, meta: { title: pageLabel('/news') } },
     { path: '/qualifications', component: qualifications, meta: { title: pageLabel('/qualifications') } },
 
-    // The Contact page moved into Home's "Say hello" card in #106 (2026-12-14). Old links and the
-    // CV PDFs may still point at /contact, so it keeps its own redirect, not just the catch-all.
+    // The Contact page moved into Home's "Say hello" card in #106 (2026-12-14). Links from outside
+    // the site may still point at /contact; its own redirect keeps that working if the catch-all
+    // ever changes. (The CV sources in CV/ did not link it when checked that day.)
     { path: '/contact', redirect: '/' },
 
     // otherwise redirect to home

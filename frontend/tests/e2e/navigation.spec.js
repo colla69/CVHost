@@ -21,7 +21,7 @@ for (const path of PATHS) {
   })
 }
 
-// The Contact page went in #106 (2026-12-14); old links and the CV PDFs may still point at it.
+// The Contact page went in #106 (2026-12-14); links from outside the site may still point at it.
 test('/contact lands on Home', async ({ page }) => {
   await page.goto('/contact')
   await expect(page).toHaveURL(`${BASE_URL}/`)
