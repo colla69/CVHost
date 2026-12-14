@@ -1,6 +1,6 @@
 # Andrea Colarieti Tosti
 
-**Senior IT Consultant · Tech Lead · Full-Stack-Entwickler · AWS & DevOps**
+**Senior IT Consultant · Full-Stack-Entwickler · AWS & DevOps**
 
 Lungstr. 2, 81549 München · +49 157 84 89 14 09 · a.colarietitosti@googlemail.com ·
 [github.com/colla69](https://github.com/colla69) ·
