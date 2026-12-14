@@ -3,7 +3,10 @@
 
     <!-- ── Who I am ──────────────────────────────────────────── -->
     <section class="hero lg-page">
-      <div class="lg-inner">
+      <HeroNet />
+      <div class="lg-inner hero-grid">
+        <img class="face" src="/img/portrait.jpg" width="200" height="200" alt="Andrea Colarieti Tosti">
+        <div>
         <p class="lg-eyebrow">{{ t.eyebrow }}</p>
         <h1 class="lg-display hero-name">Andrea Colarieti&nbsp;Tosti</h1>
         <p class="lg-prose hero-pitch">{{ t.introLead(yearsEngineering) }}</p>
@@ -11,6 +14,7 @@
         <p class="lg-prose hero-ai">{{ t.introGames }}</p>
         <p class="lg-prose hero-ai">{{ t.introNow }}</p>
         <p class="lg-prose hero-seeking">{{ t.motto }}</p>
+        </div>
       </div>
     </section>
 
@@ -129,6 +133,7 @@ import { pick } from '@/i18n'
 import { pageLabel } from '@/nav'
 import projects from '@/components/projectInfos/project_infos.json'
 import news from '@/components/news/news.json'
+import HeroNet from '@/components/HeroNet'
 
 // Careers started in 2013, consulting in 2021. Deriving the figures keeps the
 // page from quietly going stale the way the old hardcoded copy did.
@@ -343,6 +348,7 @@ const NOW = [
 
 export default {
   name: 'Home',
+  components: { HeroNet },
   data () {
     const thisYear = new Date().getFullYear()
     return {
@@ -400,8 +406,45 @@ export default {
 /* ── Hero ─────────────────────────────────────────────────── */
 
 .hero {
+  position: relative;
+  overflow: hidden;
   padding-top: clamp(2.5rem, 7vw, 5.5rem);
   padding-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 760px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) 12rem;
+    gap: 3rem;
+  }
+
+  .face {
+    order: 1;
+  }
+}
+
+.face {
+  width: 7.5rem;
+  height: 7.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  box-shadow: 0 0 0 4px var(--lg-surface), 0 0 50px 12px var(--lg-halo);
+}
+
+@media (min-width: 760px) {
+  .face {
+    width: 12rem;
+    height: 12rem;
+    margin-top: 2rem;
+  }
 }
 
 .hero-name {

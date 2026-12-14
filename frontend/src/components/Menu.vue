@@ -195,8 +195,10 @@ export default {
 
 <style scoped>
 .lg-bar {
-  background: var(--lg-paper);
-  border-bottom: 1px solid var(--lg-ink);
+  /* Nearly opaque, so the page glow shows faintly. No backdrop-filter blur: on 2026-12-14 it slowed
+     every scroll enough that the news images stopped lazy-loading in the browser tests. */
+  background: color-mix(in srgb, var(--lg-paper) 94%, transparent) !important;
+  border-bottom: 1px solid var(--lg-rule);
 }
 
 .brand {
