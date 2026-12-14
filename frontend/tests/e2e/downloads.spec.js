@@ -11,7 +11,19 @@ for (const code of LANGUAGES) {
     // The app bar lost its Download CV button on 2026-12-14, to fit the 56rem column; Home keeps one.
     test('Home offers the CV of that language', async ({ page }) => {
       await page.goto('/')
-      await expect(page.locator('.home a[download]')).toHaveAttribute('href', CV[code])
+      await expect(page.locator('.home a.work-cv')).toHaveAttribute('href', CV[code])
+    })
+
+    // The Contact page's CV list moved into the "Say hello" card in #106 (2026-12-14).
+    test('the Say hello card offers the CV in all three languages, each named in its own', async ({ page, request }) => {
+      await page.goto('/')
+      const pills = page.locator('.hello .cv-pills a[download]')
+      await expect(pills).toHaveCount(3)
+      expect((await hrefsOf(pills)).sort()).toEqual(Object.values(CV).sort())
+      await expect(pills.filter({ hasText: 'Deutsch' })).toHaveAttribute('href', CV.de)
+      await expect(pills.filter({ hasText: 'Italiano' })).toHaveAttribute('href', CV.it)
+      await expect(pills.filter({ hasText: 'English' })).toHaveAttribute('href', CV.en)
+      for (const href of await hrefsOf(pills)) await expectPdf(request, href)
     })
 
     test('every CV download link on every page returns a PDF', async ({ page, request }) => {

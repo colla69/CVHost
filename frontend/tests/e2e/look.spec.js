@@ -4,7 +4,7 @@ import { openSettled } from './helpers'
 
 // The sketch look of #100, carried to every page in #101.
 
-const SECTION_PAGES = ['/', '/aboutMe', '/experience', '/qualifications', '/contact']
+const SECTION_PAGES = ['/', '/aboutMe', '/experience', '/qualifications']
 const CARD_PAGES = ['/aboutMe', '/projectInfos', '/news', '/qualifications']
 
 test.use({ viewport: { width: 1280, height: 800 } })
@@ -49,7 +49,7 @@ for (const path of CARD_PAGES) {
 }
 
 test('buttons are pills', async ({ page }) => {
-  await openSettled(page, '/contact')
+  await openSettled(page, '/')
   const radius = await page.locator('main .v-btn').first().evaluate(element => getComputedStyle(element).borderTopLeftRadius)
   expect(radius).toBe('9999px')
 })

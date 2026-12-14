@@ -12,7 +12,7 @@ page and uses every pattern: `COPY`/`pick`, both content files, `$lang.language.
 
 | What | Where |
 |---|---|
-| Routes, tab titles, the catch-all redirect to `/` | `src/router.js` (`meta.title` comes from `pageLabel()`, except `/` and `/contact`) |
+| Routes, tab titles, the catch-all redirect to `/` | `src/router.js` (`meta.title` comes from `pageLabel()`, except `/`; `/contact` is a redirect to `/`) |
 | The one list of pages and their labels | `src/nav.js` `PAGES`; `pageLabel(path)` throws on an unknown path |
 | Language module | `src/i18n.js`; rules in `.claude/rules/trilingual-site.md` |
 | Design tokens, fonts, utility classes | `src/app.css`; `lg-page` and `lg-inner` are in the unscoped `<style>` of `App.vue` |
@@ -20,7 +20,7 @@ page and uses every pattern: `COPY`/`pick`, both content files, `$lang.language.
 | Home "Now" cards | `NOW` in `Home.vue`; kept in sync with the GitHub profile README |
 | Newest-first news and projects | `news/news.vue`, `projectInfos/projectInfos.vue`: `data.slice().reverse()` |
 | Certificates | `qualifications` in `data()` of `CV/Qualifications.vue`; `source()` and `thumb()` build the paths |
-| Contact page | `Contact/ContactForm.vue` has no form, only links. The file name is a leftover |
+| Contact links and the CV in three languages | Home's "Say hello" card. The Contact page was removed in #106 (2026-12-14); `/contact` redirects to `/` |
 | Theme | `App.vue` on boot, `Menu.vue` switcher; stored as `lg-theme` |
 
 ## Conventions

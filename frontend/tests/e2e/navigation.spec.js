@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import { BASE_URL, PATHS } from './helpers'
 
 // Start from a different page, so the click has to change something.
-const startFor = path => (path === '/' ? '/contact' : '/')
+const startFor = path => (path === '/' ? '/news' : '/')
 
 async function expectArrivedAt (page, path, startTitle) {
   await expect(page).toHaveURL(`${BASE_URL}${path}`)
@@ -20,6 +20,13 @@ for (const path of PATHS) {
     await expectArrivedAt(page, path, startTitle)
   })
 }
+
+// The Contact page went in #106 (2026-12-14); old links and the CV PDFs may still point at it.
+test('/contact lands on Home', async ({ page }) => {
+  await page.goto('/contact')
+  await expect(page).toHaveURL(`${BASE_URL}/`)
+  await expect(page.locator('.hello .cv-pills')).toBeVisible()
+})
 
 test.describe('at phone width', () => {
   test.use({ viewport: { width: 390, height: 844 } })
@@ -40,7 +47,7 @@ test.describe('at phone width', () => {
   // On 2026-12-14 the bar's CV button left, and its `.cta` rule nearly went with it, though the
   // drawer buttons still use the class.
   test('the drawer buttons keep their bold weight', async ({ page }) => {
-    await page.goto('/contact')
+    await page.goto('/news')
     await expect(page.locator('main .lg-page').first()).toBeVisible()
     await page.locator('.v-app-bar-nav-icon').click()
     const buttons = page.locator('.v-navigation-drawer .cta')

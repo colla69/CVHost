@@ -7,8 +7,7 @@ export const PAGES = [
   { to: '/experience', label: { en: 'Experience', de: 'Werdegang', it: 'Esperienza' }, icon: 'mdi-timeline-outline', footer: true },
   { to: '/qualifications', label: { en: 'Certificates', de: 'Zertifikate', it: 'Certificati' }, icon: 'mdi-certificate-outline', footer: true },
   { to: '/news', label: { en: 'Notes', de: 'Notizen', it: 'Note' }, icon: 'mdi-note-text-outline', footer: true },
-  { to: '/aboutMe', label: { en: 'About', de: 'Über mich', it: 'Chi sono' }, icon: 'mdi-account-outline', footer: true },
-  { to: '/contact', label: { en: 'Contact', de: 'Kontakt', it: 'Contatti' }, icon: 'mdi-email-outline' }
+  { to: '/aboutMe', label: { en: 'About', de: 'Über mich', it: 'Chi sono' }, icon: 'mdi-account-outline', footer: true }
 ]
 
 // The { en, de, it } label of the page at `to`, for links outside the menus.
