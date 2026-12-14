@@ -95,8 +95,8 @@ export default {
         },
         {
           label: 'LinkedIn',
-          value: 'andrea-colarieti',
-          href: 'https://www.linkedin.com/in/andrea-colarieti-662032197/',
+          value: 'actosti',
+          href: 'https://www.linkedin.com/in/actosti/',
           icon: 'mdi-linkedin',
           external: true
         },

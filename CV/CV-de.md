@@ -4,7 +4,7 @@
 
 Lungstr. 2, 81549 München · +49 157 84 89 14 09 · a.colarietitosti@googlemail.com ·
 [github.com/colla69](https://github.com/colla69) ·
-[linkedin.com/in/andrea-colarieti](https://www.linkedin.com/in/andrea-colarieti-662032197/)
+[linkedin.com/in/actosti](https://www.linkedin.com/in/actosti/)
 
 ---
 

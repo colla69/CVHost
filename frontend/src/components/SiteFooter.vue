@@ -20,7 +20,7 @@
           <a href="mailto:a.colarietitosti@googlemail.com">{{ t.email }}</a>
           <a href="https://github.com/colla69" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a
-            href="https://www.linkedin.com/in/andrea-colarieti-662032197/"
+            href="https://www.linkedin.com/in/actosti/"
             target="_blank"
             rel="noopener noreferrer"
           >LinkedIn</a>
@@ -49,7 +49,7 @@ import { PAGES } from '@/nav'
 // Page names come from PAGES in src/nav.js, shared with the app bar.
 const COPY = {
   en: {
-    role: 'Senior IT Consultant · München',
+    role: 'Senior IT Consultant · Munich',
     pages: 'Pages',
     elsewhere: 'Elsewhere',
     email: 'Email',
