@@ -8,9 +8,10 @@ for (const code of LANGUAGES) {
   test.describe(`in ${code}`, () => {
     test.use({ storageState: savedLanguage(code) })
 
-    test('the app bar offers the CV of that language', async ({ page }) => {
+    // The app bar lost its Download CV button on 2026-12-14, to fit the 56rem column; Home keeps one.
+    test('Home offers the CV of that language', async ({ page }) => {
       await page.goto('/')
-      await expect(page.locator('.lg-bar a[download]')).toHaveAttribute('href', CV[code])
+      await expect(page.locator('.home a[download]')).toHaveAttribute('href', CV[code])
     })
 
     test('every CV download link on every page returns a PDF', async ({ page, request }) => {

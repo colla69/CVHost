@@ -59,17 +59,6 @@
       :aria-label="dark ? t.toLight : t.toDark"
       @click="toggleTheme"
     ></v-btn>
-
-    <v-btn
-      v-if="!compact"
-      :href="$lang.language.cv"
-      download
-      class="cta ml-3 mr-1"
-      variant="flat"
-      color="primary"
-    >
-      {{ t.downloadCv }}
-    </v-btn>
   </v-app-bar>
 
   <v-navigation-drawer v-model="drawer" temporary location="start" width="272">
@@ -201,10 +190,17 @@ export default {
   border-bottom: 1px solid var(--lg-rule);
 }
 
+/* The bar's contents line up with the 56rem page column (.lg-inner in App.vue); only the background
+   runs full width (2026-12-14, the owner found the edge-to-edge bar too wide). */
+.lg-bar :deep(.v-toolbar__content) {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 0;
+}
+
 .brand {
   display: flex;
   text-decoration: none;
-  margin-left: 0.5rem;
   min-width: 0;
 }
 
@@ -250,10 +246,6 @@ export default {
   color: var(--lg-ink);
   font-weight: 500;
   border-bottom-color: var(--lg-accent);
-}
-
-.cta {
-  font-weight: 600;
 }
 
 .lang-btn {
