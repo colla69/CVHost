@@ -4,7 +4,7 @@ import { openSettled } from './helpers'
 
 // The sketch look of #100, carried to every page in #101.
 
-const SECTION_PAGES = ['/', '/aboutMe', '/experience', '/contact']
+const SECTION_PAGES = ['/', '/aboutMe', '/experience', '/qualifications', '/contact']
 const CARD_PAGES = ['/aboutMe', '/projectInfos', '/news', '/qualifications']
 
 test.use({ viewport: { width: 1280, height: 800 } })
@@ -36,11 +36,15 @@ for (const path of SECTION_PAGES) {
 }
 
 for (const path of CARD_PAGES) {
-  test(`cards on ${path} have the 14px radius`, async ({ page }) => {
+  // The line must sit on the overlay: an inset shadow on the card itself hides under a full-bleed image.
+  test(`cards on ${path} have the 14px radius and the line above their content`, async ({ page }) => {
     await openSettled(page, path)
-    const radii = await page.locator('main .lg-card').evaluateAll(elements => elements.map(element => getComputedStyle(element).borderTopLeftRadius))
-    expect(radii.length).toBeGreaterThan(0)
-    expect(new Set(radii)).toEqual(new Set(['14px']))
+    const cards = await page.locator('main .lg-card').evaluateAll(elements => elements.map(element => ({
+      radius: getComputedStyle(element).borderTopLeftRadius,
+      lineOnTop: getComputedStyle(element, '::after').boxShadow.includes('inset')
+    })))
+    expect(cards.length).toBeGreaterThan(0)
+    for (const card of cards) expect(card).toEqual({ radius: '14px', lineOnTop: true })
   })
 }
 

@@ -8,7 +8,7 @@
       </header>
 
       <section v-for="group in groups" :key="group.key" class="group">
-        <h2 class="group-head lg-eyebrow">{{ group.heading }}</h2>
+        <h2 class="group-head lg-eyebrow lg-dot">{{ group.heading }}</h2>
 
         <div class="grid">
           <article v-for="item in group.items" :key="item.filename" class="cert">
@@ -289,8 +289,6 @@ export default {
 }
 
 .group-head {
-  border-top: 1px solid var(--lg-rule-strong);
-  padding-top: 0.75rem;
   margin-bottom: 1.25rem;
   color: var(--lg-accent);
 }
@@ -315,12 +313,15 @@ export default {
   border: none;
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.15s ease;
 }
 
 .cert-sheet:hover {
   transform: translateY(-2px);
-  box-shadow: inset 0 0 0 1px var(--lg-accent), var(--lg-shadow);
+}
+
+.cert-sheet:hover::after {
+  box-shadow: inset 0 0 0 1px var(--lg-accent);
 }
 
 .cert-sheet img {
