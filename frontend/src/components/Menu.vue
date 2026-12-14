@@ -149,8 +149,8 @@ export default {
     t () {
       return pick(COPY)
     },
-    // Seven links plus the brand and CTA still fit at 1280px; below that the
-    // bar crowds, so it collapses into the drawer.
+    // Seven links plus the brand fit in the 56rem column at 1280px; below that
+    // the bar crowds, so it collapses into the drawer.
     compact () {
       return this.$vuetify.display.mdAndDown
     },
@@ -195,7 +195,6 @@ export default {
 .lg-bar :deep(.v-toolbar__content) {
   max-width: 56rem;
   margin: 0 auto;
-  padding: 0;
 }
 
 .brand {
@@ -246,6 +245,10 @@ export default {
   color: var(--lg-ink);
   font-weight: 500;
   border-bottom-color: var(--lg-accent);
+}
+
+.cta {
+  font-weight: 600;
 }
 
 .lang-btn {
