@@ -5,13 +5,17 @@
 OWNER_ONLY_PATHS='^(\.gitignore|.*/\.gitignore|(.*/)?CLAUDE\.md|DEPLOYMENT\.md|infra/.*|scripts/.*|frontend/(package(-lock)?\.json|vue\.config\.js|babel\.config\.js|\.eslintrc\.js|playwright\.config\.js|pom\.xml))$'
 
 # The checks of CLAUDE.md and CI: lint, build, the Playwright tests, and the CDK type-check.
+# npm install regenerates a lockfile after a package.json edit: on 2026-12-11 the fixer looped five times
+# on PR #95 because it could edit package.json but not update the lockfile.
 WORKER_TOOLS=(
   'Bash(npm --prefix frontend ci)'
+  'Bash(npm --prefix frontend install)'
   'Bash(npm --prefix frontend run lint)'
   'Bash(npm --prefix frontend run lint -- --no-fix)'
   'Bash(npm --prefix frontend run build)'
   'Bash(npm --prefix frontend test)'
   'Bash(npm --prefix frontend test -- *)'
   'Bash(npm --prefix infra ci)'
+  'Bash(npm --prefix infra install)'
   'Bash(npx --prefix infra tsc --noEmit -p infra)'
 )
