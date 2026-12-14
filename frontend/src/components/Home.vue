@@ -24,7 +24,7 @@
     <!-- ── Now ───────────────────────────────────────────────── -->
     <section class="band lg-page">
       <div class="column">
-        <h2 class="lg-heading dot">{{ t.nowHeading }}</h2>
+        <h2 class="lg-heading lg-dot dot">{{ t.nowHeading }}</h2>
         <div class="cards">
           <component
             :is="item.href ? 'a' : 'div'"
@@ -33,7 +33,7 @@
             :href="item.href"
             :target="item.href && '_blank'"
             :rel="item.href && 'noopener noreferrer'"
-            class="card now-card"
+            class="lg-card now-card"
           >
             <b>{{ $tr(item.label || item.name) }}</b>
             {{ $tr(item.text) }}
@@ -46,7 +46,7 @@
     <!-- ── Work ──────────────────────────────────────────────── -->
     <section class="band lg-page">
       <div class="column">
-        <h2 class="lg-heading dot">{{ t.workHeading }}</h2>
+        <h2 class="lg-heading lg-dot dot">{{ t.workHeading }}</h2>
         <p class="lg-prose work-intro">{{ t.workIntro(yearsConsulting) }}</p>
         <div class="buttons">
           <v-btn :href="$lang.language.cv" download rounded="pill" variant="flat" color="primary">
@@ -62,8 +62,8 @@
     <!-- ── Say hello ─────────────────────────────────────────── -->
     <section class="band lg-page">
       <div class="column">
-        <div class="card hello">
-          <h2 class="lg-heading dot">{{ t.helloHeading }}</h2>
+        <div class="lg-card hello">
+          <h2 class="lg-heading lg-dot dot">{{ t.helloHeading }}</h2>
           <p class="lg-prose hello-text">{{ t.helloText }}</p>
           <div class="buttons contact-buttons">
             <v-btn :href="email" rounded="pill" variant="flat" color="primary">{{ t.emailMe }}</v-btn>
@@ -345,17 +345,6 @@ export default {
   margin: 0 0 1.25rem;
 }
 
-.dot::before {
-  content: '';
-  display: inline-block;
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
-  background: var(--lg-accent-2);
-  margin-right: 0.6rem;
-  vertical-align: 0.15em;
-}
-
 .cards {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -366,12 +355,6 @@ export default {
   .cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-}
-
-.card {
-  background: var(--lg-surface);
-  border-radius: 14px;
-  box-shadow: inset 0 0 0 1px var(--lg-rule), var(--lg-shadow);
 }
 
 .now-card {

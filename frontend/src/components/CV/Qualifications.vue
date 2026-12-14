@@ -12,7 +12,7 @@
 
         <div class="grid">
           <article v-for="item in group.items" :key="item.filename" class="cert">
-            <button type="button" class="cert-sheet" @click="open(item)">
+            <button type="button" class="cert-sheet lg-card" @click="open(item)">
               <img :src="thumb(item)" :alt="t.firstPageOf($tr(item.name))" loading="lazy">
               <span class="cert-open">
                 <v-icon icon="mdi-magnify-plus-outline" size="16"></v-icon>
@@ -312,18 +312,15 @@ export default {
   display: block;
   width: 100%;
   padding: 0;
-  border: 1px solid var(--lg-rule);
-  border-radius: 3px;
-  background: var(--lg-surface);
+  border: none;
   overflow: hidden;
   cursor: pointer;
-  box-shadow: var(--lg-shadow);
-  transition: transform 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .cert-sheet:hover {
   transform: translateY(-2px);
-  border-color: var(--lg-accent);
+  box-shadow: inset 0 0 0 1px var(--lg-accent), var(--lg-shadow);
 }
 
 .cert-sheet img {

@@ -1,5 +1,6 @@
 <template>
-  <v-app-bar :elevation="0" height="68" class="lg-bar">
+  <!-- 52px is the sketch's 3.25rem; Vuetify wants the height in pixels. -->
+  <v-app-bar :elevation="0" height="52" class="lg-bar">
     <v-app-bar-nav-icon
       v-if="compact"
       :aria-label="drawer ? t.closeMenu : t.openMenu"
@@ -7,8 +8,7 @@
     />
 
     <router-link to="/" class="brand" :aria-label="$tr(homeLabel)">
-      <span class="brand-mark">ACT</span>
-      <span v-if="!compact" class="brand-name">Andrea Colarieti Tosti</span>
+      <span class="brand-name">Andrea Colarieti Tosti</span>
     </router-link>
 
     <v-spacer></v-spacer>
@@ -203,11 +203,20 @@ export default {
 
 .brand {
   display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
   text-decoration: none;
   margin-left: 0.5rem;
   min-width: 0;
+}
+
+.brand-name {
+  font-family: var(--lg-display);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  color: var(--lg-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .brand-mark {
@@ -216,14 +225,6 @@ export default {
   font-size: 1.375rem;
   letter-spacing: -0.045em;
   color: var(--lg-ink);
-}
-
-.brand-name {
-  font-size: 0.875rem;
-  color: var(--lg-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .links {
@@ -242,7 +243,7 @@ export default {
 }
 
 .link:hover {
-  color: var(--lg-ink);
+  color: var(--lg-accent);
 }
 
 .link--on {
@@ -257,6 +258,7 @@ export default {
 
 .lang-btn {
   font-family: var(--lg-mono);
+  font-size: 0.8125rem;
 }
 
 .drawer-head {

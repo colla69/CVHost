@@ -164,6 +164,26 @@ body {
 	border-top: 2px solid var(--lg-ink);
 }
 
+/* The orange dot before a section heading, from the owner's sketch (#100). It replaced the 2px ink
+   rule above section headings on every page in #101. */
+.lg-dot::before {
+	content: '';
+	display: inline-block;
+	width: 0.55rem;
+	height: 0.55rem;
+	border-radius: 50%;
+	background: var(--lg-accent-2);
+	margin-right: 0.6rem;
+	vertical-align: 0.15em;
+}
+
+/* The sketch's card: a soft inset line instead of a border, so it costs no layout width. */
+.lg-card {
+	background: var(--lg-surface);
+	border-radius: 14px;
+	box-shadow: inset 0 0 0 1px var(--lg-rule), var(--lg-shadow);
+}
+
 .lg-tnum {
 	font-variant-numeric: tabular-nums;
 }
