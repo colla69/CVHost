@@ -67,8 +67,8 @@
           <p class="lg-prose hello-text">{{ t.helloText }}</p>
           <div class="buttons contact-buttons">
             <v-btn :href="email" rounded="pill" variant="flat" color="primary">{{ t.emailMe }}</v-btn>
-            <v-btn :href="github" target="_blank" rel="noopener" rounded="pill" variant="outlined" color="primary">GitHub</v-btn>
-            <v-btn :href="linkedin" target="_blank" rel="noopener" rounded="pill" variant="outlined" color="primary">LinkedIn</v-btn>
+            <v-btn :href="github" target="_blank" rel="noopener noreferrer" rounded="pill" variant="outlined" color="primary">GitHub</v-btn>
+            <v-btn :href="linkedin" target="_blank" rel="noopener noreferrer" rounded="pill" variant="outlined" color="primary">LinkedIn</v-btn>
           </div>
         </div>
       </div>

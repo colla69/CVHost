@@ -16,6 +16,6 @@ test('home shows the greeting, the six Now cards and the three contact buttons',
   await expect(contact.nth(2)).toHaveAttribute('href', /linkedin\.com\/in\/actosti/)
   for (const external of [contact.nth(1), contact.nth(2)]) {
     await expect(external).toHaveAttribute('target', '_blank')
-    await expect(external).toHaveAttribute('rel', /noopener/)
+    await expect(external).toHaveAttribute('rel', 'noopener noreferrer')
   }
 })
