@@ -56,7 +56,8 @@ export default createVuetify({
     themes: { ledgerLight, ledgerDark }
   },
   defaults: {
-    VBtn: { rounded: 'sm', style: 'text-transform: none; letter-spacing: 0.01em;' },
+    // Pills, as on the owner's sketch (#101).
+    VBtn: { rounded: 'pill', style: 'text-transform: none; letter-spacing: 0.01em;' },
     VCard: { rounded: 'sm' },
     VTextField: { variant: 'outlined', density: 'comfortable' }
   }

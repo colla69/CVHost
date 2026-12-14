@@ -27,7 +27,7 @@
       </section>
 
       <section class="section">
-        <h2 class="section-head lg-heading">{{ t.skillsHeading }}</h2>
+        <h2 class="section-head lg-heading lg-dot">{{ t.skillsHeading }}</h2>
         <div class="skills">
           <div v-for="group in skills" :key="$tr(group.name)" class="skill-group">
             <h3 class="skill-name lg-eyebrow">{{ $tr(group.name) }}</h3>
@@ -293,8 +293,6 @@ export default {
 
 .section-head {
   font-size: clamp(1.375rem, 3.4vw, 1.875rem);
-  border-top: 2px solid var(--lg-ink);
-  padding-top: 0.875rem;
   margin: 0 0 1.5rem;
 }
 

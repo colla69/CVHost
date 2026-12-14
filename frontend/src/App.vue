@@ -51,8 +51,9 @@ export default {
   padding: 0 var(--lg-gutter);
 }
 
+/* 56rem, the column of the owner's sketch, since #101 (2026-12-14); it was 1180px. */
 .lg-inner {
-  max-width: 1180px;
+  max-width: 56rem;
   margin: 0 auto;
 }
 </style>

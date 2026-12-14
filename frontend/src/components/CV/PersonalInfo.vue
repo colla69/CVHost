@@ -1,5 +1,5 @@
 <template>
-  <section class="card">
+  <section class="card lg-card">
     <h2 class="card-head lg-eyebrow">{{ t.heading }}</h2>
     <dl class="rows">
       <div v-for="item in infos" :key="$tr(item.name)" class="row">
@@ -81,9 +81,11 @@ export default {
 </script>
 
 <style scoped>
+.card {
+  padding: 1.25rem;
+}
+
 .card-head {
-  border-top: 1px solid var(--lg-rule-strong);
-  padding-top: 0.75rem;
   margin-bottom: 0.75rem;
   color: var(--lg-accent);
 }

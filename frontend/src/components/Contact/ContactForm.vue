@@ -23,7 +23,7 @@
       </section>
 
       <section class="downloads">
-        <h2 class="section-head lg-heading">{{ t.cvHeading }}</h2>
+        <h2 class="section-head lg-heading lg-dot">{{ t.cvHeading }}</h2>
         <p class="lg-prose downloads-intro">{{ t.cvIntro }}</p>
         <!-- Each CV is named in its own language, like the language switcher. -->
         <div class="download-row">
@@ -174,8 +174,6 @@ export default {
 
 .section-head {
   font-size: clamp(1.375rem, 3.4vw, 1.875rem);
-  border-top: 2px solid var(--lg-ink);
-  padding-top: 0.875rem;
   margin: 0 0 0.75rem;
 }
 

@@ -13,7 +13,7 @@
       <work-experience></work-experience>
 
       <section class="section">
-        <h2 class="section-head lg-heading">{{ t.certHeading }}</h2>
+        <h2 class="section-head lg-heading lg-dot">{{ t.certHeading }}</h2>
         <div class="cert">
           <span class="cert-period lg-tnum">2022 — 2029</span>
           <div>
@@ -113,8 +113,6 @@ export default {
 
 .section-head {
   font-size: clamp(1.375rem, 3.4vw, 1.875rem);
-  border-top: 2px solid var(--lg-ink);
-  padding-top: 0.875rem;
   margin: 0 0 1.5rem;
 }
 
