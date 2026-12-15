@@ -60,6 +60,13 @@ An HTML string in the copy (a `<b>`, a link inside a paragraph) renders with `v-
 - A `<router-link>` cannot live inside `v-html`: it renders a plain `<a>` and reloads the page. Split the
   sentence around it: `{{ t.introBefore }}<router-link …>{{ t.work }}</router-link>{{ t.introAfter }}`.
 
+## The one exception: the blog
+
+The blog (`/blog`, `/blog/:slug`) is English only, an owner decision in #124. Its posts and the text of
+its two pages stay in English, with no `COPY` block and no `de` or `it` values. Both pages carry
+`lang="en"` and English dates, whatever the site language. Its menu label in `PAGES` is still a
+`{ en, de, it }` map like every other page name. `frontend/CLAUDE.md` describes how posts are built.
+
 ## Who writes which words
 
 The main session builds structure and writes the English. `cv-strategist` writes the German and Italian,
