@@ -152,7 +152,7 @@ const COPY = {
       'avevo idee molto migliori su come simularlo e testarlo.',
     bioLeading: 'Ho avuto la responsabilità tecnica di piccoli team, lato consulenza e lato ' +
       'cliente, e da entrambe le parti mi sono occupato degli sviluppatori junior. Mi piace ' +
-      'proprio vedere i più giovani imparare.',
+      'proprio vedere i giovani imparare.',
     bioOrigin: 'Nato a Roma, a Monaco di Baviera dal 2008. L’italiano è la mia lingua madre, e ' +
       'lavoro ogni giorno in tedesco e in inglese.',
     skillsHeading: 'Con cosa lavoro'
