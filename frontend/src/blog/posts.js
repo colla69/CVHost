@@ -10,9 +10,14 @@ export function fetchPostIndex () {
   return fetchJson(POSTS + 'index.json')
 }
 
-// { slug, title, date, summary, html }, or null when no post has this slug.
-export function fetchPost (slug) {
-  return fetchJson(POSTS + encodeURIComponent(slug) + '.json').catch(() => null)
+// { slug, title, date, summary, html }, or null when no post has this slug. Rejects when the post
+// could not be fetched at all (no connection, a server error), so that is not mistaken for "no post".
+// A missing file is a 403 or 404 from S3 behind the CDN, and index.html with 200 from the dev server.
+export async function fetchPost (slug) {
+  const response = await fetch(POSTS + encodeURIComponent(slug) + '.json')
+  if (response.status === 403 || response.status === 404) return null
+  if (!response.ok) throw new Error('post ' + slug + ': ' + response.status)
+  return response.json().catch(() => null)
 }
 
 // A front-matter date (YYYY-MM-DD) as "15 December 2026", the same day in every time zone.
@@ -20,8 +25,6 @@ export function formatPostDate (date) {
   return new Date(date).toLocaleDateString(LOCALE, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
 }
 
-// The dev server answers a missing file with index.html and status 200, so a body that is not JSON
-// counts as missing too.
 async function fetchJson (url) {
   const response = await fetch(url)
   if (!response.ok) throw new Error(url + ': ' + response.status)

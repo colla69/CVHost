@@ -12,10 +12,11 @@
         </header>
         <CoverArt :seed="post.slug" kind="post" class="article-cover" />
         <!-- Built from the owner's own markdown in src/blog/ (blog.js); never external input. -->
-        <div class="article-text lg-prose" v-html="post.html"></div>
+        <div class="article-text lg-prose" @click="followSiteLink" v-html="post.html"></div>
       </article>
 
       <p v-else-if="missing" class="lg-prose missing">There is no post at this address.</p>
+      <p v-else-if="failed" class="lg-prose missing">The post could not be loaded. Please try again later.</p>
     </div>
   </div>
 </template>
@@ -31,7 +32,8 @@ export default {
   data () {
     return {
       post: null,
-      missing: false
+      missing: false,
+      failed: false
     }
   },
   watch: {
@@ -47,11 +49,29 @@ export default {
     async load (slug) {
       this.post = null
       this.missing = false
-      const post = await fetchPost(slug)
+      this.failed = false
+      let post
+      try {
+        post = await fetchPost(slug)
+      } catch (error) {
+        if (slug === this.$route.params.slug) this.failed = true
+        return
+      }
       if (slug !== this.$route.params.slug) return
       this.post = post
       this.missing = !post
       if (post) document.title = post.title + ' — ' + SITE_NAME
+    },
+    // A link in a post is a plain <a> from v-html, which would reload the whole app. A link to a page
+    // of this site goes through the router instead; anything else, or a modified click, is left alone.
+    followSiteLink (event) {
+      const link = event.target.closest('a')
+      if (!link || link.origin !== window.location.origin || link.target) return
+      // A file such as /data/x.pdf is not a page: the router would send it to the catch-all.
+      if (/\.[^/]*$/.test(link.pathname)) return
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      this.$router.push(link.pathname + link.search + link.hash)
     }
   }
 }

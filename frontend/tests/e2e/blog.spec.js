@@ -1,4 +1,7 @@
 /* eslint-env browser */
+import { mkdtempSync, writeFileSync } from 'fs'
+import { tmpdir } from 'os'
+import path from 'path'
 import { test, expect } from '@playwright/test'
 import { POSTS_DIR, markdownToHtml, parsePost, readPosts } from '../../blog'
 import { BASE_URL, openSettled, pageWidths, recordProblems, savedLanguage } from './helpers'
@@ -37,6 +40,15 @@ test.describe('the build step', () => {
       '<blockquote><p>quoted</p></blockquote>',
       '<pre><code>&lt;i&gt;raw&lt;/i&gt; **not bold**</code></pre>'
     ].join('\n'))
+  })
+
+  test('lists the posts newest first', () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'blog-'))
+    const post = (slug, date) => writeFileSync(path.join(dir, slug + '.md'), `---\ntitle: ${slug}\ndate: ${date}\nsummary: s\n---\n`)
+    post('older', '2025-03-01')
+    post('newest', '2026-02-01')
+    post('middle', '2025-11-30')
+    expect(readPosts(dir).map(post => post.slug)).toEqual(['newest', 'middle', 'older'])
   })
 
   test('escapes HTML in the text, so a post carries no raw markup into v-html', () => {
@@ -81,8 +93,26 @@ test.describe('in German, the site language does not change the posts', () => {
 
 test('an unknown slug says there is no such post', async ({ page }) => {
   await page.goto('/blog/no-such-post')
-  await expect(page.locator('main .missing')).toBeVisible()
+  await expect(page.locator('main .missing')).toHaveText('There is no post at this address.')
   await expect(page.locator('main .article')).toHaveCount(0)
+})
+
+test('a post that cannot be fetched says so, rather than that it does not exist', async ({ page }) => {
+  await page.route(`**/posts/${first.slug}.json`, route => route.fulfill({ status: 500 }))
+  await page.goto(`/blog/${first.slug}`)
+  await expect(page.locator('main .missing')).toHaveText('The post could not be loaded. Please try again later.')
+})
+
+test('a link in a post to a page of the site changes the page without reloading the app', async ({ page }) => {
+  await page.route(`**/posts/${first.slug}.json`, route => route.fulfill({
+    json: { ...first, html: '<p><a href="/news">the notes</a></p>' }
+  }))
+  await page.goto(`/blog/${first.slug}`)
+  await page.evaluate(() => { window.notReloaded = true })
+  await page.locator('main .article-text a').click()
+  await expect(page).toHaveURL(`${BASE_URL}/news`)
+  await expect(page.locator('main article.note').first()).toBeVisible()
+  expect(await page.evaluate(() => window.notReloaded)).toBe(true)
 })
 
 for (const theme of ['ledgerLight', 'ledgerDark']) {
