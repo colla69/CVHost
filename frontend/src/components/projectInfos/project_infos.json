@@ -16,7 +16,6 @@
     },
     "lang": "Delphi 5",
     "company": "<a href=\"https://www.3points.de/\" target=\"_blank\" rel=\"noopener noreferrer\"> 3 Points Software GmbH </a>",
-    "image": "/img/project-chess.jpg",
     "company_logo": "/img/logo-3points.svg",
     "company_name": "3 Points Software GmbH",
     "company_link": "https://www.3points.de/"
@@ -46,7 +45,6 @@
       "it": "software proprietario"
     },
     "company": "<a href=\"https://www.3points.de/\" target=\"_blank\" rel=\"noopener noreferrer\"> 3 Points Software GmbH </a>",
-    "image": "/img/project-voip-phone.jpg",
     "company_logo": "/img/logo-3points.svg",
     "company_name": "3 Points Software GmbH",
     "company_link": "https://www.3points.de/"
@@ -72,7 +70,6 @@
     },
     "lang": "Delphi 5",
     "company": "<a href=\"https://www.3points.de/\" target=\"_blank\" rel=\"noopener noreferrer\"> 3 Points Software GmbH </a>",
-    "image": "/img/project-cipher-machine.jpg",
     "company_logo": "/img/logo-3points.svg",
     "company_name": "3 Points Software GmbH",
     "company_link": "https://www.3points.de/"
@@ -98,7 +95,6 @@
     },
     "lang": "Delphi 5",
     "company": "<a href=\"https://www.3points.de/\" target=\"_blank\" rel=\"noopener noreferrer\"> 3 Points Software GmbH </a>",
-    "image": "/img/project-card-catalog.jpg",
     "company_logo": "/img/logo-3points.svg",
     "company_name": "3 Points Software GmbH",
     "company_link": "https://www.3points.de/"
@@ -124,7 +120,6 @@
     },
     "lang": "Delphi XE",
     "company": "<a href=\"https://www.3points.de/\" target=\"_blank\" rel=\"noopener noreferrer\"> 3 Points Software GmbH </a>",
-    "image": "/img/project-combination-lock.jpg",
     "company_logo": "/img/logo-3points.svg",
     "company_name": "3 Points Software GmbH",
     "company_link": "https://www.3points.de/"
@@ -150,7 +145,6 @@
     },
     "lang": "Delphi XE / FastReport",
     "company": "<a href=\"https://www.3points.de/\" target=\"_blank\" rel=\"noopener noreferrer\"> 3 Points Software GmbH </a>",
-    "image": "/img/project-circuit-board.jpg",
     "company_logo": "/img/logo-3points.svg",
     "company_name": "3 Points Software GmbH",
     "company_link": "https://www.3points.de/"
@@ -176,7 +170,6 @@
     },
     "lang": "Delphi XE 7 / FastReport",
     "company": "<a href=\"https://www.3points.de/\" target=\"_blank\" rel=\"noopener noreferrer\"> 3 Points Software GmbH </a>",
-    "image": "/img/project-financial-charts.jpg",
     "company_logo": "/img/logo-3points.svg",
     "company_name": "3 Points Software GmbH",
     "company_link": "https://www.3points.de/"
@@ -198,7 +191,6 @@
     },
     "lang": "Java EE 7 / EclipseLink / Vaadin / Payara",
     "company": "<a href=\"https://www.3points.de/\" target=\"_blank\" rel=\"noopener noreferrer\"> 3 Points Software GmbH </a>",
-    "image": "/img/project-office-desk.jpg",
     "company_logo": "/img/logo-3points.svg",
     "company_name": "3 Points Software GmbH",
     "company_link": "https://www.3points.de/"
@@ -229,7 +221,6 @@
     },
     "lang": "Atlassian Bamboo / Linux Shell / PowerShell ",
     "company": "<a href=\"https://www.3points.de/\" target=\"_blank\" rel=\"noopener noreferrer\"> 3 Points Software GmbH </a>",
-    "image": "/img/project-conveyor.jpg",
     "company_logo": "/img/logo-3points.svg",
     "company_name": "3 Points Software GmbH",
     "company_link": "https://www.3points.de/"
@@ -255,7 +246,6 @@
     },
     "lang": "Delphi XE 7",
     "company": "<a href=\"https://www.3points.de/\" target=\"_blank\" rel=\"noopener noreferrer\"> 3 Points Software GmbH </a>",
-    "image": "/img/project-invoice-form.jpg",
     "company_logo": "/img/logo-3points.svg",
     "company_name": "3 Points Software GmbH",
     "company_link": "https://www.3points.de/"
@@ -282,7 +272,6 @@
     },
     "lang": "Java EE / JSF 2.0 / Oracle DB / Payara",
     "company": "<a href=\"https://www.msg-gillardon.de/\" target=\"_blank\" rel=\"noopener noreferrer\"> Msg Gillardon AG </a>",
-    "image": "/img/project-car-showroom.jpg",
     "company_logo": "/img/logo-msg.svg",
     "company_name": "Msg Gillardon AG",
     "company_link": "https://www.msg-gillardon.de/"
@@ -309,7 +298,6 @@
     },
     "lang": "Java EE / Hibernate / Payara / Vue.js",
     "company": "<a href=\"https://www.3points.de/\" target=\"_blank\" rel=\"noopener noreferrer\"> 3 Points Software GmbH </a>",
-    "image": "/img/news-blogging-desk.jpg",
     "company_logo": "/img/logo-3points.svg",
     "company_name": "3 Points Software GmbH",
     "company_link": "https://www.3points.de/"
@@ -340,7 +328,6 @@
     },
     "lang": "Java / Spring Boot / nginx / Ubuntu Server",
     "company": null,
-    "image": "/img/project-network-closet.jpg",
     "company_logo": "/img/logo-personal.svg",
     "company_name": {
       "en": "For the glory",
@@ -375,7 +362,6 @@
     },
     "lang": "Python / Mycroft Core / Mimic3",
     "company": null,
-    "image": "/img/project-hifi-stack.jpg",
     "company_logo": "/img/logo-personal.svg",
     "company_name": {
       "en": "For the glory",
@@ -406,7 +392,6 @@
     },
     "lang": "Java / Spring / Hibernate / Azure AD / AWS Cognito",
     "company": "<a href=\"https://www.device-insight.com/\" target=\"_blank\" rel=\"noopener noreferrer\"> Device Insight </a>",
-    "image": "/img/news-machine-panel.jpg",
     "company_logo": "/img/logo-device-insight.svg",
     "company_name": "Device Insight GmbH",
     "company_link": "https://www.device-insight.com/"
@@ -433,7 +418,6 @@
     },
     "lang": "Java / Spring / Hibernate / JUnit / Cucumber",
     "company": "<a href=\"https://www.device-insight.com/\" target=\"_blank\" rel=\"noopener noreferrer\"> Device Insight </a>",
-    "image": "/img/project-power-lines.jpg",
     "company_logo": "/img/logo-device-insight.svg",
     "company_name": "Device Insight GmbH",
     "company_link": "https://www.device-insight.com/"
@@ -461,7 +445,6 @@
     },
     "lang": "TypeScript / Angular / RxJS / AWS / CDK",
     "company": "<a href=\"https://www.msg-gillardon.de/\" target=\"_blank\" rel=\"noopener noreferrer\"> Msg GillardonBSM AG </a>",
-    "image": "/img/project-conveyor.jpg",
     "company_logo": "/img/logo-msg.svg",
     "company_name": "Msg GillardonBSM AG",
     "company_link": "https://www.msg-gillardon.de/"
@@ -488,7 +471,6 @@
     },
     "lang": "Java EE / JSF 2.0 / Hibernate / Payara / Jenkins",
     "company": "<a href=\"https://www.msg-gillardon.de/\" target=\"_blank\" rel=\"noopener noreferrer\"> Msg GillardonBSM AG </a>",
-    "image": "/img/project-office-desk.jpg",
     "company_logo": "/img/logo-msg.svg",
     "company_name": "Msg GillardonBSM AG",
     "company_link": "https://www.msg-gillardon.de/"
@@ -516,7 +498,6 @@
     },
     "lang": "TypeScript / Java / NestJS / AWS / Concourse CI",
     "company": "<a href=\"https://www.msg-gillardon.de/\" target=\"_blank\" rel=\"noopener noreferrer\"> Msg GillardonBSM AG </a>",
-    "image": "/img/project-conveyor.jpg",
     "company_logo": "/img/logo-msg.svg",
     "company_name": "Msg GillardonBSM AG",
     "company_link": "https://www.msg-gillardon.de/"
@@ -544,7 +525,6 @@
     },
     "lang": "Java EE / Hibernate / WildFly / GitLab CI / AWS",
     "company": "<a href=\"https://www.msg-for-banking.de/\" target=\"_blank\" rel=\"noopener noreferrer\"> msg for banking AG </a>",
-    "image": "/img/news-source-code.jpg",
     "company_logo": "/img/logo-msg.svg",
     "company_name": "msg for banking AG",
     "company_link": "https://www.msg-for-banking.de/"
@@ -576,7 +556,6 @@
     },
     "lang": "Terraform / EKS / VPC / Route 53 / AWS",
     "company": "<a href=\"https://www.msg-for-banking.de/\" target=\"_blank\" rel=\"noopener noreferrer\"> msg for banking AG </a>",
-    "image": "/img/news-server-room.jpg",
     "company_logo": "/img/logo-msg.svg",
     "company_name": "msg for banking AG",
     "company_link": "https://www.msg-for-banking.de/"
@@ -604,7 +583,6 @@
     },
     "lang": "TypeScript / React / Express / Prisma / PostgreSQL",
     "company": "<a href=\"https://www.msg-for-banking.de/\" target=\"_blank\" rel=\"noopener noreferrer\"> msg for banking AG </a>",
-    "image": "/img/project-financial-charts.jpg",
     "company_logo": "/img/logo-msg.svg",
     "company_name": "msg for banking AG",
     "company_link": "https://www.msg-for-banking.de/"
@@ -635,7 +613,6 @@
     },
     "lang": "Java / Spring / Oracle / Angular / BSI CRM",
     "company": "<a href=\"https://www.msg-for-banking.de/\" target=\"_blank\" rel=\"noopener noreferrer\"> msg for banking AG </a>",
-    "image": "/img/news-collaboration.jpg",
     "company_logo": "/img/logo-msg.svg",
     "company_name": "msg for banking AG",
     "company_link": "https://www.msg-for-banking.de/"
@@ -671,7 +648,6 @@
       "it": "Java / Spring Boot / Vue 3 / Pinia / Kubernetes / sviluppo assistito dall’IA"
     },
     "company": "<a href=\"https://www.msg-for-banking.de/\" target=\"_blank\" rel=\"noopener noreferrer\"> msg for banking AG </a>",
-    "image": "/img/project-ledger-book.jpg",
     "company_logo": "/img/logo-msg.svg",
     "company_name": "msg for banking AG",
     "company_link": "https://www.msg-for-banking.de/"
@@ -707,7 +683,6 @@
       "it": "Node.js / Docker / agenti Claude / architettura agentica"
     },
     "company": "<a href=\"https://github.com/colla69/PlayCryptoWithAI\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a>",
-    "image": "/img/project-jacquard-loom.jpg",
     "company_logo": "/img/logo-personal.svg",
     "company_name": "github.com/colla69",
     "company_link": "https://github.com/colla69/PlayCryptoWithAI"
@@ -743,7 +718,6 @@
       "it": "Java / Spring Boot / htmx / SQLite / agenti Claude / workflow agentico"
     },
     "company": "<a href=\"https://github.com/colla69/makeMyTaxes\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a>",
-    "image": "/img/project-invoice-form.jpg",
     "company_logo": "/img/logo-personal.svg",
     "company_name": "github.com/colla69",
     "company_link": "https://github.com/colla69/makeMyTaxes"
@@ -778,7 +752,6 @@
       "it": "Vue 3 / Vite / web responsive"
     },
     "company": "<a href=\"https://freunde-sag.org/\" target=\"_blank\" rel=\"noopener noreferrer\">freunde-sag.org</a>",
-    "image": "/img/news-students-studying.jpg",
     "company_logo": "/img/logo-personal.svg",
     "company_name": "freunde-sag.org",
     "company_link": "https://freunde-sag.org/"
@@ -813,7 +786,6 @@
       "it": "Swift 6 / macOS / Core Graphics / AVAudioEngine"
     },
     "company": "<a href=\"https://github.com/colla69/BabyToy\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a>",
-    "image": "/img/project-chess.jpg",
     "company_logo": "/img/logo-personal.svg",
     "company_name": "github.com/colla69",
     "company_link": "https://github.com/colla69/BabyToy"

@@ -9,13 +9,7 @@
 
       <div class="grid">
         <article v-for="item in info" :key="item.id" class="card lg-card">
-          <v-img
-            :src="item.image"
-            :alt="$tr(item.Name)"
-            :aspect-ratio="16 / 10"
-            cover
-            class="card-img"
-          ></v-img>
+          <CoverArt :seed="item.id" kind="project" class="card-cover" />
 
           <div class="card-body">
             <p class="card-client">{{ $tr(item.client || item.company_name) }}</p>
@@ -62,6 +56,7 @@
 
 <script>
 import { pick } from '@/i18n'
+import CoverArt from '@/components/CoverArt.vue'
 import data from './project_infos.json'
 
 // description and role_name are { en, de, it } maps, as are Name, client, lang
@@ -110,6 +105,7 @@ const COPY = {
 
 export default {
   name: 'projectInfos',
+  components: { CoverArt },
   data () {
     return {
       info: newestFirst
@@ -161,8 +157,8 @@ export default {
   overflow: hidden;
 }
 
-.card-img {
-  background: var(--lg-sunk);
+.card-cover {
+  aspect-ratio: 16 / 10;
   border-bottom: 1px solid var(--lg-rule);
 }
 
