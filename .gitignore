@@ -22,6 +22,6 @@ __pycache__/
 # decision on 2026-12-11; they exist only on the owner's PC.
 CV/private/
 
-# The owner's own messages to Claude, extracted as a corpus for writing/STYLE.md. Private by the
+# The owner's own messages to Claude, extracted as the corpus behind the voice-colla skill. Private by the
 # owner's decision on 2026-12-15: it holds the job search, money and personal life.
 writing/private/

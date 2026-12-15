@@ -1,6 +1,6 @@
 {
   "env": {
-    "STEWARD_DOCKED_WITH": "universal-clean-code,universal-work-discipline,universal-llm-cost,craft-development,craft-shipping,language-simple-natural-language,language-conventional-commits,tools-vue,tools-appkit"
+    "STEWARD_DOCKED_WITH": "universal-clean-code,universal-work-discipline,universal-llm-cost,craft-development,craft-shipping,language-simple-natural-language,language-conventional-commits,tools-vue,tools-appkit,language-voice-colla"
   },
   "model": "opus",
   "enabledPlugins": {
@@ -10,7 +10,8 @@
     "language-simple-natural-language@personal-claude-plugin-marketplace": true,
     "marketplace-base@personal-claude-plugin-marketplace": true,
     "language-conventional-commits@personal-claude-plugin-marketplace": true,
-    "craft-shipping@personal-claude-plugin-marketplace": true
+    "craft-shipping@personal-claude-plugin-marketplace": true,
+    "language-voice-colla@personal-claude-plugin-marketplace": true
   },
   "extraKnownMarketplaces": {
     "personal-claude-plugin-marketplace": {
