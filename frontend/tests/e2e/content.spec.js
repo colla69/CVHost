@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import { LANGUAGES, inLanguage, openSettled, savedLanguage } from './helpers'
 import projects from '../../src/components/projectInfos/project_infos.json'
 import { ROLES } from '../../src/components/CV/roles'
-import { STEPS } from '../../src/components/CV/education'
+import { STEPS } from '../../src/components/CV/educationSteps'
 
 // The expected titles come from the same data the pages render, so new content
 // needs no change here. An array to toHaveText checks the count and the order too.
