@@ -49,6 +49,11 @@ The owner wants as much as German and EU law allows **without a consent banner**
   The DSK's *Orientierungshilfe für Anbieter:innen von Telemedien* (Dec 2022) says reach measurement
   is usually not strictly necessary. So the rule here is: **the analytics script stores nothing on the
   device, and reads nothing from it beyond what the browser sends anyway.**
+  **This premise is the main uncertainty.** A script sends every beacon. EDPB Guidelines 2/2023 read
+  Art. 5(3) ePrivacy widely: a script that makes the device send data (their tracking-pixel and URL
+  cases) can count as access. If German authorities follow that reading, every row below needs
+  consent, the "fairly sure" ones too. The DSK guidance draws the line more narrowly. Which reading
+  holds is open question 0 below.
 - **GDPR**, for what the Lambda stores: legitimate interest, Art. 6(1)(f), for anonymous-as-possible
   reach measurement of one's own site, with data minimisation (Art. 5(1)(c)) and storage limitation
   (Art. 5(1)(e)). Legitimate interest gives visitors a right to object (Art. 21), and the privacy
@@ -79,6 +84,9 @@ relying on a "yes".
 
 ### Open questions for the owner
 
+0. **Does a script-sent beacon need consent at all?** See the premise above. If the owner wants
+   certainty, this is the question for a lawyer; the "fairly sure" marks in the table assume the DSK's
+   narrower reading.
 1. **Privacy notice.** The site has no privacy page (checked: no `Datenschutz` or `privacy` page in
    `frontend/src/` on 2026-12-15). Analytics on Art. 6(1)(f) needs one in all three languages: what is
    stored, why, for how long, the right to object, AWS as processor. Who writes it, and should a lawyer

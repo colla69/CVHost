@@ -1,6 +1,6 @@
 # CVHost
 
-The owner's personal CV / portfolio site: a Vue 3 SPA with one small backend, live at
+The owner's personal CV / portfolio site: a static Vue 3 SPA, with one small backend planned (see Stack), live at
 https://cv.colarietitosti.info/ and public at github.com/colla69/CVHost. The repo also holds the CV as
 markdown, the CDK code that hosts the site, and the owner's job-search archive. **Everything in it is
 public**: no secret and nothing private about the owner goes in, and `jobs/` is public on purpose.
