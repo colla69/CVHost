@@ -76,8 +76,10 @@ Adding a news post or a project is a data edit, and needs all three languages.
   Check both files exist: a typo renders a broken tile. `group` is an English filter key; translate only
   its heading.
 - **Work history, education** → `ROLES` in `src/components/CV/roles.js` and `STEPS` in
-  `src/components/CV/education.js`. They sit outside the components so `tests/e2e/content.spec.js` reads
-  the same lists the page renders.
+  `src/components/CV/educationSteps.js`. They sit outside the components so `tests/e2e/content.spec.js` reads
+  the same lists the page renders. The file is not `education.js`: beside `Education.vue`, on a disk that
+  ignores case (macOS), webpack resolved the import `CV/Education` to it and the build failed (#133,
+  2026-12-16). `tests/e2e/source-names.spec.js` keeps such pairs out of `src/`.
 - **Bio, languages** → the `COPY` blocks and lists in `src/components/CV/*.vue`.
 
 ## Verifying
