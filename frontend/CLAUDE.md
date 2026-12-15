@@ -1,7 +1,10 @@
 # frontend
 
-The whole application: the Vue app in `src/`, and everything it serves in `public/`. It is a static SPA
-with no backend, so a "feature" is usually a component or a data edit. What a newcomer gets wrong first:
+The whole application: the Vue app in `src/`, and everything it serves in `public/`. It is an SPA whose
+pages and content are static, so a "feature" is usually a component or a data edit. Its one backend, a
+Lambda at `/api/*` for visitor analytics and blog comments, is decided but not built yet (#120); what
+the frontend may send it, and what it may not read from the browser, is in `infra/CLAUDE.md`. Call it
+with `fetch` or `navigator.sendBeacon`, no client library. What a newcomer gets wrong first:
 every text exists in three languages, and the content lives in JSON, not in markup.
 
 **Start here:** `src/main.js` (8 lines), then `src/router.js`. `src/components/Home.vue` is the largest

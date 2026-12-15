@@ -1,6 +1,6 @@
 # CVHost
 
-The owner's personal CV / portfolio site: a fully static Vue 3 SPA, live at
+The owner's personal CV / portfolio site: a Vue 3 SPA with one small backend, live at
 https://cv.colarietitosti.info/ and public at github.com/colla69/CVHost. The repo also holds the CV as
 markdown, the CDK code that hosts the site, and the owner's job-search archive. **Everything in it is
 public**: no secret and nothing private about the owner goes in, and `jobs/` is public on purpose.
@@ -11,8 +11,13 @@ Components have their own `CLAUDE.md`, which loads when a file in that folder is
 ## Stack
 
 - Vue 3 (Options API), Vuetify 3, vue-router 4, built by vue-cli 5 on webpack. JavaScript, no TypeScript.
-  No backend, no store, no HTTP client: the backend was deleted in `8dd7cd4`, and every byte the site
-  serves ships from this repo.
+  No store and no HTTP client library in the frontend.
+- **One backend, by the owner's decision of 2026-12-15 (#120):** a Lambda behind CloudFront at `/api/*`,
+  with DynamoDB, for visitor analytics and blog comments. Don't remove it as a leftover: the old
+  backend was deleted in `8dd7cd4`, and this one is new and intended. Still no server to run, no
+  third-party tracking and no third-party script. The boundary, the analytics field list and the cost
+  guards are in `infra/CLAUDE.md`. Until the follow-up issues ship it, the live site is still static and
+  everything it serves comes from this repo.
 - npm, with the lockfile in `frontend/`. No Node version is pinned: no `.nvmrc`, no `engines` field.
 - Infra: AWS CDK v2 in TypeScript (`infra/`). Two stacks, both in `us-east-1`.
 - Python 3, standard library only, for `jobs/tools/` and `CV/md2typst.py`. The CV PDFs render with typst.

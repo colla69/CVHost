@@ -25,6 +25,88 @@ www.colarietitosti.info ┘                             └─ CloudFront Functi
 | Stack outputs that `deploy.sh` reads (`BucketName`, `DistributionId`, …) | `site-stack.ts` |
 | Records beyond the two stacks | `zone-records.txt`; empty on purpose, its header says why |
 
+## The backend (decided 2026-12-15, not built yet)
+
+The owner decided in #120 to add one backend: a Lambda behind CloudFront at `/api/*`, with DynamoDB,
+for visitor analytics and blog comments. The infra issue after #120 builds it. Until then the diagram
+above is the whole live setup. The boundary:
+
+- One function, one table, one CloudFront behavior (`/api/*`, caching disabled). No server, no
+  container, no VPC.
+- First-party only: no third-party tracker, script, font or pixel, and no data leaves the account.
+- The frontend calls it with `fetch` or `navigator.sendBeacon`. No HTTP client library, no store.
+- Later, out of scope for now: dashboards behind a login. So the table must answer "views of one page
+  over a date range" and "all views on one day" without a scan. For example, key a row by
+  `PAGE#<path>` and an ISO timestamp, with an index on the day.
+
+### What the analytics may store
+
+The owner wants as much as German and EU law allows **without a consent banner**. Two laws apply:
+
+- **§ 25 TDDDG** (the TTDSG, renamed in May 2024). Storing anything on the visitor's device, or
+  reading anything from it, needs consent, whether it is personal data or not. The one exception
+  that matters here is "strictly necessary to provide the service the user asked for" (§ 25(2) Nr. 2).
+  The DSK's *Orientierungshilfe für Anbieter:innen von Telemedien* (Dec 2022) says reach measurement
+  is usually not strictly necessary. So the rule here is: **the analytics script stores nothing on the
+  device, and reads nothing from it beyond what the browser sends anyway.**
+- **GDPR**, for what the Lambda stores: legitimate interest, Art. 6(1)(f), for anonymous-as-possible
+  reach measurement of one's own site, with data minimisation (Art. 5(1)(c)) and storage limitation
+  (Art. 5(1)(e)). Legitimate interest gives visitors a right to object (Art. 21), and the privacy
+  notice must name it (Art. 13).
+
+**Not checked online.** Web search and fetch were blocked in the run that wrote this (2026-12-15), so
+everything in this section comes from the agent's training knowledge, not from a page it read. Each
+source is named so that it can be checked: the § 25 TDDDG text on gesetze-im-internet.de, the DSK
+guidance above, EDPB Guidelines 2/2023 on the technical scope of Art. 5(3) ePrivacy, and the CJEU
+judgments *Planet49* (C-673/17) and *Breyer* (C-582/14). This is not legal advice. Check before
+relying on a "yes".
+
+| Field | Store? | Where it comes from | Basis, and how sure |
+|---|---|---|---|
+| Page path | Yes, without the query string | The router path, sent in the beacon body | Art. 6(1)(f). Fairly sure. Dropping the query string keeps out anything a visitor typed or a link carried |
+| Enter time | Yes | The time the Lambda receives the enter beacon | Art. 6(1)(f). Fairly sure: it is the server's own clock |
+| Exit time | Yes, as the time the exit beacon arrives | A beacon sent on `pagehide` | Art. 6(1)(f). **Uncertain** whether listening for `pagehide` counts as reading from the device. The DSK and EDPB texts above are the place to check |
+| Visible time | Only if the exit time holds | Summed on the device from `visibilitychange` | **Uncertain**, and less sure than the exit time: the value is measured on the device. If in doubt, drop it |
+| Referring site | Domain only, never the full URL | `document.referrer`, cut to the host before sending | Art. 6(1)(f) for the domain. A full URL can carry personal data in its path or query, so minimisation rules it out. **Uncertain** whether reading `document.referrer` with a script is access under § 25 |
+| Browser, OS, device class | Yes, as coarse classes (`Firefox`, `Android`, `mobile`) | Parsed in the Lambda from the `User-Agent` header the beacon carries anyway | Art. 6(1)(f). Fairly sure: the header is sent without a script reading anything |
+| Raw user agent | No | – | Not needed once parsed, and fine-grained enough to help fingerprint a visitor. Minimisation says drop it |
+| Browser language | Yes, the primary tag only (`de`) | The `Accept-Language` header, parsed in the Lambda | Art. 6(1)(f). Fairly sure, for the same reason as the user agent. Not `navigator.language`, which a script reads |
+| Screen size | No | Only a script can read it | The DSK guidance names reading the screen resolution with a script as access under § 25, so it needs consent. Fairly sure |
+| Time zone | No | Only a script can read it (`Intl`) | Same reason as the screen size. Fairly sure. Country gives the same insight |
+| Country | Yes | CloudFront's `CloudFront-Viewer-Country` header | Art. 6(1)(f). Fairly sure. CloudFront derives it from the IP, and the IP itself is not kept |
+| Per-tab id in `sessionStorage` | **No** | – | Writing to `sessionStorage` is storage on the device, so § 25(1) applies, personal data or not (*Planet49*). Analytics is not strictly necessary, so it needs consent. Fairly sure. Instead, keep a random id **in a JavaScript variable** for the life of the page, and send it with the enter and exit beacons. **Uncertain** whether the EDPB's wide reading of Art. 5(3) covers memory too; it is the least invasive way to link the two |
+| IP address, raw or truncated | **No** | – | A dynamic IP is personal data (*Breyer*). Once the country is known, analytics has no need for it, so minimisation says don't store it. Logging it briefly for security, for example against comment spam, is a separate question for the comments issue |
+
+### Open questions for the owner
+
+1. **Privacy notice.** The site has no privacy page (checked: no `Datenschutz` or `privacy` page in
+   `frontend/src/` on 2026-12-15). Analytics on Art. 6(1)(f) needs one in all three languages: what is
+   stored, why, for how long, the right to object, AWS as processor. Who writes it, and should a lawyer
+   check it?
+2. **Exit time, visible time and the in-memory id.** These are the uncertain rows above. Keep them, or
+   drop them and count page views only?
+3. **Region.** Both stacks are in `us-east-1`. Data stored there leaves the EU. AWS is certified under
+   the EU-US Data Privacy Framework (not checked online), but a table in `eu-central-1` avoids the
+   question. Which region should the table and the function use?
+4. **Retention.** The GDPR sets no fixed period. The rows hold no IP and no lasting id, but page, time,
+   country and browser together may still be personal data. Suggested, and the owner's choice, not a
+   legal number: raw rows expire after 90 days through DynamoDB TTL, daily counts per page are kept.
+5. **Comments** store what a visitor writes, and maybe a name. That needs its own field list; it is not
+   decided here.
+
+### Cost guards the infra issue must build
+
+The numbers are suggestions from the agent who wrote this, not measured needs. The owner sets them.
+
+- **Reserved concurrency** on the function, low (for example 5), so a flood of requests is throttled
+  instead of billed.
+- **An AWS Budgets alarm** on the account, for example at 5 USD a month, emailing the owner. It only
+  warns; it stops nothing.
+- **DynamoDB on demand** (`PAY_PER_REQUEST`), so an idle table costs nothing.
+- **TTL** on raw rows (an `expiresAt` attribute), if the owner takes the retention in question 4.
+- A small body-size limit and strict field validation in the Lambda, so nobody can use the table as
+  free storage.
+
 ## Deploying
 
 - **Content** goes out with `scripts/deploy.sh --apply`. It reads the bucket and distribution from the
