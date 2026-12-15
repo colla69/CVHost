@@ -106,6 +106,17 @@ Too polished:
 Andrea:
 > It took me three weekends and a lot of swearing. It works now. I am pretty proud of it :)
 
+## How we write together
+
+The owner settled the process on 2026-12-15, after "Teach me how to talk":
+
+1. Claude writes a first draft from the facts, in this voice. Missing facts get a `[?]`.
+2. The owner tells their truth about it: what they feel, why they did it, what is missing.
+3. Claude infuses that truth into the draft, in the places where it belongs, without
+   pasting it as a block and without starting over.
+4. Repeat 2 and 3 until the owner says it's them. Every correction also goes into the list
+   below.
+
 ## What the owner's feedback taught (keep adding)
 
 - **2026-12-15, the Home intro.** A light edit of an existing text still reads like the old
@@ -114,6 +125,12 @@ Andrea:
 - **2026-12-15, the Home intro, round 2.** The from-scratch rewrite came very close, but the
   owner preferred the earlier version. Which earlier version is still open. Until it is
   settled, don't push the markers harder than round 2 did.
+- **2026-12-15, "Teach me how to talk".** The owner approved the style, then gave their
+  motivation in their own words. Pasting it on top as an opening block was wrong. The owner's
+  raw words are material, not text to paste: let the motivation and the emotion show through
+  the story, in the places where they belong, and keep the owner's strongest phrases there
+  ("close to infinite", "small details", "I love it"). Say plainly how the owner feels about
+  the result. Pride and joy are allowed, and they are what makes a text sound human.
 
 ## Privacy
 
