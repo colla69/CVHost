@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import * as cdk from 'aws-cdk-lib'
+import { ApiStack } from '../lib/api-stack'
 import { DnsStack } from '../lib/dns-stack'
 import { SiteStack } from '../lib/site-stack'
 
@@ -41,7 +42,19 @@ new SiteStack(app, 'CvHostSite', {
   redirectDomains: [zoneDomain, `www.${zoneDomain}`],
   hostedZone: dns.hostedZone,
   cutover,
+  // Empty until CvHostApi is deployed and its ApiOriginDomain output is copied into cdk.json.
+  apiOriginDomain: app.node.tryGetContext('apiOriginDomain') || undefined,
   description: 'CVHost - S3 + CloudFront + ACM for the CV site'
+})
+
+// The one stack outside us-east-1: the analytics and comments data stays in the EU (the owner's
+// decision 3 in infra/CLAUDE.md). It has no reference to the other two stacks, so it deploys on its own.
+// The numbers are the agent's suggestions from infra/CLAUDE.md; the owner sets them.
+new ApiStack(app, 'CvHostApi', {
+  env: { account: env.account, region: 'eu-central-1' },
+  reservedConcurrency: 5,
+  monthlyBudgetUsd: 5,
+  description: 'CVHost - /api Lambda + DynamoDB for visitor analytics and blog comments'
 })
 
 cdk.Tags.of(app).add('Project', 'CVHost')
