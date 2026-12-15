@@ -55,8 +55,13 @@ Adding a news post or a project is a data edit, and needs all three languages.
 - **Projects** → `src/components/projectInfos/project_infos.json`. `description` and `role_name` are
   `{ en, de, it }`, as are `client`, `lang`, `Name` and `company_name` where they are words, not names.
   `client` is the end customer, not the employer (`company_name`); leave it out where no source states it.
+  `year` is the one year the card shows, the year the project started: start and end dates were dropped
+  on 2026-12-15 because they were hard to keep right.
   The `featured` flag has had no reader since Home dropped "Selected work" (#100, 2026-12-14). A project
-  has no image field: its cover is drawn from its `id`.
+  has no image field: its cover is a hand-drawn SVG in `projectInfos/illustrations.js`, keyed by `id`,
+  showing what the project text describes. **A new project needs a drawing there**: without one it falls
+  back to the generated graph the owner rejected. Same style: `--lg-*` classes only, no text, content
+  within x 40–280 of the 320×180 viewBox (the 16:10 card crops the sides).
 - **Images** → local under `public/img/`, credited in `public/img/CREDITS.md`. Notes and projects need
   none: since #113 (2026-12-15) their covers are drawn by `src/components/CoverArt.vue`, seeded by `id`.
 - **Certificates** → an entry in `qualifications` needs `filename` (a PDF in `public/data/`), `issuer`,

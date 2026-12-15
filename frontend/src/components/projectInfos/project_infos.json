@@ -2,8 +2,7 @@
   {
     "id": 1,
     "Name": "ChessGame",
-    "start_date": "2011-09-01",
-    "end_date": "2012-04-01",
+    "year": 2011,
     "description": {
       "en": "<p>My first attempt at programming with \"real\" source code instead of some software or automation suite. It was a lot of work, but it let me test my limits, run into the typical beginner's problems, from arrays to loops, and improve my programming skills. After that I used it to learn about graphics and rendering.</p>",
       "de": "<p>Mein erster Versuch, etwas mit „echtem“ Quellcode zu programmieren statt mit irgendeiner Software oder Automatisierungssuite. Es war viel Arbeit, aber dabei konnte ich meine Grenzen austesten, die typischen Anfängerprobleme kennenlernen, von Arrays bis zu Schleifen, und meine Programmierkenntnisse erweitern. Danach habe ich es genutzt, um mich mit Grafik und Rendering zu beschäftigen.</p>",
@@ -27,8 +26,7 @@
       "de": "Einrichtung eines Askozia-VoIP-Servers",
       "it": "Configurazione di un server VoIP Askozia"
     },
-    "start_date": "2012-05-01",
-    "end_date": "2012-09-01",
+    "year": 2012,
     "description": {
       "en": "<p>I helped research and test different software and then set up a new <a href=\"https://askozia.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Askozia PBX server.<br /></a> The work included planning and implementing a voicemail service.</p>",
       "de": "<p>Ich habe bei der Recherche und beim Test verschiedener Software geholfen und anschließend einen neuen <a href=\"https://askozia.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Askozia-PBX-Server eingerichtet.<br /></a> Zur Arbeit gehörten Planung und Umsetzung eines Voicemail-Dienstes.</p>",
@@ -56,8 +54,7 @@
       "de": "Kryptografie mit SHA 512",
       "it": "Crittografia con SHA 512"
     },
-    "start_date": "2012-09-01",
-    "end_date": "2012-11-30",
+    "year": 2012,
     "description": {
       "en": "<p>My first software for production use (internal). It set default values and configured mediafusion zero. The configuration console was protected by a password hashed with SHA512 and could save new passwords.</p>",
       "de": "<p>Meine erste Software für den produktiven Einsatz (intern): Sie setzte Standardwerte und konfigurierte mediafusion zero. Die Konfigurationskonsole war durch ein mit SHA512 gehashtes Passwort geschützt und konnte neue Passwörter speichern.</p>",
@@ -81,8 +78,7 @@
       "de": "Copy/Update-Tool",
       "it": "Strumento Copy/Update"
     },
-    "start_date": "2012-12-01",
-    "end_date": "2013-04-01",
+    "year": 2012,
     "description": {
       "en": "<p>mediafusion manages data in the form of a tree (e.g. series, seasons and episodes).<br />To speed up data entry, I implemented the Copy/Update tool. With it, users could push information down to the nodes or leaves below or copy whole datasets.</p>",
       "de": "<p>mediafusion verwaltet Daten in Form eines Baums (z. B. Serien, Staffeln und Episoden).<br />Um die Datenerfassung zu beschleunigen, habe ich das Copy/Update-Tool umgesetzt, mit dem Anwender Informationen auf die darunterliegenden Knoten oder Blätter übertragen oder ganze Datensätze kopieren können.</p>",
@@ -106,8 +102,7 @@
       "de": "Rollenbasierte Zugriffskontrolle",
       "it": "Controllo degli accessi basato sui ruoli"
     },
-    "start_date": "2013-05-01",
-    "end_date": "2013-06-01",
+    "year": 2013,
     "description": {
       "en": "<p>An admin console to create and invalidate user groups and roles. Admins set view patterns per role to control read, write and admin access to single fields in the application.</p>",
       "de": "<p>Eine Admin-Konsole zum Anlegen und Ungültigmachen von Benutzergruppen und Rollen. Admins legten pro Rolle Ansichtsmuster fest und steuerten damit Lese-, Schreib- und Admin-Zugriff auf einzelne Felder der Anwendung.</p>",
@@ -131,8 +126,7 @@
       "de": "mfXE13-Basismodule",
       "it": "Moduli di base mfXE13"
     },
-    "start_date": "2013-06-30",
-    "end_date": "2016-06-29",
+    "year": 2013,
     "description": {
       "en": "<p>I implemented the new version of mediafusion using Delphi XE! <br />An information management solution for licensing specialists.&nbsp;I was part of a team of two and developed the framework and various features.<br />For more information, see the <a href=\"https://www.3points.de/\" target=\"_blank\" rel=\"noopener noreferrer\">3Points GmbH homepage</a></p>",
       "de": "<p>Ich habe die neue Version von mediafusion in Delphi XE umgesetzt! <br />Eine Informationsmanagement-Lösung für Lizenzspezialisten.&nbsp;Ich war Teil eines Zweierteams und habe das Framework sowie verschiedene Features entwickelt.<br />Weitere Informationen finden Sie auf der <a href=\"https://www.3points.de/\" target=\"_blank\" rel=\"noopener noreferrer\">Website der 3Points GmbH</a></p>",
@@ -156,8 +150,7 @@
       "de": "mfXE13-Erlösmodul",
       "it": "Modulo ricavi mfXE13"
     },
-    "start_date": "2016-02-28",
-    "end_date": "2016-09-28",
+    "year": 2016,
     "description": {
       "en": "<p><a href=\"https://www.3points.de\" target=\"_blank\" rel=\"noopener noreferrer\">mediafusion</a> needed a new module to manage and calculate revenues.<br />I implemented the new module from scratch, from the database design to the GUI. It covered the whole revenue process for Red Arrow Systems International's licensing and later gained complex controlling views that helped the managers keep track of cash flow.<br />I also provided updates and bug fixes for several years.</p>",
       "de": "<p><a href=\"https://www.3points.de\" target=\"_blank\" rel=\"noopener noreferrer\">mediafusion</a> brauchte ein neues Modul zur Verwaltung und Berechnung von Erlösen.<br />Ich habe das Modul von Grund auf umgesetzt, vom Datenbankdesign bis zur GUI. Es deckte den gesamten Erlösprozess für die Lizenzierung bei Red Arrow Systems International ab und bekam später komplexe Controlling-Ansichten, mit denen die Manager den Cashflow im Blick behalten konnten.<br />Außerdem habe ich über mehrere Jahre Updates und Bugfixes geliefert.</p>",
@@ -177,8 +170,7 @@
   {
     "id": 8,
     "Name": "Webavail \"Sell It All\"",
-    "start_date": "2016-10-26",
-    "end_date": "2016-12-27",
+    "year": 2016,
     "description": {
       "en": "<p style=\"text-align: center;\">I implemented the filters for SELL IT ALL, a new web dashboard for mediafusion. That is how I learned to work with Java and the GlassFish server.<br />The feature needed design and implementation in both the front end and the backend.</p>\r\n<p style=\"text-align: center;\">Technologies used:<br />- Java EE 7<br />- Payara 4.x<br />- Vaadin 8</p>",
       "de": "<p style=\"text-align: center;\">Ich habe die Filterfunktionen für das Projekt SELL IT ALL umgesetzt, ein neues Web-Dashboard für mediafusion. Dabei konnte ich lernen, mit Java und dem GlassFish-Server zu arbeiten.<br />Das Feature erforderte Konzeption und Umsetzung von Funktionen im Frontend wie im Backend.</p>\r\n<p style=\"text-align: center;\">Eingesetzte Technologien:<br />- Java EE 7<br />- Payara 4.x<br />- Vaadin 8</p>",
@@ -207,8 +199,7 @@
       "de": "Intern — 3Points Software",
       "it": "Interno — 3Points Software"
     },
-    "start_date": "2016-12-26",
-    "end_date": "2017-07-27",
+    "year": 2016,
     "description": {
       "en": "<p style=\"text-align: center;\">After working on the new prototype, we had a lot of trouble deploying the new web pages correctly, because developers had to pull features and configs together by hand to compile release versions. <br />That caused small errors far too often, which meant repeated hotfix deliveries and inflated costs for both sides.<br />Soon after, I planned and implemented an automated delivery system in Bamboo and JIRA. It created new feature branches, merged the right ones back together at release time, compiled the code and prepared an installable package for local or remote deployment.<br />The automation cut management costs significantly: a tidy JIRA was all it took to keep everything running smoothly.</p>\n<p style=\"text-align: center;\">Technologies used:<br />- Atlassian Tool Stack<br />- Bamboo Config as Code (Groovy based DSL)<br />- Linux Shell / PowerShell</p>",
       "de": "<p style=\"text-align: center;\">Nach der Arbeit am neuen Prototyp hatten wir große technische Schwierigkeiten, die neuen Webseiten korrekt auszuliefern, weil die Entwickler Features und Konfigurationen von Hand zusammenführen mussten, um Release-Versionen zu kompilieren. <br />Das führte viel zu oft zu kleinen Fehlern, zu mehreren Hotfix-Lieferungen und zu aufgeblähten Kosten für beide Seiten.<br />Nach kurzer Zeit habe ich ein automatisches Liefersystem in Bamboo und JIRA konzipiert und umgesetzt, das neue Feature-Branches anlegen, zum Release-Zeitpunkt die richtigen wieder zusammenführen, den Code kompilieren und ein installierbares Paket für das Deployment bereitstellen konnte (lokal oder remote).<br />Die neue Automatisierung senkte die Verwaltungskosten deutlich, denn eine saubere Organisation in JIRA war alles, was nötig war, damit alles reibungslos lief.</p>\n<p style=\"text-align: center;\">Eingesetzte Technologien:<br />- Atlassian Tool Stack<br />- Bamboo Config as Code (Groovy-basierte DSL)<br />- Linux-Shell / PowerShell</p>",
@@ -232,8 +223,7 @@
       "de": "mfXE13-Fakturierungsmodul",
       "it": "Modulo di fatturazione mfXE13"
     },
-    "start_date": "2017-08-27",
-    "end_date": "2018-04-27",
+    "year": 2017,
     "description": {
       "en": "<p style=\"text-align: center;\">I implemented an automatic invoicing system. It checked revenues and offered an interface to the SAP system as well as various security features and an archiving system.</p>\n<p style=\"text-align: center;\">Technologies used:<br />- Delphi XE 7<br />- FastReport 5</p>",
       "de": "<p style=\"text-align: center;\">Ich habe ein automatisches Fakturierungssystem umgesetzt. Es prüfte die Erlöse und bot eine Schnittstelle zum SAP-System sowie verschiedene Sicherheitsfunktionen und eine Archivierung.</p>\n<p style=\"text-align: center;\">Eingesetzte Technologien:<br />- Delphi XE 7<br />- FastReport 5</p>",
@@ -258,8 +248,7 @@
       "it": "Replatforming di HEIDI"
     },
     "client": "BMW Financial Services",
-    "start_date": "2018-11-01",
-    "end_date": "2019-12-15",
+    "year": 2018,
     "description": {
       "en": "<p style=\"text-align: center;\">Rebuild of a pre-2000 leasing and financing platform on a current stack. I planned and wrote test cases, implemented the fixes coming out of every test phase and ran test and defect management in HP ALM.</p>\n<p style=\"text-align: center;\">Technologies used:<br>- HP ALM<br>- Python<br>- Java EE<br>- JSP<br>- JSF 2.0</p>",
       "de": "<p style=\"text-align: center;\">Neuentwicklung einer Leasing- und Finanzierungsplattform aus der Zeit vor 2000 auf einem aktuellen Stack. Ich habe Testfälle geplant und geschrieben, die Fixes aus jeder Testphase umgesetzt und das Test- und Defect-Management in HP ALM geführt.</p>\n<p style=\"text-align: center;\">Eingesetzte Technologien:<br>- HP ALM<br>- Python<br>- Java EE<br>- JSP<br>- JSF 2.0</p>",
@@ -284,8 +273,7 @@
       "it": "Portale web per la vendita di licenze"
     },
     "client": "Red Arrow Systems International",
-    "start_date": "2019-01-01",
-    "end_date": "2020-04-30",
+    "year": 2019,
     "description": {
       "en": "<p>Web portal for the fast lookup of available licences at trade fairs, including personalised flyer generation for visitors. I owned the design, implementation, deployment and ongoing maintenance of the portal, alongside my working-student job.</p>\n<p>Technologies used:<br>- Java EE / Hibernate / Payara<br>- Vue.js<br>- Jira / Bitbucket / Bamboo<br>- Windows Server administration</p>",
       "de": "<p>Webportal für die schnelle Suche verfügbarer Lizenzen auf Messen, inklusive personalisierter Flyer-Erstellung für Besucher. Ich war für Konzeption, Realisierung, Deployment und die laufende Wartung des Portals verantwortlich, parallel zu meiner Werkstudententätigkeit.</p>\n<p>Eingesetzte Technologien:<br>- Java EE / Hibernate / Payara<br>- Vue.js<br>- Jira / Bitbucket / Bamboo<br>- Windows-Server-Administration</p>",
@@ -314,8 +302,7 @@
       "de": "Privates Projekt",
       "it": "Progetto personale"
     },
-    "start_date": "2019-10-01",
-    "end_date": null,
+    "year": 2019,
     "description": {
       "en": "<p>A dynamic DNS service I designed, built and host myself. It has been running since October 2019.</p>\n<p>Technologies used:<br>- Java / Spring Boot<br>- nginx<br>- Ubuntu Server</p>",
       "de": "<p>Ein dynamischer DNS-Dienst, den ich selbst entworfen und gebaut habe und selbst betreibe. Er läuft seit Oktober 2019.</p>\n<p>Eingesetzte Technologien:<br>- Java / Spring Boot<br>- nginx<br>- Ubuntu Server</p>",
@@ -348,8 +335,7 @@
       "de": "Privates Projekt",
       "it": "Progetto personale"
     },
-    "start_date": "2019-11-01",
-    "end_date": "2020-07-31",
+    "year": 2019,
     "description": {
       "en": "<p>Contributions to the open-source voice assistant Mycroft AI: voice dialogue intents and apps published to the Mycroft marketplace, among them a Plex music skill. I maintained the skills, helped users with the installation and moderated feature requests.</p>\n<p>Technologies used:<br>- Python<br>- Mycroft Core / Mimic3 / Mycroft Precise<br>- Mozilla Common Voice</p>",
       "de": "<p>Beiträge zum Open-Source-Sprachassistenten Mycroft AI: Intents für Sprachdialoge und Apps, die im Mycroft-Marketplace veröffentlicht wurden, darunter ein Plex-Musik-Skill. Ich habe die Skills gepflegt, Nutzern bei der Installation geholfen und Feature-Requests moderiert.</p>\n<p>Eingesetzte Technologien:<br>- Python<br>- Mycroft Core / Mimic3 / Mycroft Precise<br>- Mozilla Common Voice</p>",
@@ -378,8 +364,7 @@
       "it": "Sistemi di teleassistenza"
     },
     "client": "Krones AG",
-    "start_date": "2020-01-15",
-    "end_date": "2020-06-30",
+    "year": 2020,
     "description": {
       "en": "<p>Remote-access solution for bottling and filling lines at Krones AG, via Cisco devices. I integrated the customer logins with Azure AD using SAML and AWS Cognito, implemented features and resolved defects, with direct customer contact throughout.</p>\n<p>Technologies used:<br>- Java / Spring / Hibernate<br>- JUnit / Cucumber<br>- Azure AD with SAML / AWS Cognito<br>- GitLab CI</p>",
       "de": "<p>Remote-Zugriffslösung für Abfüll- und Verpackungsanlagen der Krones AG über Cisco-Geräte. Ich habe die Kundenlogins über Azure AD mit SAML und AWS Cognito integriert, Features umgesetzt und Defects behoben, durchgehend mit direktem Kundenkontakt.</p>\n<p>Eingesetzte Technologien:<br>- Java / Spring / Hibernate<br>- JUnit / Cucumber<br>- Azure AD mit SAML / AWS Cognito<br>- GitLab CI</p>",
@@ -404,8 +389,7 @@
       "it": "Sistemi di gestione dell’energia"
     },
     "client": "Schwarz IT KG",
-    "start_date": "2020-07-01",
-    "end_date": "2021-05-31",
+    "year": 2020,
     "description": {
       "en": "<p>Control, monitoring and report generation across the power installations of retail stores and warehouses, for Schwarz IT KG. Maintenance and feature development in a team of two, with direct customer contact; I also helped introduce Scrum and refine the product backlog.</p>\n<p>Technologies used:<br>- Java / Spring / Hibernate<br>- JUnit / Cucumber<br>- GitLab CI / Jira</p>",
       "de": "<p>Steuerung, Überwachung und Reportgenerierung für die Stromanlagen von Einzelhandelsfilialen und Lagerhallen, für die Schwarz IT KG. Wartung und Feature-Entwicklung in einem Zweierteam mit direktem Kundenkontakt; außerdem habe ich bei der Einführung von Scrum und der Präzisierung des Product Backlogs mitgewirkt.</p>\n<p>Eingesetzte Technologien:<br>- Java / Spring / Hibernate<br>- JUnit / Cucumber<br>- GitLab CI / Jira</p>",
@@ -431,8 +415,7 @@
     },
     "client": "Porsche AG",
     "featured": true,
-    "start_date": "2021-06-01",
-    "end_date": "2022-03-31",
+    "year": 2021,
     "description": {
       "en": "<p>An iOS application, designed around the existing analogue workflow, that replaced paper-based maintenance processes in Porsche AG's automobile production. I gathered the requirements with the business department, built features and tests, ran the cloud deployment through infrastructure as code, integrated the on-premise SAP systems as the backend and mentored junior developers on the client side.</p>\n<p>Technologies used:<br>- TypeScript / Angular / RxJS<br>- Jest / Cypress<br>- AWS / CDK<br>- Bamboo / GitLab CI / SonarQube</p>",
       "de": "<p>Eine iOS-Anwendung, entworfen entlang des bestehenden analogen Ablaufs, die papierbasierte Instandhaltungsprozesse in der Automobilproduktion der Porsche AG abgelöst hat. Ich habe die Anforderungen mit dem Fachbereich aufgenommen, Features und Tests umgesetzt, das Cloud-Deployment über Infrastructure as Code abgewickelt, die On-Premise-SAP-Systeme als Backend angebunden und Juniorentwickler auf Kundenseite betreut.</p>\n<p>Eingesetzte Technologien:<br>- TypeScript / Angular / RxJS<br>- Jest / Cypress<br>- AWS / CDK<br>- Bamboo / GitLab CI / SonarQube</p>",
@@ -457,8 +440,7 @@
       "it": "HEIDI - portale di vendita per leasing e finanziamenti"
     },
     "client": "BMW Financial Services",
-    "start_date": "2022-04-01",
-    "end_date": "2022-12-31",
+    "year": 2022,
     "description": {
       "en": "<p>Online portal for the sale of leasing and financing products at BMW Financial Services - the same platform whose replatforming I had worked on in 2018/19. I rejoined it four years later as a developer in a team of eleven. Feature development and customer change requests, production log analysis, code quality work and maintenance of the Jenkins pipelines and DevOps processes.</p>\n<p>Technologies used:<br>- Java EE / JSF 2.0 / Hibernate / Payara<br>- JUnit<br>- Jenkins / SonarQube</p>",
       "de": "<p>Online-Portal für den Vertrieb von Leasing- und Finanzierungsprodukten bei BMW Financial Services — dieselbe Plattform, deren Replatforming ich 2018/19 begleitet hatte. Vier Jahre später bin ich als Entwickler in einem Team von elf wieder dazugekommen. Feature-Entwicklung und Kundenanforderungen, Analyse der Produktionslogs, Code-Quality-Aufgaben sowie Pflege der Jenkins-Pipelines und DevOps-Prozesse.</p>\n<p>Eingesetzte Technologien:<br>- Java EE / JSF 2.0 / Hibernate / Payara<br>- JUnit<br>- Jenkins / SonarQube</p>",
@@ -484,8 +466,7 @@
     },
     "client": "Volkswagen Financial Services",
     "featured": true,
-    "start_date": "2023-01-01",
-    "end_date": "2023-12-31",
+    "year": 2023,
     "description": {
       "en": "<p>More than 60 AWS backend microservices in the Volkswagen Financial Services cloud. They integrate and calculate financing products, and I deployed and ran them. Some I migrated off the old platform, some I designed and built new. I also advised the business department and wrote the effort estimates.</p><p>Technologies used:<br>- TypeScript / Java / NestJS / Express<br>- Concourse CI on AWS Fargate / containers<br>- Supertest / Jest / K6 load testing<br>- BFF framework</p>",
       "de": "<p>Mehr als 60 AWS-Backend-Microservices in der Cloud von Volkswagen Financial Services. Sie integrieren und berechnen Finanzierungsprodukte, und ich habe sie deployt und betrieben. Einige habe ich von der alten Plattform migriert, andere neu konzipiert und gebaut. Außerdem habe ich den Fachbereich beraten und die Aufwandsschätzungen geschrieben.</p><p>Eingesetzte Technologien:<br>- TypeScript / Java / NestJS / Express<br>- Concourse CI auf AWS Fargate / Container<br>- Supertest / Jest / K6-Lasttests<br>- BFF-Framework</p>",
@@ -511,8 +492,7 @@
     },
     "client": "Porsche Bank",
     "featured": true,
-    "start_date": "2024-01-01",
-    "end_date": null,
+    "year": 2024,
     "description": {
       "en": "<p>An old regulatory codebase at Porsche Bank that my department looks after. I work on it next to other projects, whenever it needs hands, in a team of three: refactoring, security updates, replacing outdated dependencies, and making it run on more than one OS. The pipelines and DevOps processes are mine, including moving them into AWS. Plus features and change requests.</p><p>Technologies used:<br>- Java EE / Hibernate / WildFly<br>- JUnit<br>- GitLab CI / SonarQube / AWS</p>",
       "de": "<p>Eine alte Regulatorik-Codebasis bei der Porsche Bank, die meine Abteilung betreut. Ich arbeite neben anderen Projekten daran, wann immer sie Unterstützung braucht, in einem Team von drei: Refactoring, Sicherheitsupdates, veraltete Abhängigkeiten ersetzen und dafür sorgen, dass sie auf mehr als einem Betriebssystem läuft. Die Pipelines und DevOps-Prozesse liegen bei mir, auch ihr Umzug nach AWS. Dazu kommen Features und Change Requests.</p><p>Eingesetzte Technologien:<br>- Java EE / Hibernate / WildFly<br>- JUnit<br>- GitLab CI / SonarQube / AWS</p>",
@@ -542,8 +522,7 @@
       "it": "Interno — msg for banking"
     },
     "featured": true,
-    "start_date": "2024-05-01",
-    "end_date": "2024-07-31",
+    "year": 2024,
     "description": {
       "en": "<p>I moved the company's GitLab build agents into AWS, alone, while several teams kept building on them. The hard part wasn't the tech, it was security and compliance: the setup had to fit the company's standards first. What's left is a Terraform template the next runners are built from.</p><p>Technologies used:<br>- Terraform<br>- EKS / VPC / VPN / Route 53<br>- AWS Cloud Services</p>",
       "de": "<p>Ich habe die GitLab-Build-Agents der Firma nach AWS umgezogen, allein, während mehrere Teams weiter ihre Builds darauf laufen ließen. Das Schwierige war nicht die Technik, sondern Security und Compliance: Das Setup musste zuerst zu den Standards der Firma passen. Übrig bleibt ein Terraform-Template, aus dem die nächsten Runner gebaut werden.</p><p>Eingesetzte Technologien:<br>- Terraform<br>- EKS / VPC / VPN / Route 53<br>- AWS Cloud Services</p>",
@@ -569,8 +548,7 @@
     },
     "client": "Pioneer Investments",
     "featured": true,
-    "start_date": "2025-01-01",
-    "end_date": "2025-05-31",
+    "year": 2025,
     "description": {
       "en": "<p>A showcase for the digital euro at Pioneer Investments: a payment app that stays in sync, a mobile app next to it, and a tested client for the ECB's REST APIs. I ran the requirements with the business department and wrote the process design and the docs for both sides: the client had to recognise their process in it, and the developers had to build from it. Team of six, and two juniors were mine to look after.</p><p>Technologies used:<br>- TypeScript / React / Material UI<br>- Express / Prisma / PostgreSQL<br>- Docker / REST<br>- Jest / Cypress</p>",
       "de": "<p>Ein Showcase für den digitalen Euro bei Pioneer Investments: eine Bezahl-App, die synchron bleibt, eine mobile App daneben und ein getesteter Client für die REST-APIs der EZB. Ich habe die Anforderungen mit dem Fachbereich aufgenommen und das Prozesskonzept und die Dokumentation für beide Seiten geschrieben: Der Kunde musste seinen Prozess darin wiedererkennen, und die Entwickler mussten danach bauen können. Ein Team von sechs, und für zwei Junioren war ich zuständig.</p><p>Eingesetzte Technologien:<br>- TypeScript / React / Material UI<br>- Express / Prisma / PostgreSQL<br>- Docker / REST<br>- Jest / Cypress</p>",
@@ -599,8 +577,7 @@
       "de": "BSI · Endkunde Techem",
       "it": "BSI · cliente finale Techem"
     },
-    "start_date": "2025-06-01",
-    "end_date": "2025-07-31",
+    "year": 2025,
     "description": {
       "en": "<p>Two customer platforms on BSI's own CRM software, for BSI, with Techem as the end customer. Both run operations across Europe. In teams of two, I kept them running and up to date: maintenance, dependency and platform updates, and features in the Spring and Oracle backends and the Angular front end.</p><p>Technologies used:<br>- Java / Spring<br>- Oracle<br>- Angular<br>- BSI CRM</p>",
       "de": "<p>Zwei Kundenplattformen auf der eigenen CRM-Software von BSI, für BSI, mit Techem als Endkunde. Beide steuern Abläufe in ganz Europa. In Zweierteams habe ich sie am Laufen und aktuell gehalten: Wartung, Abhängigkeits- und Plattform-Updates und Features in den Spring- und Oracle-Backends und im Angular-Frontend.</p><p>Eingesetzte Technologien:<br>- Java / Spring<br>- Oracle<br>- Angular<br>- BSI CRM</p>",
@@ -630,8 +607,7 @@
       "it": "Settore pubblico · sanità · non nominato"
     },
     "featured": true,
-    "start_date": "2025-08-01",
-    "end_date": null,
+    "year": 2025,
     "description": {
       "en": "<p>A public-sector client in German healthcare has handled objection procedures (Widerspruchsverfahren) and claims for sonstige Schäden from settlements in Excel for years. We replace that with a real web app: Spring Boot in the back, Vue 3 with Pinia in the front, all of it on Kubernetes.</p><p>Team of four: an architect, me as senior developer, and two juniors. AI is part of the daily work here: Copilot every day, agent workflows I built for the work that keeps coming back, and teaching the two juniors to use both.</p><p>Technologies used:<br>- Java / Spring Boot<br>- Vue 3 / Pinia / TypeScript<br>- Kubernetes<br>- GitHub Copilot / agentic workflows</p>",
       "de": "<p>Ein öffentlicher Auftraggeber im deutschen Gesundheitswesen bearbeitet Widerspruchsverfahren und sonstige Schäden aus der Abrechnung seit Jahren in Excel. Wir ersetzen das durch eine richtige Webanwendung: Spring Boot im Backend, Vue 3 mit Pinia im Frontend, alles auf Kubernetes.</p><p>Ein Team von vier: ein Architekt, ich als Senior Entwickler und zwei Junioren. KI gehört hier zur täglichen Arbeit: Copilot jeden Tag, Agenten-Workflows, die ich für die immer wiederkehrende Arbeit gebaut habe, und den beiden Junioren beibringen, beides zu nutzen.</p><p>Eingesetzte Technologien:<br>- Java / Spring Boot<br>- Vue 3 / Pinia / TypeScript<br>- Kubernetes<br>- GitHub Copilot / agentische Workflows</p>",
@@ -665,8 +641,7 @@
       "it": "Progetto personale"
     },
     "featured": true,
-    "start_date": "2026-05-22",
-    "end_date": null,
+    "year": 2026,
     "description": {
       "en": "<p>A trading bot for Binance spot markets: 37 pairs on 12h candles, several strategies that vote, weighted by how sure they are, filters across timeframes, a gate for the market regime, and circuit breakers for the whole portfolio. It runs on its own in Docker, with its own dashboard.</p><p>Honestly, the bot is the excuse. What I care about is the system around it: <b>eleven Claude agents</b>, each with one job. Reviewers for risk, security, backtests, commits and the project, next to a strategy designer, a developer and a tester. Plus rule files and skills that hold what must never break. The reviewers can only read, and the ones with the most at stake run on the strongest model.</p><p>The reviewers come from real incidents. A price mark froze without a sound, and a position that didn't exist showed up. Both got the live equity wrong. The fix wasn't only the patch: the cause became a rule, and the risk reviewer checks it on every change since. Learned once, and it stays learned.</p><p>I already rewrote the whole bot once. Partly because of my own mistakes, partly because by then I had much better ideas for how to simulate and test it. And I keep making it better, the more live data it collects and the more it trades.</p><p>The numbers here are the honest ones. An earlier headline figure could only be reproduced by accident, so I replaced it with a lower one I can reproduce every time, and trust the bot to run on unattended: 90 days out of sample, +15.3%, Sharpe 3.04, max drawdown −4.4%.</p><p>Technologies used:<br>- Node.js / JavaScript / Docker<br>- Binance API / backtesting and optimisation harness<br>- Claude agents, skills and rule files<br>- Vitest / Node test runner</p>",
       "de": "<p>Ein Trading-Bot für Binance-Spotmärkte: 37 Paare auf 12h-Kerzen, mehrere Strategien, die abstimmen, gewichtet danach, wie sicher sie sind, Filter über mehrere Timeframes, ein Gate für das Marktregime und Circuit Breaker für das ganze Portfolio. Er läuft von allein in Docker, mit eigenem Dashboard.</p><p>Ehrlich gesagt ist der Bot der Vorwand. Was mir wichtig ist, ist das System darum herum: <b>elf Claude-Agenten</b>, jeder mit genau einer Aufgabe. Reviewer für Risiko, Security, Backtests, Commits und das Projekt, daneben ein Strategie-Designer, ein Entwickler und ein Tester. Dazu Regeldateien und Skills, die festhalten, was nie kaputtgehen darf. Die Reviewer können nur lesen, und die, bei denen am meisten auf dem Spiel steht, laufen auf dem stärksten Modell.</p><p>Die Reviewer kommen aus echten Vorfällen. Ein Mark-Preis ist still und leise eingefroren, und eine Position, die es gar nicht gab, tauchte auf. Bei beiden stimmte der Live-Kontowert nicht. Der Fix war nicht nur der Patch: Die Ursache wurde zu einer Regel, und der Risiko-Reviewer prüft sie seitdem bei jeder Änderung. Einmal gelernt, und es bleibt gelernt.</p><p>Ich habe den ganzen Bot schon einmal neu geschrieben. Zum Teil wegen meiner eigenen Fehler, zum Teil, weil ich bis dahin viel bessere Ideen hatte, wie man ihn simuliert und testet. Und ich mache ihn weiter besser, je mehr Live-Daten er sammelt und je mehr er handelt.</p><p>Die Zahlen hier sind die ehrlichen. Eine frühere Schlagzeilen-Zahl ließ sich nur zufällig reproduzieren, deshalb habe ich sie durch eine niedrigere ersetzt, die ich jedes Mal reproduzieren kann und mit der ich den Bot guten Gewissens unbeaufsichtigt laufen lasse: 90 Tage Out-of-Sample, +15,3 %, Sharpe 3,04, maximaler Drawdown −4,4 %.</p><p>Eingesetzte Technologien:<br>- Node.js / JavaScript / Docker<br>- Binance-API / Harness für Backtesting und Optimierung<br>- Claude-Agenten, Skills und Regeldateien<br>- Vitest / Node Test Runner</p>",
@@ -700,8 +675,7 @@
       "it": "Progetto personale"
     },
     "featured": true,
-    "start_date": "2026-11-05",
-    "end_date": null,
+    "year": 2026,
     "description": {
       "en": "<p>A local app that prepares my own German tax return. Expenses with their receipts, form modules that show every value with its line and its evidence, ready to type into Mein ELSTER, and the tax laws pinned per year, so each rule quotes the right wording. It only listens on localhost, keeps the data in an encrypted SQLite database, and a commit hook stops personal data before it lands in the public history.</p><p>It's also where I let agents do the whole job, <b>from issue to merge</b>. A worker writes the change and the tests. A review agent checks it in a fresh session, a fix agent answers the findings, and a script merges into <code>dev</code> once the exact commit is approved. I'm the product owner: I write the issues, I try <code>dev</code>, and only I merge into <code>main</code>. The loop stops and asks me after ten rounds, on a scan finding, or when a change touches its own guards.</p><p>Next: a RAG agent, as a helper in a chat and for an expenses feature.</p><p>Technologies used:<br>- Java 25 / Spring Boot<br>- Thymeleaf / htmx<br>- Encrypted SQLite / Flyway<br>- Playwright<br>- Claude agents and skills / GitHub Actions</p>",
       "de": "<p>Eine lokale App, die meine eigene deutsche Steuererklärung vorbereitet. Ausgaben mit ihren Belegen, Formularmodule, die jeden Wert mit seiner Zeile und seinem Nachweis zeigen, fertig zum Eintippen in Mein ELSTER, und die Steuergesetze je Jahr fest hinterlegt, sodass jede Regel den richtigen Wortlaut zitiert. Sie hört nur auf localhost, hält die Daten in einer verschlüsselten SQLite-Datenbank, und ein Commit-Hook stoppt personenbezogene Daten, bevor sie in der öffentlichen Historie landen.</p><p>Hier lasse ich auch Agenten die ganze Arbeit machen, <b>vom Issue bis zum Merge</b>. Ein Worker schreibt die Änderung und die Tests. Ein Review-Agent prüft sie in einer frischen Session, ein Fix-Agent antwortet auf die Befunde, und ein Skript merged nach <code>dev</code>, sobald genau dieser Commit freigegeben ist. Ich bin der Product Owner: Ich schreibe die Issues, ich probiere <code>dev</code> aus, und nur ich merge nach <code>main</code>. Die Schleife hält an und fragt mich nach zehn Runden, bei einem Scan-Treffer oder wenn eine Änderung ihre eigenen Schutzmechanismen anfasst.</p><p>Als Nächstes: ein RAG-Agent, als Helfer in einem Chat und für eine Ausgaben-Funktion.</p><p>Eingesetzte Technologien:<br>- Java 25 / Spring Boot<br>- Thymeleaf / htmx<br>- Verschlüsseltes SQLite / Flyway<br>- Playwright<br>- Claude-Agenten und Skills / GitHub Actions</p>",
@@ -734,8 +708,7 @@
       "de": "Freunde des St.-Anna-Gymnasiums e.V. · ehrenamtliche Arbeit",
       "it": "Freunde des St.-Anna-Gymnasiums e.V. · lavoro volontario"
     },
-    "start_date": "2026-10-19",
-    "end_date": null,
+    "year": 2026,
     "description": {
       "en": "<p>In my free time I helped some friends: the site of the association supporting the St.-Anna-Gymnasium in Munich. The old one was a fixed-width Adobe Muse export. A phone could barely show it, and the footer links sat on top of the text.</p><p>I just had Claude move it to Vue 3, and put it back online on Strato myself. Same design, every word kept. Now it works from 390px up, has real headings and a phone menu, the old URLs still work, and every page is prerendered to static HTML. The first load on a phone went from about 1.4 MB to about 161 KB.</p><p>Technologies used:<br>- Vue 3 / Vite<br>- Prerendered static HTML<br>- Playwright</p>",
       "de": "<p>In meiner Freizeit habe ich ein paar Freunden geholfen: die Website des Fördervereins des St.-Anna-Gymnasiums in München. Die alte war ein Adobe-Muse-Export mit fester Breite. Ein Handy konnte sie kaum anzeigen, und die Footer-Links lagen über dem Text.</p><p>Ich habe sie einfach von Claude auf Vue 3 umziehen lassen und selbst wieder auf Strato online gestellt. Gleiches Design, jedes Wort ist geblieben. Jetzt funktioniert sie ab 390px, hat echte Überschriften und ein Handy-Menü, die alten URLs gehen noch, und jede Seite wird zu statischem HTML vorgerendert. Der erste Ladevorgang auf dem Handy ist von etwa 1,4 MB auf etwa 161 KB geschrumpft.</p><p>Eingesetzte Technologien:<br>- Vue 3 / Vite<br>- Vorgerendertes statisches HTML<br>- Playwright</p>",
@@ -768,8 +741,7 @@
       "de": "Privates Projekt",
       "it": "Progetto personale"
     },
-    "start_date": "2026-10-22",
-    "end_date": null,
+    "year": 2026,
     "description": {
       "en": "<p>My kid sits on my lap and smashes the keyboard, so I built a native macOS app for exactly that. Every key and the mouse throw fire, water, explosions and drops across the whole screen, with a soft tone. My kid sees and hears what their hands do.</p><p>The harder half is keeping it closed. An event tap blocks the system keys: volume, Spotlight, app switching. Smashing keys can't close the toy or leave it. Only an adult gets out: hold three modifier keys and type B, Y, E. The drawing and the key logic sit in their own library with their own tests, and I can render frames to PNG without opening a window.</p><p>Technologies used:<br>- Swift 6 / Swift Package Manager<br>- AppKit / Core Graphics<br>- AVAudioEngine, tones synthesised at start<br>- Swift Testing</p>",
       "de": "<p>Mein Kind sitzt auf meinem Schoß und haut auf die Tastatur, also habe ich genau dafür eine native macOS-App gebaut. Jede Taste und die Maus werfen Feuer, Wasser, Explosionen und Tropfen über den ganzen Bildschirm, mit einem sanften Ton. Mein Kind sieht und hört, was seine Hände tun.</p><p>Die schwierigere Hälfte ist, sie dicht zu halten. Ein Event Tap blockiert die Systemtasten: Lautstärke, Spotlight, App-Wechsel. Wildes Tastendrücken kann das Spielzeug weder schließen noch verlassen. Nur ein Erwachsener kommt wieder raus: drei Modifier-Tasten gedrückt halten und B, Y, E tippen. Die Zeichen- und die Tastenlogik liegen in einer eigenen Bibliothek mit eigenen Tests, und ich kann Frames als PNG rendern, ohne ein Fenster zu öffnen.</p><p>Eingesetzte Technologien:<br>- Swift 6 / Swift Package Manager<br>- AppKit / Core Graphics<br>- AVAudioEngine, beim Start synthetisierte Töne<br>- Swift Testing</p>",
@@ -789,5 +761,38 @@
     "company_logo": "/img/logo-personal.svg",
     "company_name": "github.com/colla69",
     "company_link": "https://github.com/colla69/BabyToy"
+  },
+  {
+    "id": 29,
+    "Name": {
+      "en": "minion-army — agents from issue to merged pull request",
+      "de": "minion-army — Agenten vom Issue bis zum gemergten Pull Request",
+      "it": "minion-army — agenti dall’issue al merge della pull request"
+    },
+    "client": {
+      "en": "Personal project",
+      "de": "Privates Projekt",
+      "it": "Progetto personale"
+    },
+    "year": 2026,
+    "description": {
+      "en": "<p>A working loop in which Claude Code agents take GitHub issues to merged pull requests. It runs on my own machine, for each repository that opts in. I write an issue and label it <code>agent-ready</code>. A worker agent writes the change and its tests and opens a pull request into <code>dev</code>. A review agent starts in a new session, from <code>dev</code>: it did not write the code, and a pull request cannot change its own reviewer. A fix agent corrects what the review asks for, and the script merges into <code>dev</code> only when the review approves the exact commit. I try <code>dev</code> and release it myself.</p><p>Most of the work is in the edges. A worker that cannot go on asks one question on the issue and stops. The agents wait for CI and fix a red run themselves, at most twice. A pull request with a merge conflict holds back newer ones that change the same files, so the conflict does not come back. The loop started inside makeMyTaxes; this site runs on it too.</p><p>Technologies used:<br>- Claude Code<br>- Bash / Python<br>- GitHub API</p>",
+      "de": "<p>Eine funktionierende Schleife, in der Claude-Code-Agenten GitHub-Issues bis zum gemergten Pull Request bringen. Sie läuft auf meinem eigenen Rechner, für jedes Repository, das mitmacht. Ich schreibe ein Issue und versehe es mit dem Label <code>agent-ready</code>. Ein Worker-Agent schreibt die Änderung und ihre Tests und öffnet einen Pull Request nach <code>dev</code>. Ein Review-Agent startet in einer neuen Session, von <code>dev</code> aus: Er hat den Code nicht geschrieben, und ein Pull Request kann seinen eigenen Reviewer nicht ändern. Ein Fix-Agent korrigiert, was das Review verlangt, und das Skript merged nur dann nach <code>dev</code>, wenn das Review genau diesen Commit freigibt. Ich probiere <code>dev</code> aus und mache das Release selbst.</p><p>Die meiste Arbeit steckt in den Randfällen. Ein Worker, der nicht weiterkommt, stellt eine Frage im Issue und hört auf. Die Agenten warten auf die CI und beheben einen roten Lauf selbst, höchstens zweimal. Ein Pull Request mit einem Merge-Konflikt hält neuere zurück, die dieselben Dateien ändern, damit der Konflikt nicht wiederkommt. Die Schleife ist in makeMyTaxes entstanden; auch diese Website läuft darüber.</p><p>Eingesetzte Technologien:<br>- Claude Code<br>- Bash / Python<br>- GitHub API</p>",
+      "it": "<p>Un ciclo funzionante in cui agenti Claude Code portano le issue di GitHub fino al merge della pull request. Gira sulla mia macchina, per ogni repository che vi aderisce. Scrivo una issue e le metto l’etichetta <code>agent-ready</code>. Un agente worker scrive la modifica e i suoi test e apre una pull request verso <code>dev</code>. Un agente di revisione parte in una sessione nuova, da <code>dev</code>: non ha scritto lui il codice, e una pull request non può cambiare il proprio revisore. Un agente di correzione sistema ciò che la revisione chiede, e lo script fa il merge in <code>dev</code> solo quando la revisione approva esattamente quel commit. Provo <code>dev</code> e faccio io il rilascio.</p><p>La maggior parte del lavoro sta nei casi limite. Un worker che non può andare avanti fa una domanda sulla issue e si ferma. Gli agenti aspettano la CI e correggono da soli un’esecuzione fallita, al massimo due volte. Una pull request con un conflitto di merge trattiene quelle più recenti che modificano gli stessi file, così il conflitto non si ripresenta. Il ciclo è nato dentro makeMyTaxes; ci gira anche questo sito.</p><p>Tecnologie utilizzate:<br>- Claude Code<br>- Bash / Python<br>- GitHub API</p>"
+    },
+    "role_name": {
+      "en": "Sole author",
+      "de": "Alleiniger Autor",
+      "it": "Autore unico"
+    },
+    "lang": {
+      "en": "Claude Code / Bash / Python / GitHub",
+      "de": "Claude Code / Bash / Python / GitHub",
+      "it": "Claude Code / Bash / Python / GitHub"
+    },
+    "company": "<a href=\"https://github.com/colla69/minion-army\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a>",
+    "company_logo": "/img/logo-personal.svg",
+    "company_name": "github.com/colla69",
+    "company_link": "https://github.com/colla69/minion-army"
   }
 ]
