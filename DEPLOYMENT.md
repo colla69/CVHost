@@ -52,6 +52,31 @@ Rollback: check out the previous commit and re-run `./scripts/deploy.sh --apply`
 versioned, and old versions are kept for 30 days, so a single overwritten file can also be restored
 from its previous version without a rebuild.
 
+## Staging: `dev` on GitHub Pages
+
+Every push to `dev` publishes a staging copy to **https://colla69.github.io/CVHost/**, so `dev` can be
+tried in a browser before a release (#129). `.github/workflows/staging.yml` runs
+`npm --prefix frontend run build:staging`, tests the result with `playwright.staging.config.js`, and
+deploys `frontend/dist/` with `actions/upload-pages-artifact` and `actions/deploy-pages`. On a pull
+request the workflow only builds and tests. `master` and production are untouched: they still deploy by
+hand as above.
+
+The staging build differs from production in these ways only:
+
+- `PUBLIC_PATH=/CVHost/` sets `publicPath`, a `<base>` tag that vue-router reads its base from, and a
+  build-time rewrite of the root-relative `/img/`, `/fonts/` and `/data/` paths in `src/`
+  (`frontend/staging-paths-loader.js`).
+- `VUE_APP_STAGING=true` adds `<meta name="robots" content="noindex, nofollow">` and the "staging" pill in
+  the bottom-left corner. The build script also writes a `robots.txt` that disallows everything.
+- `404.html` is a copy of `index.html`. Pages has no SPA fallback, so a deep link such as
+  `/CVHost/projectInfos` gets `404.html` (with status 404) and the app routes from there.
+
+Without those variables, `npm run build` gives the same `dist/` as before: same asset hashes, same
+`index.html`.
+
+Pages must be on under Settings → Pages, with source "GitHub Actions". `GET repos/colla69/cvhost/pages`
+answers 404 while it is off.
+
 ## Environment traps
 
 **Zscaler TLS interception.** Corporate machines run traffic through Zscaler. macOS trusts its root but
