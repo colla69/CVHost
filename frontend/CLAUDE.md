@@ -1,7 +1,10 @@
 # frontend
 
-The whole application: the Vue app in `src/`, and everything it serves in `public/`. It is a static SPA
-with no backend, so a "feature" is usually a component or a data edit. What a newcomer gets wrong first:
+The whole application: the Vue app in `src/`, and everything it serves in `public/`. It is an SPA whose
+pages and content are static, so a "feature" is usually a component or a data edit. Its one backend, a
+Lambda at `/api/*` for visitor analytics and blog comments, is decided but not built yet (#120); what
+the frontend may send it, and what it may not read from the browser, is in `infra/CLAUDE.md`. Call it
+with `fetch` or `navigator.sendBeacon`, no client library. What a newcomer gets wrong first:
 every text exists in three languages, and the content lives in JSON, not in markup.
 
 **Start here:** `src/main.js` (8 lines), then `src/router.js`. `src/components/Home.vue` is the largest
@@ -81,8 +84,10 @@ Adding a news post or a project is a data edit, and needs all three languages.
   Check both files exist: a typo renders a broken tile. `group` is an English filter key; translate only
   its heading.
 - **Work history, education** → `ROLES` in `src/components/CV/roles.js` and `STEPS` in
-  `src/components/CV/education.js`. They sit outside the components so `tests/e2e/content.spec.js` reads
-  the same lists the page renders.
+  `src/components/CV/educationSteps.js`. They sit outside the components so `tests/e2e/content.spec.js` reads
+  the same lists the page renders. The file is not `education.js`: beside `Education.vue`, on a disk that
+  ignores case (macOS), webpack resolved the import `CV/Education` to it and the build failed (#133,
+  2026-12-16). `tests/e2e/source-names.spec.js` keeps such pairs out of `src/`.
 - **Bio, languages** → the `COPY` blocks and lists in `src/components/CV/*.vue`.
 
 ## Verifying
@@ -91,6 +96,23 @@ Run `lint -- --no-fix` and `npm --prefix frontend test`, and `build` for any cha
 lints in production mode, where `no-console` and `no-debugger` are warnings: read its eslint output too.
 For a visible change, look at the page in **all three languages**, German at 320, 390 and 1280px (it runs
 longest), with no `[i18n]` fallback warning in the dev console.
+
+## Staging build
+
+`npm run build:staging` builds the copy that `dev` publishes to https://colla69.github.io/CVHost/
+(`DEPLOYMENT.md`, Staging). Two variables, set only there:
+
+- `PUBLIC_PATH=/CVHost/`: the site lives under a subpath. A root-relative path to `public/` in `src/`
+  (`'/img/…'`, `url('/fonts/…')`, `'/data/' + name`) is rewritten at build time by
+  `staging-paths-loader.js`, which knows only `img`, `fonts` and `data`. **A new folder in `public/`
+  needs adding there**, or it breaks on staging only. In `public/index.html` use `<%= BASE_URL %>`.
+- `VUE_APP_STAGING=true`: no indexing, and the "staging" pill. **`/api` exists only behind CloudFront,
+  so anything that calls it (visitor tracking, #122; comments, #125) must send nothing when
+  `process.env.VUE_APP_STAGING` is set.** Neither exists yet (2026-12-16).
+
+`tests/staging/` checks the staging build as Pages serves it: `npx playwright test -c
+playwright.staging.config.js` after `build:staging`. `npm test` does not run it; CI does, in
+`staging.yml`.
 
 ## Gotchas
 

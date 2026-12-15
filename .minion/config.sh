@@ -18,4 +18,13 @@ WORKER_TOOLS=(
   'Bash(npm --prefix infra ci)'
   'Bash(npm --prefix infra install)'
   'Bash(npx --prefix infra tsc --noEmit -p infra)'
+  # Read-only lookups and dependency updates. On 2026-12-16 the worker on #131 stopped because
+  # npm view and npm ls needed an approval nobody could give, and the worker on #129 could not run
+  # the staging build.
+  'Bash(npm view:*)'
+  'Bash(npm --prefix frontend ls:*)'
+  'Bash(npm --prefix infra ls:*)'
+  'Bash(npm --prefix frontend update:*)'
+  'Bash(npm --prefix infra update:*)'
+  'Bash(npm --prefix frontend run build:staging)'
 )
