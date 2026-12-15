@@ -51,7 +51,10 @@ Adding a news post or a project is a data edit, and needs all three languages.
 
 - **News** → `src/components/news/news.json`. The component reverses the array: keep `id` ascending and
   unique. `title` and `description_text` are `{ en, de, it }`; `description_text` renders through `v-html`.
-  A post has no image field: its cover is drawn from its `id`.
+  A post has no image field: its cover is a hand-drawn SVG in `news/illustrations.js`, keyed by `id`,
+  showing what the post says. **A new post needs a drawing there**, or it falls back to the dot network.
+  Same rules as the project drawings below, except the 16:9 card shows the whole viewBox. Each drawing
+  needs at least one `circle` or `rect`: `tests/e2e/covers.spec.js` counts them.
 - **Projects** → `src/components/projectInfos/project_infos.json`. `description` and `role_name` are
   `{ en, de, it }`, as are `client`, `lang`, `Name` and `company_name` where they are words, not names.
   `client` is the end customer, not the employer (`company_name`); leave it out where no source states it.
