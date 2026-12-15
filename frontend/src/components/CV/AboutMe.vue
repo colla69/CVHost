@@ -57,100 +57,104 @@ const COPY = {
   en: {
     eyebrow: 'Rome → Munich',
     heading: 'About',
-    bioLead: 'Thirteen years in, most of my work comes back to the same habit: I learn a system ' +
-      'well enough to see its structure, then write that structure down once, so nobody has to ' +
-      'do the manual work or keep watch over it again.',
-    bioHabit: 'I replaced hand-assembled releases with an automated delivery system. A one-off ' +
-      'cloud migration also gave me a reusable template for every migration after it. I handed ' +
-      'recurring engineering work to a set of agents that now do it. I have been doing some ' +
-      'version of this since I was drawing motion paths in PowerPoint because it looked like ' +
-      'programming.',
-    bioClients: 'I spent five of those years consulting for Porsche, BMW Financial Services, ' +
-      'Volkswagen Financial Services, Krones, a European asset manager and a public-sector ' +
+    bioLead: 'Thirteen years in, and I keep doing the same thing. I learn a system until I can ' +
+      'see how it\'s built, then I write that down once, so nobody has to do it by hand or ' +
+      'babysit it again.',
+    bioHabit: 'Releases that someone put together by hand became an automated pipeline. A cloud ' +
+      'migration that was supposed to happen once left a template behind, and every migration ' +
+      'after it started from there. Work that kept coming back went to a bunch of agents, and ' +
+      'they do it now. Honestly, I\'ve been at this since I was eleven, drawing motion paths in ' +
+      'PowerPoint because it felt like programming.',
+    bioClients: 'Five of those years I was a consultant: Porsche, BMW Financial Services, ' +
+      'Volkswagen Financial Services, Krones, a European asset manager, and a public-sector ' +
       'client in healthcare.',
-    bioStack: 'I work across the full stack, from Java and Jakarta EE backends to React, Angular ' +
-      'and TypeScript front ends, with AWS infrastructure, Terraform and CI/CD as the constant ' +
-      'thread. Most of what I enjoy sits between business and engineering: taking requirements ' +
-      'straight from a business department and turning them into process design, estimates and ' +
-      'documentation that developers can actually build from.',
-    bioAi: 'Since 2025, AI-assisted engineering has been a regular part of how I work rather ' +
-      'than an experiment: GitHub Copilot in the daily development loop, agentic workflows I ' +
-      'built myself for the work that repeats, and getting a project team productive with both. ' +
-      'I take it furthest in my own time, with ' +
+    bioStack: 'I work across the whole stack. Java and Jakarta EE in the back, React, Angular ' +
+      'and TypeScript in the front, and AWS, Terraform and CI/CD underneath all of it. The part ' +
+      'I like most sits in between business and code: I take a requirement straight from the ' +
+      'business department and turn it into a process, an estimate and docs that a developer ' +
+      'can actually build from.',
+    bioAi: 'Since 2025 AI is just part of how I work, not an experiment anymore: Copilot every ' +
+      'day, agent workflows I built for the stuff that repeats, and a team that knows how to use ' +
+      'both. In my own time I push it further: with the agent tools on the home page, and with ' +
       '<a href="https://github.com/colla69/PlayCryptoWithAI" target="_blank" ' +
-      'rel="noopener noreferrer">PlayCryptoWithAI</a>, a trading system I have since rewritten ' +
-      'from scratch, and in the agent tools described on the home page.',
-    bioLeading: 'I have carried technical responsibility for small teams on both the ' +
-      'consultancy and the client side, and mentored junior developers in both.',
-    bioOrigin: 'I was born in Rome and moved to Munich in 2008. Italian is my first language; ' +
-      'I work in German and English every day.',
+      'rel="noopener noreferrer">PlayCryptoWithAI</a>, a trading bot I already rewrote from ' +
+      'scratch once. Partly because of my own mistakes, partly because by then I had much ' +
+      'better ideas for how to simulate and test it.',
+    bioLeading: 'I\'ve had technical responsibility for small teams, on the consultancy side ' +
+      'and on the client side, and I\'ve looked after junior developers on both. I just like watching ' +
+      'the young ones learn.',
+    bioOrigin: 'Born in Rome, in Munich since 2008. Italian is my first language, and I work in ' +
+      'German and English every day.',
     skillsHeading: 'What I work with'
   },
   de: {
     eyebrow: 'Rom → München',
     heading: 'Über mich',
-    bioLead: 'Nach dreizehn Jahren läuft der Großteil meiner Arbeit auf dieselbe Gewohnheit ' +
-      'hinaus: Ich arbeite mich so weit in ein System ein, dass ich seine Struktur sehe, und ' +
-      'schreibe sie einmal fest, damit danach niemand mehr von Hand arbeiten oder aufpassen muss.',
-    bioHabit: 'Von Hand zusammengestellte Releases habe ich durch ein automatisiertes ' +
-      'Auslieferungssystem ersetzt. Aus einer einmaligen Cloud-Migration habe ich zusätzlich ' +
-      'eine wiederverwendbare Vorlage für jede weitere gewonnen. Wiederkehrende ' +
-      'Entwicklungsarbeit habe ich Agenten übergeben, die sie heute erledigen. In irgendeiner ' +
-      'Form mache ich das, seit ich in PowerPoint Animationspfade gezeichnet habe, weil es nach ' +
-      'Programmieren aussah.',
-    bioClients: 'Fünf dieser Jahre war ich Consultant für Porsche, BMW Financial Services, ' +
-      'Volkswagen Financial Services, Krones, einen europäischen Asset Manager und einen ' +
-      'öffentlichen Auftraggeber im Gesundheitswesen.',
-    bioStack: 'Ich arbeite über den gesamten Stack, von Java- und Jakarta-EE-Backends bis zu ' +
-      'Frontends mit React, Angular und TypeScript, und durchgehend mit AWS-Infrastruktur, ' +
-      'Terraform und CI/CD. Das meiste, was mir an der Arbeit Freude macht, liegt zwischen ' +
-      'Fachbereich und Technik: Anforderungen direkt mit dem Fachbereich aufnehmen und daraus ' +
-      'Prozesskonzepte, Schätzungen und Dokumentation machen, nach denen Entwickler tatsächlich ' +
-      'bauen können.',
-    bioAi: 'Seit 2025 ist KI-gestützte Entwicklung fester Bestandteil meiner Arbeit und kein ' +
-      'Experiment mehr: GitHub Copilot im täglichen Entwicklungsablauf, selbst gebaute ' +
-      'agentische Workflows für die Arbeit, die sich wiederholt, und ein Projektteam, das ich so ' +
-      'anleite, dass es mit beidem produktiv arbeitet. Am weitesten treibe ich das in meiner ' +
-      'Freizeit, mit <a href="https://github.com/colla69/PlayCryptoWithAI" target="_blank" ' +
-      'rel="noopener noreferrer">PlayCryptoWithAI</a>, einem Handelssystem, das ich ' +
-      'inzwischen von Grund auf neu geschrieben habe, und mit den Agenten-Werkzeugen, die auf ' +
-      'der Startseite beschrieben sind.',
-    bioLeading: 'Ich habe auf Berater- wie auf Kundenseite die fachliche Verantwortung für ' +
-      'kleine Teams getragen und auf beiden Seiten Juniorentwickler betreut.',
-    bioOrigin: 'Ich bin in Rom geboren und 2008 nach München gezogen. Italienisch ist meine ' +
-      'Muttersprache; auf Deutsch und Englisch arbeite ich jeden Tag.',
+    bioLead: 'Nach dreizehn Jahren mache ich immer noch dasselbe. Ich lerne ein System, bis ich ' +
+      'sehe, wie es gebaut ist, dann schreibe ich das einmal auf, damit es niemand mehr von Hand ' +
+      'machen oder babysitten muss.',
+    bioHabit: 'Releases, die jemand von Hand zusammengestellt hat, wurden zu einer ' +
+      'automatisierten Pipeline. Eine Cloud-Migration, die eigentlich nur einmal passieren ' +
+      'sollte, hat eine Vorlage hinterlassen, und jede Migration danach hat dort angefangen. ' +
+      'Arbeit, die immer wiederkam, ging an einen Haufen Agenten, und die machen sie jetzt. ' +
+      'Ehrlich gesagt mache ich das, seit ich elf war und in PowerPoint Animationspfade ' +
+      'gezeichnet habe, weil es sich wie Programmieren angefühlt hat.',
+    bioClients: 'Fünf dieser Jahre war ich Consultant: Porsche, BMW Financial Services, ' +
+      'Volkswagen Financial Services, Krones, ein europäischer Asset Manager und ein ' +
+      'öffentlicher Auftraggeber im Gesundheitswesen.',
+    bioStack: 'Ich arbeite über den ganzen Stack. Java und Jakarta EE im Backend, React, Angular ' +
+      'und TypeScript im Frontend, und unter allem AWS, Terraform und CI/CD. Am liebsten mag ' +
+      'ich den Teil zwischen Fachbereich und Code: Ich hole mir eine Anforderung direkt beim ' +
+      'Fachbereich ab und mache daraus einen Prozess, eine Schätzung und eine Doku, nach der ' +
+      'ein Entwickler wirklich bauen kann.',
+    bioAi: 'Seit 2025 ist KI einfach Teil meiner Arbeit, kein Experiment mehr: Copilot jeden ' +
+      'Tag, Agenten-Workflows, die ich für das Zeug gebaut habe, das sich wiederholt, und ein ' +
+      'Team, das mit beidem umgehen kann. In meiner Freizeit treibe ich es weiter: mit den ' +
+      'Agenten-Werkzeugen auf der Startseite und mit ' +
+      '<a href="https://github.com/colla69/PlayCryptoWithAI" target="_blank" ' +
+      'rel="noopener noreferrer">PlayCryptoWithAI</a>, einem Trading-Bot, den ich schon einmal ' +
+      'von Grund auf neu geschrieben habe. Zum Teil wegen meiner eigenen Fehler, zum Teil, weil ' +
+      'ich da schon viel bessere Ideen hatte, wie man ihn simuliert und testet.',
+    bioLeading: 'Ich hatte die fachliche Verantwortung für kleine Teams, auf Beraterseite und ' +
+      'auf Kundenseite, und habe mich auf beiden Seiten um Juniorentwickler gekümmert. Ich sehe ' +
+      'einfach gern zu, wie die Jüngeren lernen.',
+    bioOrigin: 'Geboren in Rom, seit 2008 in München. Italienisch ist meine Muttersprache, und ' +
+      'ich arbeite jeden Tag auf Deutsch und Englisch.',
     skillsHeading: 'Womit ich arbeite'
   },
   it: {
     eyebrow: 'Roma → Monaco di Baviera',
     heading: 'Chi sono',
-    bioLead: 'Dopo tredici anni, gran parte del mio lavoro torna alla stessa abitudine: capisco ' +
-      'un sistema abbastanza a fondo da vederne la struttura, poi la scrivo una volta sola, così ' +
-      'nessuno deve più lavorare a mano o restare di guardia.',
-    bioHabit: 'Ho sostituito le release assemblate a mano con un sistema di consegna automatico. ' +
-      'Da una migrazione cloud una tantum ho ricavato anche un modello riutilizzabile per tutte ' +
-      'quelle successive. Il lavoro di sviluppo ricorrente l’ho affidato ad agenti che oggi lo ' +
-      'svolgono. Faccio una qualche versione di questo da quando disegnavo percorsi di ' +
-      'animazione in PowerPoint perché sembrava programmazione.',
-    bioClients: 'Per cinque di quegli anni ho lavorato come consulente per Porsche, BMW ' +
-      'Financial Services, Volkswagen Financial Services, Krones, un asset manager europeo e un ' +
+    bioLead: 'Dopo tredici anni faccio ancora la stessa cosa. Studio un sistema finché non vedo ' +
+      'come è fatto, poi lo metto per iscritto una volta sola, così nessuno deve più farlo a mano ' +
+      'o stargli dietro.',
+    bioHabit: 'Le release che qualcuno metteva insieme a mano sono diventate una pipeline ' +
+      'automatica. Una migrazione cloud che doveva capitare una volta sola ha lasciato dietro di ' +
+      'sé un template, e ogni migrazione successiva è partita da lì. Il lavoro che continuava a ' +
+      'tornare è passato a un gruppetto di agenti, e adesso lo fanno loro. Sinceramente lo ' +
+      'faccio da quando avevo undici anni e disegnavo percorsi di animazione in PowerPoint, ' +
+      'perché mi sembrava di programmare.',
+    bioClients: 'Per cinque di quegli anni ho fatto il consulente: Porsche, BMW Financial ' +
+      'Services, Volkswagen Financial Services, Krones, un asset manager europeo e un ' +
       'committente pubblico nella sanità.',
-    bioStack: 'Lavoro sull’intero stack, dai backend Java e Jakarta EE ai frontend in React, ' +
-      'Angular e TypeScript, e sempre con infrastruttura AWS, Terraform e CI/CD. Gran parte di ' +
-      'ciò che mi piace di questo lavoro sta tra business e sviluppo: raccogliere i requisiti ' +
-      'direttamente dall’unità di business e tradurli in progettazione dei processi, stime e ' +
-      'documentazione su cui gli sviluppatori possano davvero costruire.',
-    bioAi: 'Dal 2025 lo sviluppo assistito dall’IA è una parte stabile del mio lavoro, non più ' +
-      'un esperimento: GitHub Copilot nel flusso di sviluppo quotidiano, workflow agentici ' +
-      'costruiti da me per il lavoro che si ripete, e un team di progetto che affianco perché ' +
-      'sia produttivo con entrambi. Dove mi spingo più avanti è nel tempo libero, con ' +
+    bioStack: 'Lavoro su tutto lo stack. Java e Jakarta EE nel backend, React, Angular e ' +
+      'TypeScript nel frontend, e sotto a tutto AWS, Terraform e CI/CD. La parte che mi piace ' +
+      'di più sta a metà tra business e codice: prendo un requisito direttamente dall’unità di ' +
+      'business e lo trasformo in un processo, una stima e una documentazione su cui uno ' +
+      'sviluppatore può davvero costruire.',
+    bioAi: 'Dal 2025 l’IA è semplicemente parte del mio lavoro, non più un esperimento: Copilot ' +
+      'tutti i giorni, workflow con agenti che ho costruito per le cose che si ripetono, e un ' +
+      'team che sa usare entrambi. Nel tempo libero mi spingo più in là: con gli strumenti per ' +
+      'agenti nella pagina iniziale, e con ' +
       '<a href="https://github.com/colla69/PlayCryptoWithAI" target="_blank" ' +
-      'rel="noopener noreferrer">PlayCryptoWithAI</a>, un sistema di trading che nel frattempo ' +
-      'ho riscritto da zero, e con gli strumenti per agenti descritti nella pagina iniziale.',
-    bioLeading: 'Ho avuto responsabilità tecnica su piccoli team sia lato consulenza sia lato ' +
-      'cliente, e in entrambi ho affiancato sviluppatori junior.',
-    bioOrigin: 'Sono nato a Roma e nel 2008 mi sono trasferito a Monaco di Baviera. L’italiano è ' +
-      'la mia lingua madre; lavoro ogni giorno in tedesco e in inglese.',
+      'rel="noopener noreferrer">PlayCryptoWithAI</a>, un bot di trading che ho già riscritto ' +
+      'da zero una volta. In parte per colpa dei miei errori, in parte perché nel frattempo ' +
+      'avevo idee molto migliori su come simularlo e testarlo.',
+    bioLeading: 'Ho avuto la responsabilità tecnica di piccoli team, lato consulenza e lato ' +
+      'cliente, e da entrambe le parti mi sono occupato degli sviluppatori junior. Mi piace ' +
+      'proprio vedere i più giovani imparare.',
+    bioOrigin: 'Nato a Roma, a Monaco di Baviera dal 2008. L’italiano è la mia lingua madre, e ' +
+      'lavoro ogni giorno in tedesco e in inglese.',
     skillsHeading: 'Con cosa lavoro'
   }
 }
