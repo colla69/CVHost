@@ -81,7 +81,8 @@ describe('POST /api/visit/enter', () => {
 
     const visit = store.visits.get('view-0002')
     assert.equal(visit.bot, true)
-    assert.match(visit.botReason, /bot/i)
+    // isbot reports the part of the user agent its pattern matched.
+    assert.ok(visit.botReason && GOOGLEBOT.includes(visit.botReason), visit.botReason)
   })
 
   it('marks a request without a user agent as a bot', async () => {
@@ -104,6 +105,7 @@ describe('POST /api/visit/enter', () => {
     const bodies = [
       { id: 'view-0005', path: '/', screen: '1920x1080' },
       { id: 'view-0005', path: '/', referrer: 'https://example.org/private?mail=x' },
+      { id: 'view-0005', path: '/', referrer: 1 },
       { id: 'view-0005', path: 'news' },
       { id: 'view-0005', path: '/' + 'a'.repeat(MAX_VISIT_BODY) },
       '[]',

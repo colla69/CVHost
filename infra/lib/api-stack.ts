@@ -27,7 +27,9 @@ export interface ApiStackProps extends cdk.StackProps {
  * The function URL is public (auth NONE). CloudFront's origin access control would sign the origin
  * request, but for a POST it needs the browser to send a SHA-256 of the body in
  * x-amz-content-sha256, which navigator.sendBeacon cannot set. Whoever finds the URL can call it
- * directly; the reserved concurrency and the strict validation in lambda/api/app.mjs bound that.
+ * directly. Reserved concurrency caps calls running at once, not calls per second: a sustained
+ * flood of a few hundred valid requests a second would still be billed (README.md, Cost). Only a
+ * rate limit, such as an AWS WAF rate-based rule on the distribution, would cap that.
  */
 export class ApiStack extends cdk.Stack {
   constructor (scope: Construct, id: string, props: ApiStackProps) {
@@ -57,7 +59,7 @@ export class ApiStack extends cdk.Stack {
 
     // Sort key: the ISO time plus a short random suffix, so the comments of one article come back
     // in order. The moderation status is an attribute (pending | approved | rejected), filtered on
-    // read; a blog post's comments fit in one query page.
+    // read across at most five query pages (lambda/api/store.mjs).
     const comments = new dynamodb.TableV2(this, 'Comments', {
       partitionKey: { name: 'slug', type: dynamodb.AttributeType.STRING },
       sortKey: { name: 'createdAt', type: dynamodb.AttributeType.STRING },

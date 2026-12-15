@@ -48,7 +48,7 @@ async function enterVisit (event, store, now) {
     path: required(withoutQuery(body.path), PAGE_PATH, 'path'),
     enterAt: enteredAt,
     day: enteredAt.slice(0, 10),
-    referrer: optional(body.referrer?.toLowerCase(), HOST, 'referrer'),
+    referrer: optional(typeof body.referrer === 'string' ? body.referrer.toLowerCase() : body.referrer, HOST, 'referrer'),
     ...describeVisitor(event.headers ?? {})
   }
   const created = await store.putVisit(visit)

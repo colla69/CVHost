@@ -32,7 +32,7 @@ and its IP goes to someone else. Any other name under the domain now gets NXDOMA
 
 ## Two stacks, and why
 
-This section is about the hosting stacks. The third, `CvHostApi`, has its own section above.
+This section is about the hosting stacks. The third, `CvHostApi`, has its own section below.
 
 Both are pinned to **us-east-1**. CloudFront reads ACM certificates from that region and
 nowhere else, and keeping both stacks there means no cross-region references — CDK
@@ -90,8 +90,11 @@ without the request.
 adds a per-request charge. Both are public endpoints. **Origin access control is not used**, because
 for a `POST` it needs the browser to send the body's SHA-256 in `x-amz-content-sha256`, which
 `navigator.sendBeacon` cannot do ([CloudFront docs](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-lambda.html)).
-So anyone who learns the URL can call it directly. Reserved concurrency and the validation bound
-what that costs.
+So anyone who learns the URL can call it directly, and anyone can call `/api` through CloudFront
+anyway. **Reserved concurrency does not cap the bill.** It limits calls running at once, not calls
+per second: five at once still allow a few hundred short requests a second. The validation and the
+1 KB limit keep each row small, but each accepted beacon is still a write. See "Cost" for what a
+flood would cost.
 
 **How CloudFront reaches it.** `CvHostSite` (us-east-1) gets a `/api/*` behaviour: caching
 disabled, no SPA function, all methods, and an origin request policy that forwards only
@@ -260,4 +263,11 @@ that run, so check them on the [Lambda](https://aws.amazon.com/lambda/pricing/),
 | AWS Budgets | one cost budget, no actions | $0 |
 
 So **about $0.02 a month**. At 100 times the traffic, about $1.50, nearly all DynamoDB writes.
-The 5 USD budget alert is there for the case nobody planned.
+
+**What abuse could cost.** Nothing in the stack limits requests per second. A script that keeps
+sending valid enter beacons at about 200 a second makes about 520 million calls a month. At
+3 write units each, that is roughly $1,100 of DynamoDB writes and about $100 of Lambda, plus about
+150 GB of new rows a month. This is a rough reviewer estimate from the prices above, not a
+measurement. The 5 USD budget only sends an email, so the owner has to act on it. A real cap is an
+AWS WAF rate-based rule on the distribution, which adds a fixed monthly cost (about $5 for the web
+ACL plus $1 per rule, from training knowledge, unchecked). It is not built here.

@@ -11,7 +11,7 @@ const siteDomain: string = app.node.tryGetContext('siteDomain') ?? `cv.${zoneDom
 
 // Pinned, not taken from the ambient profile, so a synth always produces the
 // same template no matter whose shell runs it. CloudFront certificates must be
-// in us-east-1, and keeping both stacks there avoids cross-region references
+// in us-east-1, and keeping both hosting stacks there avoids cross-region references
 // (which CDK implements with custom resources that complicate a destroy).
 // The bucket lives here too -- for a static site behind a CDN the origin region
 // only affects the rare cache miss.

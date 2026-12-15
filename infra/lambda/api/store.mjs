@@ -5,6 +5,8 @@ import {
   UpdateItemCommand
 } from '@aws-sdk/client-dynamodb'
 
+const MAX_COMMENT_PAGES = 5
+
 // The low-level client, not lib-dynamodb: the client ships in the Lambda Node runtime, so the bundle
 // stays free of the SDK. The few attribute maps are written out by hand.
 export function dynamoStore (client, { visitsTable, commentsTable }) {
@@ -39,16 +41,25 @@ export function dynamoStore (client, { visitsTable, commentsTable }) {
       await client.send(new PutItemCommand({ TableName: commentsTable, Item: toItem(comment) }))
     },
 
+    // DynamoDB filters after it reads a page, so pending spam fills pages too: follow them, up to a
+    // cap that keeps one request's reads bounded (each page is at most 1 MB).
     async approvedComments (slug) {
-      const result = await client.send(new QueryCommand({
-        TableName: commentsTable,
-        KeyConditionExpression: 'slug = :slug',
-        FilterExpression: '#status = :approved',
-        ExpressionAttributeNames: { '#status': 'status' },
-        ExpressionAttributeValues: { ':slug': { S: slug }, ':approved': { S: 'approved' } },
-        Limit: 200
-      }))
-      return (result.Items ?? []).map((item) => ({
+      const items = []
+      let startKey
+      for (let page = 0; page < MAX_COMMENT_PAGES; page++) {
+        const result = await client.send(new QueryCommand({
+          TableName: commentsTable,
+          KeyConditionExpression: 'slug = :slug',
+          FilterExpression: '#status = :approved',
+          ExpressionAttributeNames: { '#status': 'status' },
+          ExpressionAttributeValues: { ':slug': { S: slug }, ':approved': { S: 'approved' } },
+          ExclusiveStartKey: startKey
+        }))
+        items.push(...(result.Items ?? []))
+        startKey = result.LastEvaluatedKey
+        if (!startKey) break
+      }
+      return items.map((item) => ({
         name: item.name.S,
         text: item.text.S,
         createdAt: item.createdAt.S
