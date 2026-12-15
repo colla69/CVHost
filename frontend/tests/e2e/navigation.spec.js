@@ -25,7 +25,7 @@ for (const path of PATHS) {
 test('/contact lands on Home', async ({ page }) => {
   await page.goto('/contact')
   await expect(page).toHaveURL(`${BASE_URL}/`)
-  await expect(page.locator('.hello .cv-pills')).toBeVisible()
+  await expect(page.locator('.hello')).toBeVisible()
 })
 
 test.describe('at phone width', () => {
@@ -44,14 +44,14 @@ test.describe('at phone width', () => {
     })
   }
 
-  // On 2026-12-14 the bar's CV button left, and its `.cta` rule nearly went with it, though the
-  // drawer buttons still use the class.
-  test('the drawer buttons keep their bold weight', async ({ page }) => {
+  // On 2026-12-14 the bar's CV button left, and its `.cta` rule nearly went with it. The drawer's CV
+  // button left on 2026-12-15; its e-mail button still uses the class.
+  test('the drawer button keeps its bold weight', async ({ page }) => {
     await page.goto('/news')
     await expect(page.locator('main .lg-page').first()).toBeVisible()
     await page.locator('.v-app-bar-nav-icon').click()
     const buttons = page.locator('.v-navigation-drawer .cta')
-    await expect(buttons).toHaveCount(2)
+    await expect(buttons).toHaveCount(1)
     for (const button of await buttons.all()) {
       await expect(button).toHaveCSS('font-weight', '600')
     }

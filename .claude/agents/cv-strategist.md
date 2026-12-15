@@ -53,8 +53,8 @@ these seams in order and report both sides with file references, so the owner ca
    question, not an error — surface it and let the owner choose.
 7. **Client naming** — the same client named the same way on both sides, and the public-sector
    healthcare client unnamed on both, in text, logos and image URLs.
-8. **Stale exports and the download links** — the PDFs, and that each language's download button serves
-   that language's PDF.
+8. **Stale exports** — the PDFs in the gitignored `CV/out/`, against the markdown. The site offers no CV
+   download since 2026-12-15; flag any CV PDF or download link that turns up there again.
 9. **Tone** — the site's voice (`news.json`, `Home.vue`) is informal and years old. That is not
    automatically a problem; it is a problem when a recruiter arrives from a CV that promises a senior
    consultant. Say which specific page undercuts which specific claim.

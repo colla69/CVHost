@@ -78,14 +78,12 @@
     </v-list>
     <template #append>
       <div class="pa-4">
-        <v-btn :href="$lang.language.cv" download block variant="flat" color="primary" class="cta">
-          {{ t.downloadCv }}
-        </v-btn>
         <v-btn
           href="mailto:a.colarietitosti@googlemail.com"
           block
-          variant="outlined"
-          class="mt-2 cta"
+          variant="flat"
+          color="primary"
+          class="cta"
         >
           {{ t.getInTouch }}
         </v-btn>
@@ -107,7 +105,6 @@ const COPY = {
     mainNav: 'Main',
     toLight: 'Switch to light theme',
     toDark: 'Switch to dark theme',
-    downloadCv: 'Download CV',
     getInTouch: 'Get in touch',
     role: 'Senior IT Consultant'
   },
@@ -118,7 +115,6 @@ const COPY = {
     mainNav: 'Hauptmenü',
     toLight: 'Zum hellen Design wechseln',
     toDark: 'Zum dunklen Design wechseln',
-    downloadCv: 'Lebenslauf herunterladen',
     getInTouch: 'Kontakt aufnehmen',
     role: 'Senior IT Consultant'
   },
@@ -129,7 +125,6 @@ const COPY = {
     mainNav: 'Menu principale',
     toLight: 'Passa al tema chiaro',
     toDark: 'Passa al tema scuro',
-    downloadCv: 'Scarica il CV',
     getInTouch: 'Mi contatti',
     role: 'Senior IT Consultant'
   }

@@ -70,7 +70,7 @@ Removal policies are deliberate and differ:
   the entire domain down — mail, subdomains, everything, not just the CV — until someone
   repoints the nameservers. `cdk destroy` leaves it standing.
 - **Bucket: `DESTROY` + `autoDeleteObjects`.** Everything in it is build output from
-  `frontend/`, including the CV PDFs, which ship in git under `frontend/public/data/`.
+  `frontend/`, including the certificate PDFs, which ship in git under `frontend/public/data/`.
   Nothing is authored in place, so the bucket is reproducible from a checkout plus one
   `scripts/deploy.sh --apply`. Versioning is on with a 30-day expiry so a bad deploy is
   recoverable without archiving years of the site.

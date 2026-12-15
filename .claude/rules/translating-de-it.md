@@ -21,8 +21,8 @@ and `href`s stay byte-identical.
 - A `COPY` block's `de` and `it` have exactly the keys of `en`, no more and no fewer. Where an `en` value
   is a small function (`n => 'All ' + n + ' projects'`), the `de` and `it` one is the same shape with the
   new wording.
-- The same English phrase can sit in more than one component ("Download CV" in the app bar and on the home
-  page, the role line on the home page and in the footer). Translate each occurrence the same way.
+- The same English phrase can sit in more than one component (the role line in the app bar drawer and in
+  the footer). Translate each occurrence the same way.
 - Keep the leading or trailing space of a sentence fragment that is split around a link (`noteBefore`,
   `introAfter`). Never leave a value empty: an empty string counts as missing and shows English.
 
