@@ -2,7 +2,7 @@
 import { test, expect } from '@playwright/test'
 import posts from '../../src/components/news/news.json'
 import projects from '../../src/components/projectInfos/project_infos.json'
-import { BASE_URL, openSettled } from './helpers'
+import { BASE_URL } from './helpers'
 
 // The Notes and Work covers are drawn by CoverArt.vue from each item's id (#113). They replaced stock
 // photos, so a card must keep the photo's size and get a picture of its own that a reload does not change.
@@ -35,7 +35,10 @@ function covers (page, { card, cover }) {
 
 for (const spec of PAGES) {
   test(`every card on ${spec.path} has its own decorative cover, the same after a reload`, async ({ page }) => {
-    await openSettled(page, spec.path)
+    // A plain load, not openSettled: the covers are inline, not lazy, and scrolling the long Work page
+    // twice timed out in CI on 2026-12-15.
+    await page.goto(spec.path)
+    await expect(page.locator(`main ${spec.card}`)).toHaveCount(spec.count)
     const first = await covers(page, spec)
 
     expect(first).toHaveLength(spec.count)
@@ -49,7 +52,7 @@ for (const spec of PAGES) {
     expect(new Set(first.map(cover => cover.markup)).size).toBe(spec.count)
 
     await page.reload()
-    await openSettled(page, spec.path)
+    await expect(page.locator(`main ${spec.card}`)).toHaveCount(spec.count)
     expect((await covers(page, spec)).map(cover => cover.markup)).toEqual(first.map(cover => cover.markup))
   })
 
@@ -58,7 +61,7 @@ for (const spec of PAGES) {
       test.use({ storageState: savedTheme(theme) })
 
       test(`covers on ${spec.path} take their colour from the theme`, async ({ page }) => {
-        await openSettled(page, spec.path)
+        await page.goto(spec.path)
         await expect(page.locator(`.v-theme--${theme}`).first()).toBeAttached()
         const { fill, accent } = await page.locator(`main ${spec.cover} ${spec.mark}`).first().evaluate(mark => ({
           fill: getComputedStyle(mark).fill,
