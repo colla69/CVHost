@@ -23,5 +23,5 @@ test('the privacy notice lists every analytics field the backend stores', async 
 test('the privacy notice gives the contact address the footer shows', async ({ page }) => {
   await page.goto('/privacy')
   const footerMail = await page.locator('footer a[href^="mailto:"]').getAttribute('href')
-  await expect(page.locator(`main a[href="${footerMail}"]`)).toBeVisible()
+  await expect(page.locator(`.contact a[href="${footerMail}"]`)).toBeVisible()
 })

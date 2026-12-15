@@ -80,58 +80,136 @@ const EMAIL = 'a.colarietitosti@googlemail.com'
 const STORED_FIELDS = [
   {
     id: 'path',
-    name: { en: 'Page' },
-    detail: { en: 'The path of the page you opened, such as /news, without anything after a question mark.' }
+    name: { en: 'Page', de: 'Seite', it: 'Pagina' },
+    detail: {
+      en: 'The path of the page you opened, such as /news, without anything after a question mark.',
+      de: 'Der Pfad der Seite, die Sie geöffnet haben, etwa /news, ohne alles, was nach einem Fragezeichen folgt.',
+      it: 'Il percorso della pagina che ha aperto, ad esempio /news, senza nulla di ciò che segue un punto interrogativo.'
+    }
   },
   {
     id: 'enter',
-    name: { en: 'Arrival time' },
-    detail: { en: 'When the server received the notice that the page was opened, by the server\'s own clock.' }
+    name: { en: 'Arrival time', de: 'Ankunftszeit', it: 'Ora di arrivo' },
+    detail: {
+      en: 'When the server received the notice that the page was opened, by the server\'s own clock.',
+      de: 'Wann der Server die Meldung erhalten hat, dass die Seite geöffnet wurde, nach der Uhr des Servers.',
+      it: 'Quando il server ha ricevuto l’avviso che la pagina è stata aperta, secondo l’orologio del server stesso.'
+    }
   },
   {
     id: 'exit',
-    name: { en: 'Leaving time' },
-    detail: { en: 'When the server received the notice that you left the page or closed the tab.' }
+    name: { en: 'Leaving time', de: 'Zeitpunkt des Verlassens', it: 'Ora di uscita' },
+    detail: {
+      en: 'When the server received the notice that you left the page or closed the tab.',
+      de: 'Wann der Server die Meldung erhalten hat, dass Sie die Seite verlassen oder den Tab geschlossen haben.',
+      it: 'Quando il server ha ricevuto l’avviso che Lei ha lasciato la pagina o chiuso la scheda.'
+    }
   },
   {
     id: 'visible',
-    name: { en: 'Visible time' },
-    detail: { en: 'How long the page was on screen, added up in your browser while the page is open and sent when you leave.' }
+    name: { en: 'Visible time', de: 'Sichtbare Zeit', it: 'Tempo di visibilità' },
+    detail: {
+      en: 'How long the page was on screen, added up in your browser while the page is open and sent when you leave.',
+      de: 'Wie lange die Seite auf dem Bildschirm zu sehen war, in Ihrem Browser aufsummiert, solange die Seite geöffnet ist, und beim Verlassen gesendet.',
+      it: 'Per quanto tempo la pagina è stata sullo schermo, sommato nel Suo browser mentre la pagina è aperta e inviato quando Lei la lascia.'
+    }
   },
   {
     id: 'referrer',
-    name: { en: 'Referring site' },
-    detail: { en: 'Only the domain of the site whose link brought you here, such as linkedin.com. Never the full address.' }
+    name: { en: 'Referring site', de: 'Verweisende Website', it: 'Sito di provenienza' },
+    detail: {
+      en: 'Only the domain of the site whose link brought you here, such as linkedin.com. Never the full address.',
+      de: 'Nur die Domain der Website, über deren Link Sie hierher gekommen sind, etwa linkedin.com. Nie die vollständige Adresse.',
+      it: 'Solo il dominio del sito il cui link L’ha portata qui, ad esempio linkedin.com. Mai l’indirizzo completo.'
+    }
   },
   {
     id: 'browser',
-    name: { en: 'Browser, operating system and device type' },
-    detail: { en: 'Coarse classes such as Firefox, Android and mobile, read on the server from the header your browser sends with every request. The full header is not stored.' }
+    name: { en: 'Browser, operating system and device type', de: 'Browser, Betriebssystem und Gerätetyp', it: 'Browser, sistema operativo e tipo di dispositivo' },
+    detail: {
+      en: 'Coarse classes such as Firefox, Android and mobile, read on the server from the header your browser sends with every request. The full header is not stored.',
+      de: 'Grobe Klassen wie Firefox, Android und mobile, auf dem Server aus dem Header gelesen, den Ihr Browser mit jeder Anfrage sendet. Der vollständige Header wird nicht gespeichert.',
+      it: 'Categorie generiche come Firefox, Android e mobile, ricavate sul server dall’header che il Suo browser invia con ogni richiesta. L’header completo non viene salvato.'
+    }
   },
   {
     id: 'language',
-    name: { en: 'Browser language' },
-    detail: { en: 'Only the main language code, such as de, read on the server from the header your browser sends with every request.' }
+    name: { en: 'Browser language', de: 'Browsersprache', it: 'Lingua del browser' },
+    detail: {
+      en: 'Only the main language code, such as de, read on the server from the header your browser sends with every request.',
+      de: 'Nur der Code der Hauptsprache, etwa de, auf dem Server aus dem Header gelesen, den Ihr Browser mit jeder Anfrage sendet.',
+      it: 'Solo il codice della lingua principale, ad esempio de, ricavato sul server dall’header che il Suo browser invia con ogni richiesta.'
+    }
   },
   {
     id: 'country',
-    name: { en: 'Country' },
-    detail: { en: 'The country that Amazon CloudFront derives from your IP address. The IP address itself is not stored.' }
+    name: { en: 'Country', de: 'Land', it: 'Paese' },
+    detail: {
+      en: 'The country that Amazon CloudFront derives from your IP address. The IP address itself is not stored.',
+      de: 'Das Land, das Amazon CloudFront aus Ihrer IP-Adresse ableitet. Die IP-Adresse selbst wird nicht gespeichert.',
+      it: 'Il paese che Amazon CloudFront ricava dal Suo indirizzo IP. L’indirizzo IP in sé non viene salvato.'
+    }
   },
   {
     id: 'view-id',
-    name: { en: 'Page view number' },
-    detail: { en: 'A random number made when the page loads, kept only in the page\'s memory and gone when you leave. It only links the arrival and the leaving notice of one page view. It is not saved in your browser and is different on every visit.' }
+    name: { en: 'Page view number', de: 'Nummer des Seitenaufrufs', it: 'Numero della visualizzazione' },
+    detail: {
+      en: 'A random number made when the page loads, kept only in the page\'s memory and gone when you leave. It only links the arrival and the leaving notice of one page view. It is not saved in your browser and is different on every visit.',
+      de: 'Eine Zufallszahl, die beim Laden der Seite erzeugt wird, nur im Speicher der Seite liegt und beim Verlassen verschwindet. Sie verbindet nur die Ankunfts- und die Verlassensmeldung eines Seitenaufrufs. Sie wird nicht in Ihrem Browser gespeichert und ist bei jedem Besuch eine andere.',
+      it: 'Un numero casuale generato al caricamento della pagina, tenuto solo nella memoria della pagina e cancellato quando Lei la lascia. Serve solo a collegare l’avviso di arrivo e quello di uscita di una singola visualizzazione. Non viene salvato nel Suo browser ed è diverso a ogni visita.'
+    }
   }
 ]
 
 const RIGHTS = [
-  { id: 'access', text: { en: 'to know what data about you is stored, and to get a copy (Art. 15 GDPR)' } },
-  { id: 'rectification', text: { en: 'to have wrong data corrected (Art. 16 GDPR)' } },
-  { id: 'erasure', text: { en: 'to have data deleted (Art. 17 GDPR)' } },
-  { id: 'restriction', text: { en: 'to have its use restricted (Art. 18 GDPR)' } },
-  { id: 'portability', text: { en: 'to receive data you provided in a common, machine-readable format (Art. 20 GDPR)' } },
-  { id: 'objection', text: { en: 'to object to its use (Art. 21 GDPR)' } }
+  {
+    id: 'access',
+    text: {
+      en: 'to know what data about you is stored, and to get a copy (Art. 15 GDPR)',
+      de: 'zu erfahren, welche Daten über Sie gespeichert sind, und eine Kopie davon zu erhalten (Art. 15 DSGVO)',
+      it: 'di sapere quali dati che La riguardano sono conservati e di riceverne una copia (art. 15 GDPR)'
+    }
+  },
+  {
+    id: 'rectification',
+    text: {
+      en: 'to have wrong data corrected (Art. 16 GDPR)',
+      de: 'falsche Daten berichtigen zu lassen (Art. 16 DSGVO)',
+      it: 'di far correggere i dati errati (art. 16 GDPR)'
+    }
+  },
+  {
+    id: 'erasure',
+    text: {
+      en: 'to have data deleted (Art. 17 GDPR)',
+      de: 'Daten löschen zu lassen (Art. 17 DSGVO)',
+      it: 'di far cancellare i dati (art. 17 GDPR)'
+    }
+  },
+  {
+    id: 'restriction',
+    text: {
+      en: 'to have its use restricted (Art. 18 GDPR)',
+      de: 'ihre Verarbeitung einschränken zu lassen (Art. 18 DSGVO)',
+      it: 'di farne limitare il trattamento (art. 18 GDPR)'
+    }
+  },
+  {
+    id: 'portability',
+    text: {
+      en: 'to receive data you provided in a common, machine-readable format (Art. 20 GDPR)',
+      de: 'Daten, die Sie bereitgestellt haben, in einem gängigen, maschinenlesbaren Format zu erhalten (Art. 20 DSGVO)',
+      it: 'di ricevere i dati da Lei forniti in un formato di uso comune e leggibile da dispositivo automatico (art. 20 GDPR)'
+    }
+  },
+  {
+    id: 'objection',
+    text: {
+      en: 'to object to its use (Art. 21 GDPR)',
+      de: 'ihrer Verarbeitung zu widersprechen (Art. 21 DSGVO)',
+      it: 'di opporsi al loro trattamento (art. 21 GDPR)'
+    }
+  }
 ]
 
 const COPY = {
@@ -200,6 +278,149 @@ const COPY = {
       'example the one where you live, or the one responsible for me: the Bavarian Data ' +
       'Protection Authority (Bayerisches Landesamt für Datenschutzaufsicht) in Ansbach.',
     updated: 'Last updated: December 2026'
+  },
+  de: {
+    eyebrow: 'Datenschutz',
+    heading: 'Datenschutzerklärung',
+    lead: 'Diese Seite erklärt, was diese Website über Sie speichert, warum und wie lange. Kurz ' +
+      'gesagt: keine Cookies, keine Tracker anderer Unternehmen, keine IP-Adressen und nichts, ' +
+      'was Sie namentlich nennt, außer Sie schreiben einen Kommentar.',
+    controllerHeading: 'Verantwortlicher',
+    controllerText: 'Ich betreibe diese Website als Privatperson und bin Verantwortlicher im ' +
+      'Sinne der DSGVO. Bei Fragen zu Ihren Daten oder um eines Ihrer unten genannten Rechte ' +
+      'auszuüben, schreiben Sie mir:',
+    hostingHeading: 'Hosting',
+    hostingText: 'Die Website wird über Amazon CloudFront ausgeliefert, das Content Delivery ' +
+      'Network von Amazon Web Services (AWS). Ihre Dateien liegen in Amazon S3 in der AWS-Region ' +
+      'us-east-1 (Nord-Virginia, USA). Um eine Seite auszuliefern, muss CloudFront Ihre Anfrage ' +
+      'empfangen, einschließlich Ihrer IP-Adresse. AWS verarbeitet diese Daten in meinem Auftrag ' +
+      'als Auftragsverarbeiter (Art. 28 DSGVO).',
+    hostingLogs: 'Die Zugriffsprotokolle von CloudFront sind für diese Website abgeschaltet. Ich ' +
+      'führe also kein Protokoll über Anfragen oder IP-Adressen.',
+    hostingTransfer: 'Da AWS ein US-Unternehmen ist und ein Teil der Website in den USA ' +
+      'gespeichert ist, können Daten in die USA gelangen. AWS nimmt am EU-US Data Privacy ' +
+      'Framework teil, auf dem solche Übermittlungen beruhen (Art. 45 DSGVO).',
+    analyticsHeading: 'Besucherstatistik',
+    analyticsIntro: 'Um zu sehen, welche Seiten gelesen werden und wie Besucher die Website ' +
+      'finden, sendet die Website eine kurze Meldung an ihren eigenen Server, wenn Sie eine Seite ' +
+      'öffnen und wenn Sie sie verlassen. Der Server ist eine AWS-Lambda-Funktion in der Region ' +
+      'eu-central-1 (Frankfurt) und speichert die Meldungen in einer Amazon-DynamoDB-Tabelle in ' +
+      'derselben Region. Pro Seitenaufruf speichert er genau diese Felder:',
+    analyticsNotStored: 'Nicht gespeichert werden Ihre IP-Adresse, der vollständige User-Agent ' +
+      'Ihres Browsers, Ihre Bildschirmgröße, Ihre Zeitzone und die vollständige Adresse der ' +
+      'Seite, von der Sie gekommen sind.',
+    analyticsPurpose: 'Zweck: zu wissen, wie viele Menschen welche Seite wie lange lesen und ' +
+      'woher sie kommen, damit ich die Website verbessern kann.',
+    analyticsBasis: 'Rechtsgrundlage: mein berechtigtes Interesse daran, die Reichweite meiner ' +
+      'eigenen Website zu messen (Art. 6 Abs. 1 lit. f DSGVO). Die Daten sind dafür so knapp wie ' +
+      'möglich gehalten. Sie können jederzeit widersprechen (siehe Ihre Rechte unten).',
+    analyticsRetention: 'Speicherdauer: Die Einträge werden ohne festes Enddatum aufbewahrt. Ich ' +
+      'überprüfe das und lösche Einträge, die ich nicht mehr brauche.',
+    analyticsNoCookies: 'Die Statistik verwendet keine Cookies und speichert nichts in Ihrem ' +
+      'Browser. Kein anderes Unternehmen erhält die Daten, und es wird kein Skript, keine Schrift ' +
+      'und kein Bild eines anderen Unternehmens geladen. Die Daten bleiben in meinem AWS-Konto.',
+    storageHeading: 'Einstellungen in Ihrem Browser',
+    storageText: 'Wenn Sie eine Sprache wählen oder zwischen hellem und dunklem Erscheinungsbild ' +
+      'wechseln, merkt sich die Website diese Wahl im lokalen Speicher Ihres Browsers, damit die ' +
+      'nächste Seite genauso öffnet. Sie wird nur gespeichert, wenn Sie eine Wahl treffen, sie ' +
+      'verlässt Ihren Browser nie, und Sie können sie mit den Websitedaten Ihres Browsers löschen.',
+    commentsHeading: 'Kommentare',
+    commentsStored: 'Wenn Sie unter einer Notiz einen Kommentar schreiben, speichert die Website ' +
+      'den Namen, den Sie eingeben, Ihren Text, die kommentierte Notiz und den Zeitpunkt, zu dem ' +
+      'der Kommentar eingegangen ist. Der Name muss nicht Ihr echter sein.',
+    commentsModeration: 'Jeder Kommentar wartet, bis ich ihn gelesen habe. Ich veröffentliche ihn ' +
+      'oder lehne ihn ab. Angezeigt werden nur veröffentlichte Kommentare, zusammen mit dem ' +
+      'Namen, den Sie eingegeben haben.',
+    commentsBasis: 'Rechtsgrundlage: mein berechtigtes Interesse daran, Lesern die Diskussion der ' +
+      'Notizen zu ermöglichen und die Kommentare frei von Spam zu halten (Art. 6 Abs. 1 lit. f ' +
+      'DSGVO). Ein veröffentlichter Kommentar bleibt bestehen, bis Sie mich bitten, ihn zu löschen.',
+    commentsDeletion: 'Um einen Kommentar löschen zu lassen, schreiben Sie an die oben genannte ' +
+      'Adresse und nennen Sie mir die Notiz, unter der er steht, und den Namen, den Sie verwendet ' +
+      'haben. Ich lösche ihn, ob er veröffentlicht wurde oder nicht.',
+    rightsHeading: 'Ihre Rechte',
+    rightsIntro: 'Nach der DSGVO haben Sie das Recht:',
+    rightsObject: 'Da die Statistik und die Kommentare auf berechtigtem Interesse beruhen, können ' +
+      'Sie ihnen aus Gründen, die sich aus Ihrer besonderen Situation ergeben, widersprechen ' +
+      '(Art. 21 DSGVO).',
+    rightsIdentify: 'Die Statistik enthält keinen Namen, keine IP-Adresse und keine Kennung, die ' +
+      'Ihnen von einem Besuch zum nächsten zugeordnet bleibt. Deshalb kann ich in den meisten ' +
+      'Fällen nicht erkennen, welche Einträge zu Ihnen gehören, es sei denn, Sie geben mir ' +
+      'Angaben, die auf sie hinweisen (Art. 11 DSGVO).',
+    rightsComplaint: 'Sie können sich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, ' +
+      'zum Beispiel bei der an Ihrem Wohnort oder bei der für mich zuständigen, dem ' +
+      'Bayerischen Landesamt für Datenschutzaufsicht in Ansbach.',
+    updated: 'Stand: Dezember 2026'
+  },
+  it: {
+    eyebrow: 'Privacy',
+    heading: 'Informativa sulla privacy',
+    lead: 'Questa pagina spiega che cosa questo sito conserva su di Lei, perché e per quanto ' +
+      'tempo. In breve: niente cookie, niente tracker di altre aziende, niente indirizzi IP e ' +
+      'nulla che La identifichi per nome, a meno che Lei non scriva un commento.',
+    controllerHeading: 'Titolare del trattamento',
+    controllerText: 'Gestisco questo sito come persona privata e sono il titolare del trattamento ' +
+      'ai sensi del GDPR. Per qualsiasi domanda sui Suoi dati, o per esercitare uno dei diritti ' +
+      'elencati più sotto, mi scriva:',
+    hostingHeading: 'Hosting',
+    hostingText: 'Il sito è distribuito tramite Amazon CloudFront, la rete di distribuzione dei ' +
+      'contenuti di Amazon Web Services (AWS). I suoi file sono conservati in Amazon S3 nella ' +
+      'regione AWS us-east-1 (Virginia del Nord, USA). Per consegnare una pagina, CloudFront deve ' +
+      'ricevere la Sua richiesta, compreso il Suo indirizzo IP. AWS tratta questi dati per mio ' +
+      'conto in qualità di responsabile del trattamento (art. 28 GDPR).',
+    hostingLogs: 'I log delle richieste di CloudFront sono disattivati per questo sito, quindi non ' +
+      'conservo alcun registro delle richieste né degli indirizzi IP.',
+    hostingTransfer: 'Poiché AWS è un’azienda statunitense e una parte del sito è conservata negli ' +
+      'USA, i dati possono arrivare negli USA. AWS aderisce all’EU-US Data Privacy Framework, su ' +
+      'cui si basano tali trasferimenti (art. 45 GDPR).',
+    analyticsHeading: 'Statistiche sui visitatori',
+    analyticsIntro: 'Per sapere quali pagine vengono lette e come le persone trovano il sito, il ' +
+      'sito invia un breve avviso al proprio server quando Lei apre una pagina e quando la lascia. ' +
+      'Il server è una funzione AWS Lambda nella regione eu-central-1 (Francoforte) e conserva gli ' +
+      'avvisi in una tabella Amazon DynamoDB nella stessa regione. Per ogni visualizzazione di ' +
+      'pagina conserva esattamente questi campi:',
+    analyticsNotStored: 'Non conserva il Suo indirizzo IP, lo user agent completo del Suo browser, ' +
+      'le dimensioni del Suo schermo, il Suo fuso orario né l’indirizzo completo della pagina da ' +
+      'cui proviene.',
+    analyticsPurpose: 'Finalità: sapere quante persone leggono quale pagina, per quanto tempo e da ' +
+      'dove arrivano, così da poter migliorare il sito.',
+    analyticsBasis: 'Base giuridica: il mio legittimo interesse a misurare la portata del mio sito ' +
+      '(art. 6, par. 1, lett. f) GDPR). I dati sono ridotti al minimo necessario per questa ' +
+      'finalità. Lei può opporsi in qualsiasi momento (vedi i Suoi diritti più sotto).',
+    analyticsRetention: 'Conservazione: i record sono conservati senza una scadenza fissa. Riesamino ' +
+      'questa scelta e cancello i record che non mi servono più.',
+    analyticsNoCookies: 'Le statistiche non usano cookie e non salvano nulla nel Suo browser. ' +
+      'Nessun’altra azienda riceve i dati, e non viene caricato alcuno script, font o immagine di ' +
+      'altre aziende. I dati restano nel mio account AWS.',
+    storageHeading: 'Impostazioni nel Suo browser',
+    storageText: 'Quando sceglie una lingua o passa dall’aspetto chiaro a quello scuro, il sito ' +
+      'memorizza questa scelta nella memoria locale (local storage) del Suo browser, così la ' +
+      'pagina successiva si apre allo stesso modo. Viene salvata solo quando Lei sceglie, non ' +
+      'lascia mai il Suo browser e può cancellarla insieme ai dati dei siti del Suo browser.',
+    commentsHeading: 'Commenti',
+    commentsStored: 'Quando scrive un commento sotto una nota, il sito conserva il nome che ' +
+      'inserisce, il Suo testo, la nota commentata e l’ora in cui il commento è arrivato. Il nome ' +
+      'non deve per forza essere quello vero.',
+    commentsModeration: 'Ogni commento resta in attesa finché non l’ho letto. Lo pubblico o lo ' +
+      'rifiuto. Vengono mostrati solo i commenti pubblicati, insieme al nome che ha inserito.',
+    commentsBasis: 'Base giuridica: il mio legittimo interesse a permettere ai lettori di ' +
+      'discutere le note e a tenere i commenti liberi dallo spam (art. 6, par. 1, lett. f) GDPR). ' +
+      'Un commento pubblicato resta finché Lei non mi chiede di cancellarlo.',
+    commentsDeletion: 'Per far cancellare un commento, scriva all’indirizzo indicato sopra e mi ' +
+      'dica sotto quale nota si trova e quale nome ha usato. Lo cancello, che sia stato pubblicato ' +
+      'o no.',
+    rightsHeading: 'I Suoi diritti',
+    rightsIntro: 'Ai sensi del GDPR Lei ha il diritto:',
+    rightsObject: 'Poiché le statistiche e i commenti si basano sul legittimo interesse, Lei può ' +
+      'opporsi per motivi connessi alla Sua situazione particolare (art. 21 GDPR).',
+    rightsIdentify: 'Le statistiche non contengono nomi, indirizzi IP né identificativi che La ' +
+      'seguano da una visita all’altra. Per questo nella maggior parte dei casi non sono in grado ' +
+      'di capire quali record La riguardano, a meno che Lei non mi fornisca elementi che vi ' +
+      'rimandino (art. 11 GDPR).',
+    rightsComplaint: 'Può anche presentare reclamo a un’autorità di controllo per la protezione dei ' +
+      'dati, ad esempio quella del luogo in cui vive o quella competente per me: l’autorità ' +
+      'bavarese per la protezione dei dati (Bayerisches Landesamt für Datenschutzaufsicht) di ' +
+      'Ansbach.',
+    updated: 'Ultimo aggiornamento: dicembre 2026'
   }
 }
 
@@ -227,6 +448,12 @@ export default {
 
 .page-title {
   margin: 0.5rem 0 1rem;
+}
+
+/* German legal words run long ("Datenschutzerklärung" overflowed 320px in the heading). */
+.lg-inner {
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 .section {

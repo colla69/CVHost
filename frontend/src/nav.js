@@ -9,7 +9,7 @@ export const PAGES = [
   { to: '/news', label: { en: 'Notes', de: 'Notizen', it: 'Note' }, icon: 'mdi-note-text-outline', footer: true },
   { to: '/aboutMe', label: { en: 'About', de: 'Über mich', it: 'Chi sono' }, icon: 'mdi-account-outline', footer: true },
   // Linked from the footer only, not from the app bar or the drawer (#126).
-  { to: '/privacy', label: { en: 'Privacy' }, icon: 'mdi-shield-outline', footer: true, menu: false }
+  { to: '/privacy', label: { en: 'Privacy', de: 'Datenschutz', it: 'Privacy' }, icon: 'mdi-shield-outline', footer: true, menu: false }
 ]
 
 // The { en, de, it } label of the page at `to`, for links outside the menus.
