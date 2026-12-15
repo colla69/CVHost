@@ -51,11 +51,14 @@ Adding a news post or a project is a data edit, and needs all three languages.
 
 - **News** → `src/components/news/news.json`. The component reverses the array: keep `id` ascending and
   unique. `title` and `description_text` are `{ en, de, it }`; `description_text` renders through `v-html`.
+  A post has no image field: its cover is drawn from its `id`.
 - **Projects** → `src/components/projectInfos/project_infos.json`. `description` and `role_name` are
   `{ en, de, it }`, as are `client`, `lang`, `Name` and `company_name` where they are words, not names.
   `client` is the end customer, not the employer (`company_name`); leave it out where no source states it.
-  The `featured` flag has had no reader since Home dropped "Selected work" (#100, 2026-12-14).
-- **Images** → local under `public/img/`, credited in `public/img/CREDITS.md`. Add a CREDITS row for each.
+  The `featured` flag has had no reader since Home dropped "Selected work" (#100, 2026-12-14). A project
+  has no image field: its cover is drawn from its `id`.
+- **Images** → local under `public/img/`, credited in `public/img/CREDITS.md`. Notes and projects need
+  none: since #113 (2026-12-15) their covers are drawn by `src/components/CoverArt.vue`, seeded by `id`.
 - **Certificates** → an entry in `qualifications` needs `filename` (a PDF in `public/data/`), `issuer`,
   `year`, `group`, and a thumbnail at `public/img/certs/<name>.jpg`. Render it with
   `magick -density 72 "data/X.pdf[0]" -background white -alpha remove -resize 520x -quality 76 img/certs/X.jpg`.

@@ -9,13 +9,7 @@
 
       <div class="feed">
         <article v-for="item in news" :key="item.id" class="note lg-card">
-          <v-img
-            :src="item.img_link"
-            :alt="$tr(item.title)"
-            :aspect-ratio="16 / 9"
-            cover
-            class="note-img"
-          ></v-img>
+          <CoverArt :seed="item.id" kind="note" class="note-cover" />
 
           <div class="note-body">
             <p class="note-date lg-tnum">{{ formatDate(item.release_date) }}</p>
@@ -31,6 +25,7 @@
 
 <script>
 import { pick } from '@/i18n'
+import CoverArt from '@/components/CoverArt.vue'
 import data from './news.json'
 
 // title and description_text are { en, de, it } maps; render them through $tr.
@@ -62,6 +57,7 @@ const COPY = {
 
 export default {
   name: 'news',
+  components: { CoverArt },
   data () {
     return {
       news: newestFirst
@@ -120,10 +116,10 @@ export default {
   padding: 1rem;
 }
 
-.note-img {
+.note-cover {
+  aspect-ratio: 16 / 9;
   border: 1px solid var(--lg-rule);
   border-radius: 3px;
-  background: var(--lg-sunk);
 }
 
 .note-body {

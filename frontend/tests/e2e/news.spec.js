@@ -29,21 +29,5 @@ for (const code of LANGUAGES) {
       await expect(notes.locator('.note-title')).toHaveText(newestFirst.map(post => post.title[code]))
       await expect(notes.locator('.note-date')).toHaveText(await expectedDates(page, datesLocale(code)))
     })
-
-    test('/news shows each post with its own image, loaded', async ({ page }) => {
-      await openSettled(page, '/news')
-      const images = await page.locator('main article.note').evaluateAll(notes => notes.map(note => {
-        const image = note.querySelector('.note-img img')
-        return image && {
-          path: new URL(image.currentSrc || image.src).pathname,
-          alt: image.alt,
-          loaded: image.complete && image.naturalWidth > 0
-        }
-      }))
-
-      expect(images).toEqual(newestFirst.map(post => ({
-        path: post.img_link, alt: post.title[code], loaded: true
-      })))
-    })
   })
 }
