@@ -2,7 +2,7 @@
 import { test, expect } from '@playwright/test'
 import posts from '../../src/components/news/news.json'
 import projects from '../../src/components/projectInfos/project_infos.json'
-import { openSettled } from './helpers'
+import { BASE_URL, openSettled } from './helpers'
 
 // The Notes and Work covers are drawn by CoverArt.vue from each item's id (#113). They replaced stock
 // photos, so a card must keep the photo's size and get a picture of its own that a reload does not change.
@@ -10,6 +10,13 @@ const PAGES = [
   { path: '/news', card: 'article.note', cover: '.note-cover', count: posts.length, ratio: 16 / 9, mark: 'circle:not(.hot)' },
   { path: '/projectInfos', card: 'article.card', cover: '.card-cover', count: projects.length, ratio: 16 / 10, mark: 'rect' }
 ]
+
+const THEMES = ['ledgerLight', 'ledgerDark']
+
+const savedTheme = theme => ({
+  cookies: [],
+  origins: [{ origin: BASE_URL, localStorage: [{ name: 'lg-theme', value: theme }] }]
+})
 
 function covers (page, { card, cover }) {
   return page.locator(`main ${card}`).evaluateAll((cards, cover) => cards.map(element => {
@@ -46,21 +53,29 @@ for (const spec of PAGES) {
     expect((await covers(page, spec)).map(cover => cover.markup)).toEqual(first.map(cover => cover.markup))
   })
 
-  test(`covers on ${spec.path} take their colour from the theme`, async ({ page }) => {
-    await openSettled(page, spec.path)
-    const { fill, accent } = await page.locator(`main ${spec.cover} ${spec.mark}`).first().evaluate(mark => ({
-      fill: getComputedStyle(mark).fill,
-      accent: getComputedStyle(mark).getPropertyValue('--lg-accent').trim()
-    }))
-    const probe = await page.evaluate(color => {
-      const element = document.createElement('div')
-      element.style.color = color
-      document.body.appendChild(element)
-      const resolved = getComputedStyle(element).color
-      element.remove()
-      return resolved
-    }, accent)
-    expect(accent).not.toBe('')
-    expect(fill).toBe(probe)
-  })
+  for (const theme of THEMES) {
+    test.describe(`in ${theme}`, () => {
+      test.use({ storageState: savedTheme(theme) })
+
+      test(`covers on ${spec.path} take their colour from the theme`, async ({ page }) => {
+        await openSettled(page, spec.path)
+        await expect(page.locator(`.v-theme--${theme}`).first()).toBeAttached()
+        const { fill, accent } = await page.locator(`main ${spec.cover} ${spec.mark}`).first().evaluate(mark => ({
+          fill: getComputedStyle(mark).fill,
+          accent: getComputedStyle(mark).getPropertyValue('--lg-accent').trim()
+        }))
+        // Normalised by the browser, so a hex token compares equal to the rgb() fill.
+        const probe = await page.evaluate(color => {
+          const element = document.createElement('div')
+          element.style.color = color
+          document.body.appendChild(element)
+          const resolved = getComputedStyle(element).color
+          element.remove()
+          return resolved
+        }, accent)
+        expect(accent).not.toBe('')
+        expect(fill).toBe(probe)
+      })
+    })
+  }
 }

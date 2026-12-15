@@ -64,7 +64,8 @@ function ledger (random) {
     level = Math.min(0.9, Math.max(0.15, level + (random() - 0.4) * 0.3))
     const top = HEIGHT * (1 - level)
     bars.push({ x: i * width + width * 0.25, y: top, w: width * 0.5, h: HEIGHT - top })
-    trend.push({ x: i * width + width / 2, y: top - 10 - random() * 14 })
+    // Kept 4 units below the top edge, so a tall bar's point and the orange end dot are never clipped.
+    trend.push({ x: i * width + width / 2, y: Math.max(4, top - 10 - random() * 14) })
   }
   return {
     rules,
