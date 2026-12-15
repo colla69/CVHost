@@ -52,8 +52,8 @@ The owner wants as much as German and EU law allows **without a consent banner**
   **This premise is the main uncertainty.** A script sends every beacon. EDPB Guidelines 2/2023 read
   Art. 5(3) ePrivacy widely: a script that makes the device send data (their tracking-pixel and URL
   cases) can count as access. If German authorities follow that reading, every row below needs
-  consent, the "fairly sure" ones too. The DSK guidance draws the line more narrowly. Which reading
-  holds is open question 0 below.
+  consent, the "fairly sure" ones too. The DSK guidance draws the line more narrowly. The owner
+  accepted that risk (decision 0 below).
 - **GDPR**, for what the Lambda stores: legitimate interest, Art. 6(1)(f), for anonymous-as-possible
   reach measurement of one's own site, with data minimisation (Art. 5(1)(c)) and storage limitation
   (Art. 5(1)(e)). Legitimate interest gives visitors a right to object (Art. 21), and the privacy
@@ -82,25 +82,20 @@ relying on a "yes".
 | Per-tab id in `sessionStorage` | **No** | – | Writing to `sessionStorage` is storage on the device, so § 25(1) applies, personal data or not (*Planet49*). Analytics is not strictly necessary, so it needs consent. Fairly sure. Instead, keep a random id **in a JavaScript variable** for the life of the page, and send it with the enter and exit beacons. **Uncertain** whether the EDPB's wide reading of Art. 5(3) covers memory too; it is the least invasive way to link the two |
 | IP address, raw or truncated | **No** | – | A dynamic IP is personal data (*Breyer*). Once the country is known, analytics has no need for it, so minimisation says don't store it. Logging it briefly for security, for example against comment spam, is a separate question for the comments issue |
 
-### Open questions for the owner
+### The owner's decisions (2026-12-16, on PR #127)
 
-0. **Does a script-sent beacon need consent at all?** See the premise above. If the owner wants
-   certainty, this is the question for a lawyer; the "fairly sure" marks in the table assume the DSK's
-   narrower reading.
-1. **Privacy notice.** The site has no privacy page (checked: no `Datenschutz` or `privacy` page in
-   `frontend/src/` on 2026-12-15). Analytics on Art. 6(1)(f) needs one in all three languages: what is
-   stored, why, for how long, the right to object, AWS as processor. Who writes it, and should a lawyer
-   check it?
-2. **Exit time, visible time and the in-memory id.** These are the uncertain rows above. Keep them, or
-   drop them and count page views only?
-3. **Region.** Both stacks are in `us-east-1`. Data stored there leaves the EU. AWS is certified under
-   the EU-US Data Privacy Framework (not checked online), but a table in `eu-central-1` avoids the
-   question. Which region should the table and the function use?
-4. **Retention.** The GDPR sets no fixed period. The rows hold no IP and no lasting id, but page, time,
-   country and browser together may still be personal data. Suggested, and the owner's choice, not a
-   legal number: raw rows expire after 90 days through DynamoDB TTL, daily counts per page are kept.
-5. **Comments** store what a visitor writes, and maybe a name. That needs its own field list; it is not
-   decided here.
+0. **Consent for a script-sent beacon:** the owner does not mind either way. The build follows the
+   DSK's narrower reading above: no consent banner. The premise stays the main legal uncertainty.
+1. **Privacy notice:** #126 drafts the privacy page in all three languages (what is stored, why, for
+   how long, the right to object, AWS as processor). The owner reads it before tracking goes live. No
+   lawyer check is planned.
+2. **Exit time, visible time and the in-memory id:** kept, as the table above describes them.
+3. **Region:** the analytics and comments tables and the Lambda go in `eu-central-1`, so the data stays
+   in the EU. The existing `CvHostDns` and `CvHostSite` stacks stay in `us-east-1`.
+4. **Retention:** the owner keeps the raw rows with no expiry ("it's not really personal anyway"). No
+   TTL. The GDPR's storage limitation (Art. 5(1)(e)) still applies, so the privacy notice must say the
+   rows are kept without a fixed end, and the owner can revisit this.
+5. **Comments:** their field list belongs to #125, not to this section.
 
 ### Cost guards the infra issue must build
 
@@ -111,7 +106,7 @@ The numbers are suggestions from the agent who wrote this, not measured needs. T
 - **An AWS Budgets alarm** on the account, for example at 5 USD a month, emailing the owner. It only
   warns; it stops nothing.
 - **DynamoDB on demand** (`PAY_PER_REQUEST`), so an idle table costs nothing.
-- **TTL** on raw rows (an `expiresAt` attribute), if the owner takes the retention in question 4.
+- **No TTL** on raw rows: the owner keeps them (decision 4).
 - A small body-size limit and strict field validation in the Lambda, so nobody can use the table as
   free storage.
 
