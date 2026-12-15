@@ -266,20 +266,6 @@
     }
   },
   {
-    "id": 20,
-    "title": {
-      "en": "I am moving again! (Not my servers)",
-      "de": "I am moving again! (Not my servers)",
-      "it": "I am moving again! (Not my servers)"
-    },
-    "release_date": "2024-05-20 17:40:00",
-    "description_text": {
-      "en": "Five years ago I moved my own servers and wrote about it here. This time it's the company's GitLab build agents, into AWS, on a fixed date, while several teams kept building on them.<br> The hard part wasn't the tech. It was security and compliance: the setup has to make them happy before it makes me happy. We made the date. And what's left is a Terraform template the next runner can be built from, not a runbook nobody will ever read 😅",
-      "de": "Vor fünf Jahren habe ich meine eigenen Server umgezogen und hier darüber geschrieben. Diesmal sind es die GitLab-Build-Agents der Firma, nach AWS, zu einem festen Termin, während mehrere Teams weiter ihre Builds darauf laufen ließen.<br> Das Schwierige war nicht die Technik. Es waren Security und Compliance: Das Setup muss erst sie glücklich machen, bevor es mich glücklich macht. Den Termin haben wir gehalten. Und übrig bleibt ein Terraform-Template, aus dem man den nächsten Runner bauen kann, kein Runbook, das nie jemand lesen wird 😅",
-      "it": "Cinque anni fa ho traslocato i miei server e ne ho scritto qui. Stavolta tocca ai build agent GitLab dell'azienda, verso AWS, con una data fissa, mentre diversi team continuavano a farci girare le loro build.<br> La parte difficile non era la tecnica. Erano security e compliance: il setup deve rendere felici loro prima di rendere felice me. La data l'abbiamo rispettata. E quello che resta è un template Terraform da cui costruire il prossimo runner, non un runbook che nessuno leggerà mai 😅"
-    }
-  },
-  {
     "id": 21,
     "title": {
       "en": "Paying with a euro that does not exist yet",
@@ -400,9 +386,9 @@
     },
     "release_date": "2026-11-09 10:10:00",
     "description_text": {
-      "en": "In my free time I helped some friends with <a href=\"https://freunde-sag.org/\" target=\"_blank\" rel=\"noopener noreferrer\">freunde-sag.org</a>, the site of the association supporting the St.-Anna-Gymnasium in Munich. The old page was a fixed-width Adobe Muse export, and a phone could barely show it.<br><br>I had it rebuilt in Vue 3. Same design, every word of the content kept, and now it works from 390px up, the old URLs still work, and the first load on a phone went from about 1.4 MB to about 161 KB. Not bad :)",
-      "de": "In meiner Freizeit habe ich ein paar Freunden mit <a href=\"https://freunde-sag.org/\" target=\"_blank\" rel=\"noopener noreferrer\">freunde-sag.org</a> geholfen, der Website des Fördervereins des St.-Anna-Gymnasiums in München. Die alte Seite war ein Adobe-Muse-Export mit fester Breite, und ein Handy konnte sie kaum anzeigen.<br><br>Ich habe sie in Vue 3 neu bauen lassen. Gleiches Design, jedes Wort des Inhalts ist geblieben, und jetzt funktioniert sie ab 390px, die alten URLs gehen noch, und der erste Ladevorgang auf dem Handy ist von etwa 1,4 MB auf etwa 161 KB geschrumpft. Nicht schlecht :)",
-      "it": "Nel tempo libero ho dato una mano ad alcuni amici con <a href=\"https://freunde-sag.org/\" target=\"_blank\" rel=\"noopener noreferrer\">freunde-sag.org</a>, il sito dell'associazione che sostiene il St.-Anna-Gymnasium di Monaco. La vecchia pagina era un export di Adobe Muse a larghezza fissa, e un telefono riusciva a malapena a mostrarla.<br><br>L'ho fatta rifare in Vue 3. Stesso design, ogni parola del contenuto mantenuta, e ora funziona da 390px in su, i vecchi URL funzionano ancora, e il primo caricamento da telefono è sceso da circa 1,4 MB a circa 161 KB. Niente male :)"
+      "en": "In my free time I helped some friends with <a href=\"https://freunde-sag.org/\" target=\"_blank\" rel=\"noopener noreferrer\">freunde-sag.org</a>, the site of the association supporting the St.-Anna-Gymnasium in Munich. The old page was a fixed-width Adobe Muse export, and a phone could barely show it.<br><br>I just had Claude move it to Vue 3 and put it back online on Strato myself. Same design, every word of the content kept, and now it works from 390px up, the old URLs still work, and the first load on a phone went from about 1.4 MB to about 161 KB. Not bad :)",
+      "de": "In meiner Freizeit habe ich ein paar Freunden mit <a href=\"https://freunde-sag.org/\" target=\"_blank\" rel=\"noopener noreferrer\">freunde-sag.org</a> geholfen, der Website des Fördervereins des St.-Anna-Gymnasiums in München. Die alte Seite war ein Adobe-Muse-Export mit fester Breite, und ein Handy konnte sie kaum anzeigen.<br><br>Ich habe sie einfach von Claude auf Vue 3 umziehen lassen und selbst wieder auf Strato online gestellt. Gleiches Design, jedes Wort des Inhalts ist geblieben, und jetzt funktioniert sie ab 390px, die alten URLs gehen noch, und der erste Ladevorgang auf dem Handy ist von etwa 1,4 MB auf etwa 161 KB geschrumpft. Nicht schlecht :)",
+      "it": "Nel tempo libero ho dato una mano ad alcuni amici con <a href=\"https://freunde-sag.org/\" target=\"_blank\" rel=\"noopener noreferrer\">freunde-sag.org</a>, il sito dell'associazione che sostiene il St.-Anna-Gymnasium di Monaco. La vecchia pagina era un export di Adobe Muse a larghezza fissa, e un telefono riusciva a malapena a mostrarla.<br><br>L'ho semplicemente fatta portare a Vue 3 da Claude, e l'ho rimessa online su Strato io stesso. Stesso design, ogni parola del contenuto mantenuta, e ora funziona da 390px in su, i vecchi URL funzionano ancora, e il primo caricamento da telefono è sceso da circa 1,4 MB a circa 161 KB. Niente male :)"
     }
   },
   {

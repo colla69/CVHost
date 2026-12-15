@@ -26,12 +26,6 @@ title unchanged
 
 My employer changed its name over New Year: msgGillardonBSM merged into msg for banking AG. Same work, same desk, and I am Senior IT Consultant now.<br> New project too: the IFRS 9 regulatory platform at Porsche Bank. An old Java EE codebase that needs a lot of love: refactoring, security updates, dependencies nobody has maintained for years. And the pipelines move to AWS. Old code that a lot of people quietly depend on.. it's its own kind of fun.
 
-## 19 · 2024-05-20 · I am moving again! (Not my servers)
-
-was: *Moving servers again, only this time they are not mine*. A callback to "I am moving soon! (Servers)" from 2019.
-
-Five years ago I moved my own servers and wrote about it here. This time it's the company's GitLab build agents, into AWS, on a fixed date, while several teams kept building on them.<br> The hard part wasn't the tech. It was security and compliance: the setup has to make them happy before it makes me happy. We made the date. And what's left is a Terraform template the next runner can be built from, not a runbook nobody will ever read 😅
-
 ## 20 · 2025-01-20 · Paying with a euro that does not exist yet
 
 title unchanged
@@ -84,7 +78,7 @@ I became a father, and now I have to file a tax return. So I'm testing whether A
 
 was: *A website for friends, now usable on a phone*
 
-In my free time I helped some friends with <a href="https://freunde-sag.org/" target="_blank" rel="noopener noreferrer">freunde-sag.org</a>, the site of the association supporting the St.-Anna-Gymnasium in Munich. The old page was a fixed-width Adobe Muse export, and a phone could barely show it.<br><br>I had it rebuilt in Vue 3. Same design, every word of the content kept, and now it works from 390px up, the old URLs still work, and the first load on a phone went from about 1.4 MB to about 161 KB. Not bad :)
+In my free time I helped some friends with <a href="https://freunde-sag.org/" target="_blank" rel="noopener noreferrer">freunde-sag.org</a>, the site of the association supporting the St.-Anna-Gymnasium in Munich. The old page was a fixed-width Adobe Muse export, and a phone could barely show it.<br><br>I just had Claude move it to Vue 3 and put it back online on Strato myself. Same design, every word of the content kept, and now it works from 390px up, the old URLs still work, and the first load on a phone went from about 1.4 MB to about 161 KB. Not bad :)
 
 ## 29 · 2026-11-09 · Smash all the keys!
 
