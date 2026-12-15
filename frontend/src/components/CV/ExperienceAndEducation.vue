@@ -40,7 +40,7 @@ const COPY = {
   en: {
     eyebrow: '2013 to today',
     heading: 'Experience',
-    introBefore: 'Where I have worked and what I studied. The project-by-project detail lives under ',
+    introBefore: 'Where I worked and what I studied. Each project, one by one, is under ',
     introAfter: '.',
     certHeading: 'Certifications',
     certDetail: 'First certified December 2022, recertified April 2026, valid until April 2029.'
@@ -48,8 +48,8 @@ const COPY = {
   de: {
     eyebrow: '2013 bis heute',
     heading: 'Werdegang',
-    introBefore: 'Wo ich gearbeitet und gelernt habe. Die Details zu jedem einzelnen Projekt ' +
-      'finden Sie unter ',
+    introBefore: 'Wo ich gearbeitet und was ich gelernt habe. Jedes Projekt, eins nach dem ' +
+      'anderen, finden Sie unter ',
     introAfter: '.',
     certHeading: 'Zertifikate',
     certDetail: 'Erstzertifiziert im Dezember 2022, rezertifiziert im April 2026, gültig bis ' +
@@ -58,8 +58,8 @@ const COPY = {
   it: {
     eyebrow: 'Dal 2013 a oggi',
     heading: 'Esperienza',
-    introBefore: 'Dove ho lavorato e dove mi sono formato. Il dettaglio progetto per progetto è ' +
-      'nella sezione ',
+    introBefore: 'Dove ho lavorato e cosa ho studiato. Ogni progetto, uno per uno, è nella ' +
+      'sezione ',
     introAfter: '.',
     certHeading: 'Certificazioni',
     certDetail: 'Prima certificazione a dicembre 2022, ricertificazione ad aprile 2026, valida ' +
