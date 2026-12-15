@@ -65,6 +65,14 @@ Adding a news post or a project is a data edit, and needs all three languages.
   showing what the project text describes. **A new project needs a drawing there**: without one it falls
   back to the generated graph the owner rejected. Same style: `--lg-*` classes only, no text, content
   within x 40–280 of the 320×180 viewBox (the 16:10 card crops the sides).
+- **Blog posts** → one markdown file each, `src/blog/<slug>.md` (slug: lowercase letters, digits,
+  hyphens), starting with front matter `title`, `date` (YYYY-MM-DD) and `summary`. **English only**: the
+  one exception to the trilingual rule, an owner decision in #124. `BlogPlugin` in `blog.js` (wired in
+  `vue.config.js`) builds them into `posts/index.json` and `posts/<slug>.json`, in `serve` and in
+  `build`; a page fetches one file per view, so the CDN logs count reads. Its small markdown converter
+  supports what `src/blog/placeholder.md` shows and escapes all HTML, so a post's `v-html` carries only
+  that markup. A bad post stops the build. A post's cover is a drawing in `src/blog/illustrations.js`,
+  keyed by slug, same rules as the notes; without one it falls back to the dot network.
 - **Images** → local under `public/img/`, credited in `public/img/CREDITS.md`. Notes and projects need
   none: since #113 (2026-12-15) their covers are drawn by `src/components/CoverArt.vue`, seeded by `id`.
 - **Certificates** → an entry in `qualifications` needs `filename` (a PDF in `public/data/`), `issuer`,

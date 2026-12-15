@@ -7,8 +7,13 @@ export const PAGES = [
   { to: '/experience', label: { en: 'Experience', de: 'Werdegang', it: 'Esperienza' }, icon: 'mdi-timeline-outline', footer: true },
   { to: '/qualifications', label: { en: 'Certificates', de: 'Zertifikate', it: 'Certificati' }, icon: 'mdi-certificate-outline', footer: true },
   { to: '/news', label: { en: 'Notes', de: 'Notizen', it: 'Note' }, icon: 'mdi-note-text-outline', footer: true },
+  // The blog's posts are English only (#124); its menu label is translated like every other.
+  { to: '/blog', label: { en: 'Blog', de: 'Blog', it: 'Blog' }, icon: 'mdi-pencil-outline', footer: true },
   { to: '/aboutMe', label: { en: 'About', de: 'Über mich', it: 'Chi sono' }, icon: 'mdi-account-outline', footer: true }
 ]
+
+// Ends every tab title: "<page> — SITE_NAME".
+export const SITE_NAME = 'Andrea Colarieti Tosti'
 
 // The { en, de, it } label of the page at `to`, for links outside the menus.
 export function pageLabel (to) {

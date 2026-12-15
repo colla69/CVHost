@@ -1,6 +1,11 @@
+const { BlogPlugin } = require('./blog')
+
 module.exports = {
   assetsDir: 'static',
   publicPath: '/',
+  configureWebpack: {
+    plugins: [new BlogPlugin()]
+  },
   devServer: {
     allowedHosts: 'all'
   },

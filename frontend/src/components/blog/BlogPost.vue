@@ -1,0 +1,159 @@
+<template>
+  <!-- English only, in every site language: an owner decision in #124. -->
+  <div class="lg-page" lang="en">
+    <div class="lg-inner">
+      <router-link to="/blog" class="back lg-eyebrow">← All posts</router-link>
+
+      <article v-if="post" class="article">
+        <header class="article-head">
+          <p class="article-date lg-tnum">{{ formatPostDate(post.date) }}</p>
+          <h1 class="lg-heading article-title">{{ post.title }}</h1>
+          <p class="lg-prose article-summary">{{ post.summary }}</p>
+        </header>
+        <CoverArt :seed="post.slug" kind="post" class="article-cover" />
+        <!-- Built from the owner's own markdown in src/blog/ (blog.js); never external input. -->
+        <div class="article-text lg-prose" v-html="post.html"></div>
+      </article>
+
+      <p v-else-if="missing" class="lg-prose missing">There is no post at this address.</p>
+    </div>
+  </div>
+</template>
+
+<script>
+import CoverArt from '@/components/CoverArt.vue'
+import { SITE_NAME } from '@/nav'
+import { fetchPost, formatPostDate } from '@/blog/posts'
+
+export default {
+  name: 'BlogPost',
+  components: { CoverArt },
+  data () {
+    return {
+      post: null,
+      missing: false
+    }
+  },
+  watch: {
+    '$route.params.slug': {
+      immediate: true,
+      handler (slug) {
+        if (slug) this.load(slug)
+      }
+    }
+  },
+  methods: {
+    formatPostDate,
+    async load (slug) {
+      this.post = null
+      this.missing = false
+      const post = await fetchPost(slug)
+      if (slug !== this.$route.params.slug) return
+      this.post = post
+      this.missing = !post
+      if (post) document.title = post.title + ' — ' + SITE_NAME
+    }
+  }
+}
+</script>
+
+<style scoped>
+.back {
+  display: inline-block;
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  color: var(--lg-accent);
+  text-decoration: none;
+}
+
+.article {
+  max-width: 42rem;
+}
+
+.article-head {
+  padding: 1rem 0 1.5rem;
+}
+
+.article-date {
+  font-family: var(--lg-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--lg-faint);
+  margin: 0 0 0.375rem;
+}
+
+.article-title {
+  font-size: clamp(1.75rem, 5.5vw, 2.75rem);
+  margin: 0 0 0.75rem;
+  text-wrap: balance;
+}
+
+.article-summary {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.article-cover {
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--lg-rule);
+  border-radius: 3px;
+  margin-bottom: 2rem;
+}
+
+.article-text {
+  font-size: 1.0625rem;
+  padding-bottom: 3rem;
+  overflow-wrap: anywhere;
+}
+
+.article-text :deep(h2),
+.article-text :deep(h3) {
+  font-family: var(--lg-display);
+  color: var(--lg-ink);
+  letter-spacing: -0.02em;
+  margin: 2rem 0 0.75rem;
+}
+
+.article-text :deep(p),
+.article-text :deep(ul),
+.article-text :deep(ol) {
+  margin: 0 0 1rem;
+}
+
+.article-text :deep(ul),
+.article-text :deep(ol) {
+  padding-left: 1.5rem;
+}
+
+.article-text :deep(a) {
+  color: var(--lg-accent);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+.article-text :deep(blockquote) {
+  margin: 0 0 1rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--lg-accent);
+}
+
+.article-text :deep(code) {
+  font-family: var(--lg-mono);
+  font-size: 0.875em;
+}
+
+.article-text :deep(pre) {
+  background: var(--lg-sunk);
+  border: 1px solid var(--lg-rule);
+  border-radius: 3px;
+  padding: 0.75rem 1rem;
+  margin: 0 0 1rem;
+  /* Wrapped, not scrolled: a long line would otherwise stick out of the page at 320px. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.missing {
+  padding: 2rem 0 4rem;
+}
+</style>
