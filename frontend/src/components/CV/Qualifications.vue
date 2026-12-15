@@ -8,11 +8,11 @@
       </header>
 
       <section v-for="group in groups" :key="group.key" class="group">
-        <h2 class="group-head lg-eyebrow">{{ group.heading }}</h2>
+        <h2 class="group-head lg-eyebrow lg-dot">{{ group.heading }}</h2>
 
         <div class="grid">
           <article v-for="item in group.items" :key="item.filename" class="cert">
-            <button type="button" class="cert-sheet" @click="open(item)">
+            <button type="button" class="cert-sheet lg-card" @click="open(item)">
               <img :src="thumb(item)" :alt="t.firstPageOf($tr(item.name))" loading="lazy">
               <span class="cert-open">
                 <v-icon icon="mdi-magnify-plus-outline" size="16"></v-icon>
@@ -29,8 +29,6 @@
         </div>
       </section>
 
-      <!-- Hand-authored copy from COPY below; never external input. -->
-      <p class="lg-prose note" v-html="t.zipNote"></p>
     </div>
 
     <!-- Desktop gets an inline preview; phones open the file directly, because
@@ -62,8 +60,7 @@
 <script>
 import { pick } from '@/i18n'
 
-// zipNote is HTML (rendered with v-html); the rest is plain text. Group
-// headings are flat keys rather than a nested object, so pick() can fall back
+// Group headings are flat keys rather than a nested object, so pick() can fall back
 // and warn for each one.
 const COPY = {
   en: {
@@ -78,9 +75,7 @@ const COPY = {
     view: 'View',
     close: 'Close',
     openInNewTab: 'Open in a new tab',
-    download: 'Download',
-    zipNote: 'Prefer everything in one file? The ' +
-      '<a href="/data/CV_Docs.zip" download>complete document set</a> is a single download.'
+    download: 'Download'
   },
   de: {
     eyebrow: n => n + ' Dokumente',
@@ -94,9 +89,7 @@ const COPY = {
     view: 'Ansehen',
     close: 'Schließen',
     openInNewTab: 'In neuem Tab öffnen',
-    download: 'Herunterladen',
-    zipNote: 'Lieber alles in einer Datei? Die ' +
-      '<a href="/data/CV_Docs.zip" download>vollständigen Unterlagen</a> können Sie gesammelt herunterladen.'
+    download: 'Herunterladen'
   },
   it: {
     eyebrow: n => n + ' documenti',
@@ -110,9 +103,7 @@ const COPY = {
     view: 'Visualizza',
     close: 'Chiudi',
     openInNewTab: 'Apri in una nuova scheda',
-    download: 'Scarica',
-    zipNote: 'Preferisce avere tutto in un unico file? Può scaricare la ' +
-      '<a href="/data/CV_Docs.zip" download>documentazione completa</a> in una volta sola.'
+    download: 'Scarica'
   }
 }
 
@@ -289,8 +280,6 @@ export default {
 }
 
 .group-head {
-  border-top: 1px solid var(--lg-rule-strong);
-  padding-top: 0.75rem;
   margin-bottom: 1.25rem;
   color: var(--lg-accent);
 }
@@ -312,18 +301,18 @@ export default {
   display: block;
   width: 100%;
   padding: 0;
-  border: 1px solid var(--lg-rule);
-  border-radius: 3px;
-  background: var(--lg-surface);
+  border: none;
   overflow: hidden;
   cursor: pointer;
-  box-shadow: var(--lg-shadow);
-  transition: transform 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.15s ease;
 }
 
 .cert-sheet:hover {
   transform: translateY(-2px);
-  border-color: var(--lg-accent);
+}
+
+.cert-sheet:hover::after {
+  box-shadow: inset 0 0 0 1px var(--lg-accent);
 }
 
 .cert-sheet img {
@@ -383,18 +372,6 @@ export default {
   letter-spacing: 0.1em;
   color: var(--lg-faint);
   margin: 0.25rem 0 0;
-}
-
-.note {
-  border-top: 1px solid var(--lg-rule);
-  padding-top: 1.25rem;
-  font-size: 0.9375rem;
-}
-
-.note :deep(a) {
-  color: var(--lg-accent);
-  text-decoration: none;
-  border-bottom: 1px solid currentColor;
 }
 
 .viewer-head {

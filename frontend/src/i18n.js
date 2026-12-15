@@ -1,11 +1,11 @@
 import { reactive, watchEffect } from 'vue'
 
-// One entry per language the site speaks. `cv` is the PDF CV/build-pdf.sh
-// renders for it, `dates` the locale its dates are written in.
+// One entry per language the site speaks. `dates` is the locale its dates are written in. The CV
+// PDFs left the site on 2026-12-15 (owner's decision), so there is no `cv` path any more.
 export const LANGUAGES = [
-  { code: 'en', name: 'English', cv: '/data/CV_en.pdf', dates: 'en-GB' },
-  { code: 'de', name: 'Deutsch', cv: '/data/Lebenslauf.pdf', dates: 'de-DE' },
-  { code: 'it', name: 'Italiano', cv: '/data/CV_it.pdf', dates: 'it-IT' }
+  { code: 'en', name: 'English', dates: 'en-GB' },
+  { code: 'de', name: 'Deutsch', dates: 'de-DE' },
+  { code: 'it', name: 'Italiano', dates: 'it-IT' }
 ]
 
 const FALLBACK = 'en'

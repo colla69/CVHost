@@ -64,3 +64,6 @@ same spirit as the two above, replacing a hot-linked GitHub mark and a GitHub av
 not the companies' real trademarks.
 
 Certificate thumbnails in `img/certs/` are rendered from the owner's own PDFs in `public/data/`.
+
+`portrait.jpg` is the owner's own photo, the one on the LinkedIn profile, added 2026-12-14 for the
+Home hero. It is not from Commons and is not licensed for reuse.

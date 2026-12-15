@@ -1,38 +1,23 @@
 import { test, expect } from '@playwright/test'
 import { LANGUAGES, PATHS, expectFile, expectPdf, savedLanguage } from './helpers'
 
-const CV = { en: '/data/CV_en.pdf', de: '/data/Lebenslauf.pdf', it: '/data/CV_it.pdf' }
 const hrefsOf = locator => locator.evaluateAll(links => links.map(link => link.getAttribute('href')))
 
+// The owner took every CV download off the site on 2026-12-15; the CV goes out by hand now.
 for (const code of LANGUAGES) {
   test.describe(`in ${code}`, () => {
     test.use({ storageState: savedLanguage(code) })
 
-    test('the app bar offers the CV of that language', async ({ page }) => {
-      await page.goto('/')
-      await expect(page.locator('.lg-bar a[download]')).toHaveAttribute('href', CV[code])
-    })
-
-    test('every CV download link on every page returns a PDF', async ({ page, request }) => {
-      const hrefs = new Set()
+    test('no page links a CV', async ({ page }) => {
       for (const path of PATHS) {
         await page.goto(path)
-        await expect(page.locator('footer a[download]').first()).toBeVisible()
-        for (const href of await hrefsOf(page.locator('a[download][href$=".pdf"]'))) hrefs.add(href)
+        await expect(page.locator('footer')).toBeVisible()
+        const hrefs = await hrefsOf(page.locator('a[href]'))
+        expect(hrefs.filter(href => /CV_|Lebenslauf|CV_Docs/i.test(href)), path).toEqual([])
       }
-      expect([...hrefs]).toContain(CV[code])
-      for (const href of hrefs) await expectPdf(request, href)
     })
   })
 }
-
-test('the three footer CV links return PDFs', async ({ page, request }) => {
-  await page.goto('/')
-  await expect(page.locator('footer a[download]').first()).toBeVisible()
-  const hrefs = await hrefsOf(page.locator('footer a[href$=".pdf"]'))
-  expect(hrefs.sort()).toEqual(Object.values(CV).sort())
-  for (const href of hrefs) await expectPdf(request, href)
-})
 
 test('every certificate thumbnail on /qualifications is a real image', async ({ page, request }) => {
   await page.goto('/qualifications')
@@ -58,10 +43,4 @@ test('every certificate tile on /qualifications opens a real PDF', async ({ page
     await viewer.locator('button:has(.mdi-close)').click()
     await expect(viewer).toBeHidden()
   }
-})
-
-test('the complete document set on /qualifications is a real zip', async ({ page, request }) => {
-  await page.goto('/qualifications')
-  const href = await page.locator('.note a[download]').getAttribute('href')
-  await expectFile(request, href, 'application/zip', 'PK')
 })

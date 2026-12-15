@@ -1,14 +1,12 @@
 {
   "env": {
-    "STEWARD_CHECK": "npm --prefix frontend run lint -- --no-fix && npm --prefix frontend run build && npx --prefix infra tsc --noEmit -p infra",
-    "STEWARD_CHECK_PATHS": "frontend/**,infra/**"
+    "STEWARD_DOCKED_WITH": "universal-clean-code,universal-work-discipline,universal-llm-cost,craft-development,craft-shipping,language-simple-natural-language,language-conventional-commits,tools-vue,tools-appkit"
   },
   "model": "opus",
   "enabledPlugins": {
     "craft-development@personal-claude-plugin-marketplace": true,
     "universal-clean-code@personal-claude-plugin-marketplace": true,
     "universal-work-discipline@personal-claude-plugin-marketplace": true,
-    "craft-code-review@personal-claude-plugin-marketplace": true,
     "language-simple-natural-language@personal-claude-plugin-marketplace": true,
     "marketplace-base@personal-claude-plugin-marketplace": true,
     "language-conventional-commits@personal-claude-plugin-marketplace": true,

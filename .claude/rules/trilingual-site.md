@@ -17,10 +17,8 @@ is not in the URL, so routes and CloudFront are unaffected, and crawlers and lin
 
 ## The module
 
-- `LANGUAGES`: one entry per language, `{ code, name, cv, dates }`. `cv` is the PDF that `CV/build-pdf.sh`
-  renders for it (`/data/CV_en.pdf`, `/data/Lebenslauf.pdf`, `/data/CV_it.pdf`). `dates` is the locale for
-  `toLocaleDateString` (`en-GB`, `de-DE`, `it-IT`). Nothing checks that the PDF paths match what
-  `build-pdf.sh` writes.
+- `LANGUAGES`: one entry per language, `{ code, name, dates }`. `dates` is the locale for
+  `toLocaleDateString` (`en-GB`, `de-DE`, `it-IT`). The `cv` path went with the CV downloads on 2026-12-15.
 - `detectLanguage(saved, browserLanguages)` is pure. A valid saved code wins. Otherwise the first browser
   tag whose base subtag is supported (`de-AT` → `de`), walking the whole list. Otherwise `en`.
 - `lang` is a reactive `{ code }` plus a `language` getter for the active entry. It is resolved when the
@@ -50,8 +48,7 @@ is not in the URL, so routes and CloudFront are unaffected, and crawlers and lin
    Company names, digits, file names, links and ids stay plain strings. Never split a list into three
    per-language copies.
 
-Never hard-code a CV path (use `$lang.language.cv`) or a date locale (use `$lang.language.dates`). The
-footer and the contact page list all three PDFs on purpose. Tab
+Never hard-code a date locale (use `$lang.language.dates`). Tab
 titles are `meta.title` in `router.js`. Page names come only from `PAGES` in `src/nav.js`.
 
 ## Markup inside prose

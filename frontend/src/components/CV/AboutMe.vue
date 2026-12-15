@@ -8,11 +8,11 @@
 
       <section class="intro">
         <img
-          :src="portrait"
+          src="/img/portrait.jpg"
           alt="Andrea Colarieti Tosti"
           class="portrait"
-          width="742"
-          height="900"
+          width="200"
+          height="200"
         >
         <div class="bio">
           <p class="lg-prose bio-lead">{{ t.bioLead }}</p>
@@ -27,7 +27,7 @@
       </section>
 
       <section class="section">
-        <h2 class="section-head lg-heading">{{ t.skillsHeading }}</h2>
+        <h2 class="section-head lg-heading lg-dot">{{ t.skillsHeading }}</h2>
         <div class="skills">
           <div v-for="group in skills" :key="$tr(group.name)" class="skill-group">
             <h3 class="skill-name lg-eyebrow">{{ $tr(group.name) }}</h3>
@@ -50,7 +50,6 @@
 import { pick } from '@/i18n'
 import PersonalInfo from '@/components/CV/PersonalInfo'
 import Languages from '@/components/CV/Languages'
-import portrait from '@/assets/foto.jpg'
 
 // One key per bio paragraph, so each falls back to English on its own.
 // bioAi is HTML (rendered with v-html); the rest is plain text.
@@ -79,12 +78,10 @@ const COPY = {
       'built myself for the work that repeats, and getting a project team productive with both. ' +
       'I take it furthest in my own time, with ' +
       '<a href="https://github.com/colla69/PlayCryptoWithAI" target="_blank" ' +
-      'rel="noopener noreferrer">PlayCryptoWithAI</a>, a live trading system whose real subject ' +
-      'is the eleven agents I built around it.',
+      'rel="noopener noreferrer">PlayCryptoWithAI</a>, a trading system I have since rewritten ' +
+      'from scratch, and in the agent tools described on the home page.',
     bioLeading: 'I have carried technical responsibility for small teams on both the ' +
-      'consultancy and the client side, and mentored junior developers in both. What I am ' +
-      'looking for now is a tech lead role with end-to-end ownership of a system and of the ' +
-      'team around it, somewhere engineering decisions are made close to the business.',
+      'consultancy and the client side, and mentored junior developers in both.',
     bioOrigin: 'I was born in Rome and moved to Munich in 2008. Italian is my first language; ' +
       'I work in German and English every day.',
     skillsHeading: 'What I work with'
@@ -115,12 +112,11 @@ const COPY = {
       'agentische Workflows für die Arbeit, die sich wiederholt, und ein Projektteam, das ich so ' +
       'anleite, dass es mit beidem produktiv arbeitet. Am weitesten treibe ich das in meiner ' +
       'Freizeit, mit <a href="https://github.com/colla69/PlayCryptoWithAI" target="_blank" ' +
-      'rel="noopener noreferrer">PlayCryptoWithAI</a>, einem Handelssystem im Live-Betrieb, ' +
-      'dessen eigentliches Thema die elf Agenten sind, die ich darum herum gebaut habe.',
+      'rel="noopener noreferrer">PlayCryptoWithAI</a>, einem Handelssystem, das ich ' +
+      'inzwischen von Grund auf neu geschrieben habe, und mit den Agenten-Werkzeugen, die auf ' +
+      'der Startseite beschrieben sind.',
     bioLeading: 'Ich habe auf Berater- wie auf Kundenseite die fachliche Verantwortung für ' +
-      'kleine Teams getragen und auf beiden Seiten Juniorentwickler betreut. Jetzt suche ich ' +
-      'eine Rolle als Tech Lead mit End-to-End-Verantwortung für ein System und sein Team, in ' +
-      'einem Umfeld, in dem technische Entscheidungen nah am Fachbereich fallen.',
+      'kleine Teams getragen und auf beiden Seiten Juniorentwickler betreut.',
     bioOrigin: 'Ich bin in Rom geboren und 2008 nach München gezogen. Italienisch ist meine ' +
       'Muttersprache; auf Deutsch und Englisch arbeite ich jeden Tag.',
     skillsHeading: 'Womit ich arbeite'
@@ -149,12 +145,10 @@ const COPY = {
       'costruiti da me per il lavoro che si ripete, e un team di progetto che affianco perché ' +
       'sia produttivo con entrambi. Dove mi spingo più avanti è nel tempo libero, con ' +
       '<a href="https://github.com/colla69/PlayCryptoWithAI" target="_blank" ' +
-      'rel="noopener noreferrer">PlayCryptoWithAI</a>, un sistema di trading in produzione il cui ' +
-      'vero tema sono gli undici agenti che gli ho costruito intorno.',
+      'rel="noopener noreferrer">PlayCryptoWithAI</a>, un sistema di trading che nel frattempo ' +
+      'ho riscritto da zero, e con gli strumenti per agenti descritti nella pagina iniziale.',
     bioLeading: 'Ho avuto responsabilità tecnica su piccoli team sia lato consulenza sia lato ' +
-      'cliente, e in entrambi ho affiancato sviluppatori junior. Ora cerco un ruolo da Tech Lead ' +
-      'con responsabilità end-to-end su un sistema e sul suo team, in un contesto dove le ' +
-      'decisioni tecniche si prendono vicino al business.',
+      'cliente, e in entrambi ho affiancato sviluppatori junior.',
     bioOrigin: 'Sono nato a Roma e nel 2008 mi sono trasferito a Monaco di Baviera. L’italiano è ' +
       'la mia lingua madre; lavoro ogni giorno in tedesco e in inglese.',
     skillsHeading: 'Con cosa lavoro'
@@ -166,7 +160,6 @@ export default {
   components: { Languages, PersonalInfo },
   data () {
     return {
-      portrait,
       // Lists made only of product names stay plain strings; anything with
       // words in it is a { en, de, it } map.
       skills: [
@@ -262,7 +255,7 @@ export default {
 
 @media (min-width: 800px) {
   .intro {
-    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
     gap: 3rem;
     align-items: start;
   }
@@ -271,11 +264,15 @@ export default {
 .portrait {
   display: block;
   width: 100%;
-  max-width: 17rem;
+  /* The same photo and round frame as the Home hero (2026-12-14). It is 200px, so it is never shown
+     larger than 12rem. */
+  max-width: 12rem;
   height: auto;
-  border: 1px solid var(--lg-rule);
-  border-radius: 3px;
-  background: var(--lg-sunk);
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--lg-surface), 0 0 50px 12px var(--lg-halo);
 }
 
 .bio-lead {
@@ -298,8 +295,6 @@ export default {
 
 .section-head {
   font-size: clamp(1.375rem, 3.4vw, 1.875rem);
-  border-top: 2px solid var(--lg-ink);
-  padding-top: 0.875rem;
   margin: 0 0 1.5rem;
 }
 

@@ -28,14 +28,15 @@ updated together: a change in the master that is not carried into both is an unf
   courtesy translation.
 - `CV/additionalInfo.md` is the employer's internal profile, gitignored. Background only: never commit it,
   never quote it into `jobs/` or the site.
+- `CV/private/` (gitignored, on the owner's PC only) holds the persona interviews and tailored CVs.
+  Read it for who the owner is. Never commit it or quote it into a public file without asking.
 
 ## The PDFs
 
-`CV/build-pdf.sh` (`md2typst.py` + typst) renders the three files to `frontend/public/data/CV_en.pdf`,
-`Lebenslauf.pdf`, `CV_it.pdf` and `CV_Docs.zip`. Every download button on the site serves them. After a
-material edit they are stale, and a recruiter downloads a CV that contradicts `CV.md`. **Regenerating
-changes nothing until the site is built and deployed.** Home links the per-language PDF through
-`$lang.language.cv`; `Qualifications.vue` links `CV_Docs.zip`.
+`CV/build-pdf.sh` (`md2typst.py` + typst) renders the three files to `CV/out/CV_en.pdf`,
+`Lebenslauf.pdf`, `CV_it.pdf` and `CV_Docs.zip`. `CV/out/` is gitignored. The site offered these PDFs
+for download until 2026-12-15, when the owner took every CV download off it: the CV now goes out by
+hand, to whoever asked for it. Never put a CV PDF back into `frontend/public/` or link one from the site.
 
 ## Where the story also lives
 
@@ -52,7 +53,8 @@ changes nothing until the site is built and deployed.** Home links the per-langu
 | Landing pitch, client strip, featured projects | `components/Home.vue` |
 
 **The split of personal data is deliberate:** the site shows e-mail, city, GitHub and LinkedIn. Address,
-phone, date of birth and marital status live in the CV download alone. Anything more on the open web is a
+phone, date of birth and marital status live only in the PDFs `build-pdf.sh` writes locally, which go out
+by hand. Anything more on the open web is a
 privacy question for the owner, not an error to fix.
 
 ## Gotchas

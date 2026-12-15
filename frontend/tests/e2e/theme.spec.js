@@ -15,6 +15,18 @@ for (const [colorScheme, from, to] of [['light', 'ledgerLight', 'ledgerDark'], [
       await expect(page.locator('.v-application')).toHaveClass(new RegExp(`v-theme--${to}`))
     })
 
+    // On 2026-12-14 the redesign changed --lg-paper but not the theme-color meta,
+    // so the mobile address bar showed the old colour above the new page.
+    test(`the ${colorScheme} theme-color matches the ${from} paper`, async ({ page }) => {
+      await page.goto('/')
+      await expect(page.locator('.v-application')).toHaveClass(new RegExp(`v-theme--${from}`))
+
+      const paper = await page.locator('.v-application').evaluate(el => getComputedStyle(el).getPropertyValue('--lg-paper').trim())
+      const themeColor = await page.locator(`meta[name="theme-color"][media="(prefers-color-scheme: ${colorScheme})"]`).getAttribute('content')
+
+      expect(themeColor.toLowerCase()).toBe(paper.toLowerCase())
+    })
+
     test(`a toggled ${to} theme survives a reload`, async ({ page }) => {
       await page.goto('/')
       await page.locator(THEME_TOGGLE).click()

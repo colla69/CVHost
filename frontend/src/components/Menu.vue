@@ -1,5 +1,6 @@
 <template>
-  <v-app-bar :elevation="0" height="68" class="lg-bar">
+  <!-- 52px is the sketch's 3.25rem; Vuetify wants the height in pixels. -->
+  <v-app-bar :elevation="0" height="52" class="lg-bar">
     <v-app-bar-nav-icon
       v-if="compact"
       :aria-label="drawer ? t.closeMenu : t.openMenu"
@@ -7,8 +8,7 @@
     />
 
     <router-link to="/" class="brand" :aria-label="$tr(homeLabel)">
-      <span class="brand-mark">ACT</span>
-      <span v-if="!compact" class="brand-name">Andrea Colarieti Tosti</span>
+      <span class="brand-name">Andrea Colarieti Tosti</span>
     </router-link>
 
     <v-spacer></v-spacer>
@@ -59,17 +59,6 @@
       :aria-label="dark ? t.toLight : t.toDark"
       @click="toggleTheme"
     ></v-btn>
-
-    <v-btn
-      v-if="!compact"
-      :href="$lang.language.cv"
-      download
-      class="cta ml-3 mr-1"
-      variant="flat"
-      color="primary"
-    >
-      {{ t.downloadCv }}
-    </v-btn>
   </v-app-bar>
 
   <v-navigation-drawer v-model="drawer" temporary location="start" width="272">
@@ -89,14 +78,12 @@
     </v-list>
     <template #append>
       <div class="pa-4">
-        <v-btn :href="$lang.language.cv" download block variant="flat" color="primary" class="cta">
-          {{ t.downloadCv }}
-        </v-btn>
         <v-btn
           href="mailto:a.colarietitosti@googlemail.com"
           block
-          variant="outlined"
-          class="mt-2 cta"
+          variant="flat"
+          color="primary"
+          class="cta"
         >
           {{ t.getInTouch }}
         </v-btn>
@@ -118,7 +105,6 @@ const COPY = {
     mainNav: 'Main',
     toLight: 'Switch to light theme',
     toDark: 'Switch to dark theme',
-    downloadCv: 'Download CV',
     getInTouch: 'Get in touch',
     role: 'Senior IT Consultant'
   },
@@ -129,7 +115,6 @@ const COPY = {
     mainNav: 'Hauptmenü',
     toLight: 'Zum hellen Design wechseln',
     toDark: 'Zum dunklen Design wechseln',
-    downloadCv: 'Lebenslauf herunterladen',
     getInTouch: 'Kontakt aufnehmen',
     role: 'Senior IT Consultant'
   },
@@ -140,7 +125,6 @@ const COPY = {
     mainNav: 'Menu principale',
     toLight: 'Passa al tema chiaro',
     toDark: 'Passa al tema scuro',
-    downloadCv: 'Scarica il CV',
     getInTouch: 'Mi contatti',
     role: 'Senior IT Consultant'
   }
@@ -160,8 +144,8 @@ export default {
     t () {
       return pick(COPY)
     },
-    // Seven links plus the brand and CTA still fit at 1280px; below that the
-    // bar crowds, so it collapses into the drawer.
+    // Seven links plus the brand fit in the 56rem column at 1280px; below that
+    // the bar crowds, so it collapses into the drawer.
     compact () {
       return this.$vuetify.display.mdAndDown
     },
@@ -195,17 +179,34 @@ export default {
 
 <style scoped>
 .lg-bar {
-  background: var(--lg-paper);
-  border-bottom: 1px solid var(--lg-ink);
+  /* Nearly opaque, so the page glow shows faintly. No backdrop-filter blur: on 2026-12-14 it slowed
+     every scroll enough that the news images stopped lazy-loading in the browser tests. */
+  background: color-mix(in srgb, var(--lg-paper) 94%, transparent) !important;
+  border-bottom: 1px solid var(--lg-rule);
+}
+
+/* The bar's contents line up with the 56rem page column (.lg-inner in App.vue); only the background
+   runs full width (2026-12-14, the owner found the edge-to-edge bar too wide). */
+.lg-bar :deep(.v-toolbar__content) {
+  max-width: 56rem;
+  margin: 0 auto;
 }
 
 .brand {
   display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
   text-decoration: none;
-  margin-left: 0.5rem;
   min-width: 0;
+}
+
+.brand-name {
+  font-family: var(--lg-display);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  color: var(--lg-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .brand-mark {
@@ -214,14 +215,6 @@ export default {
   font-size: 1.375rem;
   letter-spacing: -0.045em;
   color: var(--lg-ink);
-}
-
-.brand-name {
-  font-size: 0.875rem;
-  color: var(--lg-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .links {
@@ -240,7 +233,7 @@ export default {
 }
 
 .link:hover {
-  color: var(--lg-ink);
+  color: var(--lg-accent);
 }
 
 .link--on {
@@ -255,6 +248,7 @@ export default {
 
 .lang-btn {
   font-family: var(--lg-mono);
+  font-size: 0.8125rem;
 }
 
 .drawer-head {

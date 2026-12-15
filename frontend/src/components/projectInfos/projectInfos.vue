@@ -8,7 +8,7 @@
       </header>
 
       <div class="grid">
-        <article v-for="item in info" :key="item.id" class="card">
+        <article v-for="item in info" :key="item.id" class="card lg-card">
           <v-img
             :src="item.image"
             :alt="$tr(item.Name)"
@@ -158,9 +158,6 @@ export default {
 .card {
   display: flex;
   flex-direction: column;
-  background: var(--lg-surface);
-  border: 1px solid var(--lg-rule);
-  border-radius: 4px;
   overflow: hidden;
 }
 

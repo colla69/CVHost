@@ -20,19 +20,10 @@
           <a href="mailto:a.colarietitosti@googlemail.com">{{ t.email }}</a>
           <a href="https://github.com/colla69" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a
-            href="https://www.linkedin.com/in/andrea-colarieti-662032197/"
+            href="https://www.linkedin.com/in/actosti/"
             target="_blank"
             rel="noopener noreferrer"
           >LinkedIn</a>
-        </div>
-
-        <div class="foot-col">
-          <p class="lg-eyebrow">{{ t.curriculum }}</p>
-          <!-- Each CV is named in its own language, like the language switcher,
-               so these labels are the same on every version of the page. -->
-          <a href="/data/CV_en.pdf" download lang="en">CV — English</a>
-          <a href="/data/Lebenslauf.pdf" download lang="de">Lebenslauf — Deutsch</a>
-          <a href="/data/CV_it.pdf" download lang="it">CV — Italiano</a>
         </div>
       </div>
 
@@ -49,29 +40,26 @@ import { PAGES } from '@/nav'
 // Page names come from PAGES in src/nav.js, shared with the app bar.
 const COPY = {
   en: {
-    role: 'Senior IT Consultant · Tech Lead · München',
+    role: 'Senior IT Consultant · Munich',
     pages: 'Pages',
     elsewhere: 'Elsewhere',
     email: 'Email',
-    curriculum: 'Curriculum',
     fine: 'Built with Vue and Vuetify. Photography credits in <code>public/img/CREDITS.md</code>. ' +
       'No trackers, no cookies, no third-party fonts.'
   },
   de: {
-    role: 'Senior IT Consultant · Tech Lead · München',
+    role: 'Senior IT Consultant · München',
     pages: 'Seiten',
     elsewhere: 'Anderswo',
     email: 'E-Mail',
-    curriculum: 'Lebenslauf',
     fine: 'Gebaut mit Vue und Vuetify. Bildnachweise in <code>public/img/CREDITS.md</code>. ' +
       'Keine Tracker, keine Cookies, keine Schriften von Drittanbietern.'
   },
   it: {
-    role: 'Senior IT Consultant · Tech Lead · Monaco di Baviera',
+    role: 'Senior IT Consultant · Monaco di Baviera',
     pages: 'Pagine',
     elsewhere: 'Altrove',
     email: 'E-mail',
-    curriculum: 'Curriculum',
     fine: 'Realizzato con Vue e Vuetify. Crediti fotografici in <code>public/img/CREDITS.md</code>. ' +
       'Nessun tracker, nessun cookie, nessun font di terze parti.'
   }
@@ -108,7 +96,7 @@ export default {
 
 @media (min-width: 700px) {
   .foot-grid {
-    grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr));
+    grid-template-columns: 1.4fr repeat(2, minmax(0, 1fr));
     gap: 2.5rem;
   }
 }

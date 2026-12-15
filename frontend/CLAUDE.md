@@ -5,21 +5,22 @@ with no backend, so a "feature" is usually a component or a data edit. What a ne
 every text exists in three languages, and the content lives in JSON, not in markup.
 
 **Start here:** `src/main.js` (8 lines), then `src/router.js`. `src/components/Home.vue` is the largest
-page and uses every pattern: `COPY`/`pick`, `v-html` copy, both content files, `$lang.language.cv`.
+page and uses every pattern: `COPY`/`pick`, both content files, `NOW`. For
+`v-html` copy, see `src/components/CV/AboutMe.vue`.
 
 ## Map
 
 | What | Where |
 |---|---|
-| Routes, tab titles, the catch-all redirect to `/` | `src/router.js` (`meta.title` comes from `pageLabel()`, except `/` and `/contact`) |
+| Routes, tab titles, the catch-all redirect to `/` | `src/router.js` (`meta.title` comes from `pageLabel()`, except `/`; `/contact` is a redirect to `/`) |
 | The one list of pages and their labels | `src/nav.js` `PAGES`; `pageLabel(path)` throws on an unknown path |
 | Language module | `src/i18n.js`; rules in `.claude/rules/trilingual-site.md` |
 | Design tokens, fonts, utility classes | `src/app.css`; `lg-page` and `lg-inner` are in the unscoped `<style>` of `App.vue` |
 | Vuetify palettes and component defaults | `src/plugins/vuetify.js` (full component and directive import: `<v-*>` needs no import; icons are MDI) |
-| "Selected work" table on Home | `Home.vue`: filters `featured`, then **sorts by `start_date`**, newest first |
+| Home "Now" cards | `NOW` in `Home.vue`; kept in sync with the GitHub profile README |
 | Newest-first news and projects | `news/news.vue`, `projectInfos/projectInfos.vue`: `data.slice().reverse()` |
 | Certificates | `qualifications` in `data()` of `CV/Qualifications.vue`; `source()` and `thumb()` build the paths |
-| Contact page | `Contact/ContactForm.vue` has no form, only links. The file name is a leftover |
+| Contact links | Home's "Say hello" card. The Contact page was removed in #106 (2026-12-14); `/contact` redirects to `/`. The site offers no CV download since 2026-12-15 (`CV/CLAUDE.md`) |
 | Theme | `App.vue` on boot, `Menu.vue` switcher; stored as `lg-theme` |
 
 ## Conventions
@@ -34,8 +35,13 @@ page and uses every pattern: `COPY`/`pick`, `v-html` copy, both content files, `
 - Prefer a Vuetify prop over hand-written CSS when one exists.
 - Layout is mobile-first, measured at 320px and 390px with no horizontal overflow. There is deliberately
   no `overflow-x: hidden` guard, so a regression shows up instead of being masked.
-- The look, "Ledger": a ruled document, hairline bands, a 2px ink rule above each section heading.
-  Archivo for display, Public Sans for prose, JetBrains Mono for labels and figures, one petrol accent.
+- The look, "Ledger": a ruled document, hairline bands, an orange dot before each section heading
+  (`.lg-dot`), 14px cards with a soft inset line (`.lg-card`), pill buttons, all in a 56rem column
+  (`.lg-inner`). The dot and card classes live in `app.css` since #101; reuse them, don't restyle per page.
+  Archivo for display, Public Sans for prose, JetBrains Mono for labels and figures. Since 2026-12-14 the
+  palette is deep blue, matching the LinkedIn banner and GitHub profile: a blue accent, an orange
+  `--lg-accent-2` for small highlights, two soft page glows (`--lg-glow-*`, `App.vue`) and a nearly opaque
+  app bar. The Home hero carries the owner's photo and the seeded dot network of `HeroNet.vue`.
 - The router uses `createWebHistory`. Every route path must be **extensionless**: the edge treats a last
   segment with a dot as a file (`infra/CLAUDE.md`).
 
@@ -48,14 +54,17 @@ Adding a news post or a project is a data edit, and needs all three languages.
 - **Projects** → `src/components/projectInfos/project_infos.json`. `description` and `role_name` are
   `{ en, de, it }`, as are `client`, `lang`, `Name` and `company_name` where they are words, not names.
   `client` is the end customer, not the employer (`company_name`); leave it out where no source states it.
-  `featured: true` puts an entry in "Selected work": a flag selects, the date orders.
+  The `featured` flag has had no reader since Home dropped "Selected work" (#100, 2026-12-14).
 - **Images** → local under `public/img/`, credited in `public/img/CREDITS.md`. Add a CREDITS row for each.
 - **Certificates** → an entry in `qualifications` needs `filename` (a PDF in `public/data/`), `issuer`,
   `year`, `group`, and a thumbnail at `public/img/certs/<name>.jpg`. Render it with
   `magick -density 72 "data/X.pdf[0]" -background white -alpha remove -resize 520x -quality 76 img/certs/X.jpg`.
   Check both files exist: a typo renders a broken tile. `group` is an English filter key; translate only
   its heading.
-- **Bio, languages, work history, education** → the `COPY` blocks and lists in `src/components/CV/*.vue`.
+- **Work history, education** → `ROLES` in `src/components/CV/roles.js` and `STEPS` in
+  `src/components/CV/education.js`. They sit outside the components so `tests/e2e/content.spec.js` reads
+  the same lists the page renders.
+- **Bio, languages** → the `COPY` blocks and lists in `src/components/CV/*.vue`.
 
 ## Verifying
 

@@ -8,7 +8,7 @@
       </header>
 
       <div class="feed">
-        <article v-for="item in news" :key="item.id" class="note">
+        <article v-for="item in news" :key="item.id" class="note lg-card">
           <v-img
             :src="item.img_link"
             :alt="$tr(item.title)"
@@ -117,8 +117,7 @@ export default {
 .note {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--lg-rule);
-  padding-top: 1.25rem;
+  padding: 1rem;
 }
 
 .note-img {

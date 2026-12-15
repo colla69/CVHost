@@ -31,7 +31,7 @@ Run npm from the repo root as `npm --prefix frontend run <script>`. No `cd` need
 | Browser tests (starts the dev server itself) | `npm --prefix frontend test`; once per machine: `npx --prefix frontend playwright install chromium` |
 | Type-check the CDK code | `npx --prefix infra tsc --noEmit -p infra` (no infra lint exists) |
 | Publish content to production | `scripts/deploy.sh --apply`; see `infra/CLAUDE.md` |
-| Render the three CV PDFs | `CV/build-pdf.sh`; it **writes into `frontend/public/data/`** |
+| Render the three CV PDFs | `CV/build-pdf.sh`; writes into the gitignored `CV/out/`. The site has no CV download since 2026-12-15 |
 | Validate job data, rebuild its index | `python3 jobs/tools/ingest.py`; it **writes in place**, with no check-only mode |
 
 Verification is lint clean, a successful build, the browser tests, and looking at the affected page in a browser. Say what
@@ -49,7 +49,6 @@ what failed, so the output stays out of the session.
 | `scripts/` | `deploy.sh` (content out), `aws-infra.sh` (read-only diagnostics) | `scripts/deploy.sh` |
 | `CV/` | The master CV, its German and Italian versions, the PDF pipeline | `CV/CV.md`, `CV/build-pdf.sh` |
 | `jobs/` | The job search and its full history | `jobs/README.md`, `jobs/tools/ingest.py` |
-| `writing/` | One standalone essay; the site does not render it | — |
 
 Docs: `DEPLOYMENT.md` (publish and roll back), `infra/README.md` (architecture), `jobs/README.md`,
 `STRATO-EXIT.md` (the history of leaving the old host).

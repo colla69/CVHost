@@ -1,5 +1,5 @@
 <template>
-  <section class="card">
+  <section class="card lg-card">
     <h2 class="card-head lg-eyebrow">{{ t.heading }}</h2>
     <dl class="rows">
       <div v-for="item in infos" :key="$tr(item.name)" class="row">
@@ -11,35 +11,21 @@
         </dd>
       </div>
     </dl>
-    <!-- The link's href is bound, so the sentence is split around it, not v-html. -->
-    <p class="card-note">
-      {{ t.noteBefore }}<a :href="$lang.language.cv" download>{{ t.noteLink }}</a>{{ t.noteAfter }}
-    </p>
   </section>
 </template>
 
 <script>
 import { pick } from '@/i18n'
 
-// noteBefore and noteAfter carry their own spaces next to the link.
 const COPY = {
   en: {
-    heading: 'Details',
-    noteBefore: 'Address, phone number and date of birth are in the ',
-    noteLink: 'CV download',
-    noteAfter: ' rather than on this public page.'
+    heading: 'Details'
   },
   de: {
-    heading: 'Eckdaten',
-    noteBefore: 'Adresse, Telefonnummer und Geburtsdatum stehen im ',
-    noteLink: 'Lebenslauf zum Download',
-    noteAfter: ' und nicht auf dieser öffentlichen Seite.'
+    heading: 'Eckdaten'
   },
   it: {
-    heading: 'Informazioni',
-    noteBefore: 'Indirizzo, numero di telefono e data di nascita sono nel ',
-    noteLink: 'CV da scaricare',
-    noteAfter: ' e non su questa pagina pubblica.'
+    heading: 'Informazioni'
   }
 }
 
@@ -50,7 +36,7 @@ export default {
       infos: [
         {
           name: { en: 'Based in', de: 'Standort', it: 'Con base a' },
-          value: { en: 'München, Germany', de: 'München, Deutschland', it: 'Monaco di Baviera, Germania' }
+          value: { en: 'Munich, Germany', de: 'München, Deutschland', it: 'Monaco di Baviera, Germania' }
         },
         {
           name: { en: 'Email', de: 'E-Mail', it: 'E-mail' },
@@ -65,13 +51,9 @@ export default {
         },
         {
           name: 'LinkedIn',
-          value: 'andrea-colarieti',
-          href: 'https://www.linkedin.com/in/andrea-colarieti-662032197/',
+          value: 'actosti',
+          href: 'https://www.linkedin.com/in/actosti/',
           external: true
-        },
-        {
-          name: { en: 'Open to', de: 'Offen für', it: 'Disponibile per' },
-          value: { en: 'Tech lead and team lead roles', de: 'Rollen als Tech Lead und Teamleiter', it: 'Ruoli da Tech Lead e Team Leader' }
         }
       ]
     }
@@ -85,9 +67,11 @@ export default {
 </script>
 
 <style scoped>
+.card {
+  padding: 1.25rem;
+}
+
 .card-head {
-  border-top: 1px solid var(--lg-rule-strong);
-  padding-top: 0.75rem;
   margin-bottom: 0.75rem;
   color: var(--lg-accent);
 }
@@ -141,18 +125,4 @@ export default {
   opacity: 0.75;
 }
 
-.card-note {
-  margin: 1rem 0 0;
-  padding-top: 0.875rem;
-  border-top: 1px solid var(--lg-rule);
-  font-size: 0.8125rem;
-  color: var(--lg-faint);
-  line-height: 1.55;
-}
-
-.card-note a {
-  color: var(--lg-accent);
-  text-decoration: none;
-  border-bottom: 1px solid currentColor;
-}
 </style>
