@@ -49,10 +49,7 @@
         <h2 class="lg-heading lg-dot dot">{{ t.workHeading }}</h2>
         <p class="lg-prose work-intro">{{ t.workIntro(yearsConsulting) }}</p>
         <div class="buttons">
-          <v-btn :href="$lang.language.cv" download class="work-cv" rounded="pill" variant="flat" color="primary">
-            {{ t.downloadCv }}
-          </v-btn>
-          <v-btn to="/projectInfos" rounded="pill" variant="outlined" color="primary">
+          <v-btn to="/projectInfos" rounded="pill" variant="flat" color="primary">
             {{ t.seeProjects }}
           </v-btn>
         </div>
@@ -70,24 +67,6 @@
             <v-btn :href="github" target="_blank" rel="noopener noreferrer" rounded="pill" variant="outlined" color="primary">GitHub</v-btn>
             <v-btn :href="linkedin" target="_blank" rel="noopener noreferrer" rounded="pill" variant="outlined" color="primary">LinkedIn</v-btn>
           </div>
-          <!-- The CV in all three languages, each named in its own, like the language switcher.
-               It took over from the Contact page, removed in #106 (2026-12-14). -->
-          <p class="cv-text">{{ t.cvIntro }}</p>
-          <div class="cv-pills">
-            <v-btn
-              v-for="language in languages"
-              :key="language.code"
-              :href="language.cv"
-              :lang="language.code"
-              download
-              rounded="pill"
-              variant="tonal"
-              size="small"
-              prepend-icon="mdi-file-download-outline"
-            >
-              {{ language.name }}
-            </v-btn>
-          </div>
         </div>
       </div>
     </section>
@@ -96,7 +75,7 @@
 </template>
 
 <script>
-import { LANGUAGES, pick } from '@/i18n'
+import { pick } from '@/i18n'
 import HeroNet from '@/components/HeroNet'
 
 // Careers started in 2013, consulting in 2021. Deriving the figures keeps the
@@ -122,13 +101,10 @@ const COPY = {
     workIntro: n => 'Senior IT Consultant at msg for banking. ' + n + ' years as a consultant for ' +
       'Porsche, BMW Financial Services, Volkswagen Financial Services and Krones; before that, ' +
       'eight years of product development.',
-    downloadCv: 'Download CV',
     seeProjects: 'See projects',
     helloHeading: 'Say hello',
     helloText: 'Happy to talk, about work or about anything above.',
-    emailMe: 'Email me',
-    cvIntro: 'My CV in three languages, with the personal details I keep off this public page: ' +
-      'address, phone number and date of birth.'
+    emailMe: 'Email me'
   },
   de: {
     greeting: 'Hallo, ich bin Andrea.',
@@ -147,13 +123,10 @@ const COPY = {
     workIntro: n => 'Senior IT Consultant bei msg for banking. ' + n + ' Jahre als Consultant für ' +
       'Porsche, BMW Financial Services, Volkswagen Financial Services und Krones; davor acht Jahre ' +
       'Produktentwicklung.',
-    downloadCv: 'Lebenslauf herunterladen',
     seeProjects: 'Projekte ansehen',
     helloHeading: 'Sagen Sie Hallo',
     helloText: 'Ich spreche gern mit Ihnen, über die Arbeit oder über alles, was oben steht.',
-    emailMe: 'E-Mail schreiben',
-    cvIntro: 'Mein Lebenslauf in drei Sprachen, mit den persönlichen Angaben, die ich auf dieser ' +
-      'öffentlichen Seite bewusst weglasse: Adresse, Telefonnummer und Geburtsdatum.'
+    emailMe: 'E-Mail schreiben'
   },
   it: {
     greeting: 'Ciao, sono Andrea.',
@@ -171,13 +144,10 @@ const COPY = {
     workIntro: n => 'Senior IT Consultant presso msg for banking. ' + n + ' anni come consulente ' +
       'per Porsche, BMW Financial Services, Volkswagen Financial Services e Krones; prima ancora, ' +
       'otto anni di sviluppo prodotto.',
-    downloadCv: 'Scarica il CV',
     seeProjects: 'Vedi i progetti',
     helloHeading: 'Mi contatti',
     helloText: 'Parlo volentieri con Lei, di lavoro o di tutto ciò che c’è qui sopra.',
-    emailMe: 'Mi scriva un’e-mail',
-    cvIntro: 'Il mio CV in tre lingue, con i dati personali che tengo fuori da questa pagina ' +
-      'pubblica: indirizzo, numero di telefono e data di nascita.'
+    emailMe: 'Mi scriva un’e-mail'
   }
 }
 
@@ -272,7 +242,6 @@ export default {
       yearsEngineering: thisYear - CAREER_START,
       yearsConsulting: thisYear - CONSULTING_START,
       now: NOW,
-      languages: LANGUAGES,
       email: 'mailto:a.colarietitosti@googlemail.com',
       github: 'https://github.com/colla69',
       linkedin: 'https://www.linkedin.com/in/actosti/'
@@ -429,15 +398,4 @@ export default {
   margin: 0 0 1.25rem;
 }
 
-.cv-text {
-  margin: 1.5rem 0 0.75rem;
-  font-size: 0.875rem;
-  color: var(--lg-muted);
-}
-
-.cv-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
 </style>

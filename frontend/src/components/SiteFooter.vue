@@ -25,15 +25,6 @@
             rel="noopener noreferrer"
           >LinkedIn</a>
         </div>
-
-        <div class="foot-col">
-          <p class="lg-eyebrow">{{ t.curriculum }}</p>
-          <!-- Each CV is named in its own language, like the language switcher,
-               so these labels are the same on every version of the page. -->
-          <a href="/data/CV_en.pdf" download lang="en">CV — English</a>
-          <a href="/data/Lebenslauf.pdf" download lang="de">Lebenslauf — Deutsch</a>
-          <a href="/data/CV_it.pdf" download lang="it">CV — Italiano</a>
-        </div>
       </div>
 
       <!-- Hand-authored copy from COPY below; never external input. -->
@@ -53,7 +44,6 @@ const COPY = {
     pages: 'Pages',
     elsewhere: 'Elsewhere',
     email: 'Email',
-    curriculum: 'Curriculum',
     fine: 'Built with Vue and Vuetify. Photography credits in <code>public/img/CREDITS.md</code>. ' +
       'No trackers, no cookies, no third-party fonts.'
   },
@@ -62,7 +52,6 @@ const COPY = {
     pages: 'Seiten',
     elsewhere: 'Anderswo',
     email: 'E-Mail',
-    curriculum: 'Lebenslauf',
     fine: 'Gebaut mit Vue und Vuetify. Bildnachweise in <code>public/img/CREDITS.md</code>. ' +
       'Keine Tracker, keine Cookies, keine Schriften von Drittanbietern.'
   },
@@ -71,7 +60,6 @@ const COPY = {
     pages: 'Pagine',
     elsewhere: 'Altrove',
     email: 'E-mail',
-    curriculum: 'Curriculum',
     fine: 'Realizzato con Vue e Vuetify. Crediti fotografici in <code>public/img/CREDITS.md</code>. ' +
       'Nessun tracker, nessun cookie, nessun font di terze parti.'
   }
@@ -108,7 +96,7 @@ export default {
 
 @media (min-width: 700px) {
   .foot-grid {
-    grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr));
+    grid-template-columns: 1.4fr repeat(2, minmax(0, 1fr));
     gap: 2.5rem;
   }
 }
