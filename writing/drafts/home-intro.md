@@ -39,3 +39,29 @@ more like gardening: set up the conditions, watch what comes up, cut what grows 
 it's a garden. Some days it's weeds. I like both.
 
 Owner: "We are very close, the one from before was better."
+
+## Round 3: from scratch again
+
+**Hi, I'm Andrea.**
+
+Software engineer in Munich. **I build things to find out how they work.** These days I mostly
+build them with AI agents.
+
+I've been doing that for as long as I can remember, and for *n* years now someone pays me for it.
+Before software it was triathlon, a treehouse in the mountains that got rebuilt every year, and
+every board sport I could get on. Games and Linux were always somewhere in the background.
+
+Now the things I build partly build themselves. Working with agents is closer to gardening than
+to construction: I set up the conditions, see what comes up, and cut back what grows wrong. Not
+every season is a good one.. but I wouldn't trade it 🙂
+
+Owner: "that is good, but i would keep the first sentence as it was" (round 2's opening).
+
+## Final
+
+**Hi, I'm Andrea.**
+
+I build things. Mostly to see how they work, sometimes just because I can. Lately I build them
+with AI agents, and honestly it's the most fun I've had in years.
+
+(introPast and introNow as in round 3.)

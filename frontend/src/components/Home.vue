@@ -8,8 +8,7 @@
         <img class="face" src="/img/portrait.jpg" width="200" height="200" alt="Andrea Colarieti Tosti">
         <div>
           <h1 class="hero-name">{{ t.greeting }}</h1>
-          <!-- v-html renders the owner's own COPY string, for its bold phrase. -->
-          <p class="hero-sub" v-html="t.subline"></p>
+          <p class="hero-sub">{{ t.subline }}</p>
         </div>
       </div>
     </section>
@@ -87,14 +86,15 @@ const CONSULTING_START = 2021
 const COPY = {
   en: {
     greeting: 'Hi, I\'m Andrea.',
-    subline: 'Software engineer in Munich. <b>I build things to find out how they work</b>, and ' +
-      'lately I build them with AI agents.',
-    introPast: n => 'I have done it all my life; for the last ' + n + ' years it has also been my ' +
-      'job. Before software there was triathlon, a treehouse rebuilt every year in the mountains, ' +
-      'and every board sport I could find. Games and Linux ran through all of it.',
-    introNow: 'Today most of what I build is software that grows on its own. Working with AI ' +
-      'agents feels less like construction and more like gardening: you set up the conditions, ' +
-      'watch what comes up, and prune.',
+    subline: 'I build things. Mostly to see how they work, sometimes just because I can. ' +
+      'Lately I build them with AI agents, and honestly it\'s the most fun I\'ve had in years.',
+    introPast: n => 'I\'ve been doing that for as long as I can remember, and for ' + n + ' years ' +
+      'now someone pays me for it. Before software it was triathlon, a treehouse in the mountains ' +
+      'that got rebuilt every year, and every board sport I could get on. Games and Linux were ' +
+      'always somewhere in the background.',
+    introNow: 'Now the things I build partly build themselves. Working with agents is closer to ' +
+      'gardening than to construction: I set up the conditions, see what comes up, and cut back ' +
+      'what grows wrong. Not every season is a good one.. but I wouldn\'t trade it 🙂',
     nowHeading: 'Now',
     nowAlso: 'Also: a video game, a toddler, and meditating again.',
     workHeading: 'Work',
@@ -108,15 +108,17 @@ const COPY = {
   },
   de: {
     greeting: 'Hallo, ich bin Andrea.',
-    subline: 'Softwareentwickler in München. <b>Ich baue Dinge, um herauszufinden, wie sie ' +
-      'funktionieren</b>, und in letzter Zeit baue ich sie mit KI-Agenten.',
-    introPast: n => 'Das mache ich mein ganzes Leben schon; seit ' + n + ' Jahren ist es auch mein ' +
-      'Beruf. Vor der Software gab es Triathlon, ein Baumhaus in den Bergen, das jedes Jahr neu ' +
-      'gebaut wurde, und jeden Brettsport, den ich finden konnte. Spiele und Linux zogen sich ' +
-      'durch alles.',
-    introNow: 'Heute ist das meiste, was ich baue, Software, die von selbst wächst. Die Arbeit ' +
-      'mit KI-Agenten fühlt sich weniger nach Bauen an und mehr nach Gärtnern: Man schafft die ' +
-      'Bedingungen, schaut, was aufgeht, und schneidet zurück.',
+    subline: 'Ich baue Dinge. Meistens, um zu sehen, wie sie funktionieren, manchmal einfach, ' +
+      'weil ich es kann. In letzter Zeit baue ich sie mit KI-Agenten, und ehrlich gesagt hatte ' +
+      'ich seit Jahren nicht mehr so viel Spaß.',
+    introPast: n => 'Das mache ich, seit ich denken kann, und seit ' + n + ' Jahren bezahlt mich ' +
+      'jemand dafür. Vor der Software waren es Triathlon, ein Baumhaus in den Bergen, das jedes ' +
+      'Jahr neu gebaut wurde, und jeder Brettsport, auf den ich mich stellen konnte. Spiele und ' +
+      'Linux liefen immer irgendwo im Hintergrund mit.',
+    introNow: 'Jetzt bauen sich die Dinge, die ich baue, zum Teil selbst. Die Arbeit mit Agenten ' +
+      'ist näher am Gärtnern als an einer Baustelle: Ich schaffe die Bedingungen, schaue, was ' +
+      'aufgeht, und schneide zurück, was schief wächst. Nicht jede Saison ist eine gute.. aber ' +
+      'tauschen würde ich nicht 🙂',
     nowHeading: 'Jetzt',
     nowAlso: 'Außerdem: ein Videospiel, ein Kleinkind und wieder Meditation.',
     workHeading: 'Arbeit',
@@ -130,14 +132,16 @@ const COPY = {
   },
   it: {
     greeting: 'Ciao, sono Andrea.',
-    subline: 'Sviluppatore software a Monaco di Baviera. <b>Costruisco cose per capire come ' +
-      'funzionano</b>, e ultimamente le costruisco con agenti IA.',
-    introPast: n => 'L’ho sempre fatto; da ' + n + ' anni è anche il mio lavoro. Prima del ' +
-      'software c’erano il triathlon, una casa sull’albero in montagna ricostruita ogni anno e ' +
-      'ogni sport su tavola che riuscivo a trovare. Videogiochi e Linux hanno attraversato tutto.',
-    introNow: 'Oggi gran parte di ciò che costruisco è software che cresce da solo. Lavorare con ' +
-      'agenti IA somiglia meno a un cantiere e più al giardinaggio: si preparano le condizioni, ' +
-      'si guarda che cosa spunta e si pota.',
+    subline: 'Costruisco cose. Per lo più per vedere come funzionano, a volte solo perché posso. ' +
+      'Ultimamente le costruisco con agenti IA e, sinceramente, non mi divertivo così da anni.',
+    introPast: n => 'Lo faccio da quando mi ricordo, e da ' + n + ' anni qualcuno mi paga per ' +
+      'farlo. Prima del software c’erano il triathlon, una casa sull’albero in montagna che ogni ' +
+      'anno veniva ricostruita, e ogni sport su tavola su cui riuscivo a salire. Videogiochi e ' +
+      'Linux erano sempre lì da qualche parte, in sottofondo.',
+    introNow: 'Adesso le cose che costruisco in parte si costruiscono da sole. Lavorare con gli ' +
+      'agenti somiglia più al giardinaggio che a un cantiere: preparo le condizioni, guardo che ' +
+      'cosa spunta e poto quello che cresce storto. Non tutte le stagioni sono buone.. ma non ci ' +
+      'rinuncerei 🙂',
     nowHeading: 'Adesso',
     nowAlso: 'E poi: un videogioco, un bambino piccolo e di nuovo la meditazione.',
     workHeading: 'Lavoro',
@@ -316,11 +320,6 @@ export default {
   line-height: 1.5;
   color: var(--lg-muted);
   margin: 0;
-}
-
-.hero-sub :deep(b) {
-  color: var(--lg-ink);
-  font-weight: 600;
 }
 
 .intro {
