@@ -16,7 +16,7 @@
 
 <script>
 import { pick } from '@/i18n'
-import { STEPS } from './education'
+import { STEPS } from './educationSteps'
 
 const COPY = {
   en: {
