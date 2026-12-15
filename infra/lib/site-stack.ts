@@ -59,8 +59,8 @@ export class SiteStack extends cdk.Stack {
     super(scope, id, props)
 
     // Everything in this bucket is build output from frontend/ -- the hashed
-    // assets, and the CV PDFs that live in frontend/public/data/ and ship in
-    // git. Nothing here is authored in place, so DESTROY is honest: the bucket
+    // assets, and the certificate PDFs that live in frontend/public/data/ and
+    // ship in git. Nothing here is authored in place, so DESTROY is honest: the bucket
     // is reproducible from a checkout plus one deploy.sh run.
     this.bucket = new s3.Bucket(this, 'SiteBucket', {
       blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,

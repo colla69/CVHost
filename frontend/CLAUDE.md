@@ -5,7 +5,7 @@ with no backend, so a "feature" is usually a component or a data edit. What a ne
 every text exists in three languages, and the content lives in JSON, not in markup.
 
 **Start here:** `src/main.js` (8 lines), then `src/router.js`. `src/components/Home.vue` is the largest
-page and uses every pattern: `COPY`/`pick`, both content files, `$lang.language.cv`. For
+page and uses every pattern: `COPY`/`pick`, both content files, `NOW`. For
 `v-html` copy, see `src/components/CV/AboutMe.vue`.
 
 ## Map
@@ -20,7 +20,7 @@ page and uses every pattern: `COPY`/`pick`, both content files, `$lang.language.
 | Home "Now" cards | `NOW` in `Home.vue`; kept in sync with the GitHub profile README |
 | Newest-first news and projects | `news/news.vue`, `projectInfos/projectInfos.vue`: `data.slice().reverse()` |
 | Certificates | `qualifications` in `data()` of `CV/Qualifications.vue`; `source()` and `thumb()` build the paths |
-| Contact links and the CV in three languages | Home's "Say hello" card. The Contact page was removed in #106 (2026-12-14); `/contact` redirects to `/` |
+| Contact links | Home's "Say hello" card. The Contact page was removed in #106 (2026-12-14); `/contact` redirects to `/`. The site offers no CV download since 2026-12-15 (`CV/CLAUDE.md`) |
 | Theme | `App.vue` on boot, `Menu.vue` switcher; stored as `lg-theme` |
 
 ## Conventions

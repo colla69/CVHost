@@ -11,35 +11,21 @@
         </dd>
       </div>
     </dl>
-    <!-- The link's href is bound, so the sentence is split around it, not v-html. -->
-    <p class="card-note">
-      {{ t.noteBefore }}<a :href="$lang.language.cv" download>{{ t.noteLink }}</a>{{ t.noteAfter }}
-    </p>
   </section>
 </template>
 
 <script>
 import { pick } from '@/i18n'
 
-// noteBefore and noteAfter carry their own spaces next to the link.
 const COPY = {
   en: {
-    heading: 'Details',
-    noteBefore: 'Address, phone number and date of birth are in the ',
-    noteLink: 'CV download',
-    noteAfter: ' rather than on this public page.'
+    heading: 'Details'
   },
   de: {
-    heading: 'Eckdaten',
-    noteBefore: 'Adresse, Telefonnummer und Geburtsdatum stehen im ',
-    noteLink: 'Lebenslauf zum Download',
-    noteAfter: ' und nicht auf dieser öffentlichen Seite.'
+    heading: 'Eckdaten'
   },
   it: {
-    heading: 'Informazioni',
-    noteBefore: 'Indirizzo, numero di telefono e data di nascita sono nel ',
-    noteLink: 'CV da scaricare',
-    noteAfter: ' e non su questa pagina pubblica.'
+    heading: 'Informazioni'
   }
 }
 
@@ -139,18 +125,4 @@ export default {
   opacity: 0.75;
 }
 
-.card-note {
-  margin: 1rem 0 0;
-  padding-top: 0.875rem;
-  border-top: 1px solid var(--lg-rule);
-  font-size: 0.8125rem;
-  color: var(--lg-faint);
-  line-height: 1.55;
-}
-
-.card-note a {
-  color: var(--lg-accent);
-  text-decoration: none;
-  border-bottom: 1px solid currentColor;
-}
 </style>

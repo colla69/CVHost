@@ -61,7 +61,7 @@ for (const code of LANGUAGES) {
       const unsafe = []
       for (const path of PATHS) {
         await page.goto(path)
-        await expect(page.locator('footer a[download]').first()).toBeVisible()
+        await expect(page.locator('footer a[href^="mailto:"]')).toBeVisible()
         const links = await page.locator('a[href^="http"]').evaluateAll(anchors => anchors.map(anchor => ({
           tag: anchor.outerHTML.match(/<a\b[^>]*>/)[0],
           href: anchor.getAttribute('href'),

@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
 #
-# Renders the three CV markdown files into frontend/public/data/ and rebuilds the
-# download bundle, so what the site serves matches what CV/*.md says.
+# Renders the three CV markdown files into CV/out/, which git ignores. The site
+# stopped offering the PDFs on 2026-12-15 (owner's decision): the CV goes out by
+# hand, to someone who asked for it, so the output never ships with the site.
 #
-#   CV.md     -> frontend/public/data/CV_en.pdf
-#   CV-de.md  -> frontend/public/data/Lebenslauf.pdf
-#   CV-it.md  -> frontend/public/data/CV_it.pdf
-#   all three -> frontend/public/data/CV_Docs.zip
+#   CV.md     -> CV/out/CV_en.pdf
+#   CV-de.md  -> CV/out/Lebenslauf.pdf
+#   CV-it.md  -> CV/out/CV_it.pdf
+#   all three -> CV/out/CV_Docs.zip
 #
 # md2typst.py parses the markdown into structure — companies, entries, dates,
 # technology lists — and cv-template.typ lays that out in the site's design
 # system. Neither file holds CV content: change the markdown, re-run this.
 #
-# Nothing runs this automatically. Run it by hand once the CVs are finished, then
-# rebuild the site and deploy — see DEPLOYMENT.md.
+# Nothing runs this automatically. Run it by hand when you need a fresh CV.
 #
 # Requires typst and python3. On Manjaro:
 #
@@ -26,7 +26,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 CV_DIR="CV"
-OUT_DIR="frontend/public/data"
+OUT_DIR="$CV_DIR/out"
 BUILD_DIR="$CV_DIR/.build"
 FONT_DIR="$BUILD_DIR/fonts"
 PHOTO="/frontend/src/assets/foto.jpg"
@@ -40,7 +40,7 @@ if grep -rn '^>' "$CV_DIR"/CV.md "$CV_DIR"/CV-de.md "$CV_DIR"/CV-it.md; then
 fi
 
 rm -rf "$BUILD_DIR"
-mkdir -p "$BUILD_DIR" "$FONT_DIR"
+mkdir -p "$BUILD_DIR" "$FONT_DIR" "$OUT_DIR"
 trap 'rm -rf "$BUILD_DIR"' EXIT
 
 # typst reads TTF/OTF, the site ships woff2. Unpack into the build directory
@@ -84,4 +84,4 @@ zip -j "$OUT_DIR/CV_Docs.zip" \
   "$OUT_DIR/CV_en.pdf" "$OUT_DIR/Lebenslauf.pdf" "$OUT_DIR/CV_it.pdf"
 
 echo
-echo "Done. Home.vue links CV_Docs.zip, so the download is now current."
+echo "Done. The PDFs are in $OUT_DIR/."

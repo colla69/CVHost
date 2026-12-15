@@ -44,7 +44,7 @@ references hashed assets that have not landed yet:
 | 3 | `index.html`, last | `no-cache,must-revalidate` |
 
 Before any `--delete` sync it refuses to continue unless `dist/index.html`, `dist/static/` and a
-non-empty `dist/data/` all exist — a broken or partial build would otherwise delete the CV PDFs that
+non-empty `dist/data/` all exist — a broken or partial build would otherwise delete the certificate PDFs that
 `/qualifications` links to. Afterwards it re-fetches the live site and prints the real response headers
 rather than trusting an exit code.
 

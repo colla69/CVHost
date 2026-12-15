@@ -31,7 +31,7 @@ Run npm from the repo root as `npm --prefix frontend run <script>`. No `cd` need
 | Browser tests (starts the dev server itself) | `npm --prefix frontend test`; once per machine: `npx --prefix frontend playwright install chromium` |
 | Type-check the CDK code | `npx --prefix infra tsc --noEmit -p infra` (no infra lint exists) |
 | Publish content to production | `scripts/deploy.sh --apply`; see `infra/CLAUDE.md` |
-| Render the three CV PDFs | `CV/build-pdf.sh`; it **writes into `frontend/public/data/`** |
+| Render the three CV PDFs | `CV/build-pdf.sh`; writes into the gitignored `CV/out/`. The site has no CV download since 2026-12-15 |
 | Validate job data, rebuild its index | `python3 jobs/tools/ingest.py`; it **writes in place**, with no check-only mode |
 
 Verification is lint clean, a successful build, the browser tests, and looking at the affected page in a browser. Say what
