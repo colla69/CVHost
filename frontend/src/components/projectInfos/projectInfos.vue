@@ -9,13 +9,7 @@
 
       <div class="grid">
         <article v-for="item in info" :key="item.id" class="card lg-card">
-          <v-img
-            :src="item.image"
-            :alt="$tr(item.Name)"
-            :aspect-ratio="16 / 10"
-            cover
-            class="card-img"
-          ></v-img>
+          <CoverArt :seed="item.id" kind="project" class="card-cover" />
 
           <div class="card-body">
             <p class="card-client">{{ $tr(item.client || item.company_name) }}</p>
@@ -27,8 +21,8 @@
                 <dd>{{ $tr(item.role_name) }}</dd>
               </div>
               <div>
-                <dt>{{ t.dates }}</dt>
-                <dd class="lg-tnum">{{ span(item) }}</dd>
+                <dt>{{ t.year }}</dt>
+                <dd class="lg-tnum">{{ item.year }}</dd>
               </div>
             </dl>
 
@@ -62,6 +56,7 @@
 
 <script>
 import { pick } from '@/i18n'
+import CoverArt from '@/components/CoverArt.vue'
 import data from './project_infos.json'
 
 // description and role_name are { en, de, it } maps, as are Name, client, lang
@@ -77,39 +72,41 @@ const COPY = {
   en: {
     eyebrow: n => n + ' projects · 2011 to today',
     heading: 'Work',
-    intro: 'Every project I have delivered, newest first — from a Delphi chess game written as ' +
-      'an apprentice to regulatory platforms and AWS estates for banks and manufacturers.',
+    intro: 'Every project since 2011, newest first. The oldest is a chess game in Delphi from my ' +
+      'apprenticeship. After that came banks, car makers, regulatory platforms and a lot of AWS .. ' +
+      'and lately a small army of agents working through my GitHub issues. I still build stuff at ' +
+      'home too. Those are in here as well.',
     role: 'Role',
-    dates: 'Dates',
-    whatIDid: 'What I did',
-    ongoing: start => start + ' — today'
+    year: 'Year',
+    whatIDid: 'What I did'
   },
   de: {
     eyebrow: n => n + ' Projekte · 2011 bis heute',
     heading: 'Projekte',
-    intro: 'Alle Projekte, die ich umgesetzt habe, die neuesten zuerst — von einem Schachspiel in ' +
-      'Delphi aus der Ausbildungszeit bis zu Regulatorikplattformen und AWS-Umgebungen für Banken ' +
-      'und Hersteller.',
+    intro: 'Alle Projekte seit 2011, die neuesten zuerst. Das älteste ist ein Schachspiel in Delphi ' +
+      'aus meiner Ausbildung. Danach kamen Banken, Autohersteller, Regulatorikplattformen und viel ' +
+      'AWS .. und zuletzt eine kleine Armee von Agenten, die meine GitHub-Issues abarbeiten. Zu Hause ' +
+      'baue ich auch noch Sachen. Die sind hier auch drin.',
     role: 'Rolle',
-    dates: 'Zeitraum',
-    whatIDid: 'Was ich gemacht habe',
-    ongoing: start => start + ' — heute'
+    year: 'Jahr',
+    whatIDid: 'Was ich gemacht habe'
   },
   it: {
     eyebrow: n => n + ' progetti · dal 2011 a oggi',
     heading: 'Progetti',
-    intro: 'Tutti i progetti che ho realizzato, dal più recente — da un gioco di scacchi in Delphi ' +
-      'scritto da apprendista fino a piattaforme regolamentari e ambienti AWS per banche e aziende ' +
-      'manifatturiere.',
+    intro: 'Tutti i progetti dal 2011, dal più recente. Il più vecchio è un gioco di scacchi in Delphi, ' +
+      'scritto da apprendista. Poi sono arrivate banche, case automobilistiche, piattaforme ' +
+      'regolamentari e tanto AWS .. e ultimamente un piccolo esercito di agenti che lavora sulle mie ' +
+      'issue di GitHub. Costruisco ancora cose anche a casa. Ci sono pure quelle.',
     role: 'Ruolo',
-    dates: 'Periodo',
-    whatIDid: 'Cosa ho fatto',
-    ongoing: start => start + ' — oggi'
+    year: 'Anno',
+    whatIDid: 'Cosa ho fatto'
   }
 }
 
 export default {
   name: 'projectInfos',
+  components: { CoverArt },
   data () {
     return {
       info: newestFirst
@@ -118,14 +115,6 @@ export default {
   computed: {
     t () {
       return pick(COPY)
-    }
-  },
-  methods: {
-    span (item) {
-      const start = new Date(item.start_date).getFullYear()
-      if (!item.end_date) return this.t.ongoing(start)
-      const end = new Date(item.end_date).getFullYear()
-      return start === end ? String(start) : start + ' — ' + end
     }
   }
 }
@@ -161,8 +150,8 @@ export default {
   overflow: hidden;
 }
 
-.card-img {
-  background: var(--lg-sunk);
+.card-cover {
+  aspect-ratio: 16 / 10;
   border-bottom: 1px solid var(--lg-rule);
 }
 

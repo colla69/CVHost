@@ -35,6 +35,8 @@ export function recordProblems (page) {
 
 // Opens a page and waits until it is laid out in its final fonts, with every
 // lazy image in view at least once: v-img adds its <img> only on intersection.
+// Notes and Work draw their covers inline since #113, so no page has a v-img
+// today; imageProblems still guards any that comes back.
 export async function openSettled (page, path) {
   await page.goto(path)
   await expect(page.locator('main .lg-page').first()).toBeVisible()
