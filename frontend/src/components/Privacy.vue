@@ -246,8 +246,7 @@ const COPY = {
     analyticsBasis: 'Legal basis: my legitimate interest in measuring the reach of my own site ' +
       '(Art. 6(1)(f) GDPR). The data is kept as small as possible for that purpose. You can ' +
       'object to it at any time (see your rights below).',
-    analyticsRetention: 'Retention: the rows are kept without a fixed end date. I review this ' +
-      'and delete rows I no longer need.',
+    analyticsRetention: 'Retention: the rows are kept without a fixed end date.',
     analyticsNoCookies: 'The statistics use no cookies and store nothing in your browser. No ' +
       'other company receives the data, and no script, font or image from another company is ' +
       'loaded. The data stays in my AWS account.',
@@ -314,8 +313,7 @@ const COPY = {
     analyticsBasis: 'Rechtsgrundlage: mein berechtigtes Interesse daran, die Reichweite meiner ' +
       'eigenen Website zu messen (Art. 6 Abs. 1 lit. f DSGVO). Die Daten sind dafür so knapp wie ' +
       'möglich gehalten. Sie können jederzeit widersprechen (siehe Ihre Rechte unten).',
-    analyticsRetention: 'Speicherdauer: Die Einträge werden ohne festes Enddatum aufbewahrt. Ich ' +
-      'überprüfe das und lösche Einträge, die ich nicht mehr brauche.',
+    analyticsRetention: 'Speicherdauer: Die Einträge werden ohne festes Enddatum aufbewahrt.',
     analyticsNoCookies: 'Die Statistik verwendet keine Cookies und speichert nichts in Ihrem ' +
       'Browser. Kein anderes Unternehmen erhält die Daten, und es wird kein Skript, keine Schrift ' +
       'und kein Bild eines anderen Unternehmens geladen. Die Daten bleiben in meinem AWS-Konto.',
@@ -386,8 +384,7 @@ const COPY = {
     analyticsBasis: 'Base giuridica: il mio legittimo interesse a misurare la portata del mio sito ' +
       '(art. 6, par. 1, lett. f) GDPR). I dati sono ridotti al minimo necessario per questa ' +
       'finalità. Lei può opporsi in qualsiasi momento (vedi i Suoi diritti più sotto).',
-    analyticsRetention: 'Conservazione: i record sono conservati senza una scadenza fissa. Riesamino ' +
-      'questa scelta e cancello i record che non mi servono più.',
+    analyticsRetention: 'Conservazione: i record sono conservati senza una scadenza fissa.',
     analyticsNoCookies: 'Le statistiche non usano cookie e non salvano nulla nel Suo browser. ' +
       'Nessun’altra azienda riceve i dati, e non viene caricato alcuno script, font o immagine di ' +
       'altre aziende. I dati restano nel mio account AWS.',
