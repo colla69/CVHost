@@ -8,6 +8,7 @@ import projectInfos from '@/components/projectInfos/projectInfos'
 import news from '@/components/news/news'
 import experienceAndEducation from '@/components/CV/ExperienceAndEducation'
 import qualifications from '@/components/CV/Qualifications'
+import privacy from '@/components/Privacy'
 
 const SITE = 'Andrea Colarieti Tosti'
 
@@ -26,6 +27,7 @@ const router = createRouter({
     { path: '/projectInfos', component: projectInfos, meta: { title: pageLabel('/projectInfos') } },
     { path: '/news', component: news, meta: { title: pageLabel('/news') } },
     { path: '/qualifications', component: qualifications, meta: { title: pageLabel('/qualifications') } },
+    { path: '/privacy', component: privacy, meta: { title: pageLabel('/privacy') } },
 
     // The Contact page moved into Home's "Say hello" card in #106 (2026-12-14). Links from outside
     // the site may still point at /contact; its own redirect keeps that working if the catch-all
