@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Prints the version on a ref, for minion-army's promote.sh. master had no VERSION file before the
+# first release (1.0.0, 2026-12-15), and without this hook promote.sh would stop there; a ref without
+# the file counts as unreleased.
+git show "$1:VERSION" 2>/dev/null || echo 0.0.0-none
