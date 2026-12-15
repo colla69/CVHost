@@ -1,7 +1,8 @@
 <template>
   <svg class="cover" :class="kind" aria-hidden="true" focusable="false"
        :viewBox="`0 0 ${WIDTH} ${HEIGHT}`" preserveAspectRatio="xMidYMid slice">
-    <template v-if="kind === 'note'">
+    <g v-if="drawing" class="drawing" v-html="drawing" />
+    <template v-else-if="kind === 'note'">
       <line v-for="(l, i) in art.lines" :key="'l' + i" :x1="l.x1" :y1="l.y1" :x2="l.x2" :y2="l.y2"
             :stroke-opacity="l.o" />
       <circle v-for="(p, i) in art.points" :key="'p' + i" :cx="p.x" :cy="p.y" :r="p.hot ? 2.6 : 1.4"
@@ -18,9 +19,14 @@
 </template>
 
 <script>
+import { ILLUSTRATIONS } from '@/components/projectInfos/illustrations'
+import { NOTE_ILLUSTRATIONS } from '@/components/news/illustrations'
+
 // Covers for the Notes and Work cards, in the look of the Home hero's dot network (HeroNet.vue). They
 // replaced the Wikimedia stock photos on 2026-12-15 (#113). Seeded by the item's id, so the same item
-// always gets the same picture and a reload changes nothing.
+// always gets the same picture and a reload changes nothing. The owner found the generated Work covers
+// meaningless, so on 2026-12-15 each project got a hand-drawn picture of its text (illustrations.js);
+// the ledger graph is only the fallback for a project still without one.
 const WIDTH = 320
 const HEIGHT = 180
 const DOTS = 26
@@ -86,6 +92,9 @@ export default {
     return { WIDTH, HEIGHT }
   },
   computed: {
+    drawing () {
+      return (this.kind === 'project' ? ILLUSTRATIONS : NOTE_ILLUSTRATIONS)[this.seed]
+    },
     art () {
       const random = seeded(this.kind === 'note' ? this.seed : this.seed + 1000)
       return this.kind === 'note' ? network(random) : ledger(random)
@@ -130,5 +139,71 @@ export default {
   stroke: var(--lg-accent);
   stroke-width: 1.5;
   stroke-linejoin: round;
+}
+.drawing :deep(*) {
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.drawing :deep(.paper) {
+  fill: var(--lg-surface);
+  stroke: var(--lg-ink);
+}
+
+.drawing :deep(.soft) {
+  fill: var(--lg-accent-soft);
+  stroke: var(--lg-accent);
+}
+
+.drawing :deep(.accent) {
+  fill: var(--lg-accent);
+  stroke: none;
+}
+
+.drawing :deep(.hot) {
+  fill: var(--lg-accent-2);
+  stroke: none;
+}
+
+.drawing :deep(.ink-line) {
+  fill: none;
+  stroke: var(--lg-ink);
+}
+
+.drawing :deep(.paper-line) {
+  fill: none;
+  stroke: var(--lg-surface);
+}
+
+.drawing :deep(.muted-line) {
+  fill: none;
+  stroke: var(--lg-faint);
+}
+
+.drawing :deep(.accent-line) {
+  fill: none;
+  stroke: var(--lg-accent);
+}
+
+.drawing :deep(.hot-line) {
+  fill: none;
+  stroke: var(--lg-accent-2);
+  stroke-width: 3;
+}
+
+.drawing :deep(.dashed) {
+  stroke-dasharray: 4 5;
+  opacity: 0.6;
+}
+
+.drawing :deep(.bot) {
+  fill: var(--lg-accent-soft);
+  stroke: var(--lg-accent);
+}
+
+.drawing :deep(.eyes) {
+  fill: var(--lg-accent);
+  stroke: none;
 }
 </style>

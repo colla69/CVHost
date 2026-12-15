@@ -6,9 +6,11 @@ import { BASE_URL } from './helpers'
 
 // The Notes and Work covers are drawn by CoverArt.vue from each item's id (#113). They replaced stock
 // photos, so a card must keep the photo's size and get a picture of its own that a reload does not change.
+// Since 2026-12-15 each Work cover is a drawing from projectInfos/illustrations.js; its `.accent` marks
+// carry the theme colour.
 const PAGES = [
-  { path: '/news', card: 'article.note', cover: '.note-cover', count: posts.length, ratio: 16 / 9, mark: 'circle:not(.hot)' },
-  { path: '/projectInfos', card: 'article.card', cover: '.card-cover', count: projects.length, ratio: 16 / 10, mark: 'rect' }
+  { path: '/news', card: 'article.note', cover: '.note-cover', count: posts.length, ratio: 16 / 9, mark: 'circle:not([class]), .drawing .accent' },
+  { path: '/projectInfos', card: 'article.card', cover: '.card-cover', count: projects.length, ratio: 16 / 10, mark: '.accent' }
 ]
 
 const THEMES = ['ledgerLight', 'ledgerDark']
