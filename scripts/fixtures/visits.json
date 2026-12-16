@@ -1,0 +1,15 @@
+{
+  "Items": [
+    {"id": {"S": "t1"}, "path": {"S": "/blog/first-post"}, "day": {"S": "2026-12-01"}, "enterAt": {"S": "2026-12-01T09:00:00.000Z"}, "exitAt": {"S": "2026-12-01T09:00:05.000Z"}, "visibleMs": {"N": "4000"}, "referrer": {"S": "search.example"}, "bot": {"BOOL": false}},
+    {"id": {"S": "t2"}, "path": {"S": "/blog/first-post"}, "day": {"S": "2026-12-01"}, "enterAt": {"S": "2026-12-01T10:00:00.000Z"}, "exitAt": {"S": "2026-12-01T10:00:12.000Z"}, "visibleMs": {"N": "10000"}, "referrer": {"S": "search.example"}, "bot": {"BOOL": false}},
+    {"id": {"S": "t3"}, "path": {"S": "/blog/first-post"}, "day": {"S": "2026-12-02"}, "enterAt": {"S": "2026-12-02T08:00:00.000Z"}, "exitAt": {"S": "2026-12-02T08:00:07.000Z"}, "visibleMs": {"N": "6000"}, "bot": {"BOOL": false}},
+    {"id": {"S": "t4"}, "path": {"S": "/blog/first-post"}, "day": {"S": "2026-12-02"}, "enterAt": {"S": "2026-12-02T08:30:00.000Z"}, "exitAt": {"S": "2026-12-02T08:30:02.000Z"}, "visibleMs": {"N": "1500"}, "referrer": {"S": "news.example"}, "bot": {"BOOL": false}},
+    {"id": {"S": "t5"}, "path": {"S": "/blog/first-post"}, "day": {"S": "2026-12-02"}, "enterAt": {"S": "2026-12-02T09:00:00.000Z"}, "referrer": {"S": "search.example"}, "bot": {"BOOL": false}},
+    {"id": {"S": "t6"}, "path": {"S": "/blog/first-post"}, "day": {"S": "2026-12-02"}, "enterAt": {"S": "2026-12-02T09:10:00.000Z"}, "exitAt": {"S": "2026-12-02T09:10:09.000Z"}, "visibleMs": {"N": "8000"}, "bot": {"BOOL": true}, "botReason": {"S": "crawler"}},
+    {"id": {"S": "t7"}, "path": {"S": "/blog/first-post"}, "day": {"S": "2026-12-02"}, "enterAt": {"S": "2026-12-02T11:00:00.000Z"}, "exitAt": {"S": "2026-12-02T11:00:30.000Z"}, "referrer": {"S": "code.example"}, "bot": {"BOOL": false}},
+    {"id": {"S": "t8"}, "path": {"S": "/about"}, "day": {"S": "2026-12-02"}, "enterAt": {"S": "2026-12-02T12:00:00.000Z"}, "exitAt": {"S": "2026-12-02T12:00:03.000Z"}, "visibleMs": {"N": "3000"}, "bot": {"BOOL": true}, "botReason": {"S": "empty user agent"}},
+    {"id": {"S": "t9"}, "path": {"S": "/about"}, "day": {"S": "2026-12-05"}, "enterAt": {"S": "2026-12-05T12:00:00.000Z"}, "exitAt": {"S": "2026-12-05T12:00:20.000Z"}, "visibleMs": {"N": "20000"}, "bot": {"BOOL": false}}
+  ],
+  "Count": 9,
+  "ScannedCount": 9
+}
