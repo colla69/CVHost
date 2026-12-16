@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
+import { generateKeyPairSync, sign } from 'node:crypto'
 import { describe, it } from 'node:test'
-import { createHandler, MAX_VISIT_BODY } from './app.mjs'
+import { createHandler, MAX_VISIT_BODY, MAX_VISIT_DAYS } from './app.mjs'
+import { adminVerifier } from './auth.mjs'
 
 const FIREFOX = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0'
 const IPHONE_SAFARI = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1'
@@ -9,9 +11,24 @@ const GOOGLEBOT = 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.co
 function fakeStore () {
   const visits = new Map()
   const comments = []
+  const queriedDays = []
   return {
     visits,
     comments,
+    queriedDays,
+    async visitsOnDays (days) {
+      queriedDays.push(...days)
+      return [...visits.values()].filter((v) => days.includes(v.day))
+    },
+    async commentsByStatus (status) {
+      return comments.filter((c) => c.status === status)
+    },
+    async setCommentStatus ({ slug, createdAt, status }) {
+      const comment = comments.find((c) => c.slug === slug && c.createdAt === createdAt)
+      if (!comment) return false
+      comment.status = status
+      return true
+    },
     async putVisit (visit) {
       if (visits.has(visit.id)) return false
       visits.set(visit.id, visit)
@@ -214,4 +231,129 @@ it('answers 404 for any other route or method', async () => {
   const { handler } = setup()
   assert.equal((await handler(get('/api/visit/enter'))).statusCode, 404)
   assert.equal((await handler(post('/api/other', {}))).statusCode, 404)
+})
+
+describe('/api/admin', () => {
+  const POOL = 'eu-central-1_TestPool1'
+  const CLIENT = 'test-admin-client'
+  const KID = 'test-key'
+  const signingKey = generateKeyPairSync('rsa', { modulusLength: 2048 })
+  const otherKey = generateKeyPairSync('rsa', { modulusLength: 2048 })
+
+  // A fake JWKS, so the real aws-jwt-verify check runs without fetching anything from AWS.
+  function adminSetup () {
+    const verifier = adminVerifier({ userPoolId: POOL, clientId: CLIENT })
+    verifier.cacheJwks({ keys: [{ ...signingKey.publicKey.export({ format: 'jwk' }), kid: KID, alg: 'RS256', use: 'sig' }] })
+    const store = fakeStore()
+    const handler = createHandler({ store, now: () => new Date('2026-12-16T10:00:00.000Z'), verifier })
+    return { store, handler }
+  }
+
+  // Test-only signing, to make tokens the way Cognito does: RS256 over header.payload.
+  function token (claims = {}, key = signingKey.privateKey) {
+    const nowSeconds = Math.floor(Date.now() / 1000)
+    const encode = (part) => Buffer.from(JSON.stringify(part)).toString('base64url')
+    const unsigned = `${encode({ alg: 'RS256', kid: KID })}.${encode({
+      sub: 'admin-sub',
+      iss: `https://cognito-idp.eu-central-1.amazonaws.com/${POOL}`,
+      client_id: CLIENT,
+      token_use: 'access',
+      scope: 'openid email',
+      iat: nowSeconds - 60,
+      exp: nowSeconds + 3600,
+      ...claims
+    })}`
+    return `${unsigned}.${sign('RSA-SHA256', Buffer.from(unsigned), key).toString('base64url')}`
+  }
+
+  function withToken (event, value) {
+    event.headers = { ...event.headers, authorization: `Bearer ${value}` }
+    return event
+  }
+
+  const visitsRequest = () => get('/api/admin/visits', { from: '2026-12-01', to: '2026-12-02' })
+
+  it('refuses no token, a bad, an expired, another client\'s and an id token with 401', async () => {
+    const { handler } = adminSetup()
+    const refused = [
+      visitsRequest(),
+      withToken(visitsRequest(), 'not-a-jwt'),
+      withToken(visitsRequest(), token({}, otherKey.privateKey)),
+      withToken(visitsRequest(), token({ exp: Math.floor(Date.now() / 1000) - 60 })),
+      withToken(visitsRequest(), token({ client_id: 'some-other-client' })),
+      withToken(visitsRequest(), token({ token_use: 'id', aud: CLIENT }))
+    ]
+    for (const event of refused) {
+      const res = await handler(event)
+      assert.equal(res.statusCode, 401, event.headers.authorization)
+      assert.equal(res.body, '{"error":"unauthorized"}')
+    }
+  })
+
+  it('refuses every admin route without a token', async () => {
+    const { store, handler } = adminSetup()
+    store.comments.push({ slug: 'first-post', createdAt: '2026-12-02T08:00:00.000Z#def456', name: 'Spam', text: 'Pending', status: 'pending' })
+    const events = [
+      get('/api/admin/comments', { status: 'pending' }),
+      post('/api/admin/comments/approve', { slug: 'first-post', createdAt: '2026-12-02T08:00:00.000Z#def456' }),
+      post('/api/admin/comments/reject', { slug: 'first-post', createdAt: '2026-12-02T08:00:00.000Z#def456' })
+    ]
+    for (const event of events) assert.equal((await handler(event)).statusCode, 401, event.rawPath)
+    assert.equal(store.comments[0].status, 'pending')
+  })
+
+  it('returns the visits of each day in the range with a valid token', async () => {
+    const { store, handler } = adminSetup()
+    store.visits.set('a', { id: 'a', day: '2026-11-30', path: '/' })
+    store.visits.set('b', { id: 'b', day: '2026-12-01', path: '/' })
+    store.visits.set('c', { id: 'c', day: '2026-12-02', path: '/news' })
+    const res = await handler(withToken(visitsRequest(), token()))
+
+    assert.equal(res.statusCode, 200)
+    assert.deepEqual(JSON.parse(res.body).map((v) => v.id), ['b', 'c'])
+    assert.deepEqual(store.queriedDays, ['2026-12-01', '2026-12-02'])
+  })
+
+  it(`caps the range at ${MAX_VISIT_DAYS} days and checks the dates`, async () => {
+    const { store, handler } = adminSetup()
+    const ask = (from, to) => handler(withToken(get('/api/admin/visits', { from, to }), token()))
+
+    assert.equal((await ask('2026-12-01', '2026-12-31')).statusCode, 200)
+    assert.equal(store.queriedDays.length, MAX_VISIT_DAYS)
+    const bad = [['2026-12-01', '2027-01-01'], ['2026-12-02', '2026-12-01'], ['2026-02-30', '2026-03-01'], ['2026-12-01', undefined], ['1 Dec', '2026-12-02']]
+    for (const [from, to] of bad) {
+      assert.equal((await ask(from, to)).statusCode, 400, `${from} ${to}`)
+    }
+  })
+
+  it('lists comments by status, pending by default, with their full id', async () => {
+    const { store, handler } = adminSetup()
+    store.comments.push(
+      { slug: 'first-post', createdAt: '2026-12-01T08:00:00.000Z#abc123', name: 'Max', text: 'Approved', status: 'approved' },
+      { slug: 'first-post', createdAt: '2026-12-02T08:00:00.000Z#def456', name: 'Spam', text: 'Pending', status: 'pending' }
+    )
+    const pending = await handler(withToken(get('/api/admin/comments'), token()))
+    const approved = await handler(withToken(get('/api/admin/comments', { status: 'approved' }), token()))
+    const unknown = await handler(withToken(get('/api/admin/comments', { status: 'all' }), token()))
+
+    assert.deepEqual(JSON.parse(pending.body).map((c) => c.createdAt), ['2026-12-02T08:00:00.000Z#def456'])
+    assert.deepEqual(JSON.parse(approved.body).map((c) => c.name), ['Max'])
+    assert.equal(unknown.statusCode, 400)
+  })
+
+  it('approves and rejects a comment by slug and createdAt, and answers 404 for an unknown one', async () => {
+    const { store, handler } = adminSetup()
+    store.comments.push(
+      { slug: 'first-post', createdAt: '2026-12-02T08:00:00.000Z#aaa111', name: 'Erika', text: 'Nice', status: 'pending' },
+      { slug: 'first-post', createdAt: '2026-12-02T09:00:00.000Z#bbb222', name: 'Spam', text: 'Buy', status: 'pending' }
+    )
+    const moderate = (action, createdAt, extra = {}) =>
+      handler(withToken(post(`/api/admin/comments/${action}`, { slug: 'first-post', createdAt, ...extra }), token()))
+
+    assert.equal((await moderate('approve', '2026-12-02T08:00:00.000Z#aaa111')).statusCode, 204)
+    assert.equal((await moderate('reject', '2026-12-02T09:00:00.000Z#bbb222')).statusCode, 204)
+    assert.equal((await moderate('approve', '2026-12-03T09:00:00.000Z#ccc333')).statusCode, 404)
+    assert.equal((await moderate('approve', '2026-12-02T09:00:00.000Z#bbb222', { status: 'pending' })).statusCode, 400)
+    assert.deepEqual(store.comments.map((c) => c.status), ['approved', 'rejected'])
+  })
 })

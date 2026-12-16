@@ -207,11 +207,18 @@ export class SiteStack extends cdk.Stack {
   // gets only the headers infra/CLAUDE.md lets the Lambda read: the user agent and language,
   // parsed into coarse classes, and CloudFront's country. Not Host (a function URL rejects a
   // foreign one) and no cookies. CloudFront still adds X-Forwarded-For; the Lambda never stores it.
+  //
+  // Authorization carries the admin's Cognito access token (#173). CloudFront strips it from GET
+  // and HEAD unless a policy names it, so the admin GET routes would always answer 401. The AWS
+  // guide (add-origin-custom-headers.html, "Configure CloudFront to forward the Authorization
+  // header", read 2026-12-16) allows naming it in an origin request policy, as here. That keeps
+  // the cache policy at CACHING_DISABLED: the same guide warns that a cached response could reach
+  // a viewer without the token, and with no cache there is nothing to serve.
   private apiBehavior (apiOriginDomain: string): cloudfront.BehaviorOptions {
     const originRequestPolicy = new cloudfront.OriginRequestPolicy(this, 'ApiOriginRequest', {
-      comment: 'CVHost /api: user agent, language, country and the query string only',
+      comment: 'CVHost /api: user agent, language, country, admin token and the query string only',
       headerBehavior: cloudfront.OriginRequestHeaderBehavior.allowList(
-        'User-Agent', 'Accept-Language', 'Content-Type', 'CloudFront-Viewer-Country'
+        'User-Agent', 'Accept-Language', 'Content-Type', 'CloudFront-Viewer-Country', 'Authorization'
       ),
       queryStringBehavior: cloudfront.OriginRequestQueryStringBehavior.all(),
       cookieBehavior: cloudfront.OriginRequestCookieBehavior.none()
