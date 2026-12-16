@@ -168,6 +168,16 @@ describe('/api/comments', () => {
     assert.doesNotMatch(JSON.stringify(store.comments), /192\.0\.2\.1/)
   })
 
+  it('answers a filled honeypot like a real comment, and stores nothing', async () => {
+    const { store, handler } = setup()
+    const spam = await handler(post('/api/comments', { slug: 'first-post', name: 'Bot', text: 'Buy now', website: 'https://spam.example' }))
+    const real = await handler(post('/api/comments', { slug: 'first-post', name: 'Erika', text: 'Nice article.', website: '' }))
+
+    assert.deepEqual(spam, real)
+    assert.equal(store.comments.length, 1)
+    assert.equal(store.comments[0].name, 'Erika')
+  })
+
   it('rejects a comment that tries to set its own status', async () => {
     const { store, handler } = setup()
     const res = await handler(post('/api/comments', { slug: 'first-post', name: 'Max', text: 'Hi', status: 'approved' }))

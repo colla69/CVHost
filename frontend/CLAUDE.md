@@ -108,7 +108,9 @@ longest), with no `[i18n]` fallback warning in the dev console.
   needs adding there**, or it breaks on staging only. In `public/index.html` use `<%= BASE_URL %>`.
 - `VUE_APP_STAGING=true`: no indexing, and the "staging" pill. **`/api` exists only behind CloudFront,
   so anything that calls it (visitor tracking, #122; comments, #125) must send nothing when
-  `process.env.VUE_APP_STAGING` is set.** Neither exists yet (2026-12-16).
+  `process.env.VUE_APP_STAGING` is set.** The comments do this through `COMMENTS_ENABLED` in
+  `src/blog/comments.js` (#125): staging renders no comment section. Visitor tracking does not exist
+  yet (2026-12-16).
 
 `tests/staging/` checks the staging build as Pages serves it: `npx playwright test -c
 playwright.staging.config.js` after `build:staging`. `npm test` does not run it; CI does, in
