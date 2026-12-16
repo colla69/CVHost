@@ -89,6 +89,10 @@ Adding a news post or a project is a data edit, and needs all three languages.
   `client` is the end customer, not the employer (`company_name`); leave it out where no source states it.
   `year` is the one year the card shows, the year the project started: start and end dates were dropped
   on 2026-12-15 because they were hard to keep right.
+  Every project needs `group`: `"own"` (the owner's own projects, shown first) or `"work"` (client and
+  employer projects). It is set by hand, never inferred from `company_name`; a project without a valid
+  one shows in neither section of the Work page (#170, 2026-12-16). `"volunteer": true` (freunde-sag.org)
+  shows a Volunteer tag in place of the client or company.
   The `featured` flag has had no reader since Home dropped "Selected work" (#100, 2026-12-14). A project
   has no image field: its cover is a hand-drawn SVG in `projectInfos/illustrations.js`, keyed by `id`,
   showing what the project text describes. **A new project needs a drawing there**: without one it falls
