@@ -51,6 +51,17 @@ test.describe('the build step', () => {
     ].join('\n'))
   })
 
+  // Added in #179, for a post with a list item wrapped onto an indented line and a link whose label
+  // is a code span.
+  test('joins an indented line to the list item above it', () => {
+    expect(markdownToHtml('- one\n  two\n- three\n\nAfter.')).toBe('<ul><li>one two</li><li>three</li></ul>\n<p>After.</p>')
+  })
+
+  test('renders a code span inside a link label, and bold around a link', () => {
+    expect(markdownToHtml('[`a*b*`](/x) and **[c](/y)**'))
+      .toBe('<p><a href="/x"><code>a*b*</code></a> and <strong><a href="/y">c</a></strong></p>')
+  })
+
   test('lists the posts newest first', () => {
     const dir = mkdtempSync(path.join(tmpdir(), 'blog-'))
     const post = (slug, date) => writeFileSync(path.join(dir, slug + '.md'), `---\ntitle: ${slug}\ndate: ${date}\nsummary: s\n---\n`)
@@ -133,7 +144,13 @@ test.describe('in German, the site language does not change the posts', () => {
     await expect(page.locator('main .article-title')).toHaveText(first.title)
     await expect(page.locator('main .article-date')).toHaveText(new Date(first.date).toLocaleDateString('en-GB',
       { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }))
-    expect(await page.locator('main .article-text').innerHTML()).toBe(first.html)
+    // Through the browser's parser, which writes the build's &quot; in a text node back as " (#179).
+    const expected = await page.evaluate(html => {
+      const template = document.createElement('template')
+      template.innerHTML = html
+      return template.innerHTML
+    }, first.html)
+    expect(await page.locator('main .article-text').innerHTML()).toBe(expected)
     await expect(page.locator('main .lg-page').first()).toHaveAttribute('lang', 'en')
     await expect(page).toHaveTitle(`${first.title} — Andrea Colarieti Tosti`)
     expect(problems).toEqual([])
@@ -173,8 +190,17 @@ for (const theme of ['ledgerLight', 'ledgerDark']) {
       })
 
       if (theme === 'ledgerLight') {
-        test('the example image in the placeholder post loads and fits the width', async ({ page }) => {
-          await openSettled(page, '/blog/placeholder')
+        // No post has an image since the placeholder went (#179), so a stand-in post shows a
+        // certificate thumbnail: 520px wide, wider than the text at 320px.
+        test('an image in a post loads and fits the width', async ({ page }) => {
+          await page.route(`**/posts/${first.slug}.json`, route => route.fulfill({
+            json: {
+              ...first,
+              html: '<figure><img src="/img/certs/ABI.jpg" alt="A certificate" loading="lazy">' +
+                '<figcaption>An image, with its caption under it.</figcaption></figure>'
+            }
+          }))
+          await openSettled(page, `/blog/${first.slug}`)
           const image = page.locator('main .article-text figure img')
           await image.scrollIntoViewIfNeeded()
           await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth)).toBeGreaterThan(0)

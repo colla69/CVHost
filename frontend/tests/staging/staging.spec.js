@@ -107,14 +107,13 @@ test('the tracking beacons go to the console, not to /api', async ({ page }) => 
   expect(apiCalls).toEqual([])
 })
 
-// The converter writes the image path into the post's JSON, so the staging base must be in it (#141).
-test('an image in a blog post loads under the base', async ({ page }) => {
+// A blog post loads its JSON under the base. Until the placeholder post went (#179), this test also
+// loaded its image; no post has one now, so the base in an image path is checked in blog.spec.js.
+test('a blog post loads under the base', async ({ page }) => {
   const failed = failedRequests(page)
-  await page.goto('/CVHost/blog/placeholder')
-  const image = page.locator('main .article-text figure img')
-  await image.scrollIntoViewIfNeeded()
-  await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth)).toBeGreaterThan(0)
-  expect(await image.getAttribute('src')).toBe('/CVHost/images/blog/placeholder/example.svg')
+  const [post] = readPosts(POSTS_DIR)
+  await page.goto('/CVHost/blog/' + post.slug)
+  await expect(page.locator('main .article-title')).toHaveText(post.title)
   expect(failed).toEqual([])
 })
 
