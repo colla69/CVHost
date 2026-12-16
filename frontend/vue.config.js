@@ -1,3 +1,5 @@
+const { BlogPlugin } = require('./blog')
+
 // PUBLIC_PATH is set only by the staging workflow (.github/workflows/staging.yml),
 // which serves the site under https://colla69.github.io/CVHost/. Without it the
 // build is the production one at '/', unchanged.
@@ -6,6 +8,9 @@ const publicPath = process.env.PUBLIC_PATH || '/'
 module.exports = {
   assetsDir: 'static',
   publicPath,
+  configureWebpack: {
+    plugins: [new BlogPlugin()]
+  },
   devServer: {
     allowedHosts: 'all'
   },

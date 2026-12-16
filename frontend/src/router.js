@@ -1,15 +1,15 @@
 import { watch } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import { lang, tr } from '@/i18n'
-import { pageLabel } from '@/nav'
+import { SITE_NAME, pageLabel } from '@/nav'
 import Home from '@/components/Home'
 import aboutMe from '@/components/CV/AboutMe'
 import projectInfos from '@/components/projectInfos/projectInfos'
 import news from '@/components/news/news'
 import experienceAndEducation from '@/components/CV/ExperienceAndEducation'
 import qualifications from '@/components/CV/Qualifications'
-
-const SITE = 'Andrea Colarieti Tosti'
+import blogList from '@/components/blog/BlogList'
+import blogPost from '@/components/blog/BlogPost'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -26,6 +26,9 @@ const router = createRouter({
     { path: '/projectInfos', component: projectInfos, meta: { title: pageLabel('/projectInfos') } },
     { path: '/news', component: news, meta: { title: pageLabel('/news') } },
     { path: '/qualifications', component: qualifications, meta: { title: pageLabel('/qualifications') } },
+    { path: '/blog', component: blogList, meta: { title: pageLabel('/blog') } },
+    // BlogPost replaces this title with the post's own once the post has loaded.
+    { path: '/blog/:slug', component: blogPost, meta: { title: pageLabel('/blog') } },
 
     // The Contact page moved into Home's "Say hello" card in #106 (2026-12-14). Links from outside
     // the site may still point at /contact; its own redirect keeps that working if the catch-all
@@ -39,7 +42,7 @@ const router = createRouter({
 
 function applyTitle (route) {
   const title = tr(route.meta.title)
-  document.title = title ? title + ' — ' + SITE : SITE
+  document.title = title ? title + ' — ' + SITE_NAME : SITE_NAME
 }
 
 router.afterEach(to => applyTitle(to))
