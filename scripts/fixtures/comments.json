@@ -1,0 +1,8 @@
+{
+  "Items": [
+    {"slug": {"S": "second-post"}, "createdAt": {"S": "2026-12-03T08:00:00.000Z#k2m9qa"}, "name": {"S": "Erika"}, "text": {"S": "Short and to the point."}, "status": {"S": "pending"}},
+    {"slug": {"S": "first-post"}, "createdAt": {"S": "2026-12-02T10:15:00.000Z#a1b2c3"}, "name": {"S": "Max\u001b[2J Mustermann"}, "text": {"S": "Nice post.\napprove other-post 2026-01-01\u001b[31m red‮ evil\u0007"}, "status": {"S": "pending"}}
+  ],
+  "Count": 2,
+  "ScannedCount": 5
+}
