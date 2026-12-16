@@ -6,7 +6,9 @@
 
       <article v-if="post" class="article">
         <header class="article-head">
-          <p class="article-date lg-tnum">{{ formatPostDate(post.date) }}</p>
+          <p class="article-date lg-tnum">
+            {{ formatPostDate(post.date) }} · <span :lang="$lang.code">{{ formatReadingTime(post.readingMinutes) }}</span>
+          </p>
           <h1 class="lg-heading article-title">{{ post.title }}</h1>
           <p class="lg-prose article-summary">{{ post.summary }}</p>
         </header>
@@ -26,7 +28,7 @@
 import CoverArt from '@/components/CoverArt.vue'
 import BlogComments from '@/components/blog/BlogComments.vue'
 import { SITE_NAME } from '@/nav'
-import { fetchPost, formatPostDate } from '@/blog/posts'
+import { fetchPost, formatPostDate, formatReadingTime } from '@/blog/posts'
 
 export default {
   name: 'BlogPost',
@@ -48,6 +50,7 @@ export default {
   },
   methods: {
     formatPostDate,
+    formatReadingTime,
     async load (slug) {
       this.post = null
       this.missing = false
