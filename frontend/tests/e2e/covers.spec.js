@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test'
 import posts from '../../src/components/news/news.json'
 import projects from '../../src/components/projectInfos/project_infos.json'
+import { ILLUSTRATIONS } from '../../src/components/projectInfos/illustrations.js'
 import { BASE_URL } from './helpers'
 
 // The Notes and Work covers are drawn by CoverArt.vue from each item's id (#113). They replaced stock
@@ -33,6 +34,13 @@ function covers (page, { card, cover }) {
     }
   }), cover)
 }
+
+// Without a drawing a project falls back to the generated graph the owner rejected, and the
+// test below still passes, because that graph is unique per id too.
+test('every project has a hand-drawn cover', () => {
+  const missing = projects.filter(project => !ILLUSTRATIONS[project.id]).map(project => project.id)
+  expect(missing).toEqual([])
+})
 
 for (const spec of PAGES) {
   test(`every card on ${spec.path} has its own decorative cover, the same after a reload`, async ({ page }) => {
