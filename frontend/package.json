@@ -6,42 +6,31 @@
     "node": ">=26"
   },
   "scripts": {
-    "serve": "vue-cli-service serve",
-    "build": "vue-cli-service build",
-    "build:staging": "PUBLIC_PATH=/CVHost/ VUE_APP_STAGING=true VUE_APP_FAKE_API=true vue-cli-service build && cp dist/index.html dist/404.html && printf 'User-agent: *\\nDisallow: /\\n' > dist/robots.txt",
-    "lint": "vue-cli-service lint",
+    "serve": "vite",
+    "build": "vite build",
+    "build:staging": "VITE_STAGING=true VITE_FAKE_API=true vite build --base /CVHost/ && cp dist/index.html dist/404.html && printf 'User-agent: *\\nDisallow: /\\n' > dist/robots.txt",
+    "lint": "eslint --ext .js,.mjs,.vue --fix src tests *.js *.mjs .eslintrc.js",
     "test": "playwright test"
   },
   "dependencies": {
-    "@mdi/font": "^7.4.47",
-    "core-js": "^3.6.5",
+    "@mdi/js": "^7.4.47",
     "vue": "^3.5.44",
     "vue-router": "^4.5.0",
     "vuetify": "^3.7.6"
   },
   "devDependencies": {
-    "@babel/eslint-parser": "^7.26.8",
     "@playwright/test": "^1.65.0",
-    "@vue/cli-plugin-babel": "~5.0.0",
-    "@vue/cli-plugin-eslint": "~5.0.0",
-    "@vue/cli-service": "~5.0.0",
+    "@vitejs/plugin-vue": "^6.1.1",
     "@vue/eslint-config-standard": "^8.0.0",
     "eslint": "^8.57.1",
     "eslint-plugin-import": "^2.31.0",
     "eslint-plugin-node": "^11.1.0",
     "eslint-plugin-promise": "^6.6.0",
     "eslint-plugin-standard": "^5.0.0",
-    "eslint-plugin-vue": "^9.32.0"
+    "eslint-plugin-vue": "^9.32.0",
+    "vite": "^8.4.4"
   },
   "overrides": {
-    "postcss": "^8.5.32",
-    "serialize-javascript": "^7.1.3",
-    "uuid": "^11.1.1",
-    "cross-spawn": "^7.0.6",
-    "webpack-dev-server": "^5.2.6",
-    "websocket-driver": "^0.8.0",
-    "html-webpack-plugin": "^5.6.7",
-    "css-what": "^8.1.0",
     "glob": "^14.0.6"
   }
 }

@@ -57,8 +57,9 @@ function endView () {
 // Read at every send, so setting the key takes effect without a reload.
 function send (kind, body) {
   if (localStorage.getItem(NO_TRACK_KEY) !== null) return
-  // Spelled out, not a constant, so webpack leaves the fake out of the production bundle.
-  if (process.env.VUE_APP_FAKE_API === 'true') {
+  // Spelled out, not a constant of this module: vite.config.mjs defines it, so the build leaves the
+  // fake out of the production bundle.
+  if (process.env.VITE_FAKE_API === 'true') {
     import('@/fakeApi').then(api => api.sendBeacon(ENDPOINT + kind, body), () => {})
     return
   }

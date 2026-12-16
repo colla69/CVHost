@@ -10,7 +10,7 @@ const DIST = path.resolve(__dirname, '../../dist')
 function productionScripts () {
   const index = path.join(DIST, 'index.html')
   if (!fs.existsSync(index) || fs.readFileSync(index, 'utf8').includes('/CVHost/')) return null
-  const dir = path.join(DIST, 'static/js')
+  const dir = path.join(DIST, 'static')
   return fs.readdirSync(dir).filter(name => name.endsWith('.js'))
     .map(name => fs.readFileSync(path.join(dir, name), 'utf8')).join('\n')
 }

@@ -2,7 +2,30 @@ import { createVuetify } from 'vuetify'
 import * as components from 'vuetify/components'
 import * as directives from 'vuetify/directives'
 import 'vuetify/styles'
-import '@mdi/font/css/materialdesignicons.css'
+import { aliases, mdi } from 'vuetify/iconsets/mdi-svg'
+import {
+  mdiAccountOutline, mdiBriefcaseOutline, mdiCertificateOutline, mdiClose, mdiHomeOutline,
+  mdiMagnifyPlusOutline, mdiNoteTextOutline, mdiOpenInNew, mdiPencilOutline, mdiTimelineOutline,
+  mdiWeatherNight, mdiWeatherSunny
+} from '@mdi/js'
+
+// Only the icons the site uses, as SVG paths in the bundle: the whole MDI webfont
+// was 3.5 MB of dist/static/fonts/ for 12 icons (#149). Use them as icon="$name".
+// A new icon goes here, or v-icon renders nothing; tests/e2e/icons.spec.js checks.
+const siteIcons = {
+  about: mdiAccountOutline,
+  work: mdiBriefcaseOutline,
+  certificate: mdiCertificateOutline,
+  close: mdiClose,
+  home: mdiHomeOutline,
+  zoom: mdiMagnifyPlusOutline,
+  notes: mdiNoteTextOutline,
+  openInNew: mdiOpenInNew,
+  blog: mdiPencilOutline,
+  timeline: mdiTimelineOutline,
+  themeDark: mdiWeatherNight,
+  themeLight: mdiWeatherSunny
+}
 
 // Ledger — see the matching CSS custom properties in src/app.css.
 const ledgerLight = {
@@ -50,7 +73,7 @@ const ledgerDark = {
 export default createVuetify({
   components,
   directives,
-  icons: { defaultSet: 'mdi' },
+  icons: { defaultSet: 'mdi', aliases: { ...aliases, ...siteIcons }, sets: { mdi } },
   theme: {
     defaultTheme: 'ledgerLight',
     themes: { ledgerLight, ledgerDark }

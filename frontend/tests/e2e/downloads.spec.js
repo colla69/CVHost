@@ -40,7 +40,7 @@ test('every certificate tile on /qualifications opens a real PDF', async ({ page
     const links = await hrefsOf(viewer.locator('a[href]'))
     expect(links.length).toBeGreaterThan(0)
     for (const href of new Set([frame, ...links])) await expectPdf(request, href)
-    await viewer.locator('button:has(.mdi-close)').click()
+    await viewer.locator('.viewer-close').click()
     await expect(viewer).toBeHidden()
   }
 })

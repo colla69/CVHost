@@ -48,6 +48,15 @@ for (const path of PATHS) {
   })
 }
 
+// index.html holds the staging markup between <!-- staging --> marks (#151); every build but
+// build:staging drops it. tests/staging/ checks that the staging build keeps it.
+test('outside staging the page has no staging marker, base tag or noindex', async ({ page }) => {
+  await openSettled(page, '/')
+  await expect(page.locator('[data-test="staging-mark"]')).toHaveCount(0)
+  await expect(page.locator('base')).toHaveCount(0)
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0)
+})
+
 test.describe('in German', () => {
   test.use({ storageState: savedLanguage('de') })
 
