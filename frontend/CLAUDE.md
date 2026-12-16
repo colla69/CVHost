@@ -93,9 +93,9 @@ Adding a news post or a project is a data edit, and needs all three languages.
   within x 40–280 of the 320×180 viewBox (the 16:10 card crops the sides).
 - **Blog posts** → one markdown file each, `src/blog/<slug>.md` (slug: lowercase letters, digits,
   hyphens), starting with front matter `title`, `date` (YYYY-MM-DD) and `summary`. **English only**: the
-  one exception to the trilingual rule, an owner decision in #124. `BlogPlugin` in `blog.js` (wired in
-  `vue.config.js`) builds them into `posts/index.json` and `posts/<slug>.json`, in `serve` and in
-  `build`; a page fetches one file per view, so the CDN logs count reads. Its small markdown converter
+  one exception to the trilingual rule, an owner decision in #124. `blogPlugin` in `blog.js` (a Vite
+  plugin, wired in `vite.config.mjs`) builds them into `posts/index.json` and `posts/<slug>.json`: into
+  `dist/` on `build`, and on each request in `serve`; a page fetches one file per view, so the CDN logs count reads. Its small markdown converter
   supports what `src/blog/placeholder.md` shows and escapes all HTML, so a post's `v-html` carries only
   that markup. A bad post stops the build. **An image** (#141) goes on its own line as
   `![alt text](photo.jpg)`, or `![alt text](photo.jpg "Caption")` for a caption under it. Put the file in
@@ -119,22 +119,26 @@ Adding a news post or a project is a data edit, and needs all three languages.
 
 ## Verifying
 
-Run `lint -- --no-fix` and `npm --prefix frontend test`, and `build` for any change to config, imports, the router or `i18n.js`. The build
-lints in production mode, where `no-console` and `no-debugger` are warnings: read its eslint output too.
+Run `lint -- --no-fix` and `npm --prefix frontend test`, and `build` for any change to config, imports, the router or `i18n.js`. The Vite
+build does not lint (vue-cli's did, until #151), so `lint` is the only eslint check.
 For a visible change, look at the page in **all three languages**, German at 320, 390 and 1280px (it runs
 longest), with no `[i18n]` fallback warning in the dev console.
 
 ## Staging build
 
 `npm run build:staging` builds the copy that `dev` publishes to https://colla69.github.io/CVHost/
-(`DEPLOYMENT.md`, Staging). Three variables, set only there:
+(`DEPLOYMENT.md`, Staging). Three settings, made only there:
 
-- `PUBLIC_PATH=/CVHost/`: the site lives under a subpath. A root-relative path to `public/` in `src/`
-  (`'/img/…'`, `url('/fonts/…')`, `'/data/' + name`) is rewritten at build time by
-  `staging-paths-loader.js`, which knows only `img`, `fonts` and `data`. **A new folder in `public/`
-  needs adding there**, or it breaks on staging only. In `public/index.html` use `<%= BASE_URL %>`.
-- `VUE_APP_STAGING=true`: no indexing, and the "staging" pill.
-- `VUE_APP_FAKE_API=true`: **`/api` exists only behind CloudFront**, so staging uses an in-browser fake
+- `--base /CVHost/`: the site lives under a subpath. Vite adds the base to `url()` in CSS and to
+  `index.html` (write `%BASE_URL%` there). A root-relative path to `public/` in a script, a template or
+  a JSON file in `src/` (`'/img/…'`, `'/data/' + name`, `'/posts/'`) is rewritten at build time by
+  `stagingPaths()` in `vite.config.mjs`, which knows only `img`, `fonts`, `data`, `posts` and `images`.
+  **A new folder in `public/` needs adding there**, or it breaks on staging only.
+- `VITE_STAGING=true`: no indexing, and the "staging" pill: the markup between `<!-- staging -->` and
+  `<!-- /staging -->` in `index.html`, which every other build drops. Don't read `import.meta` in a
+  module the tests import (`src/i18n.js`, `src/nav.js`, `src/blog/comments.js` and the data files):
+  Playwright loads those in Node, where it fails.
+- `VITE_FAKE_API=true`: **`/api` exists only behind CloudFront**, so staging uses an in-browser fake
   of it instead (#146), in `src/fakeApi.js`. `.env.development` sets the same flag for `npm run serve`;
   `playwright.config.js` sets it to `false`, because the e2e tests answer `/api` themselves. The fake keeps
   everything in module variables, lost on reload and on every redeploy, and never in storage or cookies.
@@ -142,9 +146,11 @@ longest), with no `[i18n]` fallback warning in the dev console.
   it applies `MAX_NAME`, `MAX_TEXT` and the honeypot like the Lambda. A note above the form says the
   comments are a demo. Tracking: each beacon is logged with `console.info('[fake /api]', …)` instead of
   sent. **Anything new that calls `/api` must go through the fake when the flag is set.** Spell out
-  `process.env.VUE_APP_FAKE_API === 'true'` in the `if` and `import()` the fake inside it, as
-  `src/blog/comments.js` and `src/tracking.js` do: webpack then drops the fake from the production
-  bundle, which `tests/e2e/fake-api.spec.js` checks against the `dist/` that CI builds.
+  `process.env.VITE_FAKE_API === 'true'` in the `if` and `import()` the fake inside it, as
+  `src/blog/comments.js` and `src/tracking.js` do. `define` in `vite.config.mjs` turns it into a
+  constant in every build (`'false'` when unset), so the build drops the fake from the production
+  bundle, which `tests/e2e/fake-api.spec.js` checks against the `dist/` that CI builds. It is
+  `process.env`, not `import.meta.env`, because the tests load `comments.js` in Node.
 
 `tests/staging/` checks the staging build as Pages serves it: `npx playwright test -c
 playwright.staging.config.js` after `build:staging`. `npm test` does not run it; CI does, in

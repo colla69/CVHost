@@ -1,5 +1,5 @@
 // An in-browser stand-in for /api (#146), for the staging copy on GitHub Pages and `npm run serve`,
-// neither of which has the Lambda. It is loaded only when VUE_APP_FAKE_API is 'true', which
+// neither of which has the Lambda. It is loaded only when VITE_FAKE_API is 'true', which
 // `build:staging` and `.env.development` set and the production build never does.
 //
 // Everything lives in this module's variables, so it is gone on reload and on every redeploy: the

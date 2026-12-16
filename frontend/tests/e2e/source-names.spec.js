@@ -10,8 +10,8 @@ import { test, expect } from '@playwright/test'
 
 const SRC = path.join(__dirname, '../../src')
 
-// The extensions webpack tries for an import without one (vue-cli defaults).
-const RESOLVED = ['.mjs', '.js', '.jsx', '.vue', '.json', '.wasm']
+// The extensions Vite tries for an import without one (resolve.extensions in vite.config.mjs).
+const RESOLVED = ['.mjs', '.js', '.jsx', '.vue', '.json']
 
 function importNames (dir) {
   return readdirSync(dir, { withFileTypes: true })

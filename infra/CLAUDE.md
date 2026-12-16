@@ -146,7 +146,7 @@ The numbers are suggestions from the agent who wrote this, not measured needs. T
   so the bucket is there too (`CvHostApi` is in `eu-central-1`), although `deploy.sh`'s `AWS_REGION` defaults to `eu-central-1`.
 - `createWebHistory` makes `/news` a real URL that must return `index.html`. That is
   `functions/spa-fallback.js`: it rewrites extensionless paths only.
-- The hashed assets are under `/static/` (`assetsDir` in `frontend/vue.config.js`). `index.html` is not
+- The hashed assets are under `/static/` (`build.assetsDir` in `frontend/vite.config.mjs`). `index.html` is not
   hashed. The PDFs under `data/` render in the `/qualifications` iframe, so they need `application/pdf`.
 - The bucket has `RemovalPolicy.DESTROY`.
 - **Don't change a Route 53 record's construct id.** CloudFormation creates the new record before deleting

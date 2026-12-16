@@ -1,5 +1,5 @@
 // The blog's build step (#124). Each post is a markdown file in src/blog/<slug>.md that starts with
-// front matter (title, date, summary). BlogPlugin turns them into posts/index.json (the list, newest
+// front matter (title, date, summary). blogPlugin turns them into posts/index.json (the list, newest
 // first) and posts/<slug>.json (one article), emitted beside the app in both `serve` and `build`, so
 // reading a post is one request and the CDN logs count it.
 //
@@ -25,28 +25,49 @@ const IMAGES_URL = 'images/blog'
 const IMAGE = /^!\[(.*)\]\((\S+)(?:\s+"(.*)")?\)$/
 const EXTERNAL = /^([a-z][a-z0-9+.-]*:|\/\/)/i
 
-class BlogPlugin {
-  // `base` is the site's public path: '/' in production, '/CVHost/' on staging.
-  constructor ({ base = '/' } = {}) {
-    this.base = base
-  }
-
-  apply (compiler) {
-    compiler.hooks.thisCompilation.tap('BlogPlugin', compilation => {
-      const { RawSource } = compiler.webpack.sources
-      compilation.hooks.processAssets.tap({ name: 'BlogPlugin', stage: compiler.webpack.Compilation.PROCESS_ASSETS_STAGE_ADDITIONAL }, () => {
-        // Watched, so a post edited while `serve` runs is rebuilt.
-        compilation.contextDependencies.add(POSTS_DIR)
-        compilation.contextDependencies.add(IMAGES_DIR)
-        const posts = readPosts(POSTS_DIR, { base: this.base })
-        const index = posts.map(({ html, ...summary }) => summary)
-        compilation.emitAsset(`${OUTPUT_DIR}/index.json`, new RawSource(JSON.stringify(index)))
-        for (const post of posts) {
-          compilation.emitAsset(`${OUTPUT_DIR}/${post.slug}.json`, new RawSource(JSON.stringify(post)))
+// The Vite plugin. `build` emits the files into dist/posts/; `serve` builds them on each request, so a
+// post edited while the dev server runs shows on the next reload. The base ('/' in production, '/CVHost/'
+// on staging) comes from the Vite config and goes in front of the image paths in a post (#141).
+function blogPlugin () {
+  let base = '/'
+  return {
+    name: 'blog',
+    configResolved (config) {
+      base = config.base
+    },
+    generateBundle () {
+      for (const [fileName, json] of Object.entries(postFiles(base))) {
+        this.emitFile({ type: 'asset', fileName, source: json })
+      }
+    },
+    configureServer (server) {
+      server.middlewares.use((req, res, next) => {
+        const url = req.url.split('?')[0]
+        if (!url.startsWith(`${base}${OUTPUT_DIR}/`)) return next()
+        let files
+        try {
+          files = postFiles(base)
+        } catch (error) {
+          server.config.logger.error(error.message)
+          res.statusCode = 500
+          return res.end(error.message)
         }
+        const json = files[url.slice(base.length)]
+        if (json === undefined) return next()
+        res.setHeader('Content-Type', 'application/json')
+        res.end(json)
       })
-    })
+    }
   }
+}
+
+// Every file the blog serves, by its path under the site root: posts/index.json and posts/<slug>.json.
+function postFiles (base) {
+  const posts = readPosts(POSTS_DIR, { base })
+  const index = posts.map(({ html, ...summary }) => summary)
+  const files = { [`${OUTPUT_DIR}/index.json`]: JSON.stringify(index) }
+  for (const post of posts) files[`${OUTPUT_DIR}/${post.slug}.json`] = JSON.stringify(post)
+  return files
 }
 
 // Every post in `dir`, newest first. Stops the build on a post it cannot read correctly.
@@ -152,4 +173,4 @@ function escapeHtml (text) {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 }
 
-module.exports = { BlogPlugin, readPosts, parsePost, markdownToHtml, POSTS_DIR }
+module.exports = { blogPlugin, readPosts, parsePost, markdownToHtml, POSTS_DIR }

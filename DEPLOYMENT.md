@@ -63,19 +63,19 @@ hand as above.
 
 The staging build differs from production in these ways only:
 
-- `PUBLIC_PATH=/CVHost/` sets `publicPath`, a `<base>` tag that vue-router reads its base from, and a
-  build-time rewrite of the root-relative `/img/`, `/fonts/` and `/data/` paths in `src/`
-  (`frontend/staging-paths-loader.js`).
-- `VUE_APP_STAGING=true` adds `<meta name="robots" content="noindex, nofollow">` and the "staging" pill in
+- `--base /CVHost/` sets Vite's `base`, a `<base>` tag that vue-router reads its base from, and a
+  build-time rewrite of the root-relative `/img/`, `/data/`, `/posts/` and other `public/` paths in
+  `src/` (`stagingPaths()` in `frontend/vite.config.mjs`).
+- `VITE_STAGING=true` adds `<meta name="robots" content="noindex, nofollow">` and the "staging" pill in
   the bottom-left corner. The build script also writes a `robots.txt` that disallows everything.
-- `VUE_APP_FAKE_API=true` replaces `/api`, which Pages does not have, with an in-browser fake: sample
+- `VITE_FAKE_API=true` replaces `/api`, which Pages does not have, with an in-browser fake: sample
   comments, sent comments shown at once, and tracking beacons logged to the console. It keeps nothing
   past a reload (`frontend/CLAUDE.md`, Staging build).
 - `404.html` is a copy of `index.html`. Pages has no SPA fallback, so a deep link such as
   `/CVHost/projectInfos` gets `404.html` (with status 404) and the app routes from there.
 
-Without those variables, `npm run build` gives the same `dist/` as before: same asset hashes, same
-`index.html`.
+Without those settings, `npm run build` gives the production `dist/`, with none of the staging markup
+in `index.html`.
 
 Pages must be on under Settings → Pages, with source "GitHub Actions". `GET repos/colla69/cvhost/pages`
 answers 404 while it is off.

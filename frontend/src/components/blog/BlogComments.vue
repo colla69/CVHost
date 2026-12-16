@@ -102,7 +102,7 @@ export default {
       sendFailed: false,
       maxName: MAX_NAME,
       maxText: MAX_TEXT,
-      demo: process.env.VUE_APP_FAKE_API === 'true'
+      demo: process.env.VITE_FAKE_API === 'true'
     }
   },
   computed: {

@@ -10,7 +10,7 @@ Components have their own `CLAUDE.md`, which loads when a file in that folder is
 
 ## Stack
 
-- Vue 3 (Options API), Vuetify 3, vue-router 4, built by vue-cli 5 on webpack. JavaScript, no TypeScript.
+- Vue 3 (Options API), Vuetify 3, vue-router 4, built by Vite (since #151; vue-cli 5 on webpack before). JavaScript, no TypeScript.
   No store and no HTTP client library in the frontend.
 - **One backend, by the owner's decision of 2026-12-15 (#120):** a Lambda behind CloudFront at `/api/*`,
   with DynamoDB, for visitor analytics and blog comments. Don't remove it as a leftover: the old
@@ -32,7 +32,7 @@ Run npm from the repo root as `npm --prefix frontend run <script>`. No `cd` need
 
 | Task | Command |
 |---|---|
-| Dev server, hot reload, :8080 | `npm --prefix frontend run serve` (not verified) |
+| Dev server, hot reload, :8080 | `npm --prefix frontend run serve` (Vite; the browser tests start it on their own port) |
 | Build into `frontend/dist/` (the gitignored, deployable artifact) | `npm --prefix frontend run build` |
 | Lint, report only | `npm --prefix frontend run lint -- --no-fix` |
 | Lint and **auto-fix** (the default) | `npm --prefix frontend run lint` |

@@ -14,6 +14,16 @@ test('there is at least one post to test against', () => {
   expect(posts.length).toBeGreaterThan(0)
 })
 
+// The Vite plugin (#151) builds the same files on request in `serve` that `build` writes into dist/.
+test('the dev server serves the index and every post as JSON', async ({ request }) => {
+  const index = await request.get('/posts/index.json')
+  expect(index.headers()['content-type']).toContain('application/json')
+  expect(await index.json()).toEqual(posts.map(({ html, ...summary }) => summary))
+  for (const post of posts) {
+    expect(await (await request.get(`/posts/${post.slug}.json`)).json()).toEqual(post)
+  }
+})
+
 test.describe('the build step', () => {
   test('reads the front matter and turns the markdown into HTML', () => {
     const post = parsePost('a-test-post', '---\ntitle: "A title"\ndate: 2026-01-02\nsummary: Short.\n---\n\nHello **you**.\n')

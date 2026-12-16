@@ -35,20 +35,18 @@
     <meta name="twitter:description" content="Thirteen years building software, five as a consultant for Porsche, BMW Financial Services, Volkswagen Financial Services and Krones.">
     <meta name="twitter:image" content="https://cv.colarietitosti.info/img/og-card.jpg">
 
-    <link rel="preload" href="<%= BASE_URL %>fonts/publicsans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="<%= BASE_URL %>fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="%BASE_URL%fonts/publicsans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="%BASE_URL%fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- Monogram in the Ledger palette. The .ico covers old browsers and the
          search engines that still ask for /favicon.ico; the SVG is what modern
          browsers pick, and stays crisp at any size. -->
-    <link rel="icon" href="<%= BASE_URL %>favicon.ico" sizes="32x32">
-    <link rel="icon" href="<%= BASE_URL %>favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="<%= BASE_URL %>apple-touch-icon.png">
-<% if (BASE_URL !== '/') { %>
+    <link rel="icon" href="%BASE_URL%favicon.ico" sizes="32x32">
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png">
+    <!-- staging -->
     <!-- Staging only (#129): vue-router reads its base from this tag. -->
-    <base href="<%= BASE_URL %>">
-<% } %>
-<% if (typeof VUE_APP_STAGING !== 'undefined') { %>
+    <base href="%BASE_URL%">
     <!-- Staging only (#129): keep the GitHub Pages copy out of search engines. -->
     <meta name="robots" content="noindex, nofollow">
     <!-- System colours: the --lg-* tokens live on the Vuetify theme inside
@@ -61,17 +59,17 @@
         background: CanvasText; color: Canvas;
       }
     </style>
-<% } %>
+    <!-- /staging -->
   </head>
   <body>
     <noscript>
-      <strong>We're sorry but <%= htmlWebpackPlugin.options.title %> doesn't work properly without JavaScript enabled. Please enable it to continue.</strong>
+      <strong>We're sorry but frontend doesn't work properly without JavaScript enabled. Please enable it to continue.</strong>
     </noscript>
     <div id="app"></div>
-<% if (typeof VUE_APP_STAGING !== 'undefined') { %>
+    <!-- staging -->
     <!-- Language-neutral on purpose: one word, the same in all three languages. -->
     <div class="staging-mark" data-test="staging-mark">staging</div>
-<% } %>
-    <!-- built files will be auto injected -->
+    <!-- /staging -->
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>
