@@ -6,6 +6,7 @@
 // owner accepted that. Nothing goes into localStorage, sessionStorage or a cookie (infra/CLAUDE.md,
 // § 25 TDDDG).
 import { MAX_NAME, MAX_TEXT } from '@/blog/comments'
+import { daysBetween } from '@/admin/stats'
 
 // Made-up people, the same for every post.
 const SAMPLES = [
@@ -34,6 +35,39 @@ export function sendBeacon (url, body) {
   // The console is the only place the owner can see what would have been sent.
   // eslint-disable-next-line no-console
   console.info('[fake /api]', url, body)
+}
+
+// The admin routes (#174), for /admin on staging and the dev server, which skip the Cognito sign-in.
+// Made-up visits: the same few rows on every day, so a range shows how the tables fill.
+const SAMPLE_VISITS = [
+  { path: '/', referrer: 'linkedin.com', country: 'DE', browser: 'Firefox', os: 'Linux', device: 'desktop', lang: 'de', bot: false },
+  { path: '/', country: 'IT', browser: 'Chrome', os: 'Android', device: 'mobile', lang: 'it', bot: false },
+  { path: '/projectInfos', referrer: 'github.com', country: 'DE', browser: 'Safari', os: 'iOS', device: 'mobile', lang: 'en', bot: false },
+  { path: '/blog/placeholder', country: 'AT', browser: 'Edge', os: 'Windows', device: 'tablet', lang: 'de', bot: false },
+  { path: '/', country: 'US', browser: 'other', os: 'other', device: 'desktop', bot: true, botReason: 'Googlebot' }
+]
+
+// Pending comments by made-up people. One holds markup, to show it renders as text.
+let pendingComments = [
+  { slug: 'placeholder', createdAt: '2026-12-10T10:00:00.000Z#a1b2c3', name: 'Erika Muster', text: 'Waiting for a decision.', status: 'pending' },
+  { slug: 'placeholder', createdAt: '2026-12-11T11:30:00.000Z#d4e5f6', name: '<b>Bold</b> Name', text: 'Is <b>this</b> bold?', status: 'pending' }
+]
+
+export async function adminVisits (from, to) {
+  return daysBetween(from, to).flatMap((day, dayIndex) =>
+    SAMPLE_VISITS.slice(0, 2 + (dayIndex % SAMPLE_VISITS.length)).map((visit, i) => ({ ...visit, id: day + '-' + i, day, enterAt: day + 'T12:00:00.000Z' })))
+}
+
+export async function adminComments () {
+  return pendingComments.map(comment => ({ ...comment }))
+}
+
+// An approved comment then shows under its post, as on the real site.
+export async function adminModerate (decision, { slug, createdAt }) {
+  const comment = pendingComments.find(c => c.slug === slug && c.createdAt === createdAt)
+  if (!comment) throw new Error('admin moderate: no such comment')
+  pendingComments = pendingComments.filter(c => c !== comment)
+  if (decision === 'approve') commentsFor(slug).push({ name: comment.name, text: comment.text, createdAt: createdAt.split('#')[0] })
 }
 
 function commentsFor (slug) {

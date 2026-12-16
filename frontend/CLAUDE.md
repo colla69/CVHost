@@ -26,6 +26,21 @@ page and uses every pattern: `COPY`/`pick`, both content files, `NOW`. For
 | Contact links | Home's "Say hello" card. The Contact page was removed in #106 (2026-12-14); `/contact` redirects to `/`. The site offers no CV download since 2026-12-15 (`CV/CLAUDE.md`) |
 | Theme | `App.vue` on boot, `Menu.vue` switcher; stored as `lg-theme` |
 | Visitor tracking | `src/tracking.js`, started in `main.js`; see Visitor tracking below |
+| Admin page | `/admin`, see Admin page below |
+
+## Admin page
+
+`/admin` (#174) shows the owner the visits and the pending comments of the `/api/admin` routes (#173,
+`infra/CLAUDE.md`, The admin API). It is in no menu and carries `noindex` (`meta.noindex` in
+`router.js`). `src/admin/auth.js` signs in through Cognito's hosted login with the authorization code
+flow and PKCE, by hand with `fetch` and `crypto.subtle`, no auth library. It keeps the access token in
+`sessionStorage` under `lg-admin-*`, the one place the site stores something for a sign-in, and drops it
+on sign-out and on a 401. The refresh token is not kept, so a session lasts the token's hour.
+`VITE_ADMIN_LOGIN_DOMAIN` and `VITE_ADMIN_CLIENT_ID` come from `.env.production`. **The client id is
+empty until `CvHostApi` is deployed**: copy the `AdminClientId` output there, or the page says sign-in
+is not set up. `npm run serve` does not load that file. With the fake on (staging, the dev server) the
+page skips the sign-in and `src/fakeApi.js` answers with sample data. Names and texts of comments come
+from strangers: plain `{{ }}`, never `v-html`. `tests/e2e/admin.spec.js` answers `/api/admin` itself.
 
 ## Visitor tracking
 

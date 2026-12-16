@@ -12,7 +12,10 @@ export const PAGES = [
   { to: '/aboutMe', label: { en: 'About', de: 'Über mich', it: 'Chi sono' }, icon: '$about', footer: true },
   // Linked from the footer only, not from the app bar or the drawer (#126). Only the menu shows
   // icons, so this entry has none.
-  { to: '/privacy', label: { en: 'Privacy', de: 'Datenschutz', it: 'Privacy' }, footer: true, menu: false }
+  { to: '/privacy', label: { en: 'Privacy', de: 'Datenschutz', it: 'Privacy' }, footer: true, menu: false },
+  // The owner's statistics and comment moderation (#174), linked from nowhere and kept out of search
+  // engines (`noindex` in router.js).
+  { to: '/admin', label: { en: 'Admin', de: 'Admin', it: 'Admin' }, menu: false }
 ]
 
 // Ends every tab title: "<page> — SITE_NAME".

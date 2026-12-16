@@ -1,0 +1,425 @@
+<template>
+  <div class="lg-page">
+    <div class="lg-inner">
+      <header class="page-head">
+        <p class="lg-eyebrow">{{ t.eyebrow }}</p>
+        <h1 class="lg-heading page-title">{{ t.heading }}</h1>
+        <p v-if="fake" class="lg-prose note">{{ t.demo }}</p>
+        <p v-if="message" class="lg-prose note" role="alert">{{ message }}</p>
+      </header>
+
+      <section v-if="!signedIn" class="section">
+        <p v-if="!configured" class="lg-prose">{{ t.notConfigured }}</p>
+        <template v-else>
+          <p class="lg-prose">{{ t.signInLead }}</p>
+          <v-btn rounded="pill" variant="flat" color="primary" @click="signIn">{{ t.signIn }}</v-btn>
+        </template>
+      </section>
+
+      <template v-else>
+        <section class="section">
+          <h2 class="section-head lg-heading lg-dot">{{ t.visitsHeading }}</h2>
+          <form class="range" @submit.prevent="loadVisits">
+            <label>{{ t.from }} <input v-model="from" type="date" required></label>
+            <label>{{ t.to }} <input v-model="to" type="date" required></label>
+            <v-btn type="submit" rounded="pill" variant="outlined" color="primary">{{ t.show }}</v-btn>
+          </form>
+          <p v-if="rangeProblem" class="lg-prose note" role="alert">{{ rangeProblem }}</p>
+          <template v-if="stats">
+            <p class="lg-prose total lg-tnum">{{ t.total(stats.total, stats.bots) }}</p>
+            <div class="tables">
+              <div v-for="table in tables" :key="table.id" class="lg-card stat-card" :data-table="table.id">
+                <h3 class="lg-eyebrow card-head">{{ table.heading }}</h3>
+                <p v-if="table.rows.length === 0" class="lg-prose empty">{{ t.none }}</p>
+                <table v-else class="stat-table">
+                  <tbody>
+                    <tr v-for="row in table.rows" :key="row.key">
+                      <th scope="row">{{ table.label(row.key) }}</th>
+                      <td class="lg-tnum count">{{ row.count }}</td>
+                      <td class="bar-cell">
+                        <span class="bar" :style="{ width: barWidth(row.count, table.rows) }" />
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </template>
+        </section>
+
+        <section class="section">
+          <h2 class="section-head lg-heading lg-dot">{{ t.commentsHeading }}</h2>
+          <p v-if="comments && comments.length === 0" class="lg-prose">{{ t.noPending }}</p>
+          <ul v-if="comments" class="comments">
+            <li v-for="comment in comments" :key="comment.slug + comment.createdAt" class="lg-card comment">
+              <!-- Names and texts come from strangers: plain text only, never v-html (#174). -->
+              <p class="comment-meta">
+                <span class="comment-name">{{ comment.name }}</span>
+                <span class="lg-eyebrow comment-where">/blog/{{ comment.slug }} · {{ time(comment.createdAt) }}</span>
+              </p>
+              <p class="lg-prose comment-text">{{ comment.text }}</p>
+              <div class="actions">
+                <v-btn rounded="pill" variant="flat" color="primary" size="small" :disabled="busy" @click="decide('approve', comment)">{{ t.approve }}</v-btn>
+                <v-btn rounded="pill" variant="outlined" color="primary" size="small" :disabled="busy" @click="decide('reject', comment)">{{ t.reject }}</v-btn>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <v-btn v-if="!fake" class="sign-out" rounded="pill" variant="text" color="primary" @click="signOut">{{ t.signOut }}</v-btn>
+      </template>
+    </div>
+  </div>
+</template>
+
+<script>
+import { pick } from '@/i18n'
+import { accessToken, finishSignIn, forgetTokens, isConfigured, signIn, signOut } from '@/admin/auth'
+import { Unauthorized, fetchPendingComments, fetchVisits, moderate } from '@/admin/api'
+import { MAX_VISIT_DAYS, dayCount, lastDays, summarize } from '@/admin/stats'
+
+const COPY = {
+  en: {
+    eyebrow: 'Admin',
+    heading: 'Visits and comments',
+    demo: 'Demo: made-up data, kept in this tab only. There is no sign-in and nothing is sent.',
+    notConfigured: 'Sign-in is not set up in this build.',
+    signInLead: 'Sign in to see the visits and to moderate comments.',
+    signIn: 'Sign in',
+    signOut: 'Sign out',
+    signInFailed: 'The sign-in did not work. Please try again.',
+    expired: 'The session has ended. Please sign in again.',
+    loadFailed: 'Loading failed. Please try again.',
+    visitsHeading: 'Visits',
+    from: 'From',
+    to: 'To',
+    show: 'Show',
+    badRange: n => 'Choose a range of 1 to ' + n + ' days.',
+    total: (views, bots) => views + ' views, not counting ' + bots + ' from bots',
+    perDay: 'Per day',
+    perPage: 'Per page',
+    referrers: 'Top referring sites',
+    countries: 'Country',
+    browsers: 'Browser',
+    devices: 'Device',
+    none: 'None',
+    commentsHeading: 'Comments waiting',
+    noPending: 'No comment is waiting.',
+    approve: 'Approve',
+    reject: 'Reject'
+  },
+  de: {
+    eyebrow: 'Admin',
+    heading: 'Besuche und Kommentare',
+    demo: 'Demo: erfundene Daten, nur in diesem Tab gespeichert. Es gibt keine Anmeldung, und nichts wird gesendet.',
+    notConfigured: 'Die Anmeldung ist in diesem Build nicht eingerichtet.',
+    signInLead: 'Melden Sie sich an, um die Besuche zu sehen und Kommentare zu moderieren.',
+    signIn: 'Anmelden',
+    signOut: 'Abmelden',
+    signInFailed: 'Die Anmeldung hat nicht geklappt. Bitte versuchen Sie es erneut.',
+    expired: 'Die Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.',
+    loadFailed: 'Das Laden ist fehlgeschlagen. Bitte versuchen Sie es erneut.',
+    visitsHeading: 'Besuche',
+    from: 'Von',
+    to: 'Bis',
+    show: 'Anzeigen',
+    badRange: n => 'Wählen Sie einen Zeitraum von 1 bis ' + n + ' Tagen.',
+    total: (views, bots) => views + ' Aufrufe, ohne die ' + bots + ' von Bots',
+    perDay: 'Pro Tag',
+    perPage: 'Pro Seite',
+    referrers: 'Häufigste verweisende Websites',
+    countries: 'Land',
+    browsers: 'Browser',
+    devices: 'Gerät',
+    none: 'Keine',
+    commentsHeading: 'Wartende Kommentare',
+    noPending: 'Kein Kommentar wartet.',
+    approve: 'Freigeben',
+    reject: 'Ablehnen'
+  },
+  it: {
+    eyebrow: 'Admin',
+    heading: 'Visite e commenti',
+    demo: 'Demo: dati inventati, conservati solo in questa scheda. Non c’è alcun accesso e non viene inviato nulla.',
+    notConfigured: 'L’accesso non è configurato in questa build.',
+    signInLead: 'Acceda per vedere le visite e moderare i commenti.',
+    signIn: 'Accedi',
+    signOut: 'Esci',
+    signInFailed: 'L’accesso non è riuscito. Riprovi, per favore.',
+    expired: 'La sessione è scaduta. Acceda di nuovo, per favore.',
+    loadFailed: 'Il caricamento non è riuscito. Riprovi, per favore.',
+    visitsHeading: 'Visite',
+    from: 'Dal',
+    to: 'Al',
+    show: 'Mostra',
+    badRange: n => 'Scelga un intervallo da 1 a ' + n + ' giorni.',
+    total: (views, bots) => views + ' visualizzazioni, senza contare le ' + bots + ' dei bot',
+    perDay: 'Per giorno',
+    perPage: 'Per pagina',
+    referrers: 'Principali siti di provenienza',
+    countries: 'Paese',
+    browsers: 'Browser',
+    devices: 'Dispositivo',
+    none: 'Nessuno',
+    commentsHeading: 'Commenti in attesa',
+    noPending: 'Nessun commento in attesa.',
+    approve: 'Approva',
+    reject: 'Rifiuta'
+  }
+}
+
+export default {
+  name: 'Admin',
+  data () {
+    const { from, to } = lastDays()
+    return {
+      fake: process.env.VITE_FAKE_API === 'true',
+      configured: isConfigured(),
+      signedIn: process.env.VITE_FAKE_API === 'true' || Boolean(accessToken()),
+      from,
+      to,
+      loaded: null,
+      comments: null,
+      message: '',
+      rangeProblem: '',
+      busy: false
+    }
+  },
+  computed: {
+    t () {
+      return pick(COPY)
+    },
+    stats () {
+      return this.loaded && summarize(this.loaded.rows, this.loaded.from, this.loaded.to)
+    },
+    tables () {
+      const plain = key => key
+      return [
+        { id: 'day', heading: this.t.perDay, rows: this.stats.byDay, label: day => this.day(day) },
+        { id: 'page', heading: this.t.perPage, rows: this.stats.byPage, label: plain },
+        { id: 'referrer', heading: this.t.referrers, rows: this.stats.byReferrer, label: plain },
+        { id: 'country', heading: this.t.countries, rows: this.stats.byCountry, label: plain },
+        { id: 'browser', heading: this.t.browsers, rows: this.stats.byBrowser, label: plain },
+        { id: 'device', heading: this.t.devices, rows: this.stats.byDevice, label: plain }
+      ]
+    }
+  },
+  async mounted () {
+    const { code, state } = this.$route.query
+    if (code && !this.fake) await this.finishSignIn(code, state)
+    if (this.signedIn) await Promise.all([this.loadVisits(), this.loadComments()])
+  },
+  methods: {
+    signIn,
+    signOut,
+    async finishSignIn (code, state) {
+      try {
+        this.signedIn = await finishSignIn({ code, state })
+        if (!this.signedIn) this.message = this.t.signInFailed
+      } catch {
+        this.message = this.t.signInFailed
+      }
+      // The code is single use: keep it out of the address bar and the history.
+      this.$router.replace('/admin')
+    },
+    async loadVisits () {
+      const days = dayCount(this.from, this.to)
+      this.rangeProblem = days < 1 || days > MAX_VISIT_DAYS ? this.t.badRange(MAX_VISIT_DAYS) : ''
+      if (this.rangeProblem) return
+      const range = { from: this.from, to: this.to }
+      await this.guard(async () => {
+        // The range is kept with its rows, so editing the dates does not relabel the shown tables.
+        this.loaded = { ...range, rows: await fetchVisits(range.from, range.to) }
+      })
+    },
+    async loadComments () {
+      await this.guard(async () => {
+        this.comments = await fetchPendingComments()
+      })
+    },
+    async decide (decision, comment) {
+      this.busy = true
+      await this.guard(async () => {
+        await moderate(decision, comment)
+        this.comments = this.comments.filter(c => c !== comment)
+      })
+      this.busy = false
+    },
+    // A 401 drops the tokens and asks for a new sign-in; any other failure is only reported.
+    async guard (work) {
+      try {
+        this.message = ''
+        await work()
+      } catch (error) {
+        if (error instanceof Unauthorized) {
+          forgetTokens()
+          this.signedIn = false
+          this.message = this.t.expired
+        } else {
+          this.message = this.t.loadFailed
+        }
+      }
+    },
+    day (day) {
+      return new Date(day + 'T00:00:00Z').toLocaleDateString(this.$lang.language.dates, { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' })
+    },
+    time (createdAt) {
+      return new Date(createdAt.split('#')[0]).toLocaleString(this.$lang.language.dates, { dateStyle: 'medium', timeStyle: 'short' })
+    },
+    barWidth (count, rows) {
+      const most = Math.max(...rows.map(row => row.count))
+      return most ? (count / most * 100) + '%' : '0%'
+    }
+  }
+}
+</script>
+
+<style scoped>
+.page-head {
+  padding: 2.5rem 0 1rem;
+}
+
+.page-title {
+  margin: 0.5rem 0 1rem;
+}
+
+.note {
+  margin: 0 0 0.5rem;
+  color: var(--lg-accent);
+}
+
+.section {
+  margin-top: 2rem;
+}
+
+.section-head {
+  margin-bottom: 1rem;
+}
+
+.range {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: end;
+}
+
+.range label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-family: var(--lg-mono);
+  font-size: 0.75rem;
+  color: var(--lg-faint);
+}
+
+.range input {
+  padding: 0.375rem 0.5rem;
+  border: 1px solid var(--lg-rule-strong);
+  border-radius: 8px;
+  background: var(--lg-surface);
+  color: var(--lg-ink);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.total {
+  margin: 1rem 0;
+}
+
+.tables {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}
+
+.stat-card {
+  padding: 1rem;
+  min-width: 0;
+}
+
+.card-head {
+  margin-bottom: 0.5rem;
+}
+
+.empty {
+  margin: 0;
+}
+
+.stat-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  table-layout: fixed;
+}
+
+.stat-table th {
+  width: 50%;
+  padding: 0.25rem 0.5rem 0.25rem 0;
+  text-align: left;
+  font-weight: 400;
+  color: var(--lg-ink);
+  overflow-wrap: anywhere;
+}
+
+.stat-table .count {
+  width: 3rem;
+  padding: 0.25rem 0.5rem 0.25rem 0;
+  text-align: right;
+  font-family: var(--lg-mono);
+  color: var(--lg-muted);
+}
+
+.bar {
+  display: block;
+  height: 0.5rem;
+  border-radius: 4px;
+  background: var(--lg-accent);
+}
+
+.comments {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.comment {
+  padding: 1rem;
+}
+
+.comment-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: baseline;
+  margin: 0 0 0.5rem;
+}
+
+.comment-name {
+  font-weight: 600;
+  color: var(--lg-ink);
+  overflow-wrap: anywhere;
+}
+
+/* A path is case-sensitive: the eyebrow's capitals would misquote it. */
+.comment-where {
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+
+.comment-text {
+  margin: 0 0 0.75rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.sign-out {
+  margin-top: 2rem;
+}
+</style>

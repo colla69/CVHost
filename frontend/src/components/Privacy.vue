@@ -42,6 +42,7 @@
       <section class="section">
         <h2 class="section-head lg-heading lg-dot">{{ t.storageHeading }}</h2>
         <p class="lg-prose">{{ t.storageText }}</p>
+        <p class="lg-prose">{{ t.storageAdmin }}</p>
       </section>
 
       <section class="section">
@@ -264,6 +265,9 @@ const COPY = {
       'remembers that choice in your browser\'s local storage, so the next page opens the same ' +
       'way. It is saved only when you choose, it never leaves your browser, and you can delete ' +
       'it with your browser\'s site data.',
+    storageAdmin: 'The site has one page for me alone, where I sign in to read the statistics and ' +
+      'moderate comments. My sign-in there keeps its login data in the session storage of that ' +
+      'browser tab, until I sign out or close the tab. Nothing of this is stored for visitors.',
     commentsHeading: 'Comments',
     commentsStored: 'When you write a comment under a note, the site stores the name you enter, ' +
       'your text, the note you commented on, and the time the comment arrived. The name does not ' +
@@ -332,6 +336,10 @@ const COPY = {
       'wechseln, merkt sich die Website diese Wahl im lokalen Speicher Ihres Browsers, damit die ' +
       'nächste Seite genauso öffnet. Sie wird nur gespeichert, wenn Sie eine Wahl treffen, sie ' +
       'verlässt Ihren Browser nie, und Sie können sie mit den Websitedaten Ihres Browsers löschen.',
+    storageAdmin: 'Die Website hat eine Seite nur für mich, auf der ich mich anmelde, um die ' +
+      'Statistik zu lesen und Kommentare zu moderieren. Meine Anmeldedaten liegen dort im ' +
+      'Sitzungsspeicher (Session Storage) dieses Browser-Tabs, bis ich mich abmelde oder den ' +
+      'Tab schließe. Für Besucher wird davon nichts gespeichert.',
     commentsHeading: 'Kommentare',
     commentsStored: 'Wenn Sie unter einer Notiz einen Kommentar schreiben, speichert die Website ' +
       'den Namen, den Sie eingeben, Ihren Text, die kommentierte Notiz und den Zeitpunkt, zu dem ' +
@@ -405,6 +413,10 @@ const COPY = {
       'memorizza questa scelta nella memoria locale (local storage) del Suo browser, così la ' +
       'pagina successiva si apre allo stesso modo. Viene salvata solo quando Lei sceglie, non ' +
       'lascia mai il Suo browser e può cancellarla insieme ai dati dei siti del Suo browser.',
+    storageAdmin: 'Il sito ha una pagina riservata a me, in cui accedo per leggere le statistiche ' +
+      'e moderare i commenti. I miei dati di accesso restano nella memoria di sessione (session ' +
+      'storage) di quella scheda del browser, finché non esco o non chiudo la scheda. Per ' +
+      'i visitatori non viene salvato nulla di tutto questo.',
     commentsHeading: 'Commenti',
     commentsStored: 'Quando scrive un commento sotto una nota, il sito conserva il nome che ' +
       'inserisce, il Suo testo, la nota commentata e l’ora in cui il commento è arrivato. Il nome ' +

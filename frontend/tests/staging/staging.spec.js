@@ -122,6 +122,26 @@ test('the staging marker shows and the page asks not to be indexed', async ({ pa
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow')
 })
 
+// /admin on staging (#174): the fake answers /api/admin, and the page skips the Cognito sign-in.
+test('/admin shows sample visits and comments, and moderating changes the list', async ({ page }) => {
+  const apiCalls = apiRequests(page)
+  await page.goto('/CVHost/admin')
+  await expect(page.locator('main .total')).toBeVisible()
+  await expect(page.locator('[data-table="day"] tr')).toHaveCount(7)
+  const comments = page.locator('main .comment')
+  await expect(comments).toHaveCount(2)
+  await expect(comments.nth(1).locator('.comment-text')).toHaveText('Is <b>this</b> bold?')
+  await expect(comments.nth(1).locator('b')).toHaveCount(0)
+
+  await comments.first().getByRole('button', { name: 'Approve' }).click()
+  await expect(comments).toHaveCount(1)
+  await comments.first().getByRole('button', { name: 'Reject' }).click()
+  await expect(comments).toHaveCount(0)
+  // index.html's own tag, not a second one from the router.
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(1)
+  expect(apiCalls).toEqual([])
+})
+
 test('robots.txt disallows everything and 404.html is the app', () => {
   expect(fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8')).toBe('User-agent: *\nDisallow: /\n')
   expect(fs.readFileSync(path.join(DIST, '404.html'), 'utf8'))

@@ -1,0 +1,143 @@
+import { test, expect } from '@playwright/test'
+
+// The /admin page (#174) on its real code path: the tests answer /api/admin themselves, as
+// tracking.spec.js does for /api/visit, and put a made-up access token where the sign-in leaves one.
+// The fake of staging is checked in tests/staging/staging.spec.js.
+const TOKEN = 'made-up-access-token'
+
+const VISITS = [
+  { id: '1', day: '2026-12-10', path: '/', referrer: 'example.org', country: 'DE', browser: 'Firefox', os: 'Linux', device: 'desktop', bot: false },
+  { id: '2', day: '2026-12-10', path: '/news', country: 'IT', browser: 'Chrome', os: 'Android', device: 'mobile', bot: false },
+  { id: '3', day: '2026-12-11', path: '/', referrer: 'example.org', country: 'DE', browser: 'Firefox', os: 'Linux', device: 'desktop', bot: false },
+  { id: '4', day: '2026-12-11', path: '/', country: 'US', browser: 'other', os: 'other', device: 'desktop', bot: true, botReason: 'ExampleBot' }
+]
+
+function pendingComments () {
+  return [
+    { slug: 'sample-post', createdAt: '2026-12-10T10:00:00.000Z#aaa111', name: 'Test Person', text: 'A plain comment.', status: 'pending' },
+    { slug: 'sample-post', createdAt: '2026-12-11T10:00:00.000Z#bbb222', name: 'Markup <b>Person</b>', text: 'Is <b>this</b> bold?', status: 'pending' }
+  ]
+}
+
+async function signedIn (page) {
+  await page.addInitScript(token => {
+    sessionStorage.setItem('lg-admin-token', JSON.stringify({ accessToken: token, expiresAt: Date.now() + 3600000 }))
+  }, TOKEN)
+}
+
+// Answers the four admin routes and records every call, with its Authorization header.
+async function fakeAdminApi (page, { status = 200 } = {}) {
+  const calls = []
+  await page.route('**/api/admin/**', route => {
+    const request = route.request()
+    const url = new URL(request.url())
+    calls.push({ method: request.method(), path: url.pathname, query: url.search, auth: request.headers().authorization, body: request.postData() })
+    if (status !== 200) return route.fulfill({ status, json: { error: 'unauthorized' } })
+    if (url.pathname === '/api/admin/visits') return route.fulfill({ json: VISITS })
+    if (url.pathname === '/api/admin/comments') return route.fulfill({ json: pendingComments() })
+    return route.fulfill({ status: 204, body: '' })
+  })
+  return calls
+}
+
+test('without a sign-in the page asks for one and calls no admin route', async ({ page }) => {
+  const calls = await fakeAdminApi(page)
+  await page.goto('/admin')
+  // The dev server loads no .env.production, so no client id is set here.
+  await expect(page.locator('main')).toContainText('Sign-in is not set up')
+  expect(calls).toEqual([])
+})
+
+test('shows the visits of the range, bots left out, with the token sent', async ({ page }) => {
+  await signedIn(page)
+  const calls = await fakeAdminApi(page)
+  await page.goto('/admin')
+  await page.locator('input[type="date"]').first().fill('2026-12-10')
+  await page.locator('input[type="date"]').nth(1).fill('2026-12-11')
+  await page.getByRole('button', { name: 'Show' }).click()
+
+  await expect(page.locator('main .total')).toHaveText('3 views, not counting 1 from bots')
+  await expect(page.locator('[data-table="page"] tr').first()).toContainText('/2')
+  await expect(page.locator('[data-table="referrer"]')).toContainText('example.org2')
+  await expect(page.locator('[data-table="country"]')).toContainText('DE2')
+  await expect(page.locator('[data-table="device"]')).toContainText('mobile1')
+  await expect(page.locator('[data-table="day"] tr')).toHaveCount(2)
+
+  const visits = calls.filter(call => call.path === '/api/admin/visits')
+  expect(visits.at(-1).query).toBe('?from=2026-12-10&to=2026-12-11')
+  expect(calls.every(call => call.auth === 'Bearer ' + TOKEN)).toBe(true)
+})
+
+test('a range over 31 days is refused before any call', async ({ page }) => {
+  await signedIn(page)
+  const calls = await fakeAdminApi(page)
+  await page.goto('/admin')
+  await expect(page.locator('main .total')).toBeVisible()
+  const before = calls.length
+  await page.locator('input[type="date"]').first().fill('2026-10-01')
+  await page.locator('input[type="date"]').nth(1).fill('2026-12-01')
+  await page.getByRole('button', { name: 'Show' }).click()
+  await expect(page.locator('main')).toContainText('Choose a range of 1 to 31 days.')
+  expect(calls.length).toBe(before)
+})
+
+test('a comment holding <b> shows as text, and approve and reject take it off the list', async ({ page }) => {
+  await signedIn(page)
+  const calls = await fakeAdminApi(page)
+  await page.goto('/admin')
+  const comments = page.locator('main .comment')
+  await expect(comments).toHaveCount(2)
+
+  const markup = comments.nth(1)
+  await expect(markup.locator('.comment-name')).toHaveText('Markup <b>Person</b>')
+  await expect(markup.locator('.comment-text')).toHaveText('Is <b>this</b> bold?')
+  await expect(markup.locator('b')).toHaveCount(0)
+
+  await comments.first().getByRole('button', { name: 'Approve' }).click()
+  await expect(comments).toHaveCount(1)
+  await comments.first().getByRole('button', { name: 'Reject' }).click()
+  await expect(comments).toHaveCount(0)
+  await expect(page.locator('main')).toContainText('No comment is waiting.')
+
+  const decisions = calls.filter(call => call.method === 'POST').map(call => [call.path, JSON.parse(call.body)])
+  expect(decisions).toEqual([
+    ['/api/admin/comments/approve', { slug: 'sample-post', createdAt: '2026-12-10T10:00:00.000Z#aaa111' }],
+    ['/api/admin/comments/reject', { slug: 'sample-post', createdAt: '2026-12-11T10:00:00.000Z#bbb222' }]
+  ])
+})
+
+test('a 401 drops the token from the tab', async ({ page }) => {
+  await signedIn(page)
+  await fakeAdminApi(page, { status: 401 })
+  await page.goto('/admin')
+  await expect(page.locator('main')).toContainText('The session has ended')
+  expect(await page.evaluate(() => sessionStorage.getItem('lg-admin-token'))).toBeNull()
+})
+
+test('/admin has noindex, and the next page does not', async ({ page }) => {
+  await page.goto('/admin')
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow')
+  // A click, not a reload: the router must take the tag away again.
+  await page.locator('nav.links a[href="/news"]').click()
+  await expect(page).toHaveURL(/\/news$/)
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0)
+})
+
+test('no menu and no footer links to /admin', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('#app footer')).toBeVisible()
+  await expect(page.locator('a[href$="/admin"]')).toHaveCount(0)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.locator('.v-app-bar-nav-icon').click()
+  await expect(page.locator('.v-navigation-drawer a').first()).toBeVisible()
+  await expect(page.locator('a[href$="/admin"]')).toHaveCount(0)
+})
+
+// Only the sign-in writes the admin keys. (vue-router 5 keeps its own `vue-router:scroll` key there on
+// every page, which is not this page's doing.)
+test('pages other than /admin store no admin key', async ({ page }) => {
+  await page.goto('/')
+  await page.goto('/blog')
+  await expect(page.locator('main .lg-page').first()).toBeVisible()
+  expect(await page.evaluate(() => Object.keys(sessionStorage).filter(key => key.startsWith('lg-admin')))).toEqual([])
+})
