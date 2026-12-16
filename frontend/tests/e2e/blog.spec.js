@@ -51,8 +51,8 @@ test.describe('the build step', () => {
     ].join('\n'))
   })
 
-  // "Teach me how to talk" (#179) has both: a list item wrapped onto an indented line, and a link
-  // whose label is a code span.
+  // Added in #179, for a post with a list item wrapped onto an indented line and a link whose label
+  // is a code span.
   test('joins an indented line to the list item above it', () => {
     expect(markdownToHtml('- one\n  two\n- three\n\nAfter.')).toBe('<ul><li>one two</li><li>three</li></ul>\n<p>After.</p>')
   })
@@ -155,29 +155,6 @@ test.describe('in German, the site language does not change the posts', () => {
     await expect(page).toHaveTitle(`${first.title} — Andrea Colarieti Tosti`)
     expect(problems).toEqual([])
   })
-})
-
-// The first real post (#179): every link, list item, code span and heading of its markdown renders.
-test('"Teach me how to talk" renders its headings, links, list and code spans', async ({ page }) => {
-  await page.route('**/api/comments*', route => route.fulfill({ json: [] }))
-  await openSettled(page, '/blog/teach-me-how-to-talk')
-  const text = page.locator('main .article-text')
-  await expect(text.locator('h2')).toHaveText(['What it actually is', 'How it feels'])
-  const marketplace = 'https://github.com/colla69/personal-claude-plugin-marketplace'
-  await expect(text.locator('a')).toHaveCount(3)
-  expect(await text.locator('a').evaluateAll(links => links.map(a => a.getAttribute('href')))).toEqual([
-    `${marketplace}/tree/main/plugins/language-voice-colla`,
-    marketplace,
-    `${marketplace}/blob/main/plugins/language-voice-colla/skills/voice-colla/SKILL.md`
-  ])
-  await expect(text.locator('a code')).toHaveText('language-voice-colla')
-  await expect(text.locator('ul > li')).toHaveCount(6)
-  await expect(text.locator('ul > li').nth(2)).toHaveText(
-    'Plain verbs: built, broke, tried, gave up, got it working. Not leveraged, crafted, empowered.')
-  await expect(text.locator('code')).toHaveText(['language-voice-colla', 'voice-colla', '..', '…',
-    'disable-model-invocation: true', '/language-voice-colla:voice-colla'])
-  await expect(text).toContainText('Well.. you tell me. This article is the test 🙂')
-  await expect(text).not.toContainText('[')
 })
 
 test('an unknown slug says there is no such post', async ({ page }) => {

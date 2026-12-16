@@ -111,8 +111,9 @@ test('the tracking beacons go to the console, not to /api', async ({ page }) => 
 // loaded its image; no post has one now, so the base in an image path is checked in blog.spec.js.
 test('a blog post loads under the base', async ({ page }) => {
   const failed = failedRequests(page)
-  await page.goto('/CVHost/blog/teach-me-how-to-talk')
-  await expect(page.locator('main .article-title')).toHaveText('Teach me how to talk')
+  const [post] = readPosts(POSTS_DIR)
+  await page.goto('/CVHost/blog/' + post.slug)
+  await expect(page.locator('main .article-title')).toHaveText(post.title)
   expect(failed).toEqual([])
 })
 
