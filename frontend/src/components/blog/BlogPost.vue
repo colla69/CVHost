@@ -14,7 +14,7 @@
         <!-- Built from the owner's own markdown in src/blog/ (blog.js); never external input. -->
         <div class="article-text lg-prose" @click="followSiteLink" v-html="post.html"></div>
       </article>
-      <BlogComments v-if="post && commentsEnabled" :slug="post.slug" />
+      <BlogComments v-if="post" :slug="post.slug" />
 
       <p v-if="missing" class="lg-prose missing">There is no post at this address.</p>
       <p v-else-if="failed" class="lg-prose missing">The post could not be loaded. Please try again later.</p>
@@ -27,14 +27,12 @@ import CoverArt from '@/components/CoverArt.vue'
 import BlogComments from '@/components/blog/BlogComments.vue'
 import { SITE_NAME } from '@/nav'
 import { fetchPost, formatPostDate } from '@/blog/posts'
-import { COMMENTS_ENABLED } from '@/blog/comments'
 
 export default {
   name: 'BlogPost',
   components: { CoverArt, BlogComments },
   data () {
     return {
-      commentsEnabled: COMMENTS_ENABLED,
       post: null,
       missing: false,
       failed: false
