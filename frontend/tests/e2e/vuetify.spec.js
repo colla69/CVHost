@@ -12,6 +12,13 @@ test.describe('at phone width', () => {
     await page.goto('/aboutMe')
     await expect(page.locator('main .lg-page').first()).toBeVisible()
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflowY)).toBe('scroll')
+    // A bare paragraph, which no site rule styles, so only the reset removes its browser margin.
+    expect(await page.evaluate(() => {
+      const p = document.body.appendChild(document.createElement('p'))
+      return getComputedStyle(p).marginTop
+    })).toBe('0px')
+    // Outside its layer, the reset's * { padding: 0 } would beat every Vuetify component.
+    await expect(page.locator('.lang-btn')).not.toHaveCSS('padding-left', '0px')
   })
 
   // With App.vue imported before the Vuetify plugin in main.js, the reset outranked .v-btn and
