@@ -175,9 +175,12 @@ export class ApiStack extends cdk.Stack {
     })
 
     const subscribers = [{ subscriptionType: 'EMAIL', address: budgetEmail.valueAsString }]
+    // No budgetName on purpose. A new address replaces the budget, and CloudFormation creates the
+    // new one before it deletes the old one. On 2026-12-16 the fixed name 'CVHost-monthly' made
+    // that replacement clash with the old budget, and the deploy rolled back (#184). A generated
+    // name is unique for each replacement.
     new budgets.CfnBudget(this, 'MonthlyBudget', {
       budget: {
-        budgetName: 'CVHost-monthly',
         budgetType: 'COST',
         timeUnit: 'MONTHLY',
         budgetLimit: { amount: props.monthlyBudgetUsd, unit: 'USD' }

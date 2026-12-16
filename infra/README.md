@@ -70,7 +70,7 @@ the EU (decision 3 in `CLAUDE.md`). It holds:
 | `Comments` table | DynamoDB, on demand, `RETAIN`. Key `slug` + `createdAt` (ISO time plus a short random suffix). Fields `name`, `text`, `status` (`pending`, `approved` or `rejected`). New comments are `pending`; `scripts/comments.py` lists them and approves or rejects one |
 | `ApiFunction` | One Node 22 Lambda on Arm, 128 MB, 5 s timeout, **reserved concurrency 5**, logs kept one month. Code in `lambda/api/`, bundled by esbuild at synth with `isbot` inside and the AWS SDK left to the runtime |
 | Function URL | Public (auth `NONE`), see below |
-| `CVHost-monthly` budget | AWS Budgets, 5 USD a month on the whole account, emails when the actual or the forecast cost passes it. It warns; it stops nothing |
+| `MonthlyBudget` | AWS Budgets, 5 USD a month on the whole account, emails when the actual or the forecast cost passes it. It warns; it stops nothing. It has no fixed name: CloudFormation generates one, so a new alert address can replace the budget without a name clash (#184) |
 
 The routes, all JSON, bodies of at most 1 KB (visits) or 4 KB (comments), unknown fields rejected:
 
@@ -105,6 +105,8 @@ a cross-region reference, to keep CDK's custom resources out. Going live takes t
 ```sh
 # 1. the API; the first deploy needs the budget address, later ones reuse it
 npx cdk deploy CvHostApi --parameters CvHostApi:BudgetEmail=<address>
+#    to change the alert address later, deploy again with
+#    --parameters CvHostApi:BudgetEmail=<new address>; that replaces the budget once
 # 2. copy its ApiOriginDomain output into cdk.json as "apiOriginDomain"
 # 3. the /api behaviour on the live distribution; read the diff first
 npx cdk diff CvHostSite && npx cdk deploy CvHostSite

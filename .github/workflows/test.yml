@@ -49,6 +49,16 @@ jobs:
       - run: npx tsc --noEmit -p .
       - run: npm test
       - run: npx cdk synth --quiet
+      # A fixed budget name made the deploy that changed the alert address roll back on 2026-12-16:
+      # the replacement budget clashed with the old one's name (#184). Keep the name generated.
+      - name: MonthlyBudget has no fixed name
+        run: |
+          node -e '
+            const t = require("./cdk.out/CvHostApi.template.json")
+            const budgets = Object.entries(t.Resources).filter(([, r]) => r.Type === "AWS::Budgets::Budget")
+            if (budgets.length !== 1) throw new Error(`expected one budget, found ${budgets.length}`)
+            if ("BudgetName" in budgets[0][1].Properties.Budget) throw new Error("the budget has a fixed BudgetName")
+          '
       # cdk.json has no apiOriginDomain until CvHostApi is deployed, so the synth above leaves out the
       # /api/* behavior. A made-up function URL host builds it, so CDK validates its policies (#173).
       - run: npx cdk synth --quiet -c apiOriginDomain=example.lambda-url.eu-central-1.on.aws CvHostSite
