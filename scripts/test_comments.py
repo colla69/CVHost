@@ -6,6 +6,7 @@ import json
 import os
 import subprocess
 import unittest
+import unittest.mock
 
 import comments
 
@@ -15,13 +16,16 @@ FIXTURE = os.path.join(os.path.dirname(__file__), 'fixtures', 'comments.json')
 class FakeAws:
     """Stands in for comments.run_aws: records each call and answers like the CLI would."""
 
-    def __init__(self, update_error=None):
+    def __init__(self, update_error=None, stack_error=None):
         self.calls = []
         self.update_error = update_error
+        self.stack_error = stack_error
 
     def __call__(self, args):
         self.calls.append(args)
         if args[:2] == ['cloudformation', 'describe-stacks']:
+            if self.stack_error:
+                raise comments.AwsError(self.stack_error)
             return {'Stacks': [{'Outputs': [
                 {'OutputKey': 'VisitsTableName', 'OutputValue': 'CvHostApi-Visits'},
                 {'OutputKey': 'CommentsTableName', 'OutputValue': 'CvHostApi-Comments'},
@@ -31,7 +35,7 @@ class FakeAws:
                 return json.load(handle)
         if args[:2] == ['dynamodb', 'update-item']:
             if self.update_error:
-                raise subprocess.CalledProcessError(254, ['aws', *args], stderr=self.update_error)
+                raise comments.AwsError(self.update_error)
             return {}
         raise AssertionError(f'unexpected aws call: {args}')
 
@@ -104,6 +108,29 @@ class SetStatus(unittest.TestCase):
         with self.assertRaises(SystemExit) as stop:
             run(aws, '--table', 'T', 'approve', 'first-post', 'nope')
         self.assertIn('no comment first-post nope', str(stop.exception.code))
+
+    def test_other_update_errors_show_the_aws_message(self):
+        aws = FakeAws(update_error='An error occurred (AccessDeniedException) when calling UpdateItem')
+        with self.assertRaises(SystemExit) as stop:
+            run(aws, '--table', 'T', 'approve', 'first-post', 'x')
+        self.assertIn('AccessDeniedException', str(stop.exception.code))
+
+
+class AwsFailure(unittest.TestCase):
+    def test_list_shows_why_aws_failed(self):
+        aws = FakeAws(stack_error='Stack with id CvHostApi does not exist')
+        with self.assertRaises(SystemExit) as stop:
+            run(aws, 'list')
+        self.assertEqual(stop.exception.code, 'aws failed: Stack with id CvHostApi does not exist')
+
+
+class RunAws(unittest.TestCase):
+    def test_a_failed_call_carries_the_cli_stderr(self):
+        failed = subprocess.CalledProcessError(254, ['aws'], stderr='The SSO session has expired\n')
+        with unittest.mock.patch('subprocess.run', side_effect=failed):
+            with self.assertRaises(comments.AwsError) as raised:
+                comments.run_aws(['dynamodb', 'scan'])
+        self.assertEqual(str(raised.exception), 'The SSO session has expired')
 
 
 if __name__ == '__main__':

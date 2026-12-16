@@ -24,9 +24,20 @@ STATUS = {'approve': 'approved', 'reject': 'rejected'}
 TEXT_INDENT = '    '
 
 
+class AwsError(Exception):
+    """A failed `aws` call. The message is the CLI's stderr, which says why (expired login, no stack, ...)."""
+
+
 def main(argv=None, aws=None):
     aws = aws or run_aws
     args = parse_args(argv)
+    try:
+        moderate(args, aws)
+    except AwsError as error:
+        sys.exit(f'aws failed: {error}')
+
+
+def moderate(args, aws):
     table = args.table or table_name(aws)
     if args.command == 'list':
         print_pending(pending_comments(aws, table))
@@ -53,6 +64,8 @@ def run_aws(args):
                                 capture_output=True, text=True, check=True)
     except FileNotFoundError:
         sys.exit('the aws CLI is not installed or not on PATH')
+    except subprocess.CalledProcessError as error:
+        raise AwsError(error.stderr.strip()) from error
     return json.loads(result.stdout) if result.stdout.strip() else {}
 
 
@@ -83,10 +96,10 @@ def set_status(aws, table, slug, created_at, status):
              '--condition-expression', 'attribute_exists(slug)',
              '--expression-attribute-names', json.dumps({'#status': 'status'}),
              '--expression-attribute-values', json.dumps({':status': {'S': status}})])
-    except subprocess.CalledProcessError as error:
-        if 'ConditionalCheckFailedException' in (error.stderr or ''):
-            sys.exit(f'no comment {plain_line(slug)} {plain_line(created_at)}: check both against `list`')
-        sys.exit(f'aws failed: {error.stderr}')
+    except AwsError as error:
+        if 'ConditionalCheckFailedException' not in str(error):
+            raise
+        sys.exit(f'no comment {plain_line(slug)} {plain_line(created_at)}: check both against `list`')
 
 
 def print_pending(rows):
