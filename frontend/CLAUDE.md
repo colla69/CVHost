@@ -57,9 +57,11 @@ The staging build and the dev server log the beacons to the console instead (Sta
 Nothing is sent from an automated browser (`navigator.webdriver`), or when the
 owner's opt-out is set. Every error in the tracking code is swallowed: it must never break a page.
 
-**Opt-out:** on each browser you use, open the live site, then the developer console, and run
-`localStorage.setItem('lg-notrack', '1')`. It takes effect at once, with no reload. Undo it with
-`localStorage.removeItem('lg-notrack')`.
+**Opt-out:** a sign-in to `/admin` sets the key `lg-notrack` on that browser, and so does every load
+of `/admin` with a valid token (#188, 2026-12-16), so the next sign-in sets it again after site data is
+cleared. A visitor who opens `/admin` without signing in is still counted. On a browser where you never
+sign in, open the live site, then the developer console, and run `localStorage.setItem('lg-notrack', '1')`.
+It takes effect at once, with no reload. Undo it with `localStorage.removeItem('lg-notrack')`.
 
 The Playwright browser sets `navigator.webdriver`, so tracking is off in every test except
 `tests/e2e/tracking.spec.js`, which poses as a person's browser and answers `/api` itself.
