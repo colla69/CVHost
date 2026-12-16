@@ -7,7 +7,8 @@
 // Lambda accepts one exit per view, so a tab that comes back into view starts a new view. That way
 // visibleMs is the time the page was really in front.
 //
-// The owner's own visits stay out: localStorage key 'lg-notrack' set means nothing is sent.
+// The owner's own visits stay out: localStorage key 'lg-notrack' set means nothing is sent. A sign-in
+// to /admin sets it on that browser (#188); elsewhere the owner sets it by hand in the console.
 // Automated browsers (navigator.webdriver) send nothing either. The staging copy and the dev server
 // have no /api: there the beacons go to the in-browser fake (#146, frontend/CLAUDE.md, Staging build).
 

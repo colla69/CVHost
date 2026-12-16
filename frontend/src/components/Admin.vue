@@ -77,6 +77,7 @@ import { pick } from '@/i18n'
 import { accessToken, finishSignIn, forgetTokens, isConfigured, signIn, signOut } from '@/admin/auth'
 import { Unauthorized, fetchPendingComments, fetchVisits, moderate } from '@/admin/api'
 import { MAX_VISIT_DAYS, dayCount, lastDays, summarize } from '@/admin/stats'
+import { NO_TRACK_KEY } from '@/tracking'
 
 const COPY = {
   en: {
@@ -207,6 +208,7 @@ export default {
   async mounted () {
     const { code, state } = this.$route.query
     if (code && !this.fake) await this.finishSignIn(code, state)
+    if (this.signedIn) this.optOutOfTracking()
     if (this.signedIn) await Promise.all([this.loadVisits(), this.loadComments()])
   },
   methods: {
@@ -221,6 +223,14 @@ export default {
       }
       // The code is single use: keep it out of the address bar and the history.
       this.$router.replace('/admin')
+    },
+    // On 2026-12-16 the owner signed in here on the live site and their visits were still counted:
+    // the opt-out was a console command only. A sign-in, or a load with a valid token, now sets it on
+    // this browser. Blocked storage throws; the page must still work.
+    optOutOfTracking () {
+      try {
+        localStorage.setItem(NO_TRACK_KEY, '1')
+      } catch {}
     },
     async loadVisits () {
       const days = dayCount(this.from, this.to)
