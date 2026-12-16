@@ -1,0 +1,45 @@
+# scripts
+
+| Script | What it does |
+|---|---|
+| `deploy.sh` | Publishes the built site. See `DEPLOYMENT.md` |
+| `aws-infra.sh` | Read-only diagnostics of the hosting. See `infra/README.md` |
+| `stats.py` | Visitor stats per page, from an export of the `Visits` table. Read-only |
+
+## Visitor stats
+
+`stats.py` reads a JSON export of the `Visits` table (built in #121) and prints, per page and for a
+date range: views, median and p75 visible time, the share of rows flagged as bots, and the top three
+referring sites. It reads files only and makes no AWS call, so it cannot write to the table.
+
+1. Export the table. The table name is the `VisitsTableName` output of the `CvHostApi` stack:
+
+   ```sh
+   TABLE=$(aws cloudformation describe-stacks --region eu-central-1 --stack-name CvHostApi \
+     --query "Stacks[0].Outputs[?OutputKey=='VisitsTableName'].OutputValue" --output text)
+   aws dynamodb scan --region eu-central-1 --table-name "$TABLE" --output json > /tmp/visits.json
+   ```
+
+   Both calls only read. The scan reads the whole table, which costs next to nothing while the table
+   is small. **Not run yet:** on 2026-12-16 the stack was not deployed, so these two commands have
+   not been tried against a real table. Write the export outside the repo, as here: it is visitor
+   data, and the repo is public.
+
+2. Print the stats:
+
+   ```sh
+   python3 scripts/stats.py /tmp/visits.json                   # the last seven days, today included
+   python3 scripts/stats.py /tmp/visits.json --from 2026-12-01 --to 2026-12-15
+   python3 scripts/stats.py /tmp/visits.json --all             # no filtering
+   ```
+
+   Days are UTC days: the range matches each row's `day`, which the Lambda takes from the enter time
+   in UTC.
+
+By default the script counts a view only if it is not flagged `bot`, has an exit, and was visible for
+at least 2 seconds. A view with an exit but no visible time counts, because the browser sent no time
+to judge. `--all` counts every row. The bot share is always taken over every row of the page, since the
+filter would hide the bots.
+
+The tests run on a made-up export in `fixtures/visits.json`: `python3 -m unittest discover -s scripts`.
+CI runs them.

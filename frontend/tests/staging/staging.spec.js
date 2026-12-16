@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test'
 import fs from 'fs'
 import path from 'path'
+import { POSTS_DIR, readPosts } from '../../blog'
 
 // Runs against `npm run build:staging` served as GitHub Pages serves it
 // (playwright.staging.config.js). Not part of `npm test`, which runs the dev server.
@@ -38,6 +39,17 @@ test('a page with public files finds them under the base', async ({ page }) => {
   await page.goto('/CVHost/qualifications')
   await page.waitForLoadState('networkidle')
   expect(failed).toEqual([])
+})
+
+// Pages has no /api, so the staging copy must not call it (frontend/CLAUDE.md, Staging build).
+test('a blog post shows no comments and calls no /api', async ({ page }) => {
+  const apiCalls = []
+  page.on('request', request => { if (request.url().includes('/api/')) apiCalls.push(request.url()) })
+  await page.goto('/CVHost/blog/' + readPosts(POSTS_DIR)[0].slug)
+  await expect(page.locator('main .article-title')).toBeVisible()
+  await page.waitForLoadState('networkidle')
+  await expect(page.locator('main .comments')).toHaveCount(0)
+  expect(apiCalls).toEqual([])
 })
 
 test('the staging marker shows and the page asks not to be indexed', async ({ page }) => {

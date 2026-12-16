@@ -49,3 +49,15 @@ jobs:
       - run: npx tsc --noEmit -p .
       - run: npm test
       - run: npx cdk synth --quiet
+
+  # The visitor stats script (#123), against a made-up export. Standard library only, so no install.
+  scripts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: python3 -m unittest discover -s scripts -v
+      - run: python3 scripts/stats.py scripts/fixtures/visits.json --from 2026-12-01 --to 2026-12-02
