@@ -19,7 +19,7 @@ page and uses every pattern: `COPY`/`pick`, both content files, `NOW`. For
 | The one list of pages and their labels | `src/nav.js` `PAGES`; `pageLabel(path)` throws on an unknown path |
 | Language module | `src/i18n.js`; rules in `.claude/rules/trilingual-site.md` |
 | Design tokens, fonts, utility classes | `src/app.css`; `lg-page` and `lg-inner` are in the unscoped `<style>` of `App.vue` |
-| Vuetify palettes and component defaults | `src/plugins/vuetify.js` (full component and directive import: `<v-*>` needs no import). Icons are MDI SVG paths from `@mdi/js`, used as `icon="$name"`: a new icon needs its import and alias there, or it renders empty (#149) |
+| Vuetify palettes and component defaults | `src/plugins/vuetify.js`. Components and directives are not listed there: `vite-plugin-vuetify` (`vite.config.mjs`) imports each `<v-*>` a template uses, so a template needs no import, but a component made only in a render function or named in a string would be missing (#152). Icons are MDI SVG paths from `@mdi/js`, used as `icon="$name"`: a new icon needs its import and alias there, or it renders empty (#149) |
 | Home "Now" cards | `NOW` in `Home.vue`; kept in sync with the GitHub profile README |
 | Newest-first news and projects | `news/news.vue`, `projectInfos/projectInfos.vue`: `data.slice().reverse()` |
 | Certificates | `qualifications` in `data()` of `CV/Qualifications.vue`; `source()` and `thumb()` build the paths |

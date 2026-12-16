@@ -1,6 +1,4 @@
 import { createVuetify } from 'vuetify'
-import * as components from 'vuetify/components'
-import * as directives from 'vuetify/directives'
 import 'vuetify/styles'
 import { aliases, mdi } from 'vuetify/iconsets/mdi-svg'
 import {
@@ -70,9 +68,9 @@ const ledgerDark = {
   }
 }
 
+// No component or directive list: vite-plugin-vuetify (vite.config.mjs) imports each <v-*> and
+// v-* directive where a template uses it, so the bundle holds only those (#152).
 export default createVuetify({
-  components,
-  directives,
   icons: { defaultSet: 'mdi', aliases: { ...aliases, ...siteIcons }, sets: { mdi } },
   theme: {
     defaultTheme: 'ledgerLight',

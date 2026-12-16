@@ -14,6 +14,11 @@ for (const code of LANGUAGES) {
         await expect(page).toHaveTitle(/\S/)
         await expect(page.locator('html')).toHaveAttribute('lang', code)
         expect(problems).toEqual([])
+        // An unregistered Vuetify component stays in the DOM as its own tag name (#152).
+        const unresolved = await page.locator('body *').evaluateAll(elements => elements
+          .map(element => element.tagName.toLowerCase())
+          .filter(name => name.startsWith('v-')))
+        expect(unresolved).toEqual([])
       })
     }
   })
