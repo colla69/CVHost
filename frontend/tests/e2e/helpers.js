@@ -22,10 +22,14 @@ export function savedLanguage (code) {
   }
 }
 
+// "Failed to resolve component" is only a warning: Vue then renders <v-btn> as an empty unknown
+// tag. Since #152 vite-plugin-vuetify imports each component a template uses, and a template
+// it cannot see through would show up here.
 export function recordProblems (page) {
   const problems = []
   page.on('console', message => {
-    if (message.type() === 'error' || message.text().includes('[i18n]')) {
+    const text = message.text()
+    if (message.type() === 'error' || text.includes('[i18n]') || text.includes('Failed to resolve')) {
       problems.push(`${message.type()}: ${message.text()}`)
     }
   })

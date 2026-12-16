@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'url'
 import { defineConfig, loadEnv } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import vuetify from 'vite-plugin-vuetify'
 import { blogPlugin } from './blog.js'
 
 const SRC = fileURLToPath(new URL('./src', import.meta.url))
@@ -21,6 +22,10 @@ export default defineConfig(({ mode }) => ({
     // Leave '/img/…' in a template as a plain path to public/, as vue-cli did. By default the plugin
     // turns it into an import, which then cannot find the path stagingPaths() wrote.
     vue({ template: { transformAssetUrls: { includeAbsolute: false } } }),
+    // Imports each Vuetify component and directive a template uses, and only those (#152): the full
+    // import in src/plugins/vuetify.js shipped every component. A component created only in a render
+    // function or by a string name would not be found; none is.
+    vuetify({ autoImport: true }),
     blogPlugin(),
     stagingPaths(),
     stagingMarks()
