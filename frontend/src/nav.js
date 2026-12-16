@@ -9,7 +9,10 @@ export const PAGES = [
   { to: '/news', label: { en: 'Notes', de: 'Notizen', it: 'Note' }, icon: '$notes', footer: true },
   // The blog's posts are English only (#124); its menu label is translated like every other.
   { to: '/blog', label: { en: 'Blog', de: 'Blog', it: 'Blog' }, icon: '$blog', footer: true },
-  { to: '/aboutMe', label: { en: 'About', de: 'Über mich', it: 'Chi sono' }, icon: '$about', footer: true }
+  { to: '/aboutMe', label: { en: 'About', de: 'Über mich', it: 'Chi sono' }, icon: '$about', footer: true },
+  // Linked from the footer only, not from the app bar or the drawer (#126). Only the menu shows
+  // icons, so this entry has none.
+  { to: '/privacy', label: { en: 'Privacy', de: 'Datenschutz', it: 'Privacy' }, footer: true, menu: false }
 ]
 
 // Ends every tab title: "<page> — SITE_NAME".

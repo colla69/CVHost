@@ -10,6 +10,7 @@ import experienceAndEducation from '@/components/CV/ExperienceAndEducation'
 import qualifications from '@/components/CV/Qualifications'
 import blogList from '@/components/blog/BlogList'
 import blogPost from '@/components/blog/BlogPost'
+import privacy from '@/components/Privacy'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -29,6 +30,7 @@ const router = createRouter({
     { path: '/blog', component: blogList, meta: { title: pageLabel('/blog') } },
     // BlogPost replaces this title with the post's own once the post has loaded.
     { path: '/blog/:slug', component: blogPost, meta: { title: pageLabel('/blog') } },
+    { path: '/privacy', component: privacy, meta: { title: pageLabel('/privacy') } },
 
     // The Contact page moved into Home's "Say hello" card in #106 (2026-12-14). Links from outside
     // the site may still point at /contact; its own redirect keeps that working if the catch-all

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { BASE_URL, PATHS } from './helpers'
+import { BASE_URL, MENU_PATHS } from './helpers'
 
 // Start from a different page, so the click has to change something.
 const startFor = path => (path === '/' ? '/news' : '/')
@@ -9,7 +9,7 @@ async function expectArrivedAt (page, path, startTitle) {
   await expect(page).not.toHaveTitle(startTitle)
 }
 
-for (const path of PATHS) {
+for (const path of MENU_PATHS) {
   test(`the desktop menu reaches ${path}`, async ({ page }) => {
     await page.goto(startFor(path))
     await expect(page.locator('main .lg-page').first()).toBeVisible()
@@ -21,6 +21,19 @@ for (const path of PATHS) {
   })
 }
 
+// The privacy notice is linked from the footer of every page, and kept out of the menus (#126).
+test('the footer reaches /privacy, and the menus do not list it', async ({ page }) => {
+  await page.goto('/news')
+  await expect(page.locator('main .lg-page').first()).toBeVisible()
+  const startTitle = await page.title()
+  await expect(page.locator('nav.links a[href="/privacy"]')).toHaveCount(0)
+
+  await page.locator('footer a[href="/privacy"]').click()
+
+  await expectArrivedAt(page, '/privacy', startTitle)
+  await expect(page.locator('h1')).toHaveText('Privacy notice')
+})
+
 // The Contact page went in #106 (2026-12-14); links from outside the site may still point at it.
 test('/contact lands on Home', async ({ page }) => {
   await page.goto('/contact')
@@ -31,7 +44,7 @@ test('/contact lands on Home', async ({ page }) => {
 test.describe('at phone width', () => {
   test.use({ viewport: { width: 390, height: 844 } })
 
-  for (const path of PATHS) {
+  for (const path of MENU_PATHS) {
     test(`the drawer reaches ${path}`, async ({ page }) => {
       await page.goto(startFor(path))
       await expect(page.locator('main .lg-page').first()).toBeVisible()

@@ -136,7 +136,7 @@ export default {
     return {
       drawer: false,
       languages: LANGUAGES,
-      links: PAGES,
+      links: PAGES.filter(page => page.menu !== false),
       homeLabel: pageLabel('/')
     }
   },
