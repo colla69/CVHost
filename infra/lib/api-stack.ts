@@ -1,5 +1,6 @@
 import * as cdk from 'aws-cdk-lib'
 import * as budgets from 'aws-cdk-lib/aws-budgets'
+import * as cognito from 'aws-cdk-lib/aws-cognito'
 import * as dynamodb from 'aws-cdk-lib/aws-dynamodb'
 import * as lambda from 'aws-cdk-lib/aws-lambda'
 import * as nodejs from 'aws-cdk-lib/aws-lambda-nodejs'
@@ -12,12 +13,18 @@ export interface ApiStackProps extends cdk.StackProps {
   reservedConcurrency: number
   /** Monthly cost, in USD, above which AWS Budgets emails the owner. It warns; it stops nothing. */
   monthlyBudgetUsd: number
+  /** Where the managed login sends the owner back after sign-in and sign-out: the /admin page (#173). */
+  adminUrls: string[]
+  /** The Cognito prefix domain, <prefix>.auth.<region>.amazoncognito.com. Unique per region. */
+  adminLoginPrefix: string
 }
 
 /**
- * Stack 3 of 3: the /api backend for visitor analytics and blog comments (#120, #121).
+ * Stack 3 of 3: the /api backend for visitor analytics and blog comments (#120, #121), and the
+ * Cognito pool that guards its /api/admin routes (#173).
  *
  *   CloudFront /api/*  ->  Lambda function URL  ->  DynamoDB (Visits, Comments)
+ *                          /api/admin/* checks a Cognito access token first
  *
  * In eu-central-1, so the data stays in the EU (the owner's decision 3 in infra/CLAUDE.md). The
  * CloudFront behaviour lives in CvHostSite in us-east-1 and reaches this stack through the function
@@ -60,11 +67,64 @@ export class ApiStack extends cdk.Stack {
     // Sort key: the ISO time plus a short random suffix, so the comments of one article come back
     // in order. The moderation status is an attribute (pending | approved | rejected), filtered on
     // read across at most five query pages (lambda/api/store.mjs).
+    // byStatus lets the admin list "all pending comments" across every article without a scan (#173).
     const comments = new dynamodb.TableV2(this, 'Comments', {
       partitionKey: { name: 'slug', type: dynamodb.AttributeType.STRING },
       sortKey: { name: 'createdAt', type: dynamodb.AttributeType.STRING },
       billing: dynamodb.Billing.onDemand(),
+      removalPolicy: cdk.RemovalPolicy.RETAIN,
+      globalSecondaryIndexes: [
+        {
+          indexName: 'byStatus',
+          partitionKey: { name: 'status', type: dynamodb.AttributeType.STRING },
+          sortKey: { name: 'createdAt', type: dynamodb.AttributeType.STRING }
+        }
+      ]
+    })
+
+    // The admin login (#173): one user, the owner, created by hand with the CLI (infra/CLAUDE.md).
+    // Essentials tier with TOTP only, because Essentials is free up to 10,000 monthly users and SMS
+    // or email codes would be billed through SNS or SES. RETAIN, so a stack delete keeps the login.
+    const adminPool = new cognito.UserPool(this, 'AdminPool', {
+      userPoolName: 'cvhost-admin',
+      featurePlan: cognito.FeaturePlan.ESSENTIALS,
+      selfSignUpEnabled: false,
+      signInAliases: { email: true },
+      mfa: cognito.Mfa.REQUIRED,
+      mfaSecondFactor: { sms: false, otp: true, email: false },
+      passwordPolicy: {
+        minLength: 16,
+        requireLowercase: true,
+        requireUppercase: true,
+        requireDigits: true,
+        requireSymbols: true,
+        tempPasswordValidity: cdk.Duration.days(3)
+      },
+      // Cognito's own sender, not SES: a reset mail a year is far inside its free quota.
+      accountRecovery: cognito.AccountRecovery.EMAIL_ONLY,
       removalPolicy: cdk.RemovalPolicy.RETAIN
+    })
+
+    // The classic hosted UI on a Cognito prefix domain: no certificate, and no branding resource
+    // to keep, which the newer managed login pages need before they render.
+    adminPool.addDomain('AdminLogin', { cognitoDomain: { domainPrefix: props.adminLoginPrefix } })
+
+    // Public client for a browser page: no secret, authorization code with PKCE. Cognito asks for
+    // PKCE whenever the page sends a code_challenge; nothing to switch on here.
+    const adminClient = adminPool.addClient('AdminClient', {
+      generateSecret: false,
+      authFlows: {},
+      supportedIdentityProviders: [cognito.UserPoolClientIdentityProvider.COGNITO],
+      oAuth: {
+        flows: { authorizationCodeGrant: true },
+        scopes: [cognito.OAuthScope.OPENID, cognito.OAuthScope.EMAIL],
+        callbackUrls: props.adminUrls,
+        logoutUrls: props.adminUrls
+      },
+      accessTokenValidity: cdk.Duration.hours(1),
+      idTokenValidity: cdk.Duration.hours(1),
+      refreshTokenValidity: cdk.Duration.days(1),
+      preventUserExistenceErrors: true
     })
 
     // Not forever: the function logs errors only, and a month is enough to read them.
@@ -85,9 +145,11 @@ export class ApiStack extends cdk.Stack {
       logGroup,
       environment: {
         VISITS_TABLE: visits.tableName,
-        COMMENTS_TABLE: comments.tableName
+        COMMENTS_TABLE: comments.tableName,
+        ADMIN_USER_POOL_ID: adminPool.userPoolId,
+        ADMIN_CLIENT_ID: adminClient.userPoolClientId
       },
-      // The AWS SDK ships in the runtime and stays out of the bundle; isbot goes in.
+      // The AWS SDK ships in the runtime and stays out of the bundle; isbot and aws-jwt-verify go in.
       bundling: {
         format: nodejs.OutputFormat.ESM,
         minify: true,
@@ -95,8 +157,10 @@ export class ApiStack extends cdk.Stack {
       }
     })
 
-    visits.grant(api, 'dynamodb:PutItem', 'dynamodb:UpdateItem')
-    comments.grant(api, 'dynamodb:PutItem', 'dynamodb:Query')
+    // Query covers the indexes the admin routes read (byDay, byStatus); UpdateItem on Comments is
+    // the admin's approve and reject.
+    visits.grant(api, 'dynamodb:PutItem', 'dynamodb:UpdateItem', 'dynamodb:Query')
+    comments.grant(api, 'dynamodb:PutItem', 'dynamodb:Query', 'dynamodb:UpdateItem')
 
     const url = api.addFunctionUrl({ authType: lambda.FunctionUrlAuthType.NONE })
 
@@ -140,6 +204,13 @@ export class ApiStack extends cdk.Stack {
     new cdk.CfnOutput(this, 'CommentsTableName', {
       value: comments.tableName,
       description: 'Approve a comment by setting its status to approved'
+    })
+
+    // For the /admin page. None of them is a secret: the browser sees all three.
+    new cdk.CfnOutput(this, 'AdminUserPoolId', { value: adminPool.userPoolId })
+    new cdk.CfnOutput(this, 'AdminClientId', { value: adminClient.userPoolClientId })
+    new cdk.CfnOutput(this, 'AdminLoginDomain', {
+      value: `${props.adminLoginPrefix}.auth.${this.region}.amazoncognito.com`
     })
   }
 }

@@ -110,6 +110,58 @@ random suffix), `name` (up to 80 characters), `text` (up to 2000) and `status` (
 The form also sends `website`, a hidden honeypot: when it is filled, the Lambda answers `202` like for
 a real comment and stores nothing. Only `approved` comments are served back, as name, text and time.
 
+### The admin API (#173, built 2026-12-16, not deployed)
+
+The owner decided on 2026-12-16 to read the statistics and moderate comments on an `/admin` page.
+The page is public code (a separate issue). Only the data is locked: `/api/admin/*` answers `401`
+unless the request carries `Authorization: Bearer <access token>` from the admin pool.
+
+- **Pool** (`AdminPool` in `lib/api-stack.ts`): Cognito, Essentials tier, self sign-up off, MFA
+  required with an authenticator app (TOTP) only, no SMS and no email codes. Password at least 16
+  characters with all four character classes. Account recovery by email, sent by Cognito's own
+  sender (no SES). `RETAIN`. Sign-in is the classic hosted UI on the prefix domain
+  `cvhost-colarietitosti-admin.auth.eu-central-1.amazoncognito.com`. The newer managed login pages
+  would need a branding resource as well.
+- **App client** `AdminClient`: public, no secret, authorization code flow with PKCE, scopes `openid`
+  and `email`. Callback and sign-out URLs: `https://cv.colarietitosti.info/admin` and
+  `http://localhost:8080/admin`. Access and ID tokens last 1 hour, the refresh token 1 day.
+- **Outputs** for the page: `AdminUserPoolId`, `AdminClientId`, `AdminLoginDomain`. None is a secret.
+- **Token check** (`lambda/api/auth.mjs`): `aws-jwt-verify` checks the signature against the pool's
+  JWKS, plus `iss`, `token_use: access`, `client_id` and expiry. No hand-written JWT code.
+- **Routes** (`lambda/api/app.mjs`):
+  - `GET /api/admin/visits?from=YYYY-MM-DD&to=YYYY-MM-DD`: the raw visit rows of those UTC days,
+    both ends included, at most 31 days. One query per day on the `byDay` index, never a scan.
+  - `GET /api/admin/comments?status=pending|approved|rejected` (default `pending`): full rows, with
+    the `createdAt` suffix that approve and reject need. Read from the `byStatus` index on `Comments`.
+  - `POST /api/admin/comments/approve` and `/reject`, body `{"slug": …, "createdAt": …}`: the same
+    status change as `scripts/comments.py`. `404` when there is no such comment.
+- **CloudFront** forwards `Authorization` on `/api/*` through a custom cache policy `ApiCache`
+  (`apiBehavior` in `lib/site-stack.ts`). Without that, CloudFront strips it from `GET` and the admin
+  reads always answer `401`. CDK refuses `Authorization` in an origin request policy, although the
+  AWS guide lists that way too. A cache key header needs a TTL above 0, so the max TTL is 1 second
+  and the default 0. With the Lambda's `Cache-Control: no-store`, nothing is cached in practice.
+- **Cost** (checked 2026-12-16 on aws.amazon.com/cognito/pricing): Lite and Essentials include 10,000
+  monthly active users free per account, and that free tier does not expire after 12 months. Plus has
+  no free tier. SMS and email codes are billed separately through SNS and SES, so the pool uses TOTP
+  only. For one user the pool costs 0.
+
+**Create the owner's user once, after the first deploy of `CvHostApi`.** No address of the owner is
+in this repo. Fill it in when you run the command, and take the pool id from the `AdminUserPoolId`
+output:
+
+```sh
+aws cognito-idp admin-create-user --region eu-central-1 \
+  --user-pool-id <AdminUserPoolId> --username <your email> \
+  --user-attributes Name=email,Value=<your email> Name=email_verified,Value=true
+```
+
+Cognito emails a temporary password, valid for 3 days. Then open
+`https://<AdminLoginDomain>/login?client_id=<AdminClientId>&response_type=code&scope=openid+email&redirect_uri=http://localhost:8080/admin`
+(or wait for the `/admin` page). Sign in with the temporary password, set a new one, and scan the
+QR code with an authenticator app to enrol TOTP. From then on every sign-in asks for a code. Until
+the `/admin` page exists, the redirect after sign-in lands on a page that does not handle the code
+yet. That is expected.
+
 ### Cost guards the infra issue must build
 
 The numbers are suggestions from the agent who wrote this, not measured needs. The owner sets them.

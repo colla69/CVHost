@@ -49,6 +49,9 @@ jobs:
       - run: npx tsc --noEmit -p .
       - run: npm test
       - run: npx cdk synth --quiet
+      # cdk.json has no apiOriginDomain until CvHostApi is deployed, so the synth above leaves out the
+      # /api/* behavior. A made-up function URL host builds it, so CDK validates its policies (#173).
+      - run: npx cdk synth --quiet -c apiOriginDomain=example.lambda-url.eu-central-1.on.aws CvHostSite
 
   # The visitor stats script (#123), against a made-up export. Standard library only, so no install.
   scripts:
