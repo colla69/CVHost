@@ -78,6 +78,7 @@ describe('POST /api/visit/enter', () => {
     assert.equal(res.statusCode, 204)
     assert.deepEqual(store.visits.get('view-0001'), {
       id: 'view-0001',
+      visitId: 'view-0001',
       path: '/news',
       enterAt: '2026-12-16T10:00:00.000Z',
       day: '2026-12-16',
@@ -131,6 +132,34 @@ describe('POST /api/visit/enter', () => {
     for (const body of bodies) {
       const res = await handler(post('/api/visit/enter', body))
       assert.equal(res.statusCode, 400, JSON.stringify(body))
+    }
+    assert.equal(store.visits.size, 0)
+  })
+
+  it('stores the visit id that groups the views of one page load', async () => {
+    const { store, handler } = setup()
+    await handler(post('/api/visit/enter', { id: 'view-0007', visitId: 'visit-0001', path: '/' }))
+    const res = await handler(post('/api/visit/enter', { id: 'view-0008', visitId: 'visit-0001', path: '/news' }))
+
+    assert.equal(res.statusCode, 204)
+    assert.equal(store.visits.get('view-0007').visitId, 'visit-0001')
+    assert.equal(store.visits.get('view-0008').visitId, 'visit-0001')
+  })
+
+  // A bundle cached from before #189 sends no visitId: its view counts as a visit of its own.
+  it('stores the view id as the visit id when the beacon has none', async () => {
+    const { store, handler } = setup()
+    const res = await handler(post('/api/visit/enter', { id: 'view-0009', path: '/' }))
+
+    assert.equal(res.statusCode, 204)
+    assert.equal(store.visits.get('view-0009').visitId, 'view-0009')
+  })
+
+  it('rejects a malformed visit id with 400', async () => {
+    const { store, handler } = setup()
+    for (const visitId of ['short', 'visit id with spaces', 'v'.repeat(65), 42, '']) {
+      const res = await handler(post('/api/visit/enter', { id: 'view-0012', visitId, path: '/' }))
+      assert.equal(res.statusCode, 400, JSON.stringify(visitId))
     }
     assert.equal(store.visits.size, 0)
   })
@@ -306,11 +335,12 @@ describe('/api/admin', () => {
     const { store, handler } = adminSetup()
     store.visits.set('a', { id: 'a', day: '2026-11-30', path: '/' })
     store.visits.set('b', { id: 'b', day: '2026-12-01', path: '/' })
-    store.visits.set('c', { id: 'c', day: '2026-12-02', path: '/news' })
+    store.visits.set('c', { id: 'c', visitId: 'visit-b', day: '2026-12-02', path: '/news' })
     const res = await handler(withToken(visitsRequest(), token()))
 
     assert.equal(res.statusCode, 200)
     assert.deepEqual(JSON.parse(res.body).map((v) => v.id), ['b', 'c'])
+    assert.equal(JSON.parse(res.body)[1].visitId, 'visit-b')
     assert.deepEqual(store.queriedDays, ['2026-12-01', '2026-12-02'])
   })
 

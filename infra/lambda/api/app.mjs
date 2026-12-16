@@ -54,10 +54,13 @@ export function createHandler ({ store, now, verifier }) {
 }
 
 async function enterVisit (event, store, now) {
-  const body = readJson(event, MAX_VISIT_BODY, ['id', 'path', 'referrer'])
+  const body = readJson(event, MAX_VISIT_BODY, ['id', 'visitId', 'path', 'referrer'])
   const enteredAt = now().toISOString()
+  const id = required(body.id, VIEW_ID, 'id')
   const visit = {
-    id: required(body.id, VIEW_ID, 'id'),
+    id,
+    // One page load (#189). A bundle cached from before then sends none: that view is its own visit.
+    visitId: body.visitId === undefined ? id : required(body.visitId, VIEW_ID, 'visitId'),
     path: required(withoutQuery(body.path), PAGE_PATH, 'path'),
     enterAt: enteredAt,
     day: enteredAt.slice(0, 10),

@@ -26,7 +26,20 @@ test('the dev server serves the index and every post as JSON', async ({ request 
 test.describe('the build step', () => {
   test('reads the front matter and turns the markdown into HTML', () => {
     const post = parsePost('a-test-post', '---\ntitle: "A title"\ndate: 2026-01-02\nsummary: Short.\n---\n\nHello **you**.\n')
-    expect(post).toEqual({ slug: 'a-test-post', title: 'A title', date: '2026-01-02', summary: 'Short.', html: '<p>Hello <strong>you</strong>.</p>' })
+    expect(post).toEqual({ slug: 'a-test-post', title: 'A title', date: '2026-01-02', summary: 'Short.', readingMinutes: 1, html: '<p>Hello <strong>you</strong>.</p>' })
+  })
+
+  // #192: 200 words a minute, rounded up, over the text only.
+  test('counts the reading time from the words of the text, not its code, images or link URLs', () => {
+    const minutesOf = body => parsePost('a-post', `---\ntitle: t\ndate: 2026-01-02\nsummary: s\n---\n\n${body}\n`).readingMinutes
+    const words = n => Array(n).fill('word').join(' ')
+    const code = '```\n' + words(500) + '\n```'
+    expect(minutesOf('')).toBe(1)
+    expect(minutesOf(words(200))).toBe(1)
+    expect(minutesOf(words(201))).toBe(2)
+    expect(minutesOf(`## ${words(199)}\n\n- [two words](https://example.com/a/long/url/with/many/parts)`)).toBe(2)
+    expect(minutesOf(`${words(200)}\n\n${code}\n\n- one`)).toBe(2)
+    expect(minutesOf(`${words(200)}\n\n${code}`)).toBe(1)
   })
 
   test('stops on a post it cannot read', () => {
@@ -126,6 +139,15 @@ test('/blog lists every post, newest first, each with a cover', async ({ page })
   }
 })
 
+// #192: the label belongs to the site, so it follows the site language although the posts do not.
+test('the list and the article show a reading time beside the date', async ({ page }) => {
+  await page.route('**/api/comments*', route => route.fulfill({ json: [] }))
+  await page.goto('/blog')
+  await expect(page.locator('main a.post .post-date').first()).toContainText(/ · \d+ min read$/)
+  await page.goto(`/blog/${first.slug}`)
+  await expect(page.locator('main .article-date')).toContainText(/ · \d+ min read$/)
+})
+
 test('a post opens from the list', async ({ page }) => {
   await page.goto('/blog')
   await page.locator(`main a.post[href="/blog/${first.slug}"]`).click()
@@ -136,14 +158,21 @@ test('a post opens from the list', async ({ page }) => {
 test.describe('in German, the site language does not change the posts', () => {
   test.use({ storageState: savedLanguage('de') })
 
+  test('the list shows the German reading time', async ({ page }) => {
+    await page.goto('/blog')
+    await expect(page.locator('main a.post .post-date').first()).toContainText(/ · \d+ Min\. Lesezeit$/)
+  })
+
   test(`a direct load of /blog/${first.slug} shows the English article`, async ({ page }) => {
     const problems = recordProblems(page)
     // The dev server has no /api: without an answer, the comments list would log a 404 (#125).
     await page.route('**/api/comments*', route => route.fulfill({ json: [] }))
     await openSettled(page, `/blog/${first.slug}`)
     await expect(page.locator('main .article-title')).toHaveText(first.title)
-    await expect(page.locator('main .article-date')).toHaveText(new Date(first.date).toLocaleDateString('en-GB',
+    await expect(page.locator('main .article-date')).toContainText(new Date(first.date).toLocaleDateString('en-GB',
       { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }))
+    await expect(page.locator('main .article-date')).toContainText(/ · \d+ Min\. Lesezeit$/)
+    await expect(page.locator('main .article-date [lang="de"]')).toHaveCount(1)
     // Through the browser's parser, which writes the build's &quot; in a text node back as " (#179).
     const expected = await page.evaluate(html => {
       const template = document.createElement('template')

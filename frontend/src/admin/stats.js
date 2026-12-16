@@ -1,6 +1,6 @@
 // Turns the raw visit rows of GET /api/admin/visits into the admin page's tables (#174). A row has
-// the fields infra/CLAUDE.md lists: path, day, referrer, country, browser, os, device, lang, bot.
-// Bot rows are left out of every count and only counted themselves, since a dashboard about people
+// the fields infra/CLAUDE.md lists: visitId, path, day, referrer, country, browser, os, device, lang, bot.
+// Bot visits are left out of every count and only counted themselves, since a dashboard about people
 // is what the owner reads.
 
 // The Lambda's limit on one range (MAX_VISIT_DAYS in infra/lambda/api/app.mjs).
@@ -9,17 +9,23 @@ export const DEFAULT_DAYS = 7
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
+//
+// A visit is one page load (#189): its views share a visitId. A row from before visit ids has none
+// and counts as its own visit. Every table but the pages counts visits, and a visit takes its day,
+// referrer, country, browser and device from its first view; the pages table counts views.
 export function summarize (rows, from, to) {
   const people = rows.filter(row => !row.bot)
+  const visits = firstViews(people)
   return {
-    total: people.length,
-    bots: rows.length - people.length,
-    byDay: daysBetween(from, to).map(day => ({ key: day, count: people.filter(row => row.day === day).length })),
+    visits: visits.length,
+    views: people.length,
+    bots: firstViews(rows.filter(row => row.bot)).length,
+    byDay: daysBetween(from, to).map(day => ({ key: day, count: visits.filter(visit => visit.day === day).length })),
     byPage: countBy(people, 'path'),
-    byReferrer: countBy(people.filter(row => row.referrer), 'referrer').slice(0, 10),
-    byCountry: countBy(people, 'country'),
-    byBrowser: countBy(people, 'browser'),
-    byDevice: countBy(people, 'device')
+    byReferrer: countBy(visits.filter(visit => visit.referrer), 'referrer').slice(0, 10),
+    byCountry: countBy(visits, 'country'),
+    byBrowser: countBy(visits, 'browser'),
+    byDevice: countBy(visits, 'device')
   }
 }
 
@@ -41,6 +47,17 @@ export function daysBetween (from, to) {
 
 function shiftDay (day, days) {
   return new Date(Date.parse(day + 'T00:00:00Z') + days * DAY_MS).toISOString().slice(0, 10)
+}
+
+// The earliest view of each visit. enterAt is an ISO time, so it sorts as a string.
+function firstViews (rows) {
+  const first = new Map()
+  for (const row of rows) {
+    const visit = row.visitId || row.id
+    const seen = first.get(visit)
+    if (!seen || (row.enterAt || '') < (seen.enterAt || '')) first.set(visit, row)
+  }
+  return [...first.values()]
 }
 
 // [{ key, count }], most first. A missing value counts as '?'.

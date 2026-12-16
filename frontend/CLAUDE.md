@@ -45,9 +45,11 @@ from strangers: plain `{{ }}`, never `v-html`. `tests/e2e/admin.spec.js` answers
 ## Visitor tracking
 
 Since #122 every page view sends two beacons (`navigator.sendBeacon`) to the Lambda: `POST /api/visit/enter`
-with `{ id, path, referrer }` when a route is entered (the first load included), and `POST /api/visit/exit`
+with `{ id, visitId, path, referrer }` when a route is entered (the first load included), and `POST /api/visit/exit`
 with `{ id, visibleMs }` when the view ends: on a route change, when the tab is hidden, or on `pagehide`,
-whichever comes first. `id` is a random UUID kept in a variable, never stored on the device. `visibleMs`
+whichever comes first. `id` is a random UUID kept in a variable, never stored on the device. `visitId`
+is one more, made once per page load and sent with every view of it, so the dashboard counts a visit
+per page load (#189); a reload or a new tab starts a new one. `visibleMs`
 counts only the time the tab was in front. `referrer` is the host of an outside site, on the first view
 only. The Lambda rejects any other field, so what is sent is exactly the field list in `infra/CLAUDE.md`.
 A tab that is hidden and comes back starts a new view, because the Lambda takes one exit per view. A tab
@@ -57,9 +59,11 @@ The staging build and the dev server log the beacons to the console instead (Sta
 Nothing is sent from an automated browser (`navigator.webdriver`), or when the
 owner's opt-out is set. Every error in the tracking code is swallowed: it must never break a page.
 
-**Opt-out:** on each browser you use, open the live site, then the developer console, and run
-`localStorage.setItem('lg-notrack', '1')`. It takes effect at once, with no reload. Undo it with
-`localStorage.removeItem('lg-notrack')`.
+**Opt-out:** a sign-in to `/admin` sets the key `lg-notrack` on that browser, and so does every load
+of `/admin` with a valid token (#188, 2026-12-16), so the next sign-in sets it again after site data is
+cleared. A visitor who opens `/admin` without signing in is still counted. On a browser where you never
+sign in, open the live site, then the developer console, and run `localStorage.setItem('lg-notrack', '1')`.
+It takes effect at once, with no reload. Undo it with `localStorage.removeItem('lg-notrack')`.
 
 The Playwright browser sets `navigator.webdriver`, so tracking is off in every test except
 `tests/e2e/tracking.spec.js`, which poses as a person's browser and answers `/api` itself.
@@ -126,6 +130,8 @@ Adding a news post or a project is a data edit, and needs all three languages.
   in front. The build stops when the file is missing, the alt text is empty or the image is a URL: a
   post loads nothing from another server. The image is lazy-loaded and never wider than the text. A post's cover is a drawing in `src/blog/illustrations.js`,
   keyed by slug, same rules as the notes; without one it falls back to the dot network.
+  The reading time beside a post's date (#192) is `readingMinutes`, computed by the build from the text;
+  never write it in the front matter. Its label is the one blog text in three languages, `formatReadingTime` in `src/blog/posts.js`.
 - **Images** → local under `public/img/`, credited in `public/img/CREDITS.md`. Notes and projects need
   none: since #113 (2026-12-15) their covers are drawn by `src/components/CoverArt.vue`, seeded by `id`.
 - **Certificates** → an entry in `qualifications` needs `filename` (a PDF in `public/data/`), `issuer`,

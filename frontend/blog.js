@@ -93,7 +93,34 @@ function parsePost (slug, source, { imagesDir = IMAGES_DIR, base = '/' } = {}) {
   }
   if (!DATE.test(meta.date)) throw new Error(`blog: ${slug}.md has date "${meta.date}"; write it as YYYY-MM-DD`)
   const images = { slug, dir: path.join(imagesDir, slug), url: `${base}${IMAGES_URL}/${slug}/` }
-  return { slug, title: meta.title, date: meta.date, summary: meta.summary, html: markdownToHtml(match[2], images) }
+  return {
+    slug,
+    title: meta.title,
+    date: meta.date,
+    summary: meta.summary,
+    readingMinutes: readingMinutes(match[2]),
+    html: markdownToHtml(match[2], images)
+  }
+}
+
+// On 2026-12-16 (#192) the owner asked for a reading time beside each post's date. 200 words a minute
+// is the slow end of the usual figures for reading on a screen, so the label never promises a shorter
+// read than it is. Only the text counts: code blocks and images are skipped, and a link counts by its
+// label, not its URL. A word is a run with a letter or digit in it, so "##", "-" and ">" do not count.
+const WORDS_PER_MINUTE = 200
+
+function readingMinutes (markdown) {
+  const text = []
+  let inCode = false
+  for (const line of markdown.split(/\r?\n/)) {
+    if (line.startsWith('```')) inCode = !inCode
+    else if (!inCode && !line.startsWith('![')) text.push(line)
+  }
+  const words = text.join(' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .split(/\s+/)
+    .filter(word => /[\p{L}\p{N}]/u.test(word))
+  return Math.max(1, Math.ceil(words.length / WORDS_PER_MINUTE))
 }
 
 // `images` is the post's image folder, { slug, dir, url }. Without it, an image stops the build.

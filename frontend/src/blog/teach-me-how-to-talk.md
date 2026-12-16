@@ -1,5 +1,5 @@
 ---
-title: Teach me how to talk
+title: Sounds Like Me Spirit
 date: 2026-12-16
 summary: I taught Claude to write like me. A plugin, one markdown file of rules, and a lot of "no, that's not me".
 ---
