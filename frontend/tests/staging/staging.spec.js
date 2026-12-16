@@ -52,6 +52,17 @@ test('a blog post shows no comments and calls no /api', async ({ page }) => {
   expect(apiCalls).toEqual([])
 })
 
+// The converter writes the image path into the post's JSON, so the staging base must be in it (#141).
+test('an image in a blog post loads under the base', async ({ page }) => {
+  const failed = failedRequests(page)
+  await page.goto('/CVHost/blog/placeholder')
+  const image = page.locator('main .article-text figure img')
+  await image.scrollIntoViewIfNeeded()
+  await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth)).toBeGreaterThan(0)
+  expect(await image.getAttribute('src')).toBe('/CVHost/images/blog/placeholder/example.svg')
+  expect(failed).toEqual([])
+})
+
 test('the staging marker shows and the page asks not to be indexed', async ({ page }) => {
   await page.goto('/CVHost/')
   await expect(page.locator('[data-test="staging-mark"]')).toBeVisible()

@@ -1,5 +1,5 @@
 /* eslint-env browser */
-import { mkdtempSync, writeFileSync } from 'fs'
+import { mkdirSync, mkdtempSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import path from 'path'
 import { test, expect } from '@playwright/test'
@@ -53,6 +53,42 @@ test.describe('the build step', () => {
 
   test('escapes HTML in the text, so a post carries no raw markup into v-html', () => {
     expect(markdownToHtml('<script>alert(1)</script>')).toBe('<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>')
+  })
+
+  test.describe('images (#141)', () => {
+    // A scratch image folder with one post's files in it, so the tests do not depend on public/.
+    const imagesDir = mkdtempSync(path.join(tmpdir(), 'blog-images-'))
+    mkdirSync(path.join(imagesDir, 'a-post'))
+    for (const file of ['hills.svg', 'a&b.svg']) writeFileSync(path.join(imagesDir, 'a-post', file), '<svg/>')
+    const htmlOf = (body, base = '/') =>
+      parsePost('a-post', `---\ntitle: t\ndate: 2026-01-02\nsummary: s\n---\n\n${body}\n`, { imagesDir, base }).html
+
+    test('an image with a caption becomes a figure under the post\'s image folder', () => {
+      expect(htmlOf('Before.\n![Blue hills](hills.svg "The hills, at noon")\nAfter.')).toBe([
+        '<p>Before.</p>',
+        '<figure><img src="/images/blog/a-post/hills.svg" alt="Blue hills" loading="lazy"><figcaption>The hills, at noon</figcaption></figure>',
+        '<p>After.</p>'
+      ].join('\n'))
+    })
+
+    test('an image without a caption has no figcaption, and the staging base goes in front', () => {
+      expect(htmlOf('![Blue hills](hills.svg)', '/CVHost/'))
+        .toBe('<figure><img src="/CVHost/images/blog/a-post/hills.svg" alt="Blue hills" loading="lazy"></figure>')
+    })
+
+    test('escapes the alt text, the caption and the file name', () => {
+      expect(htmlOf('![<b>"x"</b>](a&b.svg "<i>c</i>")')).toBe(
+        '<figure><img src="/images/blog/a-post/a&amp;b.svg" alt="&lt;b&gt;&quot;x&quot;&lt;/b&gt;" loading="lazy"><figcaption>&lt;i&gt;c&lt;/i&gt;</figcaption></figure>')
+    })
+
+    test('stops the build on a missing file, an empty alt text or an external URL', () => {
+      expect(() => htmlOf('![Blue hills](nowhere.svg)')).toThrow(/"nowhere\.svg", which is not in/)
+      expect(() => htmlOf('![../a-post/hills.svg](../a-post/hills.svg)')).toThrow(/name only the file/)
+      expect(() => htmlOf('![](hills.svg)')).toThrow(/no alt text/)
+      expect(() => htmlOf('![  ](hills.svg)')).toThrow(/no alt text/)
+      expect(() => htmlOf('![Blue hills](https://example.com/hills.svg)')).toThrow(/from another server/)
+      expect(() => htmlOf('![Blue hills](//example.com/hills.svg)')).toThrow(/from another server/)
+    })
   })
 })
 
@@ -124,6 +160,22 @@ for (const theme of ['ledgerLight', 'ledgerDark']) {
         viewport: { width, height: 900 },
         storageState: { cookies: [], origins: [{ origin: BASE_URL, localStorage: [{ name: 'lg-theme', value: theme }] }] }
       })
+
+      if (theme === 'ledgerLight') {
+        test('the example image in the placeholder post loads and fits the width', async ({ page }) => {
+          await openSettled(page, '/blog/placeholder')
+          const image = page.locator('main .article-text figure img')
+          await image.scrollIntoViewIfNeeded()
+          await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth)).toBeGreaterThan(0)
+          await expect(page.locator('main .article-text figcaption')).toHaveText('An image, with its caption under it.')
+          const text = await page.locator('main .article-text').boundingBox()
+          const box = await image.boundingBox()
+          expect(box.width).toBeLessThanOrEqual(text.width)
+          const { scrollWidth, clientWidth, tooWide } = await pageWidths(page)
+          expect(tooWide).toEqual([])
+          expect(scrollWidth).toBeLessThanOrEqual(clientWidth)
+        })
+      }
 
       test(`/blog/${first.slug} fits the width`, async ({ page }) => {
         await openSettled(page, `/blog/${first.slug}`)
