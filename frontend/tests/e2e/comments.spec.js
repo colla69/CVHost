@@ -1,4 +1,3 @@
-/* eslint-env browser */
 import { test, expect } from '@playwright/test'
 import { POSTS_DIR, readPosts } from '../../blog'
 import { MAX_NAME, MAX_TEXT } from '../../src/blog/comments'

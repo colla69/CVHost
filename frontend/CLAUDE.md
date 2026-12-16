@@ -51,7 +51,10 @@ The Playwright browser sets `navigator.webdriver`, so tracking is off in every t
 
 ## Conventions
 
-- `@/` resolves to `src/`. eslint is `@vue/standard`.
+- `@/` resolves to `src/`. eslint 10 with the flat config `eslint.config.js`: `neostandard` (the
+  standard style) plus `eslint-plugin-vue`'s `flat/essential` (#153). `@vue/eslint-config-standard` was
+  dropped because its version 9 supports eslint 9 only. Browser and Node globals apply everywhere, so a
+  test needs no `/* eslint-env */` comment: eslint 10 rejects them.
 - Components are Options API SFCs with `name`, `data()` and `<style scoped>` (`App.vue` is the exception).
   **Don't introduce `<script setup>` or the Composition API** into a component that doesn't use it.
   Consistency beats modernity here. If a change needs it, raise it; don't decide alone.
