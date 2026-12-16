@@ -68,6 +68,9 @@ The staging build differs from production in these ways only:
   (`frontend/staging-paths-loader.js`).
 - `VUE_APP_STAGING=true` adds `<meta name="robots" content="noindex, nofollow">` and the "staging" pill in
   the bottom-left corner. The build script also writes a `robots.txt` that disallows everything.
+- `VUE_APP_FAKE_API=true` replaces `/api`, which Pages does not have, with an in-browser fake: sample
+  comments, sent comments shown at once, and tracking beacons logged to the console. It keeps nothing
+  past a reload (`frontend/CLAUDE.md`, Staging build).
 - `404.html` is a copy of `index.html`. Pages has no SPA fallback, so a deep link such as
   `/CVHost/projectInfos` gets `404.html` (with status 404) and the app routes from there.
 

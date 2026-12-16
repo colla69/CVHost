@@ -2,7 +2,7 @@
   <svg class="cover" :class="kind" aria-hidden="true" focusable="false"
        :viewBox="`0 0 ${WIDTH} ${HEIGHT}`" preserveAspectRatio="xMidYMid slice">
     <g v-if="drawing" class="drawing" v-html="drawing" />
-    <template v-else-if="kind === 'note'">
+    <template v-else-if="kind !== 'project'">
       <line v-for="(l, i) in art.lines" :key="'l' + i" :x1="l.x1" :y1="l.y1" :x2="l.x2" :y2="l.y2"
             :stroke-opacity="l.o" />
       <circle v-for="(p, i) in art.points" :key="'p' + i" :cx="p.x" :cy="p.y" :r="p.hot ? 2.6 : 1.4"
@@ -21,6 +21,7 @@
 <script>
 import { ILLUSTRATIONS } from '@/components/projectInfos/illustrations'
 import { NOTE_ILLUSTRATIONS } from '@/components/news/illustrations'
+import { BLOG_ILLUSTRATIONS } from '@/blog/illustrations'
 
 // Covers for the Notes and Work cards, in the look of the Home hero's dot network (HeroNet.vue). They
 // replaced the Wikimedia stock photos on 2026-12-15 (#113). Seeded by the item's id, so the same item
@@ -34,12 +35,22 @@ const REACH = 70
 const LEDGER_STEP = 20
 const COLUMNS = 8
 
+// Notes and projects are keyed by a numeric id, blog posts by their slug (#124).
+const DRAWINGS = { note: NOTE_ILLUSTRATIONS, project: ILLUSTRATIONS, post: BLOG_ILLUSTRATIONS }
+
 // Park–Miller, as in HeroNet.vue. A small seed gives a run of small first values, so a few are dropped.
 function seeded (seed) {
   let state = (seed * 7919 + 104729) % 2147483647
   const random = () => (state = (state * 16807) % 2147483647) / 2147483647
   for (let i = 0; i < 4; i++) random()
   return random
+}
+
+// A slug as a positive number for seeded(), so a post without a drawing still keeps its picture.
+function hashSlug (slug) {
+  let hash = 0
+  for (const char of slug) hash = (hash * 31 + char.charCodeAt(0)) % 2147483647
+  return hash + 1
 }
 
 function network (random) {
@@ -85,19 +96,19 @@ function ledger (random) {
 export default {
   name: 'CoverArt',
   props: {
-    seed: { type: Number, required: true },
-    kind: { type: String, required: true, validator: value => ['note', 'project'].includes(value) }
+    seed: { type: [Number, String], required: true },
+    kind: { type: String, required: true, validator: value => value in DRAWINGS }
   },
   data () {
     return { WIDTH, HEIGHT }
   },
   computed: {
     drawing () {
-      return (this.kind === 'project' ? ILLUSTRATIONS : NOTE_ILLUSTRATIONS)[this.seed]
+      return DRAWINGS[this.kind][this.seed]
     },
     art () {
-      const random = seeded(this.kind === 'note' ? this.seed : this.seed + 1000)
-      return this.kind === 'note' ? network(random) : ledger(random)
+      if (this.kind === 'project') return ledger(seeded(this.seed + 1000))
+      return network(seeded(typeof this.seed === 'string' ? hashSlug(this.seed) : this.seed))
     }
   }
 }
@@ -110,11 +121,13 @@ export default {
   background: var(--lg-sunk);
 }
 
-.note line {
+.note line,
+.post line {
   stroke: var(--lg-accent);
 }
 
-.note circle {
+.note circle,
+.post circle {
   fill: var(--lg-accent);
   fill-opacity: 0.6;
 }

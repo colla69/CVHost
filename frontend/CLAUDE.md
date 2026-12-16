@@ -2,7 +2,7 @@
 
 The whole application: the Vue app in `src/`, and everything it serves in `public/`. It is an SPA whose
 pages and content are static, so a "feature" is usually a component or a data edit. Its one backend, a
-Lambda at `/api/*` for visitor analytics and blog comments, is decided but not built yet (#120); what
+Lambda at `/api/*` for visitor analytics and blog comments, is built (#121) but not deployed yet; what
 the frontend may send it, and what it may not read from the browser, is in `infra/CLAUDE.md`. Call it
 with `fetch` or `navigator.sendBeacon`, no client library. What a newcomer gets wrong first:
 every text exists in three languages, and the content lives in JSON, not in markup.
@@ -25,6 +25,29 @@ page and uses every pattern: `COPY`/`pick`, both content files, `NOW`. For
 | Certificates | `qualifications` in `data()` of `CV/Qualifications.vue`; `source()` and `thumb()` build the paths |
 | Contact links | Home's "Say hello" card. The Contact page was removed in #106 (2026-12-14); `/contact` redirects to `/`. The site offers no CV download since 2026-12-15 (`CV/CLAUDE.md`) |
 | Theme | `App.vue` on boot, `Menu.vue` switcher; stored as `lg-theme` |
+| Visitor tracking | `src/tracking.js`, started in `main.js`; see Visitor tracking below |
+
+## Visitor tracking
+
+Since #122 every page view sends two beacons (`navigator.sendBeacon`) to the Lambda: `POST /api/visit/enter`
+with `{ id, path, referrer }` when a route is entered (the first load included), and `POST /api/visit/exit`
+with `{ id, visibleMs }` when the view ends: on a route change, when the tab is hidden, or on `pagehide`,
+whichever comes first. `id` is a random UUID kept in a variable, never stored on the device. `visibleMs`
+counts only the time the tab was in front. `referrer` is the host of an outside site, on the first view
+only. The Lambda rejects any other field, so what is sent is exactly the field list in `infra/CLAUDE.md`.
+A tab that is hidden and comes back starts a new view, because the Lambda takes one exit per view. A tab
+opened in the background sends its enter only when it first comes to the front.
+
+The staging build and the dev server log the beacons to the console instead (Staging build, below).
+Nothing is sent from an automated browser (`navigator.webdriver`), or when the
+owner's opt-out is set. Every error in the tracking code is swallowed: it must never break a page.
+
+**Opt-out:** on each browser you use, open the live site, then the developer console, and run
+`localStorage.setItem('lg-notrack', '1')`. It takes effect at once, with no reload. Undo it with
+`localStorage.removeItem('lg-notrack')`.
+
+The Playwright browser sets `navigator.webdriver`, so tracking is off in every test except
+`tests/e2e/tracking.spec.js`, which poses as a person's browser and answers `/api` itself.
 
 ## Conventions
 
@@ -68,6 +91,18 @@ Adding a news post or a project is a data edit, and needs all three languages.
   showing what the project text describes. **A new project needs a drawing there**: without one it falls
   back to the generated graph the owner rejected. Same style: `--lg-*` classes only, no text, content
   within x 40–280 of the 320×180 viewBox (the 16:10 card crops the sides).
+- **Blog posts** → one markdown file each, `src/blog/<slug>.md` (slug: lowercase letters, digits,
+  hyphens), starting with front matter `title`, `date` (YYYY-MM-DD) and `summary`. **English only**: the
+  one exception to the trilingual rule, an owner decision in #124. `BlogPlugin` in `blog.js` (wired in
+  `vue.config.js`) builds them into `posts/index.json` and `posts/<slug>.json`, in `serve` and in
+  `build`; a page fetches one file per view, so the CDN logs count reads. Its small markdown converter
+  supports what `src/blog/placeholder.md` shows and escapes all HTML, so a post's `v-html` carries only
+  that markup. A bad post stops the build. **An image** (#141) goes on its own line as
+  `![alt text](photo.jpg)`, or `![alt text](photo.jpg "Caption")` for a caption under it. Put the file in
+  `public/images/blog/<slug>/` and name only the file: the converter adds the path, with the staging base
+  in front. The build stops when the file is missing, the alt text is empty or the image is a URL: a
+  post loads nothing from another server. The image is lazy-loaded and never wider than the text. A post's cover is a drawing in `src/blog/illustrations.js`,
+  keyed by slug, same rules as the notes; without one it falls back to the dot network.
 - **Images** → local under `public/img/`, credited in `public/img/CREDITS.md`. Notes and projects need
   none: since #113 (2026-12-15) their covers are drawn by `src/components/CoverArt.vue`, seeded by `id`.
 - **Certificates** → an entry in `qualifications` needs `filename` (a PDF in `public/data/`), `issuer`,
@@ -92,15 +127,24 @@ longest), with no `[i18n]` fallback warning in the dev console.
 ## Staging build
 
 `npm run build:staging` builds the copy that `dev` publishes to https://colla69.github.io/CVHost/
-(`DEPLOYMENT.md`, Staging). Two variables, set only there:
+(`DEPLOYMENT.md`, Staging). Three variables, set only there:
 
 - `PUBLIC_PATH=/CVHost/`: the site lives under a subpath. A root-relative path to `public/` in `src/`
   (`'/img/…'`, `url('/fonts/…')`, `'/data/' + name`) is rewritten at build time by
   `staging-paths-loader.js`, which knows only `img`, `fonts` and `data`. **A new folder in `public/`
   needs adding there**, or it breaks on staging only. In `public/index.html` use `<%= BASE_URL %>`.
-- `VUE_APP_STAGING=true`: no indexing, and the "staging" pill. **`/api` exists only behind CloudFront,
-  so anything that calls it (visitor tracking, #122; comments, #125) must send nothing when
-  `process.env.VUE_APP_STAGING` is set.** Neither exists yet (2026-12-16).
+- `VUE_APP_STAGING=true`: no indexing, and the "staging" pill.
+- `VUE_APP_FAKE_API=true`: **`/api` exists only behind CloudFront**, so staging uses an in-browser fake
+  of it instead (#146), in `src/fakeApi.js`. `.env.development` sets the same flag for `npm run serve`;
+  `playwright.config.js` sets it to `false`, because the e2e tests answer `/api` themselves. The fake keeps
+  everything in module variables, lost on reload and on every redeploy, and never in storage or cookies.
+  Comments: a few made-up samples per post, and a sent comment shows at once, with no moderation step;
+  it applies `MAX_NAME`, `MAX_TEXT` and the honeypot like the Lambda. A note above the form says the
+  comments are a demo. Tracking: each beacon is logged with `console.info('[fake /api]', …)` instead of
+  sent. **Anything new that calls `/api` must go through the fake when the flag is set.** Spell out
+  `process.env.VUE_APP_FAKE_API === 'true'` in the `if` and `import()` the fake inside it, as
+  `src/blog/comments.js` and `src/tracking.js` do: webpack then drops the fake from the production
+  bundle, which `tests/e2e/fake-api.spec.js` checks against the `dist/` that CI builds.
 
 `tests/staging/` checks the staging build as Pages serves it: `npx playwright test -c
 playwright.staging.config.js` after `build:staging`. `npm test` does not run it; CI does, in

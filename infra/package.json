@@ -2,6 +2,9 @@
   "name": "cvhost-infra",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=26"
+  },
   "description": "CDK app that provisions the AWS hosting for cv.colarietitosti.info",
   "bin": {
     "cvhost-infra": "bin/cvhost.js"
@@ -9,14 +12,18 @@
   "scripts": {
     "build": "tsc",
     "synth": "cdk synth",
+    "test": "node --test lambda/",
     "diff": "cdk diff",
     "deploy:dns": "cdk deploy CvHostDns",
     "deploy:site": "cdk deploy CvHostSite",
+    "deploy:api": "cdk deploy CvHostApi",
     "outputs": "cdk deploy --outputs-file cdk-outputs.json"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
     "aws-cdk": "^2.1148.0",
+    "esbuild": "^0.28.2",
+    "isbot": "^5.2.5",
     "ts-node": "^10.9.2",
     "typescript": "~5.7.2"
   },

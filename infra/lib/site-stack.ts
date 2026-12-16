@@ -36,6 +36,12 @@ export interface SiteStackProps extends cdk.StackProps {
    * 150 seconds.
    */
   cutover: boolean
+  /**
+   * Hostname of the CvHostApi function URL (its ApiOriginDomain output). When set, /api/* goes
+   * there; when empty, the distribution has no /api behaviour and the site stays fully static.
+   * It is a string from cdk.json, not a cross-region reference: see ApiStack.
+   */
+  apiOriginDomain?: string
 }
 
 /**
@@ -129,7 +135,8 @@ export class SiteStack extends cdk.Stack {
           function: spaFallback,
           eventType: cloudfront.FunctionEventType.VIEWER_REQUEST
         }]
-      }
+      },
+      additionalBehaviors: props.apiOriginDomain ? { '/api/*': this.apiBehavior(props.apiOriginDomain) } : {}
     })
 
     // A + AAAA aliases for every hostname the distribution answers. Route 53
@@ -194,5 +201,32 @@ export class SiteStack extends cdk.Stack {
         : `${props.siteDomain} still points at the Strato box - deploy with -c cutover=true to switch`,
       description: 'Whether the live hostname has been switched to CloudFront'
     })
+  }
+
+  // No caching, and no SPA function: /api paths are routes of the Lambda, never files. The origin
+  // gets only the headers infra/CLAUDE.md lets the Lambda read: the user agent and language,
+  // parsed into coarse classes, and CloudFront's country. Not Host (a function URL rejects a
+  // foreign one) and no cookies. CloudFront still adds X-Forwarded-For; the Lambda never stores it.
+  private apiBehavior (apiOriginDomain: string): cloudfront.BehaviorOptions {
+    const originRequestPolicy = new cloudfront.OriginRequestPolicy(this, 'ApiOriginRequest', {
+      comment: 'CVHost /api: user agent, language, country and the query string only',
+      headerBehavior: cloudfront.OriginRequestHeaderBehavior.allowList(
+        'User-Agent', 'Accept-Language', 'Content-Type', 'CloudFront-Viewer-Country'
+      ),
+      queryStringBehavior: cloudfront.OriginRequestQueryStringBehavior.all(),
+      cookieBehavior: cloudfront.OriginRequestCookieBehavior.none()
+    })
+
+    return {
+      origin: new origins.HttpOrigin(apiOriginDomain, {
+        protocolPolicy: cloudfront.OriginProtocolPolicy.HTTPS_ONLY
+      }),
+      viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
+      allowedMethods: cloudfront.AllowedMethods.ALLOW_ALL,
+      cachePolicy: cloudfront.CachePolicy.CACHING_DISABLED,
+      originRequestPolicy,
+      responseHeadersPolicy: cloudfront.ResponseHeadersPolicy.SECURITY_HEADERS,
+      compress: true
+    }
   }
 }

@@ -18,8 +18,11 @@ Components have their own `CLAUDE.md`, which loads when a file in that folder is
   third-party tracking and no third-party script. The boundary, the analytics field list and the cost
   guards are in `infra/CLAUDE.md`. Until the follow-up issues ship it, the live site is still static and
   everything it serves comes from this repo.
-- npm, with the lockfile in `frontend/`. No Node version is pinned: no `.nvmrc`, no `engines` field.
-- Infra: AWS CDK v2 in TypeScript (`infra/`). Two stacks, both in `us-east-1`.
+- npm, with the lockfile in `frontend/`. Node 26: `.nvmrc` at the root, and `"engines": { "node": ">=26" }`
+  in `frontend/package.json` and `infra/package.json`. CI sets `node-version: 26` in its workflows by
+  hand, so change both when the version moves.
+- Infra: AWS CDK v2 in TypeScript (`infra/`). Two hosting stacks in `us-east-1`, and `CvHostApi`
+  (the `/api` backend, built in #121, not deployed yet) in `eu-central-1`.
 - Python 3, standard library only, for `jobs/tools/` and `CV/md2typst.py`. The CV PDFs render with typst.
 - Playwright browser tests in `frontend/tests/e2e/`, and no unit tests. CI (`.github/workflows/test.yml`) runs lint, the build and the browser tests on every PR and push to `master`. Deploys are run by hand.
 
@@ -57,10 +60,6 @@ what failed, so the output stays out of the session.
 
 Docs: `DEPLOYMENT.md` (publish and roll back), `infra/README.md` (architecture), `jobs/README.md`,
 `STRATO-EXIT.md` (the history of leaving the old host).
-
-**Dead weight. Do not run or repair it unless asked:** `frontend/pom.xml` and `frontend/node/`, a Maven
-build wrapper pinned to node v12. Its stale `target/` output and the unused Docker image were deleted on
-2026-10-03.
 
 ## Conventions
 
