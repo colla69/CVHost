@@ -9,7 +9,8 @@ module.exports = {
   assetsDir: 'static',
   publicPath,
   configureWebpack: {
-    plugins: [new BlogPlugin()]
+    // The base goes in front of the image paths in a post, which no loader sees (#141).
+    plugins: [new BlogPlugin({ base: publicPath })]
   },
   devServer: {
     allowedHosts: 'all'

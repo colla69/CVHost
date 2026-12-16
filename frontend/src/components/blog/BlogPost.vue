@@ -177,6 +177,25 @@ export default {
   overflow-wrap: anywhere;
 }
 
+/* Never wider than the text, in its own proportions; framed like the cover (#141). */
+.article-text :deep(figure) {
+  margin: 1.5rem 0;
+}
+
+.article-text :deep(figure img) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--lg-rule);
+  border-radius: 3px;
+}
+
+.article-text :deep(figcaption) {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--lg-faint);
+}
+
 .missing {
   padding: 2rem 0 4rem;
 }

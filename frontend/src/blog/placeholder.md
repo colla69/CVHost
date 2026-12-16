@@ -19,6 +19,8 @@ A paragraph with **bold**, *italic*, `inline code` and a [link to the notes](/ne
 
 > A quote, set apart from the text.
 
+![A drawing of blue hills under an orange sun](example.svg "An image, with its caption under it.")
+
 ```
 code block, shown as it is: <b>not bold</b>
 ```

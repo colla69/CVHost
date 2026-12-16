@@ -96,7 +96,11 @@ Adding a news post or a project is a data edit, and needs all three languages.
   `vue.config.js`) builds them into `posts/index.json` and `posts/<slug>.json`, in `serve` and in
   `build`; a page fetches one file per view, so the CDN logs count reads. Its small markdown converter
   supports what `src/blog/placeholder.md` shows and escapes all HTML, so a post's `v-html` carries only
-  that markup. A bad post stops the build. A post's cover is a drawing in `src/blog/illustrations.js`,
+  that markup. A bad post stops the build. **An image** (#141) goes on its own line as
+  `![alt text](photo.jpg)`, or `![alt text](photo.jpg "Caption")` for a caption under it. Put the file in
+  `public/images/blog/<slug>/` and name only the file: the converter adds the path, with the staging base
+  in front. The build stops when the file is missing, the alt text is empty or the image is a URL: a
+  post loads nothing from another server. The image is lazy-loaded and never wider than the text. A post's cover is a drawing in `src/blog/illustrations.js`,
   keyed by slug, same rules as the notes; without one it falls back to the dot network.
 - **Images** → local under `public/img/`, credited in `public/img/CREDITS.md`. Notes and projects need
   none: since #113 (2026-12-15) their covers are drawn by `src/components/CoverArt.vue`, seeded by `id`.
