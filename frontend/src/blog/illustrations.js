@@ -3,7 +3,7 @@
 // CoverArt.vue may render it with v-html), colours from the classes in CoverArt.vue, no text. A post
 // card is 16:9, so nothing is cropped. A post without a drawing gets the generated dot network.
 export const BLOG_ILLUSTRATIONS = {
-  // Teach me how to talk: a person speaks in their own wavy line, and a robot learns to write it on its
+  // Sounds Like Me Spirit (slug teach-me-how-to-talk): a person speaks in their own wavy line, and a robot learns to write it on its
   // page, line for line, with a check mark for the one that sounds right.
   'teach-me-how-to-talk': `
     <path class="paper" d="M56 44h80a8 8 0 0 1 8 8v52a8 8 0 0 1-8 8H84l-14 14v-14H56a8 8 0 0 1-8-8V52a8 8 0 0 1 8-8z"/>
