@@ -15,7 +15,7 @@
             <button type="button" class="cert-sheet lg-card" @click="open(item)">
               <img :src="thumb(item)" :alt="t.firstPageOf($tr(item.name))" loading="lazy">
               <span class="cert-open">
-                <v-icon icon="mdi-magnify-plus-outline" size="16"></v-icon>
+                <v-icon icon="$zoom" size="16"></v-icon>
                 {{ t.view }}
               </span>
             </button>
@@ -38,7 +38,8 @@
         <v-card-title class="viewer-head">
           <span>{{ $tr(active.name) }}</span>
           <v-btn
-            icon="mdi-close"
+            icon="$close"
+            class="viewer-close"
             variant="text"
             size="small"
             :aria-label="t.close"

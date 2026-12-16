@@ -42,7 +42,7 @@
                     class="card-link"
                   >
                     {{ $tr(item.company_name) }}
-                    <v-icon icon="mdi-open-in-new" size="14"></v-icon>
+                    <v-icon icon="$openInNew" size="14"></v-icon>
                   </a>
                 </v-expansion-panel-text>
               </v-expansion-panel>

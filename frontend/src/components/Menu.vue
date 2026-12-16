@@ -52,10 +52,10 @@
     </v-menu>
 
     <v-btn
-      :icon="dark ? 'mdi-weather-sunny' : 'mdi-weather-night'"
+      :icon="dark ? '$themeLight' : '$themeDark'"
       variant="text"
       size="small"
-      class="ml-2"
+      class="ml-2 theme-toggle"
       :aria-label="dark ? t.toLight : t.toDark"
       @click="toggleTheme"
     ></v-btn>
