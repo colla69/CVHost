@@ -80,6 +80,8 @@ test.describe('in German, the site language does not change the posts', () => {
 
   test(`a direct load of /blog/${first.slug} shows the English article`, async ({ page }) => {
     const problems = recordProblems(page)
+    // The dev server has no /api: without an answer, the comments list would log a 404 (#125).
+    await page.route('**/api/comments*', route => route.fulfill({ json: [] }))
     await openSettled(page, `/blog/${first.slug}`)
     await expect(page.locator('main .article-title')).toHaveText(first.title)
     await expect(page.locator('main .article-date')).toHaveText(new Date(first.date).toLocaleDateString('en-GB',

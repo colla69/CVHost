@@ -67,7 +67,10 @@ async function exitVisit (event, store, now) {
 }
 
 async function postComment (event, store, now) {
-  const body = readJson(event, MAX_COMMENT_BODY, ['slug', 'name', 'text'])
+  const body = readJson(event, MAX_COMMENT_BODY, ['slug', 'name', 'text', 'website'])
+  // The form's hidden honeypot (#125): only a bot fills it. It gets the same answer as a person, so
+  // it cannot tell that its comment was dropped.
+  if (body.website) return reply(202, { status: 'pending' })
   await store.putComment({
     slug: required(body.slug, SLUG, 'slug'),
     // A random suffix keeps two comments in the same millisecond from overwriting each other.
