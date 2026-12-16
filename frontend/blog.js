@@ -124,11 +124,17 @@ function image (line, images) {
   if (EXTERNAL.test(file)) throw new Error(`blog: ${where} loads the image "${file}" from another server; put the file in public/images/blog/<slug>/`)
   if (!alt.trim()) throw new Error(`blog: ${where} has the image "${file}" with no alt text; describe the image between ![ and ]`)
   if (!images) throw new Error(`blog: ${where} has an image but no image folder`)
-  if (/[/\\]/.test(file) || !fs.existsSync(path.join(images.dir, file))) {
+  if (!hasFile(images.dir, file)) {
     throw new Error(`blog: ${where} shows the image "${file}", which is not in ${path.relative(__dirname, images.dir)}/; name only the file`)
   }
   const img = `<img src="${escapeHtml(images.url + file)}" alt="${escapeHtml(alt)}" loading="lazy">`
   return `<figure>${img}${caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : ''}</figure>`
+}
+
+// The exact name, not fs.existsSync: the Mac's disk ignores case and S3 does not, so "Photo.JPG" for
+// "photo.jpg" would build on the Mac and break in production. Also refuses "..", "." and subfolders.
+function hasFile (dir, name) {
+  return fs.existsSync(dir) && fs.readdirSync(dir, { withFileTypes: true }).some(entry => entry.isFile() && entry.name === name)
 }
 
 // Code spans first, so their content is not read as bold, italic or a link.

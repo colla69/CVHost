@@ -83,6 +83,8 @@ test.describe('the build step', () => {
 
     test('stops the build on a missing file, an empty alt text or an external URL', () => {
       expect(() => htmlOf('![Blue hills](nowhere.svg)')).toThrow(/"nowhere\.svg", which is not in/)
+      expect(() => htmlOf('![Blue hills](Hills.svg)')).toThrow(/"Hills\.svg", which is not in/)
+      expect(() => htmlOf('![Blue hills](..)')).toThrow(/which is not in/)
       expect(() => htmlOf('![../a-post/hills.svg](../a-post/hills.svg)')).toThrow(/name only the file/)
       expect(() => htmlOf('![](hills.svg)')).toThrow(/no alt text/)
       expect(() => htmlOf('![  ](hills.svg)')).toThrow(/no alt text/)
