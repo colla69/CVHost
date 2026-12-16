@@ -17,19 +17,20 @@ referring sites. It reads files only and makes no AWS call, so it cannot write t
    ```sh
    TABLE=$(aws cloudformation describe-stacks --region eu-central-1 --stack-name CvHostApi \
      --query "Stacks[0].Outputs[?OutputKey=='VisitsTableName'].OutputValue" --output text)
-   aws dynamodb scan --region eu-central-1 --table-name "$TABLE" --output json > visits.json
+   aws dynamodb scan --region eu-central-1 --table-name "$TABLE" --output json > /tmp/visits.json
    ```
 
    Both calls only read. The scan reads the whole table, which costs next to nothing while the table
    is small. **Not run yet:** on 2026-12-16 the stack was not deployed, so these two commands have
-   not been tried against a real table. Keep `visits.json` out of the repo: it is visitor data.
+   not been tried against a real table. Write the export outside the repo, as here: it is visitor
+   data, and the repo is public.
 
 2. Print the stats:
 
    ```sh
-   python3 scripts/stats.py visits.json                        # the last seven days, today included
-   python3 scripts/stats.py visits.json --from 2026-12-01 --to 2026-12-15
-   python3 scripts/stats.py visits.json --all                  # no filtering
+   python3 scripts/stats.py /tmp/visits.json                   # the last seven days, today included
+   python3 scripts/stats.py /tmp/visits.json --from 2026-12-01 --to 2026-12-15
+   python3 scripts/stats.py /tmp/visits.json --all             # no filtering
    ```
 
    Days are UTC days: the range matches each row's `day`, which the Lambda takes from the enter time
