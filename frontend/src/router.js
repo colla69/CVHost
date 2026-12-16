@@ -11,6 +11,7 @@ import qualifications from '@/components/CV/Qualifications'
 import blogList from '@/components/blog/BlogList'
 import blogPost from '@/components/blog/BlogPost'
 import privacy from '@/components/Privacy'
+import admin from '@/components/Admin'
 
 // The app bar's 52px plus a little air, in pixels.
 const APP_BAR_CLEARANCE = 72
@@ -38,6 +39,7 @@ const router = createRouter({
     // BlogPost replaces this title with the post's own once the post has loaded.
     { path: '/blog/:slug', component: blogPost, meta: { title: pageLabel('/blog') } },
     { path: '/privacy', component: privacy, meta: { title: pageLabel('/privacy') } },
+    { path: '/admin', component: admin, meta: { title: pageLabel('/admin'), noindex: true } },
 
     // The Contact page moved into Home's "Say hello" card in #106 (2026-12-14). Links from outside
     // the site may still point at /contact; its own redirect keeps that working if the catch-all
@@ -54,7 +56,26 @@ function applyTitle (route) {
   document.title = title ? title + ' — ' + SITE_NAME : SITE_NAME
 }
 
-router.afterEach(to => applyTitle(to))
+// A route with meta.noindex gets <meta name="robots" content="noindex">, as the staging build has in
+// index.html, and loses it when the visitor moves on. Where index.html already carries one (staging),
+// it is left alone.
+function applyRobots (route) {
+  const added = document.head.querySelector('meta[name="robots"][data-route]')
+  if (route.meta.noindex && !document.head.querySelector('meta[name="robots"]')) {
+    const meta = document.createElement('meta')
+    meta.name = 'robots'
+    meta.content = 'noindex, nofollow'
+    meta.dataset.route = ''
+    document.head.appendChild(meta)
+  } else if (!route.meta.noindex && added) {
+    added.remove()
+  }
+}
+
+router.afterEach(to => {
+  applyTitle(to)
+  applyRobots(to)
+})
 
 // Switching language retitles the open tab, not just the next navigation.
 watch(() => lang.code, () => applyTitle(router.currentRoute.value))
