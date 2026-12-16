@@ -12,11 +12,18 @@ import blogList from '@/components/blog/BlogList'
 import blogPost from '@/components/blog/BlogPost'
 import privacy from '@/components/Privacy'
 
+// The app bar's 52px plus a little air, in pixels.
+const APP_BAR_CLEARANCE = 72
+
 const router = createRouter({
   history: createWebHistory(),
-  // Land at the top of a new page; keep the position when going back.
+  // Land at the top of a new page; keep the position when going back. A link
+  // with a hash (Home's /projectInfos#work, #170) lands on that element, with
+  // room for the fixed 52px app bar (Menu.vue) above it.
   scrollBehavior (to, from, savedPosition) {
-    return savedPosition || { top: 0 }
+    if (savedPosition) return savedPosition
+    if (to.hash) return { el: to.hash, top: APP_BAR_CLEARANCE }
+    return { top: 0 }
   },
   // A page's tab title is its menu label, read from nav.js, except where the
   // two deliberately differ (the home page).

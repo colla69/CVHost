@@ -10,10 +10,12 @@ for (const code of LANGUAGES) {
   test.describe(`in ${code}`, () => {
     test.use({ storageState: savedLanguage(code) })
 
-    test('/projectInfos shows every project, newest first, by its title', async ({ page }) => {
+    test('/projectInfos shows every project by its title, own projects first, each group newest first', async ({ page }) => {
       await openSettled(page, '/projectInfos')
-      const titles = projects.slice().reverse().map(project => inLanguage(project.Name, code))
-      await expect(page.locator('article.card h2')).toHaveText(titles)
+      const newestFirst = projects.slice().reverse()
+      const titles = ['own', 'work'].flatMap(group =>
+        newestFirst.filter(project => project.group === group).map(project => inLanguage(project.Name, code)))
+      await expect(page.locator('article.card .card-title')).toHaveText(titles)
     })
 
     test('/experience shows every job by its title and company', async ({ page }) => {

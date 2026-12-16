@@ -1,6 +1,7 @@
 [
   {
     "id": 1,
+    "group": "work",
     "Name": "ChessGame",
     "year": 2011,
     "description": {
@@ -21,6 +22,7 @@
   },
   {
     "id": 2,
+    "group": "work",
     "Name": {
       "en": "Askozia VoIP server setup",
       "de": "Einrichtung eines Askozia-VoIP-Servers",
@@ -49,6 +51,7 @@
   },
   {
     "id": 3,
+    "group": "work",
     "Name": {
       "en": "Cryptography with SHA 512",
       "de": "Kryptografie mit SHA 512",
@@ -73,6 +76,7 @@
   },
   {
     "id": 4,
+    "group": "work",
     "Name": {
       "en": "Copy/Update Tool",
       "de": "Copy/Update-Tool",
@@ -97,6 +101,7 @@
   },
   {
     "id": 5,
+    "group": "work",
     "Name": {
       "en": "Role based Access Control",
       "de": "Rollenbasierte Zugriffskontrolle",
@@ -121,6 +126,7 @@
   },
   {
     "id": 6,
+    "group": "work",
     "Name": {
       "en": "mfXE13 Base modules",
       "de": "mfXE13-Basismodule",
@@ -145,6 +151,7 @@
   },
   {
     "id": 7,
+    "group": "work",
     "Name": {
       "en": "mfXE13 Revenue module",
       "de": "mfXE13-Erlösmodul",
@@ -169,6 +176,7 @@
   },
   {
     "id": 8,
+    "group": "work",
     "Name": "Webavail \"Sell It All\"",
     "year": 2016,
     "description": {
@@ -189,6 +197,7 @@
   },
   {
     "id": 9,
+    "group": "work",
     "Name": {
       "en": "Bamboo release automation",
       "de": "Release-Automatisierung mit Bamboo",
@@ -218,6 +227,7 @@
   },
   {
     "id": 10,
+    "group": "work",
     "Name": {
       "en": "mfXE13 Invoice module",
       "de": "mfXE13-Fakturierungsmodul",
@@ -242,6 +252,7 @@
   },
   {
     "id": 11,
+    "group": "work",
     "Name": {
       "en": "HEIDI Replatforming",
       "de": "HEIDI-Replatforming",
@@ -267,6 +278,7 @@
   },
   {
     "id": 12,
+    "group": "work",
     "Name": {
       "en": "Licence sales web portal",
       "de": "Webportal für den Lizenzvertrieb",
@@ -292,6 +304,7 @@
   },
   {
     "id": 13,
+    "group": "own",
     "Name": {
       "en": "Personal Dyn Dns",
       "de": "Eigener DynDNS-Dienst",
@@ -325,6 +338,7 @@
   },
   {
     "id": 14,
+    "group": "own",
     "Name": {
       "en": "Speech Controlled Music Player",
       "de": "Sprachgesteuerter Musikplayer",
@@ -358,6 +372,7 @@
   },
   {
     "id": 15,
+    "group": "work",
     "Name": {
       "en": "Remote Service Systems",
       "de": "Remote-Service-Systeme",
@@ -383,6 +398,7 @@
   },
   {
     "id": 16,
+    "group": "work",
     "Name": {
       "en": "Energy Management Systems",
       "de": "Energiemanagementsysteme",
@@ -408,6 +424,7 @@
   },
   {
     "id": 17,
+    "group": "work",
     "Name": {
       "en": "Mobih - mobile maintenance for car production",
       "de": "Mobih - mobile Instandhaltung für die Automobilproduktion",
@@ -434,6 +451,7 @@
   },
   {
     "id": 18,
+    "group": "work",
     "Name": {
       "en": "HEIDI - leasing and financing sales portal",
       "de": "HEIDI - Vertriebsportal für Leasing- und Finanzierungsprodukte",
@@ -459,6 +477,7 @@
   },
   {
     "id": 19,
+    "group": "work",
     "Name": {
       "en": "AWS microservices for financing products",
       "de": "AWS-Microservices für Finanzierungsprodukte",
@@ -485,6 +504,7 @@
   },
   {
     "id": 20,
+    "group": "work",
     "Name": {
       "en": "IFRS 9 regulatory platform",
       "de": "IFRS-9-Regulatorikplattform",
@@ -511,6 +531,7 @@
   },
   {
     "id": 21,
+    "group": "work",
     "Name": {
       "en": "GitLab runner migration to AWS",
       "de": "Umzug der GitLab-Runner in die AWS-Cloud",
@@ -541,6 +562,7 @@
   },
   {
     "id": 22,
+    "group": "work",
     "Name": {
       "en": "Digital euro showcase application",
       "de": "Showcase-Anwendung für den digitalen Euro",
@@ -567,6 +589,7 @@
   },
   {
     "id": 23,
+    "group": "work",
     "Name": {
       "en": "BSI CRM customer platforms",
       "de": "BSI-CRM-Kundenplattformen",
@@ -596,6 +619,7 @@
   },
   {
     "id": 24,
+    "group": "work",
     "Name": {
       "en": "Objections and damages case platform",
       "de": "Widerspruchs- und Schadensfälle in der Abrechnung",
@@ -630,6 +654,7 @@
   },
   {
     "id": 25,
+    "group": "own",
     "Name": {
       "en": "PlayCryptoWithAI — an agentic engineering system",
       "de": "PlayCryptoWithAI — ein agentisches Entwicklungssystem",
@@ -664,6 +689,7 @@
   },
   {
     "id": 26,
+    "group": "own",
     "Name": {
       "en": "makeMyTaxes — full agentic development, end to end",
       "de": "makeMyTaxes — vollständig agentische Entwicklung, von Anfang bis Ende",
@@ -698,6 +724,8 @@
   },
   {
     "id": 27,
+    "group": "own",
+    "volunteer": true,
     "Name": {
       "en": "freunde-sag.org — website modernisation",
       "de": "freunde-sag.org — Modernisierung der Website",
@@ -731,6 +759,7 @@
   },
   {
     "id": 28,
+    "group": "own",
     "Name": {
       "en": "BabyToy — a fullscreen keyboard toy",
       "de": "BabyToy — ein Tastaturspielzeug im Vollbild",
@@ -764,6 +793,7 @@
   },
   {
     "id": 29,
+    "group": "own",
     "Name": {
       "en": "minion-army — agents from issue to merged pull request",
       "de": "minion-army — Agenten vom Issue bis zum gemergten Pull Request",
