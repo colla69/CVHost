@@ -15,7 +15,9 @@
           <CoverArt :seed="post.slug" kind="post" class="post-cover" />
 
           <div class="post-body">
-            <p class="post-date lg-tnum">{{ formatPostDate(post.date) }}</p>
+            <p class="post-date lg-tnum">
+              {{ formatPostDate(post.date) }} · <span :lang="$lang.code">{{ formatReadingTime(post.readingMinutes) }}</span>
+            </p>
             <h2 class="post-title">{{ post.title }}</h2>
             <p class="post-summary lg-prose">{{ post.summary }}</p>
           </div>
@@ -27,7 +29,7 @@
 
 <script>
 import CoverArt from '@/components/CoverArt.vue'
-import { fetchPostIndex, formatPostDate } from '@/blog/posts'
+import { fetchPostIndex, formatPostDate, formatReadingTime } from '@/blog/posts'
 
 export default {
   name: 'BlogList',
@@ -46,7 +48,8 @@ export default {
     }
   },
   methods: {
-    formatPostDate
+    formatPostDate,
+    formatReadingTime
   }
 }
 </script>

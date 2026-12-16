@@ -130,6 +130,8 @@ Adding a news post or a project is a data edit, and needs all three languages.
   in front. The build stops when the file is missing, the alt text is empty or the image is a URL: a
   post loads nothing from another server. The image is lazy-loaded and never wider than the text. A post's cover is a drawing in `src/blog/illustrations.js`,
   keyed by slug, same rules as the notes; without one it falls back to the dot network.
+  The reading time beside a post's date (#192) is `readingMinutes`, computed by the build from the text;
+  never write it in the front matter. Its label is the one blog text in three languages, `formatReadingTime` in `src/blog/posts.js`.
 - **Images** → local under `public/img/`, credited in `public/img/CREDITS.md`. Notes and projects need
   none: since #113 (2026-12-15) their covers are drawn by `src/components/CoverArt.vue`, seeded by `id`.
 - **Certificates** → an entry in `qualifications` needs `filename` (a PDF in `public/data/`), `issuer`,
