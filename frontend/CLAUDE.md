@@ -103,7 +103,8 @@ Adding a news post or a project is a data edit, and needs all three languages.
   one exception to the trilingual rule, an owner decision in #124. `blogPlugin` in `blog.js` (a Vite
   plugin, wired in `vite.config.mjs`) builds them into `posts/index.json` and `posts/<slug>.json`: into
   `dist/` on `build`, and on each request in `serve`; a page fetches one file per view, so the CDN logs count reads. Its small markdown converter
-  supports what `src/blog/placeholder.md` shows and escapes all HTML, so a post's `v-html` carries only
+  supports what the comment at the top of `blog.js` lists (an indented line continues a list item, and a
+  code span may sit in a link label; reference-style links are not supported) and escapes all HTML, so a post's `v-html` carries only
   that markup. A bad post stops the build. **An image** (#141) goes on its own line as
   `![alt text](photo.jpg)`, or `![alt text](photo.jpg "Caption")` for a caption under it. Put the file in
   `public/images/blog/<slug>/` and name only the file: the converter adds the path, with the staging base

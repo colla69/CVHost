@@ -51,6 +51,17 @@ test.describe('the build step', () => {
     ].join('\n'))
   })
 
+  // "Teach me how to talk" (#179) has both: a list item wrapped onto an indented line, and a link
+  // whose label is a code span.
+  test('joins an indented line to the list item above it', () => {
+    expect(markdownToHtml('- one\n  two\n- three\n\nAfter.')).toBe('<ul><li>one two</li><li>three</li></ul>\n<p>After.</p>')
+  })
+
+  test('renders a code span inside a link label, and bold around a link', () => {
+    expect(markdownToHtml('[`a*b*`](/x) and **[c](/y)**'))
+      .toBe('<p><a href="/x"><code>a*b*</code></a> and <strong><a href="/y">c</a></strong></p>')
+  })
+
   test('lists the posts newest first', () => {
     const dir = mkdtempSync(path.join(tmpdir(), 'blog-'))
     const post = (slug, date) => writeFileSync(path.join(dir, slug + '.md'), `---\ntitle: ${slug}\ndate: ${date}\nsummary: s\n---\n`)
@@ -133,11 +144,40 @@ test.describe('in German, the site language does not change the posts', () => {
     await expect(page.locator('main .article-title')).toHaveText(first.title)
     await expect(page.locator('main .article-date')).toHaveText(new Date(first.date).toLocaleDateString('en-GB',
       { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }))
-    expect(await page.locator('main .article-text').innerHTML()).toBe(first.html)
+    // Through the browser's parser, which writes the build's &quot; in a text node back as " (#179).
+    const expected = await page.evaluate(html => {
+      const template = document.createElement('template')
+      template.innerHTML = html
+      return template.innerHTML
+    }, first.html)
+    expect(await page.locator('main .article-text').innerHTML()).toBe(expected)
     await expect(page.locator('main .lg-page').first()).toHaveAttribute('lang', 'en')
     await expect(page).toHaveTitle(`${first.title} — Andrea Colarieti Tosti`)
     expect(problems).toEqual([])
   })
+})
+
+// The first real post (#179): every link, list item, code span and heading of its markdown renders.
+test('"Teach me how to talk" renders its headings, links, list and code spans', async ({ page }) => {
+  await page.route('**/api/comments*', route => route.fulfill({ json: [] }))
+  await openSettled(page, '/blog/teach-me-how-to-talk')
+  const text = page.locator('main .article-text')
+  await expect(text.locator('h2')).toHaveText(['What it actually is', 'How it feels'])
+  const marketplace = 'https://github.com/colla69/personal-claude-plugin-marketplace'
+  await expect(text.locator('a')).toHaveCount(3)
+  expect(await text.locator('a').evaluateAll(links => links.map(a => a.getAttribute('href')))).toEqual([
+    `${marketplace}/tree/main/plugins/language-voice-colla`,
+    marketplace,
+    `${marketplace}/blob/main/plugins/language-voice-colla/skills/voice-colla/SKILL.md`
+  ])
+  await expect(text.locator('a code')).toHaveText('language-voice-colla')
+  await expect(text.locator('ul > li')).toHaveCount(6)
+  await expect(text.locator('ul > li').nth(2)).toHaveText(
+    'Plain verbs: built, broke, tried, gave up, got it working. Not leveraged, crafted, empowered.')
+  await expect(text.locator('code')).toHaveText(['language-voice-colla', 'voice-colla', '..', '…',
+    'disable-model-invocation: true', '/language-voice-colla:voice-colla'])
+  await expect(text).toContainText('Well.. you tell me. This article is the test 🙂')
+  await expect(text).not.toContainText('[')
 })
 
 test('an unknown slug says there is no such post', async ({ page }) => {
@@ -173,8 +213,17 @@ for (const theme of ['ledgerLight', 'ledgerDark']) {
       })
 
       if (theme === 'ledgerLight') {
-        test('the example image in the placeholder post loads and fits the width', async ({ page }) => {
-          await openSettled(page, '/blog/placeholder')
+        // No post has an image since the placeholder went (#179), so a stand-in post shows a
+        // certificate thumbnail: 520px wide, wider than the text at 320px.
+        test('an image in a post loads and fits the width', async ({ page }) => {
+          await page.route(`**/posts/${first.slug}.json`, route => route.fulfill({
+            json: {
+              ...first,
+              html: '<figure><img src="/img/certs/ABI.jpg" alt="A certificate" loading="lazy">' +
+                '<figcaption>An image, with its caption under it.</figcaption></figure>'
+            }
+          }))
+          await openSettled(page, `/blog/${first.slug}`)
           const image = page.locator('main .article-text figure img')
           await image.scrollIntoViewIfNeeded()
           await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth)).toBeGreaterThan(0)

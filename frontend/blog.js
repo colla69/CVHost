@@ -118,7 +118,12 @@ function markdownToHtml (markdown, images) {
       const ordered = /^\d/.test(line)
       const marker = ordered ? /^\d+\. / : /^- /
       const items = []
-      for (; i < lines.length && marker.test(lines[i]); i++) items.push(`<li>${inline(lines[i].replace(marker, ''))}</li>`)
+      while (i < lines.length && marker.test(lines[i])) {
+        // An indented line under an item continues it, as when a long item wraps in the editor.
+        const item = [lines[i].replace(marker, '')]
+        for (i++; i < lines.length && /^\s+\S/.test(lines[i]); i++) item.push(lines[i].trim())
+        items.push(`<li>${inline(item.join(' '))}</li>`)
+      }
       const tag = ordered ? 'ol' : 'ul'
       blocks.push(`<${tag}>${items.join('')}</${tag}>`)
     } else if (line.startsWith('>')) {
@@ -158,15 +163,17 @@ function hasFile (dir, name) {
   return fs.existsSync(dir) && fs.readdirSync(dir, { withFileTypes: true }).some(entry => entry.isFile() && entry.name === name)
 }
 
-// Code spans first, so their content is not read as bold, italic or a link.
+// Code spans are set aside behind a marker first, so their content is not read as bold, italic or a
+// link, and put back last, so a code span can still sit inside a link label (#179).
 function inline (text) {
-  return text.split(/(`[^`]+`)/).map(part => {
-    if (/^`[^`]+`$/.test(part)) return `<code>${escapeHtml(part.slice(1, -1))}</code>`
-    return escapeHtml(part)
-      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (all, label, href) => `<a href="${href}">${label}</a>`)
-      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-      .replace(/\*([^*]+)\*/g, '<em>$1</em>')
-  }).join('')
+  const codes = []
+  // The marker is a private-use character, which no post text contains.
+  const marked = text.replace(/`([^`]+)`/g, (all, code) => `${codes.push(`<code>${escapeHtml(code)}</code>`) - 1}`)
+  return escapeHtml(marked)
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (all, label, href) => `<a href="${href}">${label}</a>`)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+    .replace(/(\d+)/g, (all, index) => codes[index])
 }
 
 function escapeHtml (text) {
