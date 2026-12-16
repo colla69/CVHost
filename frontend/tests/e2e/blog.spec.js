@@ -1,4 +1,3 @@
-/* eslint-env browser */
 import { mkdirSync, mkdtempSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import path from 'path'

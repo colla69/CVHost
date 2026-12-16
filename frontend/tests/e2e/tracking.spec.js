@@ -1,4 +1,3 @@
-/* eslint-env browser */
 import { test, expect } from '@playwright/test'
 
 // Playwright's browser reports navigator.webdriver, and the site sends nothing to such a browser.

@@ -1,4 +1,3 @@
-/* eslint-env browser */
 import { expect } from '@playwright/test'
 import { PAGES } from '../../src/nav'
 import { PORT } from './port'

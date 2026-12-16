@@ -1,4 +1,3 @@
-/* eslint-env browser */
 import { test, expect } from '@playwright/test'
 import posts from '../../src/components/news/news.json'
 import projects from '../../src/components/projectInfos/project_infos.json'

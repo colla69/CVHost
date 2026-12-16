@@ -1,4 +1,3 @@
-/* eslint-env browser */
 import { test, expect } from '@playwright/test'
 import { LANGUAGES as SITE_LANGUAGES } from '../../src/i18n'
 import posts from '../../src/components/news/news.json'
