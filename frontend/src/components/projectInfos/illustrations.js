@@ -3,6 +3,20 @@
 // v-html. Colours come from classes styled in CoverArt.vue, so both themes work. No text in a picture:
 // it would need three languages.
 export const ILLUSTRATIONS = {
+  // Plugin marketplace: a shelf of standards, each one plugged into several projects.
+  30: `
+    <rect class="paper" x="40" y="34" width="70" height="112" rx="8"/>
+    <g class="soft">
+      <rect x="50" y="46" width="50" height="18" rx="4"/><rect x="50" y="70" width="50" height="18" rx="4"/>
+      <rect x="50" y="118" width="50" height="18" rx="4"/>
+    </g>
+    <rect class="hot" x="50" y="94" width="50" height="18" rx="4"/>
+    <g class="accent"><circle cx="60" cy="55" r="3"/><circle cx="60" cy="79" r="3"/><circle cx="60" cy="127" r="3"/></g>
+    <path class="accent-line" d="M114 103c22 0 22-53 44-53M114 103c22 0 22-13 44-13M114 103c22 0 22 27 44 27"/>
+    <g class="paper"><rect x="168" y="36" width="112" height="28" rx="6"/><rect x="168" y="76" width="112" height="28" rx="6"/><rect x="168" y="116" width="112" height="28" rx="6"/></g>
+    <g class="hot"><rect x="160" y="44" width="16" height="12" rx="2"/><rect x="160" y="84" width="16" height="12" rx="2"/><rect x="160" y="124" width="16" height="12" rx="2"/></g>
+    <path class="muted-line" d="M188 46h70M188 54h48M188 86h62M188 94h40M188 126h74M188 134h44"/>
+  `,
   // minion-army: an issue goes to a worker agent, a separate agent reviews the pull request, it merges into dev.
   29: `
     <rect class="paper" x="40" y="40" width="50" height="62" rx="5"/>
