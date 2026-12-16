@@ -8,7 +8,7 @@
   "scripts": {
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
-    "build:staging": "PUBLIC_PATH=/CVHost/ VUE_APP_STAGING=true vue-cli-service build && cp dist/index.html dist/404.html && printf 'User-agent: *\\nDisallow: /\\n' > dist/robots.txt",
+    "build:staging": "PUBLIC_PATH=/CVHost/ VUE_APP_STAGING=true VUE_APP_FAKE_API=true vue-cli-service build && cp dist/index.html dist/404.html && printf 'User-agent: *\\nDisallow: /\\n' > dist/robots.txt",
     "lint": "vue-cli-service lint",
     "test": "playwright test"
   },
