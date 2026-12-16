@@ -72,6 +72,12 @@ const ledgerDark = {
 // v-* directive where a template uses it, so the bundle holds only those (#152).
 export default createVuetify({
   icons: { defaultSet: 'mdi', aliases: { ...aliases, ...siteIcons }, sets: { mdi } },
+  // Vuetify 3's breakpoints. Vuetify 4 moved md to 840 and lg to 1145 (#163), which would show the
+  // seven menu links from 1145px, where they crowd the bar, and open certificates in a dialog from
+  // 840px. Only the JS reads these: no template uses Vuetify's grid or display classes.
+  display: {
+    thresholds: { xs: 0, sm: 600, md: 960, lg: 1280, xl: 1920, xxl: 2560 }
+  },
   theme: {
     defaultTheme: 'ledgerLight',
     themes: { ledgerLight, ledgerDark }

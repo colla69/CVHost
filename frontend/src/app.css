@@ -88,6 +88,95 @@
 	--lg-shadow: inset 0 0 0 1px rgba(140, 170, 255, 0.14), 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
+/* ── Reset ───────────────────────────────────────────────────────
+   Vuetify 3 shipped the ress.css reset; Vuetify 4 keeps only part of it
+   (#163). Every page was laid out on the full one, so the rules it
+   dropped are back here, copied from Vuetify 3.13.8. They sit in
+   Vuetify's own reset layer, so a Vuetify component and every rule of
+   this site still win over them, as before. Without them, paragraphs and
+   headings took the browser's margins and pages grew taller.
+   ──────────────────────────────────────────────────────────────── */
+
+@layer vuetify-core.reset {
+	html {
+		overflow-y: scroll;
+		word-break: normal;
+	}
+
+	* {
+		padding: 0;
+		margin: 0;
+	}
+
+	hr {
+		overflow: visible;
+		height: 0;
+	}
+
+	small {
+		font-size: 80%;
+	}
+
+	a {
+		background-color: transparent;
+	}
+
+	code,
+	kbd,
+	pre,
+	samp {
+		font-family: monospace, monospace;
+	}
+
+	pre {
+		font-size: 1em;
+	}
+
+	b,
+	strong {
+		font-weight: bolder;
+	}
+
+	sub,
+	sup {
+		font-size: 75%;
+		line-height: 0;
+		position: relative;
+		vertical-align: baseline;
+	}
+
+	sub {
+		bottom: -0.25em;
+	}
+
+	sup {
+		top: -0.5em;
+	}
+
+	textarea {
+		overflow: auto;
+		resize: vertical;
+	}
+
+	button,
+	select {
+		text-transform: none;
+	}
+
+	button,
+	input,
+	select,
+	textarea {
+		background-color: transparent;
+		border-style: none;
+	}
+
+	select {
+		-webkit-appearance: none;
+		appearance: none;
+	}
+}
+
 /* ── Base ────────────────────────────────────────────────────────
    The old rules here forced -webkit-text-fill-color: darkslategray
    globally, which overrode every Vuetify text colour and made a dark

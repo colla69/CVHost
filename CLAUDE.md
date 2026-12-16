@@ -10,7 +10,7 @@ Components have their own `CLAUDE.md`, which loads when a file in that folder is
 
 ## Stack
 
-- Vue 3 (Options API), Vuetify 3, vue-router 5 (since #162), built by Vite (since #151; vue-cli 5 on webpack before). JavaScript, no TypeScript.
+- Vue 3 (Options API), Vuetify 4 (since #163), vue-router 5 (since #162), built by Vite (since #151; vue-cli 5 on webpack before). JavaScript, no TypeScript.
   No store and no HTTP client library in the frontend.
 - **One backend, by the owner's decision of 2026-12-15 (#120):** a Lambda behind CloudFront at `/api/*`,
   with DynamoDB, for visitor analytics and blog comments. Don't remove it as a leftover: the old
