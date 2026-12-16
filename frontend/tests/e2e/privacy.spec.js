@@ -13,7 +13,8 @@ const STORED_FIELDS = [
   'Bot',
   'Browser language',
   'Country',
-  'Page view number'
+  'Page view number',
+  'Visit number'
 ]
 
 test('the privacy notice lists every analytics field the backend stores', async ({ page }) => {

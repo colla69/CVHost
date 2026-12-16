@@ -168,6 +168,15 @@ const STORED_FIELDS = [
       de: 'Eine Zufallszahl, die beim Laden der Seite erzeugt wird, nur im Speicher der Seite liegt und beim Verlassen verschwindet. Sie verbindet nur die Ankunfts- und die Verlassensmeldung eines Seitenaufrufs. Sie wird nicht in Ihrem Browser gespeichert, und jeder Seitenaufruf erhält eine neue, auch wenn Sie zu einem Tab zurückkehren.',
       it: 'Un numero casuale generato al caricamento della pagina, tenuto solo nella memoria della pagina e cancellato quando Lei la lascia. Serve solo a collegare l’avviso di arrivo e quello di uscita di una singola visualizzazione. Non viene salvato nel Suo browser e ogni visualizzazione ne riceve uno nuovo, anche quando Lei torna a una scheda.'
     }
+  },
+  {
+    id: 'visit-id',
+    name: { en: 'Visit number', de: 'Nummer des Besuchs', it: 'Numero della visita' },
+    detail: {
+      en: 'A second random number, made once when the site loads and kept only in the page\'s memory. It is sent with every page you open until you reload or close the tab, so that the pages of one visit can be counted as one visitor. It is not saved in your browser, and a reload or a new tab gets a new one.',
+      de: 'Eine zweite Zufallszahl, die einmal beim Laden der Website erzeugt wird und nur im Speicher der Seite liegt. Sie wird mit jeder Seite gesendet, die Sie öffnen, bis Sie die Seite neu laden oder den Tab schließen, damit die Seiten eines Besuchs als ein Besucher gezählt werden. Sie wird nicht in Ihrem Browser gespeichert, und nach einem Neuladen oder in einem neuen Tab gibt es eine neue.',
+      it: 'Un secondo numero casuale, generato una sola volta al caricamento del sito e tenuto solo nella memoria della pagina. Viene inviato con ogni pagina che Lei apre, finché non ricarica la pagina o chiude la scheda, così che le pagine di una visita contino come un solo visitatore. Non viene salvato nel Suo browser, e una pagina ricaricata o una nuova scheda ne ricevono uno nuovo.'
+    }
   }
 ]
 

@@ -45,9 +45,11 @@ from strangers: plain `{{ }}`, never `v-html`. `tests/e2e/admin.spec.js` answers
 ## Visitor tracking
 
 Since #122 every page view sends two beacons (`navigator.sendBeacon`) to the Lambda: `POST /api/visit/enter`
-with `{ id, path, referrer }` when a route is entered (the first load included), and `POST /api/visit/exit`
+with `{ id, visitId, path, referrer }` when a route is entered (the first load included), and `POST /api/visit/exit`
 with `{ id, visibleMs }` when the view ends: on a route change, when the tab is hidden, or on `pagehide`,
-whichever comes first. `id` is a random UUID kept in a variable, never stored on the device. `visibleMs`
+whichever comes first. `id` is a random UUID kept in a variable, never stored on the device. `visitId`
+is one more, made once per page load and sent with every view of it, so the dashboard counts a visit
+per page load (#189); a reload or a new tab starts a new one. `visibleMs`
 counts only the time the tab was in front. `referrer` is the host of an outside site, on the first view
 only. The Lambda rejects any other field, so what is sent is exactly the field list in `infra/CLAUDE.md`.
 A tab that is hidden and comes back starts a new view, because the Lambda takes one exit per view. A tab

@@ -33,7 +33,9 @@ code in `lambda/api/`, resources and the go-live steps in `README.md`). Until th
 and sets `apiOriginDomain` in `cdk.json`, the diagram above is the whole live setup. The boundary:
 
 - One function, one CloudFront behavior (`/api/*`, caching disabled), and DynamoDB: two tables,
-  `Visits` and `Comments`, as #121 asked. No server, no container, no VPC.
+  `Visits` and `Comments`, as #121 asked. No server, no container, no VPC. `Visits` has three
+  indexes, all sorted by `enterAt`: `byPath`, `byDay` and `byVisit` (one visit's views, #189).
+  DynamoDB adds one index per deploy.
 - The function URL is public: CloudFront's origin access control cannot sign a `sendBeacon` POST
   (it needs a body hash header the browser cannot set). Reserved concurrency caps calls at once,
   not calls per second, so it does not cap the bill: see `README.md`, Cost.
@@ -85,6 +87,7 @@ relying on a "yes".
 | Time zone | No | Only a script can read it (`Intl`) | Same reason as the screen size. Fairly sure. Country gives the same insight |
 | Country | Yes | CloudFront's `CloudFront-Viewer-Country` header | Art. 6(1)(f). Fairly sure. CloudFront derives it from the IP, and the IP itself is not kept |
 | Per-tab id in `sessionStorage` | **No** | – | Writing to `sessionStorage` is storage on the device, so § 25(1) applies, personal data or not (*Planet49*). Analytics is not strictly necessary, so it needs consent. Fairly sure. Instead, keep a random id **in a JavaScript variable** for the life of the page, and send it with the enter and exit beacons. **Uncertain** whether the EDPB's wide reading of Art. 5(3) covers memory too; it is the least invasive way to link the two |
+| Visit id | Yes, as `visitId` | A random id kept in a JavaScript variable for the life of the page, sent with every view of that page load (`frontend/src/tracking.js`). A reload or a new tab starts a new one | The same reasoning as the per-tab id row above: nothing is written to the device, so § 25(1) does not apply on the DSK's reading. **Uncertain** whether the EDPB's wide reading of Art. 5(3) covers memory too. Added on 2026-12-16 (#189), because the dashboard counted every page view as a visitor. Rows are grouped by the `byVisit` index (`visitId`, `enterAt`); a beacon without one, from a cached old bundle, stores the view's own `id` |
 | IP address, raw or truncated | **No** | – | A dynamic IP is personal data (*Breyer*). Once the country is known, analytics has no need for it, so minimisation says don't store it. Logging it briefly for security, for example against comment spam, is a separate question for the comments issue |
 
 ### The owner's decisions (2026-12-16, on PR #127)

@@ -38,13 +38,17 @@ export function sendBeacon (url, body) {
 }
 
 // The admin routes (#174), for /admin on staging and the dev server, which skip the Cognito sign-in.
-// Made-up visits: the same few rows on every day, so a range shows how the tables fill.
+// Made-up views: the same few rows on every day, so a range shows how the tables fill. `visit` names
+// the page load a view belongs to (#189): visit a has three views, so the totals show visits and
+// views apart. A visit's first view carries its referrer.
 const SAMPLE_VISITS = [
-  { path: '/', referrer: 'linkedin.com', country: 'DE', browser: 'Firefox', os: 'Linux', device: 'desktop', lang: 'de', bot: false },
-  { path: '/', country: 'IT', browser: 'Chrome', os: 'Android', device: 'mobile', lang: 'it', bot: false },
-  { path: '/projectInfos', referrer: 'github.com', country: 'DE', browser: 'Safari', os: 'iOS', device: 'mobile', lang: 'en', bot: false },
-  { path: '/blog/placeholder', country: 'AT', browser: 'Edge', os: 'Windows', device: 'tablet', lang: 'de', bot: false },
-  { path: '/', country: 'US', browser: 'other', os: 'other', device: 'desktop', bot: true, botReason: 'Googlebot' }
+  { visit: 'a', path: '/', referrer: 'linkedin.com', country: 'DE', browser: 'Firefox', os: 'Linux', device: 'desktop', lang: 'de', bot: false },
+  { visit: 'b', path: '/', country: 'IT', browser: 'Chrome', os: 'Android', device: 'mobile', lang: 'it', bot: false },
+  { visit: 'a', path: '/projectInfos', country: 'DE', browser: 'Firefox', os: 'Linux', device: 'desktop', lang: 'de', bot: false },
+  { visit: 'c', path: '/projectInfos', referrer: 'github.com', country: 'DE', browser: 'Safari', os: 'iOS', device: 'mobile', lang: 'en', bot: false },
+  { visit: 'a', path: '/blog/placeholder', country: 'DE', browser: 'Firefox', os: 'Linux', device: 'desktop', lang: 'de', bot: false },
+  { visit: 'd', path: '/blog/placeholder', country: 'AT', browser: 'Edge', os: 'Windows', device: 'tablet', lang: 'de', bot: false },
+  { visit: 'e', path: '/', country: 'US', browser: 'other', os: 'other', device: 'desktop', bot: true, botReason: 'Googlebot' }
 ]
 
 // Pending comments by made-up people. One holds markup, to show it renders as text.
@@ -55,7 +59,8 @@ let pendingComments = [
 
 export async function adminVisits (from, to) {
   return daysBetween(from, to).flatMap((day, dayIndex) =>
-    SAMPLE_VISITS.slice(0, 2 + (dayIndex % SAMPLE_VISITS.length)).map((visit, i) => ({ ...visit, id: day + '-' + i, day, enterAt: day + 'T12:00:00.000Z' })))
+    SAMPLE_VISITS.slice(0, 2 + (dayIndex % SAMPLE_VISITS.length)).map(({ visit, ...view }, i) =>
+      ({ ...view, id: day + '-' + i, visitId: day + '-' + visit, day, enterAt: day + 'T12:0' + i + ':00.000Z' })))
 }
 
 export async function adminComments () {

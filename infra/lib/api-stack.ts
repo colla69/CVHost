@@ -43,8 +43,8 @@ export class ApiStack extends cdk.Stack {
     super(scope, id, props)
 
     // One row per page view, keyed by the in-memory id the page sends with its enter and exit
-    // beacons. The two indexes answer the later dashboard's questions without a scan: "views of one
-    // page over a date range" and "all views on one day". No TTL: the owner keeps the raw rows
+    // beacons. The indexes answer the dashboard's questions without a scan: "views of one page over
+    // a date range", "all views on one day" and "the views of one visit". No TTL: the owner keeps the raw rows
     // (decision 4). RETAIN, because a stack delete must never take the history with it.
     const visits = new dynamodb.TableV2(this, 'Visits', {
       partitionKey: { name: 'id', type: dynamodb.AttributeType.STRING },
@@ -59,6 +59,13 @@ export class ApiStack extends cdk.Stack {
         {
           indexName: 'byDay',
           partitionKey: { name: 'day', type: dynamodb.AttributeType.STRING },
+          sortKey: { name: 'enterAt', type: dynamodb.AttributeType.STRING }
+        },
+        // The views of one page load, in order (#189). DynamoDB adds one index per update, so a
+        // fourth one needs a deploy of its own.
+        {
+          indexName: 'byVisit',
+          partitionKey: { name: 'visitId', type: dynamodb.AttributeType.STRING },
           sortKey: { name: 'enterAt', type: dynamodb.AttributeType.STRING }
         }
       ]

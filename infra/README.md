@@ -66,7 +66,7 @@ the EU (decision 3 in `CLAUDE.md`). It holds:
 
 | Resource | What it is |
 | --- | --- |
-| `Visits` table | DynamoDB, on demand, `RETAIN`, no TTL. One row per page view, keyed by `id`, the random id the page keeps in memory and sends with its enter and exit beacons. Index `byPath` (`path`, `enterAt`) answers "views of one page over a date range"; index `byDay` (`day`, `enterAt`) answers "all views on one day". Other fields: `exitAt`, `visibleMs`, `referrer` (host only), `browser`, `os`, `device`, `lang`, `country`, `bot`, `botReason`. No IP, no raw user agent |
+| `Visits` table | DynamoDB, on demand, `RETAIN`, no TTL. One row per page view, keyed by `id`, the random id the page keeps in memory and sends with its enter and exit beacons. Index `byPath` (`path`, `enterAt`) answers "views of one page over a date range"; index `byDay` (`day`, `enterAt`) answers "all views on one day"; index `byVisit` (`visitId`, `enterAt`) returns the views of one visit, one page load, in order (#189). Other fields: `visitId` (the view's own `id` when an old bundle sent none), `exitAt`, `visibleMs`, `referrer` (host only), `browser`, `os`, `device`, `lang`, `country`, `bot`, `botReason`. No IP, no raw user agent |
 | `Comments` table | DynamoDB, on demand, `RETAIN`. Key `slug` + `createdAt` (ISO time plus a short random suffix). Fields `name`, `text`, `status` (`pending`, `approved` or `rejected`). New comments are `pending`; `scripts/comments.py` lists them and approves or rejects one |
 | `ApiFunction` | One Node 22 Lambda on Arm, 128 MB, 5 s timeout, **reserved concurrency 5**, logs kept one month. Code in `lambda/api/`, bundled by esbuild at synth with `isbot` inside and the AWS SDK left to the runtime |
 | Function URL | Public (auth `NONE`), see below |
