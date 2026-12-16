@@ -20,8 +20,8 @@
     "outputs": "cdk deploy --outputs-file cdk-outputs.json"
   },
   "devDependencies": {
-    "@types/node": "^22.10.2",
-    "aws-cdk": "^2.1148.0",
+    "@types/node": "^22.20.8",
+    "aws-cdk": "^2.1151.0",
     "esbuild": "^0.28.2",
     "isbot": "^5.2.5",
     "ts-node": "^10.9.2",
