@@ -27,8 +27,7 @@
         </div>
       </div>
 
-      <!-- Hand-authored copy from COPY below; never external input. -->
-      <p class="foot-fine" v-html="t.fine"></p>
+      <p class="foot-fine">{{ t.fine }}</p>
     </div>
   </footer>
 </template>
@@ -44,24 +43,21 @@ const COPY = {
     pages: 'Pages',
     elsewhere: 'Elsewhere',
     email: 'Email',
-    fine: 'Built with Vue and Vuetify. Photography credits in <code>public/img/CREDITS.md</code>. ' +
-      'No trackers, no cookies, no third-party fonts.'
+    fine: 'Built with Vue and Vuetify. No cookies, no third-party trackers or fonts.'
   },
   de: {
     role: 'Senior IT Consultant · München',
     pages: 'Seiten',
     elsewhere: 'Anderswo',
     email: 'E-Mail',
-    fine: 'Gebaut mit Vue und Vuetify. Bildnachweise in <code>public/img/CREDITS.md</code>. ' +
-      'Keine Tracker, keine Cookies, keine Schriften von Drittanbietern.'
+    fine: 'Gebaut mit Vue und Vuetify. Keine Cookies, keine Tracker oder Schriften von Drittanbietern.'
   },
   it: {
     role: 'Senior IT Consultant · Monaco di Baviera',
     pages: 'Pagine',
     elsewhere: 'Altrove',
     email: 'E-mail',
-    fine: 'Realizzato con Vue e Vuetify. Crediti fotografici in <code>public/img/CREDITS.md</code>. ' +
-      'Nessun tracker, nessun cookie, nessun font di terze parti.'
+    fine: 'Realizzato con Vue e Vuetify. Nessun cookie, nessun tracker o font di terze parti.'
   }
 }
 
@@ -151,10 +147,5 @@ export default {
   border-top: 1px solid var(--lg-rule);
   font-size: 0.8125rem;
   color: var(--lg-faint);
-}
-
-.foot-fine :deep(code) {
-  font-family: var(--lg-mono);
-  font-size: 0.9em;
 }
 </style>
