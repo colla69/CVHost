@@ -135,9 +135,11 @@ unless the request carries `Authorization: Bearer <access token>` from the admin
     the `createdAt` suffix that approve and reject need. Read from the `byStatus` index on `Comments`.
   - `POST /api/admin/comments/approve` and `/reject`, body `{"slug": …, "createdAt": …}`: the same
     status change as `scripts/comments.py`. `404` when there is no such comment.
-- **CloudFront** forwards `Authorization` on `/api/*` through the origin request policy
+- **CloudFront** forwards `Authorization` on `/api/*` through a custom cache policy `ApiCache`
   (`apiBehavior` in `lib/site-stack.ts`). Without that, CloudFront strips it from `GET` and the admin
-  reads always answer `401`. The cache policy stays `CACHING_DISABLED`, so no response is cached.
+  reads always answer `401`. CDK refuses `Authorization` in an origin request policy, although the
+  AWS guide lists that way too. A cache key header needs a TTL above 0, so the max TTL is 1 second
+  and the default 0. With the Lambda's `Cache-Control: no-store`, nothing is cached in practice.
 - **Cost** (checked 2026-12-16 on aws.amazon.com/cognito/pricing): Lite and Essentials include 10,000
   monthly active users free per account, and that free tier does not expire after 12 months. Plus has
   no free tier. SMS and email codes are billed separately through SNS and SES, so the pool uses TOTP

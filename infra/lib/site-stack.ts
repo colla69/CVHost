@@ -209,16 +209,29 @@ export class SiteStack extends cdk.Stack {
   // foreign one) and no cookies. CloudFront still adds X-Forwarded-For; the Lambda never stores it.
   //
   // Authorization carries the admin's Cognito access token (#173). CloudFront strips it from GET
-  // and HEAD unless a policy names it, so the admin GET routes would always answer 401. The AWS
-  // guide (add-origin-custom-headers.html, "Configure CloudFront to forward the Authorization
-  // header", read 2026-12-16) allows naming it in an origin request policy, as here. That keeps
-  // the cache policy at CACHING_DISABLED: the same guide warns that a cached response could reach
-  // a viewer without the token, and with no cache there is nothing to serve.
+  // and HEAD unless a policy names it, so without the cache policy below the admin GET routes
+  // would always answer 401. The AWS guide (add-origin-custom-headers.html, read 2026-12-16) also
+  // lists an origin request policy as a way, but CDK refuses Authorization there
+  // (CannotPassAuthorizationOrAcceptEncodingHeaders), so it goes into the cache key instead.
+  // CloudFront refuses cache key headers when every TTL is 0, which is what CACHING_DISABLED is,
+  // so the max TTL is 1 second. Nothing is cached in practice: the default TTL is 0 and the Lambda
+  // sends Cache-Control: no-store on every answer. Were something cached, the token is in the key,
+  // so it could only reach the same token.
   private apiBehavior (apiOriginDomain: string): cloudfront.BehaviorOptions {
+    const cachePolicy = new cloudfront.CachePolicy(this, 'ApiCache', {
+      comment: 'CVHost /api: no caching; Authorization in the key so CloudFront forwards it',
+      minTtl: cdk.Duration.seconds(0),
+      defaultTtl: cdk.Duration.seconds(0),
+      maxTtl: cdk.Duration.seconds(1),
+      headerBehavior: cloudfront.CacheHeaderBehavior.allowList('Authorization'),
+      queryStringBehavior: cloudfront.CacheQueryStringBehavior.all(),
+      cookieBehavior: cloudfront.CacheCookieBehavior.none()
+    })
+
     const originRequestPolicy = new cloudfront.OriginRequestPolicy(this, 'ApiOriginRequest', {
-      comment: 'CVHost /api: user agent, language, country, admin token and the query string only',
+      comment: 'CVHost /api: user agent, language, country and the query string only',
       headerBehavior: cloudfront.OriginRequestHeaderBehavior.allowList(
-        'User-Agent', 'Accept-Language', 'Content-Type', 'CloudFront-Viewer-Country', 'Authorization'
+        'User-Agent', 'Accept-Language', 'Content-Type', 'CloudFront-Viewer-Country'
       ),
       queryStringBehavior: cloudfront.OriginRequestQueryStringBehavior.all(),
       cookieBehavior: cloudfront.OriginRequestCookieBehavior.none()
@@ -230,7 +243,7 @@ export class SiteStack extends cdk.Stack {
       }),
       viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
       allowedMethods: cloudfront.AllowedMethods.ALLOW_ALL,
-      cachePolicy: cloudfront.CachePolicy.CACHING_DISABLED,
+      cachePolicy,
       originRequestPolicy,
       responseHeadersPolicy: cloudfront.ResponseHeadersPolicy.SECURITY_HEADERS,
       compress: true
