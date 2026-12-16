@@ -27,14 +27,16 @@ import CoverArt from '@/components/CoverArt.vue'
 import BlogComments from '@/components/blog/BlogComments.vue'
 import { SITE_NAME } from '@/nav'
 import { fetchPost, formatPostDate } from '@/blog/posts'
-import { COMMENTS_ENABLED } from '@/blog/comments'
 
 export default {
   name: 'BlogPost',
   components: { CoverArt, BlogComments },
   data () {
     return {
-      commentsEnabled: COMMENTS_ENABLED,
+      // /api exists only behind CloudFront: the staging copy on GitHub Pages has none, so it shows no
+      // comments and sends nothing (frontend/CLAUDE.md, Staging build). Read here, not in
+      // src/blog/comments.js, because the tests load that file in Node, where import.meta fails.
+      commentsEnabled: !import.meta.env.VITE_STAGING,
       post: null,
       missing: false,
       failed: false

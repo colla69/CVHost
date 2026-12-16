@@ -5,10 +5,6 @@ const COMMENTS = '/api/comments'
 export const MAX_NAME = 80
 export const MAX_TEXT = 2000
 
-// /api exists only behind CloudFront: the staging copy on GitHub Pages has none, so it shows no
-// comments and sends nothing (frontend/CLAUDE.md, Staging build).
-export const COMMENTS_ENABLED = !process.env.VUE_APP_STAGING
-
 // [{ name, text, createdAt }], approved comments only, oldest first.
 export async function fetchComments (slug) {
   const response = await fetch(COMMENTS + '?slug=' + encodeURIComponent(slug))

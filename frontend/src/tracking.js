@@ -34,7 +34,7 @@ export default function trackVisits (router) {
 }
 
 function trackingPossible () {
-  return !process.env.VUE_APP_STAGING && !navigator.webdriver &&
+  return !import.meta.env.VITE_STAGING && !navigator.webdriver &&
     typeof navigator.sendBeacon === 'function' && typeof crypto.randomUUID === 'function'
 }
 

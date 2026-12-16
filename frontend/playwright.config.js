@@ -13,7 +13,8 @@ export default defineConfig({
     command: `npm run serve -- --port ${PORT}`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: true,
-    // The first webpack compile takes 20-30 s, longer on a busy machine.
+    // Vite starts in a second, but compiles each module on first request, so the
+    // first page is slow; the margin is for a busy machine.
     timeout: 180000
   }
 })
