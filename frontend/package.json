@@ -2,10 +2,13 @@
   "name": "frontend",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
     "serve": "vite",
     "build": "vite build",
-    "build:staging": "VITE_STAGING=true vite build --base /CVHost/ && cp dist/index.html dist/404.html && printf 'User-agent: *\\nDisallow: /\\n' > dist/robots.txt",
+    "build:staging": "VITE_STAGING=true VITE_FAKE_API=true vite build --base /CVHost/ && cp dist/index.html dist/404.html && printf 'User-agent: *\\nDisallow: /\\n' > dist/robots.txt",
     "lint": "eslint --ext .js,.mjs,.vue --fix src tests *.js *.mjs .eslintrc.js",
     "test": "playwright test"
   },

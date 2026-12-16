@@ -14,7 +14,7 @@
         <!-- Built from the owner's own markdown in src/blog/ (blog.js); never external input. -->
         <div class="article-text lg-prose" @click="followSiteLink" v-html="post.html"></div>
       </article>
-      <BlogComments v-if="post && commentsEnabled" :slug="post.slug" />
+      <BlogComments v-if="post" :slug="post.slug" />
 
       <p v-if="missing" class="lg-prose missing">There is no post at this address.</p>
       <p v-else-if="failed" class="lg-prose missing">The post could not be loaded. Please try again later.</p>
@@ -33,10 +33,6 @@ export default {
   components: { CoverArt, BlogComments },
   data () {
     return {
-      // /api exists only behind CloudFront: the staging copy on GitHub Pages has none, so it shows no
-      // comments and sends nothing (frontend/CLAUDE.md, Staging build). Read here, not in
-      // src/blog/comments.js, because the tests load that file in Node, where import.meta fails.
-      commentsEnabled: !import.meta.env.VITE_STAGING,
       post: null,
       missing: false,
       failed: false

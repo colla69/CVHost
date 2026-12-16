@@ -5,8 +5,13 @@ const COMMENTS = '/api/comments'
 export const MAX_NAME = 80
 export const MAX_TEXT = 2000
 
+// Each `if` spells out process.env.VITE_FAKE_API on purpose: vite.config.mjs defines it as a constant,
+// so the build leaves the fake out of the production bundle entirely (#146, frontend/CLAUDE.md,
+// Staging build). Not import.meta.env: the tests load this file in Node, where import.meta fails.
+
 // [{ name, text, createdAt }], approved comments only, oldest first.
 export async function fetchComments (slug) {
+  if (process.env.VITE_FAKE_API === 'true') return (await import('@/fakeApi')).fetchComments(slug)
   const response = await fetch(COMMENTS + '?slug=' + encodeURIComponent(slug))
   if (!response.ok) throw new Error('comments ' + slug + ': ' + response.status)
   const comments = await response.json()
@@ -15,8 +20,10 @@ export async function fetchComments (slug) {
 }
 
 // `website` is the hidden honeypot field: the server drops a comment that fills it, with the same
-// answer it gives a real one.
+// answer it gives a real one. The real server shows nothing before moderation; the fake returns the
+// comment so that it shows at once.
 export async function sendComment ({ slug, name, text, website }) {
+  if (process.env.VITE_FAKE_API === 'true') return (await import('@/fakeApi')).sendComment({ slug, name, text, website })
   const response = await fetch(COMMENTS, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },

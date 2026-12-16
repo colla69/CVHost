@@ -8,8 +8,8 @@
 // visibleMs is the time the page was really in front.
 //
 // The owner's own visits stay out: localStorage key 'lg-notrack' set means nothing is sent.
-// Automated browsers (navigator.webdriver) send nothing either, and nor does the staging copy,
-// which has no /api (frontend/CLAUDE.md, Staging build).
+// Automated browsers (navigator.webdriver) send nothing either. The staging copy and the dev server
+// have no /api: there the beacons go to the in-browser fake (#146, frontend/CLAUDE.md, Staging build).
 
 export const NO_TRACK_KEY = 'lg-notrack'
 const ENDPOINT = '/api/visit/'
@@ -34,7 +34,7 @@ export default function trackVisits (router) {
 }
 
 function trackingPossible () {
-  return !import.meta.env.VITE_STAGING && !navigator.webdriver &&
+  return !navigator.webdriver &&
     typeof navigator.sendBeacon === 'function' && typeof crypto.randomUUID === 'function'
 }
 
@@ -57,6 +57,12 @@ function endView () {
 // Read at every send, so setting the key takes effect without a reload.
 function send (kind, body) {
   if (localStorage.getItem(NO_TRACK_KEY) !== null) return
+  // Spelled out, not a constant of this module: vite.config.mjs defines it, so the build leaves the
+  // fake out of the production bundle.
+  if (process.env.VITE_FAKE_API === 'true') {
+    import('@/fakeApi').then(api => api.sendBeacon(ENDPOINT + kind, body), () => {})
+    return
+  }
   navigator.sendBeacon(ENDPOINT + kind, JSON.stringify(body))
 }
 

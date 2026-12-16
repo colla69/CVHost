@@ -16,8 +16,11 @@
     <p v-else-if="loadFailed" class="lg-prose comments-note">{{ t.loadFailed }}</p>
     <p v-else-if="loaded" class="lg-prose comments-note">{{ t.none }}</p>
 
-    <p v-if="sent" class="lg-prose comments-sent" role="status">{{ t.sent }}</p>
-    <form v-else class="comment-form" @submit.prevent="send">
+    <!-- Staging and the dev server talk to the in-browser fake of /api (#146), not to the Lambda. -->
+    <p v-if="demo" class="lg-prose comments-note comments-demo">{{ t.demo }}</p>
+    <!-- The fake shows a comment at once, so the notes about approval would be wrong there. -->
+    <p v-if="sent && !demo" class="lg-prose comments-sent" role="status">{{ t.sent }}</p>
+    <form v-else-if="!sent" class="comment-form" @submit.prevent="send">
       <label class="field">
         <span class="field-label">{{ t.name }}</span>
         <input v-model="name" name="name" class="field-input" required :maxlength="maxName" autocomplete="name">
@@ -30,7 +33,7 @@
       <div class="honeypot" aria-hidden="true">
         <label>Website <input v-model="website" name="website" tabindex="-1" autocomplete="off"></label>
       </div>
-      <p class="lg-prose comments-note">{{ t.moderated }}</p>
+      <p v-if="!demo" class="lg-prose comments-note">{{ t.moderated }}</p>
       <p v-if="sendFailed" class="lg-prose comments-error" role="alert">{{ t.sendFailed }}</p>
       <button type="submit" class="send" :disabled="sending">{{ t.send }}</button>
     </form>
@@ -52,7 +55,8 @@ const COPY = {
     moderated: 'I read every comment before it appears here.',
     send: 'Send',
     sent: 'Thank you. Your comment will appear here once I have approved it.',
-    sendFailed: 'Your comment could not be sent. Please try again later.'
+    sendFailed: 'Your comment could not be sent. Please try again later.',
+    demo: 'This is a demo: comments here go nowhere, and they vanish when you reload the page.'
   },
   de: {
     heading: 'Kommentare',
@@ -63,7 +67,8 @@ const COPY = {
     moderated: 'Ich lese jeden Kommentar, bevor er hier erscheint.',
     send: 'Senden',
     sent: 'Vielen Dank. Ihr Kommentar erscheint hier, sobald ich ihn freigegeben habe.',
-    sendFailed: 'Ihr Kommentar konnte nicht gesendet werden. Bitte versuchen Sie es später noch einmal.'
+    sendFailed: 'Ihr Kommentar konnte nicht gesendet werden. Bitte versuchen Sie es später noch einmal.',
+    demo: 'Dies ist eine Demo: Kommentare werden hier nirgendwohin gesendet und verschwinden, wenn Sie die Seite neu laden.'
   },
   it: {
     heading: 'Commenti',
@@ -74,7 +79,8 @@ const COPY = {
     moderated: 'Leggo ogni commento prima che appaia qui.',
     send: 'Invia',
     sent: 'Grazie. Il Suo commento apparirà qui dopo che l\'avrò approvato.',
-    sendFailed: 'Non è stato possibile inviare il Suo commento. Riprovi più tardi.'
+    sendFailed: 'Non è stato possibile inviare il Suo commento. Riprovi più tardi.',
+    demo: 'Questa è una demo: qui i commenti non vanno da nessuna parte e scompaiono quando ricarica la pagina.'
   }
 }
 
@@ -95,7 +101,8 @@ export default {
       sent: false,
       sendFailed: false,
       maxName: MAX_NAME,
-      maxText: MAX_TEXT
+      maxText: MAX_TEXT,
+      demo: process.env.VITE_FAKE_API === 'true'
     }
   },
   computed: {
@@ -119,7 +126,9 @@ export default {
       this.sending = true
       this.sendFailed = false
       try {
-        await sendComment({ slug: this.slug, name: this.name, text: this.text, website: this.website })
+        // Only the fake of /api returns the comment, to show it at once (#146).
+        const shown = await sendComment({ slug: this.slug, name: this.name, text: this.text, website: this.website })
+        if (shown) this.comments.push(shown)
         this.sent = true
         this.name = ''
         this.text = ''
