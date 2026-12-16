@@ -7,6 +7,12 @@
 // Lambda accepts one exit per view, so a tab that comes back into view starts a new view. That way
 // visibleMs is the time the page was really in front.
 //
+// A visit is one page load (owner decision of 2026-12-16, #189): the dashboard had counted every
+// click as a new visitor. visitId is made once when this module loads, kept in its memory only and
+// sent with every enter beacon, so the views of one page load are grouped. A reload or a new tab
+// starts a new visit. Nothing is stored on the device for it: no sessionStorage, no localStorage,
+// no cookie.
+//
 // The owner's own visits stay out: localStorage key 'lg-notrack' set means nothing is sent.
 // Automated browsers (navigator.webdriver) send nothing either. The staging copy and the dev server
 // have no /api: there the beacons go to the in-browser fake (#146, frontend/CLAUDE.md, Staging build).
@@ -14,6 +20,9 @@
 export const NO_TRACK_KEY = 'lg-notrack'
 const ENDPOINT = '/api/visit/'
 
+// Guarded, because an old browser without randomUUID must still load the module; trackingPossible
+// then turns tracking off.
+const visitId = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : undefined
 let view = null
 // Sent with the first view only: later views come from this site.
 let referrer
@@ -43,7 +52,7 @@ function trackingPossible () {
 function startView (path) {
   if (document.visibilityState === 'hidden') return
   view = { id: crypto.randomUUID(), path, visibleSince: performance.now() }
-  send('enter', { id: view.id, path, referrer })
+  send('enter', { id: view.id, visitId, path, referrer })
   referrer = undefined
 }
 

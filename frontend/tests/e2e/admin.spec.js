@@ -5,11 +5,15 @@ import { test, expect } from '@playwright/test'
 // The fake of staging is checked in tests/staging/staging.spec.js.
 const TOKEN = 'made-up-access-token'
 
+// Visit a has two views, visit b one. Row 3 predates visit ids (#189) and counts as its own visit.
+// Visit c is a bot. Visit a's second view comes from another country on purpose: a visit takes its
+// country, browser and device from its first view.
 const VISITS = [
-  { id: '1', day: '2026-12-10', path: '/', referrer: 'example.org', country: 'DE', browser: 'Firefox', os: 'Linux', device: 'desktop', bot: false },
-  { id: '2', day: '2026-12-10', path: '/news', country: 'IT', browser: 'Chrome', os: 'Android', device: 'mobile', bot: false },
-  { id: '3', day: '2026-12-11', path: '/', referrer: 'example.org', country: 'DE', browser: 'Firefox', os: 'Linux', device: 'desktop', bot: false },
-  { id: '4', day: '2026-12-11', path: '/', country: 'US', browser: 'other', os: 'other', device: 'desktop', bot: true, botReason: 'ExampleBot' }
+  { id: '1', visitId: 'visit-aaaa', day: '2026-12-10', enterAt: '2026-12-10T10:00:00.000Z', path: '/', referrer: 'example.org', country: 'DE', browser: 'Firefox', os: 'Linux', device: 'desktop', bot: false },
+  { id: '5', visitId: 'visit-aaaa', day: '2026-12-10', enterAt: '2026-12-10T10:01:00.000Z', path: '/news', country: 'AT', browser: 'Chrome', os: 'Linux', device: 'mobile', bot: false },
+  { id: '2', visitId: 'visit-bbbb', day: '2026-12-10', enterAt: '2026-12-10T11:00:00.000Z', path: '/news', country: 'IT', browser: 'Chrome', os: 'Android', device: 'mobile', bot: false },
+  { id: '3', day: '2026-12-11', enterAt: '2026-12-11T09:00:00.000Z', path: '/', referrer: 'example.org', country: 'DE', browser: 'Firefox', os: 'Linux', device: 'desktop', bot: false },
+  { id: '4', visitId: 'visit-cccc', day: '2026-12-11', enterAt: '2026-12-11T10:00:00.000Z', path: '/', country: 'US', browser: 'other', os: 'other', device: 'desktop', bot: true, botReason: 'ExampleBot' }
 ]
 
 function pendingComments () {
@@ -56,16 +60,35 @@ test('shows the visits of the range, bots left out, with the token sent', async 
   await page.locator('input[type="date"]').nth(1).fill('2026-12-11')
   await page.getByRole('button', { name: 'Show' }).click()
 
-  await expect(page.locator('main .total')).toHaveText('3 views, not counting 1 from bots')
+  await expect(page.locator('main .total')).toHaveText('3 visits, 4 page views, not counting 1 from bots')
   await expect(page.locator('[data-table="page"] tr').first()).toContainText('/2')
+  await expect(page.locator('[data-table="page"]')).toContainText('/news2')
   await expect(page.locator('[data-table="referrer"]')).toContainText('example.org2')
-  await expect(page.locator('[data-table="country"]')).toContainText('DE2')
-  await expect(page.locator('[data-table="device"]')).toContainText('mobile1')
   await expect(page.locator('[data-table="day"] tr')).toHaveCount(2)
 
   const visits = calls.filter(call => call.path === '/api/admin/visits')
   expect(visits.at(-1).query).toBe('?from=2026-12-10&to=2026-12-11')
   expect(calls.every(call => call.auth === 'Bearer ' + TOKEN)).toBe(true)
+})
+
+test('country, browser and device count visits, each from its first view', async ({ page }) => {
+  await signedIn(page)
+  await fakeAdminApi(page)
+  await page.goto('/admin')
+  await page.locator('input[type="date"]').first().fill('2026-12-10')
+  await page.locator('input[type="date"]').nth(1).fill('2026-12-11')
+  await page.getByRole('button', { name: 'Show' }).click()
+
+  const country = page.locator('[data-table="country"] tr')
+  await expect(country).toHaveCount(2)
+  await expect(country.first()).toContainText('DE2')
+  await expect(country.nth(1)).toContainText('IT1')
+  const browser = page.locator('[data-table="browser"] tr')
+  await expect(browser.first()).toContainText('Firefox2')
+  await expect(browser.nth(1)).toContainText('Chrome1')
+  const device = page.locator('[data-table="device"] tr')
+  await expect(device.first()).toContainText('desktop2')
+  await expect(device.nth(1)).toContainText('mobile1')
 })
 
 test('a range over 31 days is refused before any call', async ({ page }) => {

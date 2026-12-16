@@ -26,14 +26,14 @@ test('a navigation ends one view and starts the next', async ({ page }) => {
   const [first, exit, second] = beacons
   // Exact keys: the Lambda answers 400 to any field it does not know.
   expect(first.kind).toBe('enter')
-  expect(Object.keys(first.body).sort()).toEqual(['id', 'path'])
+  expect(Object.keys(first.body).sort()).toEqual(['id', 'path', 'visitId'])
   expect(first.body.path).toBe('/news')
   expect(first.body.id).toMatch(/^[A-Za-z0-9-]{8,64}$/)
   expect(exit.kind).toBe('exit')
   expect(Object.keys(exit.body).sort()).toEqual(['id', 'visibleMs'])
   expect(exit.body.id).toBe(first.body.id)
   expect(Number.isInteger(exit.body.visibleMs)).toBe(true)
-  expect(second).toEqual({ kind: 'enter', body: { id: second.body.id, path: '/blog' } })
+  expect(second).toEqual({ kind: 'enter', body: { id: second.body.id, path: '/blog', visitId: first.body.visitId } })
   expect(second.body.id).not.toBe(first.body.id)
 })
 
@@ -44,6 +44,25 @@ async function setVisibility (page, state) {
     document.dispatchEvent(new Event('visibilitychange'))
   }, state)
 }
+
+// A visit is one page load (#189): the visit id lives in a variable, so only a reload changes it.
+test('the views of one page load share a visit id, and a reload starts a new visit', async ({ page }) => {
+  const beacons = await recordBeacons(page)
+  await page.goto('/news')
+  await expect.poll(() => beacons.length).toBe(1)
+  await page.locator('nav.links a[href="/blog"]').click()
+  await expect.poll(() => beacons.length).toBe(3)
+  const [first, , second] = beacons
+  expect(first.body.visitId).toMatch(/^[A-Za-z0-9-]{8,64}$/)
+  expect(second.body.visitId).toBe(first.body.visitId)
+
+  await page.reload()
+  const enters = () => beacons.filter(beacon => beacon.kind === 'enter')
+  await expect.poll(() => enters().length).toBe(3)
+  expect(enters()[2].body.path).toBe('/blog')
+  expect(enters()[2].body.visitId).toMatch(/^[A-Za-z0-9-]{8,64}$/)
+  expect(enters()[2].body.visitId).not.toBe(first.body.visitId)
+})
 
 test('hiding the tab ends the view, and coming back starts a new one', async ({ page }) => {
   const beacons = await recordBeacons(page)
@@ -56,7 +75,7 @@ test('hiding the tab ends the view, and coming back starts a new one', async ({ 
 
   await setVisibility(page, 'visible')
   await expect.poll(() => beacons.length).toBe(3)
-  expect(beacons[2].body).toEqual({ id: expect.any(String), path: '/news' })
+  expect(beacons[2].body).toEqual({ id: expect.any(String), path: '/news', visitId: beacons[0].body.visitId })
   expect(beacons[2].body.id).not.toBe(beacons[0].body.id)
 })
 

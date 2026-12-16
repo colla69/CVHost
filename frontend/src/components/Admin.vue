@@ -26,7 +26,7 @@
           </form>
           <p v-if="rangeProblem" class="lg-prose note" role="alert">{{ rangeProblem }}</p>
           <template v-if="stats">
-            <p class="lg-prose total lg-tnum">{{ t.total(stats.total, stats.bots) }}</p>
+            <p class="lg-prose total lg-tnum">{{ t.total(stats.visits, stats.views, stats.bots) }}</p>
             <div class="tables">
               <div v-for="table in tables" :key="table.id" class="lg-card stat-card" :data-table="table.id">
                 <h3 class="lg-eyebrow card-head">{{ table.heading }}</h3>
@@ -95,7 +95,7 @@ const COPY = {
     to: 'To',
     show: 'Show',
     badRange: n => 'Choose a range of 1 to ' + n + ' days.',
-    total: (views, bots) => views + ' views, not counting ' + bots + ' from bots',
+    total: (visits, views, bots) => visits + ' visits, ' + views + ' page views, not counting ' + bots + ' from bots',
     perDay: 'Per day',
     perPage: 'Per page',
     referrers: 'Top referring sites',
@@ -124,7 +124,7 @@ const COPY = {
     to: 'Bis',
     show: 'Anzeigen',
     badRange: n => 'Wählen Sie einen Zeitraum von 1 bis ' + n + ' Tagen.',
-    total: (views, bots) => views + ' Aufrufe, ohne die ' + bots + ' von Bots',
+    total: (visits, views, bots) => visits + ' Besuche, ' + views + ' Seitenaufrufe, ohne die ' + bots + ' von Bots',
     perDay: 'Pro Tag',
     perPage: 'Pro Seite',
     referrers: 'Häufigste verweisende Websites',
@@ -153,7 +153,7 @@ const COPY = {
     to: 'Al',
     show: 'Mostra',
     badRange: n => 'Scelga un intervallo da 1 a ' + n + ' giorni.',
-    total: (views, bots) => views + ' visualizzazioni, senza contare le ' + bots + ' dei bot',
+    total: (visits, views, bots) => visits + ' visite, ' + views + ' pagine viste, senza contare le ' + bots + ' dei bot',
     perDay: 'Per giorno',
     perPage: 'Per pagina',
     referrers: 'Principali siti di provenienza',
