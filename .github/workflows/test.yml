@@ -59,6 +59,16 @@ jobs:
             if (budgets.length !== 1) throw new Error(`expected one budget, found ${budgets.length}`)
             if ("BudgetName" in budgets[0][1].Properties.Budget) throw new Error("the budget has a fixed BudgetName")
           '
+      # The dashboard groups views into visits by this index (#189).
+      - name: Visits has the byVisit index
+        run: |
+          node -e '
+            const t = require("./cdk.out/CvHostApi.template.json")
+            const table = Object.values(t.Resources).find(r => r.Type === "AWS::DynamoDB::GlobalTable" && r.Properties.GlobalSecondaryIndexes?.some(i => i.IndexName === "byDay"))
+            const index = table?.Properties.GlobalSecondaryIndexes.find(i => i.IndexName === "byVisit")
+            const keys = index && Object.fromEntries(index.KeySchema.map(k => [k.KeyType, k.AttributeName]))
+            if (!keys || keys.HASH !== "visitId" || keys.RANGE !== "enterAt") throw new Error("Visits has no byVisit index on visitId, enterAt")
+          '
       # cdk.json has no apiOriginDomain until CvHostApi is deployed, so the synth above leaves out the
       # /api/* behavior. A made-up function URL host builds it, so CDK validates its policies (#173).
       - run: npx cdk synth --quiet -c apiOriginDomain=example.lambda-url.eu-central-1.on.aws CvHostSite
