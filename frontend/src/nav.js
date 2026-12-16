@@ -2,14 +2,14 @@
 // list them. Each label is written here once and read with $tr, so a link that
 // names its page says the same thing everywhere and is translated only once.
 export const PAGES = [
-  { to: '/', label: { en: 'Home', de: 'Start', it: 'Home' }, icon: 'mdi-home-outline' },
-  { to: '/projectInfos', label: { en: 'Work', de: 'Projekte', it: 'Progetti' }, icon: 'mdi-briefcase-outline', footer: true },
-  { to: '/experience', label: { en: 'Experience', de: 'Werdegang', it: 'Esperienza' }, icon: 'mdi-timeline-outline', footer: true },
-  { to: '/qualifications', label: { en: 'Certificates', de: 'Zertifikate', it: 'Certificati' }, icon: 'mdi-certificate-outline', footer: true },
-  { to: '/news', label: { en: 'Notes', de: 'Notizen', it: 'Note' }, icon: 'mdi-note-text-outline', footer: true },
+  { to: '/', label: { en: 'Home', de: 'Start', it: 'Home' }, icon: '$home' },
+  { to: '/projectInfos', label: { en: 'Work', de: 'Projekte', it: 'Progetti' }, icon: '$work', footer: true },
+  { to: '/experience', label: { en: 'Experience', de: 'Werdegang', it: 'Esperienza' }, icon: '$timeline', footer: true },
+  { to: '/qualifications', label: { en: 'Certificates', de: 'Zertifikate', it: 'Certificati' }, icon: '$certificate', footer: true },
+  { to: '/news', label: { en: 'Notes', de: 'Notizen', it: 'Note' }, icon: '$notes', footer: true },
   // The blog's posts are English only (#124); its menu label is translated like every other.
-  { to: '/blog', label: { en: 'Blog', de: 'Blog', it: 'Blog' }, icon: 'mdi-pencil-outline', footer: true },
-  { to: '/aboutMe', label: { en: 'About', de: 'Über mich', it: 'Chi sono' }, icon: 'mdi-account-outline', footer: true }
+  { to: '/blog', label: { en: 'Blog', de: 'Blog', it: 'Blog' }, icon: '$blog', footer: true },
+  { to: '/aboutMe', label: { en: 'About', de: 'Über mich', it: 'Chi sono' }, icon: '$about', footer: true }
 ]
 
 // Ends every tab title: "<page> — SITE_NAME".
