@@ -38,7 +38,8 @@ only. The Lambda rejects any other field, so what is sent is exactly the field l
 A tab that is hidden and comes back starts a new view, because the Lambda takes one exit per view. A tab
 opened in the background sends its enter only when it first comes to the front.
 
-Nothing is sent from the staging build, from an automated browser (`navigator.webdriver`), or when the
+The staging build and the dev server log the beacons to the console instead (Staging build, below).
+Nothing is sent from an automated browser (`navigator.webdriver`), or when the
 owner's opt-out is set. Every error in the tracking code is swallowed: it must never break a page.
 
 **Opt-out:** on each browser you use, open the live site, then the developer console, and run
@@ -126,16 +127,24 @@ longest), with no `[i18n]` fallback warning in the dev console.
 ## Staging build
 
 `npm run build:staging` builds the copy that `dev` publishes to https://colla69.github.io/CVHost/
-(`DEPLOYMENT.md`, Staging). Two variables, set only there:
+(`DEPLOYMENT.md`, Staging). Three variables, set only there:
 
 - `PUBLIC_PATH=/CVHost/`: the site lives under a subpath. A root-relative path to `public/` in `src/`
   (`'/img/…'`, `url('/fonts/…')`, `'/data/' + name`) is rewritten at build time by
   `staging-paths-loader.js`, which knows only `img`, `fonts` and `data`. **A new folder in `public/`
   needs adding there**, or it breaks on staging only. In `public/index.html` use `<%= BASE_URL %>`.
-- `VUE_APP_STAGING=true`: no indexing, and the "staging" pill. **`/api` exists only behind CloudFront,
-  so anything that calls it (visitor tracking, #122; comments, #125) must send nothing when
-  `process.env.VUE_APP_STAGING` is set.** Tracking does (`src/tracking.js`). The comments do this
-  through `COMMENTS_ENABLED` in `src/blog/comments.js` (#125): staging renders no comment section.
+- `VUE_APP_STAGING=true`: no indexing, and the "staging" pill.
+- `VUE_APP_FAKE_API=true`: **`/api` exists only behind CloudFront**, so staging uses an in-browser fake
+  of it instead (#146), in `src/fakeApi.js`. `.env.development` sets the same flag for `npm run serve`;
+  `playwright.config.js` sets it to `false`, because the e2e tests answer `/api` themselves. The fake keeps
+  everything in module variables, lost on reload and on every redeploy, and never in storage or cookies.
+  Comments: a few made-up samples per post, and a sent comment shows at once, with no moderation step;
+  it applies `MAX_NAME`, `MAX_TEXT` and the honeypot like the Lambda. A note above the form says the
+  comments are a demo. Tracking: each beacon is logged with `console.info('[fake /api]', …)` instead of
+  sent. **Anything new that calls `/api` must go through the fake when the flag is set.** Spell out
+  `process.env.VUE_APP_FAKE_API === 'true'` in the `if` and `import()` the fake inside it, as
+  `src/blog/comments.js` and `src/tracking.js` do: webpack then drops the fake from the production
+  bundle, which `tests/e2e/fake-api.spec.js` checks against the `dist/` that CI builds.
 
 `tests/staging/` checks the staging build as Pages serves it: `npx playwright test -c
 playwright.staging.config.js` after `build:staging`. `npm test` does not run it; CI does, in

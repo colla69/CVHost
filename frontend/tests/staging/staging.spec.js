@@ -41,14 +41,67 @@ test('a page with public files finds them under the base', async ({ page }) => {
   expect(failed).toEqual([])
 })
 
-// Pages has no /api, so the staging copy must not call it (frontend/CLAUDE.md, Staging build).
-test('a blog post shows no comments and calls no /api', async ({ page }) => {
-  const apiCalls = []
-  page.on('request', request => { if (request.url().includes('/api/')) apiCalls.push(request.url()) })
+function apiRequests (page) {
+  const calls = []
+  page.on('request', request => { if (request.url().includes('/api/')) calls.push(request.url()) })
+  return calls
+}
+
+// Pages has no /api, so the staging copy talks to the in-browser fake instead (#146,
+// frontend/CLAUDE.md, Staging build). Names and texts are made up.
+test('a blog post shows sample comments, a sent one appears at once, and nothing calls /api', async ({ page }) => {
+  const apiCalls = apiRequests(page)
   await page.goto('/CVHost/blog/' + readPosts(POSTS_DIR)[0].slug)
-  await expect(page.locator('main .article-title')).toBeVisible()
+  const comments = page.locator('main .comment')
+  await expect(comments.first()).toBeVisible()
+  const samples = await comments.count()
+  await expect(page.locator('main .comments-demo')).toBeVisible()
+
+  const form = page.locator('main .comment-form')
+  await form.getByLabel('Name').fill('  Max  ')
+  await form.getByLabel('Comment').fill('A made-up comment.')
+  await form.getByRole('button', { name: 'Send' }).click()
+
+  await expect(comments).toHaveCount(samples + 1)
+  await expect(comments.last().locator('.comment-name')).toHaveText('Max')
+  await expect(comments.last().locator('.comment-text')).toHaveText('A made-up comment.')
   await page.waitForLoadState('networkidle')
-  await expect(page.locator('main .comments')).toHaveCount(0)
+  expect(apiCalls).toEqual([])
+})
+
+test('a comment that fills the honeypot is dropped silently, as the Lambda does', async ({ page }) => {
+  await page.goto('/CVHost/blog/' + readPosts(POSTS_DIR)[0].slug)
+  const comments = page.locator('main .comment')
+  await expect(comments.first()).toBeVisible()
+  const samples = await comments.count()
+
+  await page.locator('main .comment-form input[name="website"]').fill('https://spam.example')
+  const form = page.locator('main .comment-form')
+  await form.getByLabel('Name').fill('Bot')
+  await form.getByLabel('Comment').fill('Buy now')
+  await form.getByRole('button', { name: 'Send' }).click()
+
+  await expect(page.locator('main .comments-sent')).toBeVisible()
+  await expect(comments).toHaveCount(samples)
+})
+
+test('the tracking beacons go to the console, not to /api', async ({ page }) => {
+  // Playwright's browser reports navigator.webdriver, which turns tracking off: pose as a person.
+  await page.addInitScript(() => {
+    Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false })
+  })
+  const apiCalls = apiRequests(page)
+  const logged = []
+  page.on('console', message => { if (message.type() === 'info' && message.text().startsWith('[fake /api]')) logged.push(message.text()) })
+
+  await page.goto('/CVHost/news')
+  await expect.poll(() => logged.length).toBe(1)
+  await page.locator('nav.links a[href="/CVHost/blog"]').click()
+  await expect.poll(() => logged.length).toBe(3)
+
+  expect(logged[0]).toContain('/api/visit/enter')
+  expect(logged[1]).toContain('/api/visit/exit')
+  expect(logged[2]).toContain('/api/visit/enter')
   expect(apiCalls).toEqual([])
 })
 
