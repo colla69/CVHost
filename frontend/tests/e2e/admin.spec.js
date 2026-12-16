@@ -137,6 +137,22 @@ test('a 401 drops the token from the tab', async ({ page }) => {
   expect(await page.evaluate(() => sessionStorage.getItem('lg-admin-token'))).toBeNull()
 })
 
+// #188: a signed-in owner opts this browser out of the visit count.
+test('a signed-in /admin sets the tracking opt-out', async ({ page }) => {
+  await signedIn(page)
+  await fakeAdminApi(page)
+  await page.goto('/admin')
+  await expect(page.locator('main .comment')).toHaveCount(2)
+  expect(await page.evaluate(() => localStorage.getItem('lg-notrack'))).toBe('1')
+})
+
+test('/admin without a sign-in leaves the tracking opt-out unset', async ({ page }) => {
+  await fakeAdminApi(page)
+  await page.goto('/admin')
+  await expect(page.locator('main')).toContainText('Sign-in is not set up')
+  expect(await page.evaluate(() => localStorage.getItem('lg-notrack'))).toBeNull()
+})
+
 test('/admin has noindex, and the next page does not', async ({ page }) => {
   await page.goto('/admin')
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow')

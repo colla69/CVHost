@@ -13,7 +13,8 @@
 // starts a new visit. Nothing is stored on the device for it: no sessionStorage, no localStorage,
 // no cookie.
 //
-// The owner's own visits stay out: localStorage key 'lg-notrack' set means nothing is sent.
+// The owner's own visits stay out: localStorage key 'lg-notrack' set means nothing is sent. A sign-in
+// to /admin sets it on that browser (#188); elsewhere the owner sets it by hand in the console.
 // Automated browsers (navigator.webdriver) send nothing either. The staging copy and the dev server
 // have no /api: there the beacons go to the in-browser fake (#146, frontend/CLAUDE.md, Staging build).
 
