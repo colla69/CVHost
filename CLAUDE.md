@@ -59,10 +59,6 @@ what failed, so the output stays out of the session.
 Docs: `DEPLOYMENT.md` (publish and roll back), `infra/README.md` (architecture), `jobs/README.md`,
 `STRATO-EXIT.md` (the history of leaving the old host).
 
-**Dead weight. Do not run or repair it unless asked:** `frontend/pom.xml` and `frontend/node/`, a Maven
-build wrapper pinned to node v12. Its stale `target/` output and the unused Docker image were deleted on
-2026-10-03.
-
 ## Conventions
 
 - The site is in English, German and Italian. Every user-visible string exists in all three: see
