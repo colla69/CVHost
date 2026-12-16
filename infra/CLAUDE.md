@@ -101,6 +101,14 @@ relying on a "yes".
    rows are kept without a fixed end, and the owner can revisit this.
 5. **Comments:** their field list belongs to #125, not to this section.
 
+### What a comment stores (#125)
+
+One row in `Comments` per comment: `slug` (the post), `createdAt` (the server's ISO time plus a short
+random suffix), `name` (up to 80 characters), `text` (up to 2000) and `status` (`pending`, then
+`approved` or `rejected` by the owner). No IP address, no user agent, nothing else from the request.
+The form also sends `website`, a hidden honeypot: when it is filled, the Lambda answers `202` like for
+a real comment and stores nothing. Only `approved` comments are served back, as name, text and time.
+
 ### Cost guards the infra issue must build
 
 The numbers are suggestions from the agent who wrote this, not measured needs. The owner sets them.
