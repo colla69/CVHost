@@ -10,7 +10,7 @@ import { test, expect } from '@playwright/test'
 
 const SRC = path.join(__dirname, '../../src')
 
-// The extensions Vite tries for an import without one (resolve.extensions in vite.config.js).
+// The extensions Vite tries for an import without one (resolve.extensions in vite.config.mjs).
 const RESOLVED = ['.mjs', '.js', '.jsx', '.vue', '.json']
 
 function importNames (dir) {
