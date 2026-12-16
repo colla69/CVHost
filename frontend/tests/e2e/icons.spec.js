@@ -43,6 +43,10 @@ for (const colorScheme of ['light', 'dark']) {
 
     test('the project links draw the external-link icon', async ({ page }) => {
       await openSettled(page, '/projectInfos')
+      // The link sits in the closed panel, which Vuetify renders only once opened.
+      const toggles = page.locator('.card-toggle')
+      for (let i = 0; i < await toggles.count(); i++) await toggles.nth(i).click()
+      await expect(page.locator('.card-link .v-icon svg path').first()).toBeVisible()
       await expectDrawnIcons(page, 1)
     })
   })
