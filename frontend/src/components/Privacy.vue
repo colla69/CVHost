@@ -91,18 +91,18 @@ const STORED_FIELDS = [
     id: 'enter',
     name: { en: 'Arrival time', de: 'Ankunftszeit', it: 'Ora di arrivo' },
     detail: {
-      en: 'When the server received the notice that the page was opened, by the server\'s own clock.',
-      de: 'Wann der Server die Meldung erhalten hat, dass die Seite geöffnet wurde, nach der Uhr des Servers.',
-      it: 'Quando il server ha ricevuto l’avviso che la pagina è stata aperta, secondo l’orologio del server stesso.'
+      en: 'When the server received the notice that the page was opened, by the server\'s own clock. The date of that day is also stored on its own, to count views by day.',
+      de: 'Wann der Server die Meldung erhalten hat, dass die Seite geöffnet wurde, nach der Uhr des Servers. Das Datum dieses Tages wird außerdem gesondert gespeichert, um Seitenaufrufe pro Tag zu zählen.',
+      it: 'Quando il server ha ricevuto l’avviso che la pagina è stata aperta, secondo l’orologio del server stesso. Anche la data di quel giorno viene salvata a parte, per contare le visualizzazioni per giorno.'
     }
   },
   {
     id: 'exit',
     name: { en: 'Leaving time', de: 'Zeitpunkt des Verlassens', it: 'Ora di uscita' },
     detail: {
-      en: 'When the server received the notice that you left the page or closed the tab.',
-      de: 'Wann der Server die Meldung erhalten hat, dass Sie die Seite verlassen oder den Tab geschlossen haben.',
-      it: 'Quando il server ha ricevuto l’avviso che Lei ha lasciato la pagina o chiuso la scheda.'
+      en: 'When the server received the notice that the page view ended: you left the page, closed the tab, or switched to another tab or app. Coming back counts as a new view.',
+      de: 'Wann der Server die Meldung erhalten hat, dass der Seitenaufruf beendet ist: Sie haben die Seite verlassen, den Tab geschlossen oder zu einem anderen Tab oder einer anderen App gewechselt. Wenn Sie zurückkehren, zählt das als neuer Seitenaufruf.',
+      it: 'Quando il server ha ricevuto l’avviso che la visualizzazione della pagina è terminata: Lei ha lasciato la pagina, ha chiuso la scheda o ha cambiato scheda o app. Se torna, conta come una nuova visualizzazione.'
     }
   },
   {
@@ -133,6 +133,15 @@ const STORED_FIELDS = [
     }
   },
   {
+    id: 'bot',
+    name: { en: 'Bot', de: 'Bot', it: 'Bot' },
+    detail: {
+      en: 'Whether the visit came from a bot, such as a search engine, judged on the server from the header your browser sends with every request. For a bot, the part of that header that identified it is stored too, up to 64 characters.',
+      de: 'Ob der Besuch von einem Bot kam, etwa einer Suchmaschine, auf dem Server anhand des Headers bestimmt, den Ihr Browser mit jeder Anfrage sendet. Bei einem Bot wird auch der Teil dieses Headers gespeichert, an dem er erkannt wurde, bis zu 64 Zeichen.',
+      it: 'Se la visita proviene da un bot, ad esempio un motore di ricerca: lo stabilisce il server in base all’header che il Suo browser invia con ogni richiesta. Per un bot viene salvata anche la parte di quell’header che lo ha identificato, fino a 64 caratteri.'
+    }
+  },
+  {
     id: 'language',
     name: { en: 'Browser language', de: 'Browsersprache', it: 'Lingua del browser' },
     detail: {
@@ -154,9 +163,9 @@ const STORED_FIELDS = [
     id: 'view-id',
     name: { en: 'Page view number', de: 'Nummer des Seitenaufrufs', it: 'Numero della visualizzazione' },
     detail: {
-      en: 'A random number made when the page loads, kept only in the page\'s memory and gone when you leave. It only links the arrival and the leaving notice of one page view. It is not saved in your browser and is different on every visit.',
-      de: 'Eine Zufallszahl, die beim Laden der Seite erzeugt wird, nur im Speicher der Seite liegt und beim Verlassen verschwindet. Sie verbindet nur die Ankunfts- und die Verlassensmeldung eines Seitenaufrufs. Sie wird nicht in Ihrem Browser gespeichert und ist bei jedem Besuch eine andere.',
-      it: 'Un numero casuale generato al caricamento della pagina, tenuto solo nella memoria della pagina e cancellato quando Lei la lascia. Serve solo a collegare l’avviso di arrivo e quello di uscita di una singola visualizzazione. Non viene salvato nel Suo browser ed è diverso a ogni visita.'
+      en: 'A random number made when the page loads, kept only in the page\'s memory and gone when you leave. It only links the arrival and the leaving notice of one page view. It is not saved in your browser, and every view gets a new one, also when you come back to a tab.',
+      de: 'Eine Zufallszahl, die beim Laden der Seite erzeugt wird, nur im Speicher der Seite liegt und beim Verlassen verschwindet. Sie verbindet nur die Ankunfts- und die Verlassensmeldung eines Seitenaufrufs. Sie wird nicht in Ihrem Browser gespeichert, und jeder Seitenaufruf erhält eine neue, auch wenn Sie zu einem Tab zurückkehren.',
+      it: 'Un numero casuale generato al caricamento della pagina, tenuto solo nella memoria della pagina e cancellato quando Lei la lascia. Serve solo a collegare l’avviso di arrivo e quello di uscita di una singola visualizzazione. Non viene salvato nel Suo browser e ogni visualizzazione ne riceve uno nuovo, anche quando Lei torna a una scheda.'
     }
   }
 ]
@@ -263,7 +272,8 @@ const COPY = {
       'Only published comments are shown, together with the name you entered.',
     commentsBasis: 'Legal basis: my legitimate interest in letting readers discuss the notes ' +
       'and in keeping the comments free of spam (Art. 6(1)(f) GDPR). A published comment stays ' +
-      'until you ask me to delete it.',
+      'until you ask me to delete it. Comments I have not published yet, and comments I reject, are ' +
+      'also kept, without a fixed end date.',
     commentsDeletion: 'To have a comment deleted, write to the address above and tell me which ' +
       'note it is under and the name you used. I delete it, whether it was published or not.',
     rightsHeading: 'Your rights',
@@ -331,7 +341,9 @@ const COPY = {
       'Namen, den Sie eingegeben haben.',
     commentsBasis: 'Rechtsgrundlage: mein berechtigtes Interesse daran, Lesern die Diskussion der ' +
       'Notizen zu ermöglichen und die Kommentare frei von Spam zu halten (Art. 6 Abs. 1 lit. f ' +
-      'DSGVO). Ein veröffentlichter Kommentar bleibt bestehen, bis Sie mich bitten, ihn zu löschen.',
+      'DSGVO). Ein veröffentlichter Kommentar bleibt bestehen, bis Sie mich bitten, ihn zu löschen. ' +
+      'Kommentare, die ich noch nicht veröffentlicht habe, und Kommentare, die ich ablehne, werden ' +
+      'ebenfalls aufbewahrt, ohne festes Enddatum.',
     commentsDeletion: 'Um einen Kommentar löschen zu lassen, schreiben Sie an die oben genannte ' +
       'Adresse und nennen Sie mir die Notiz, unter der er steht, und den Namen, den Sie verwendet ' +
       'haben. Ich lösche ihn, ob er veröffentlicht wurde oder nicht.',
@@ -401,7 +413,8 @@ const COPY = {
       'rifiuto. Vengono mostrati solo i commenti pubblicati, insieme al nome che ha inserito.',
     commentsBasis: 'Base giuridica: il mio legittimo interesse a permettere ai lettori di ' +
       'discutere le note e a tenere i commenti liberi dallo spam (art. 6, par. 1, lett. f) GDPR). ' +
-      'Un commento pubblicato resta finché Lei non mi chiede di cancellarlo.',
+      'Un commento pubblicato resta finché Lei non mi chiede di cancellarlo. Anche i commenti che ' +
+      'non ho ancora pubblicato e quelli che rifiuto vengono conservati, senza una scadenza fissa.',
     commentsDeletion: 'Per far cancellare un commento, scriva all’indirizzo indicato sopra e mi ' +
       'dica sotto quale nota si trova e quale nome ha usato. Lo cancello, che sia stato pubblicato ' +
       'o no.',

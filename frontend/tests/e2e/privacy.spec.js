@@ -10,6 +10,7 @@ const STORED_FIELDS = [
   'Visible time',
   'Referring site',
   'Browser, operating system and device type',
+  'Bot',
   'Browser language',
   'Country',
   'Page view number'
