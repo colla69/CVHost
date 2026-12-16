@@ -2,7 +2,7 @@
 
 The whole application: the Vue app in `src/`, and everything it serves in `public/`. It is an SPA whose
 pages and content are static, so a "feature" is usually a component or a data edit. Its one backend, a
-Lambda at `/api/*` for visitor analytics and blog comments, is decided but not built yet (#120); what
+Lambda at `/api/*` for visitor analytics and blog comments, is built (#121) but not deployed yet; what
 the frontend may send it, and what it may not read from the browser, is in `infra/CLAUDE.md`. Call it
 with `fetch` or `navigator.sendBeacon`, no client library. What a newcomer gets wrong first:
 every text exists in three languages, and the content lives in JSON, not in markup.
@@ -25,6 +25,28 @@ page and uses every pattern: `COPY`/`pick`, both content files, `NOW`. For
 | Certificates | `qualifications` in `data()` of `CV/Qualifications.vue`; `source()` and `thumb()` build the paths |
 | Contact links | Home's "Say hello" card. The Contact page was removed in #106 (2026-12-14); `/contact` redirects to `/`. The site offers no CV download since 2026-12-15 (`CV/CLAUDE.md`) |
 | Theme | `App.vue` on boot, `Menu.vue` switcher; stored as `lg-theme` |
+| Visitor tracking | `src/tracking.js`, started in `main.js`; see Visitor tracking below |
+
+## Visitor tracking
+
+Since #122 every page view sends two beacons (`navigator.sendBeacon`) to the Lambda: `POST /api/visit/enter`
+with `{ id, path, referrer }` when a route is entered (the first load included), and `POST /api/visit/exit`
+with `{ id, visibleMs }` when the view ends: on a route change, when the tab is hidden, or on `pagehide`,
+whichever comes first. `id` is a random UUID kept in a variable, never stored on the device. `visibleMs`
+counts only the time the tab was in front. `referrer` is the host of an outside site, on the first view
+only. The Lambda rejects any other field, so what is sent is exactly the field list in `infra/CLAUDE.md`.
+A tab that is hidden and comes back starts a new view, because the Lambda takes one exit per view. A tab
+opened in the background sends its enter only when it first comes to the front.
+
+Nothing is sent from the staging build, from an automated browser (`navigator.webdriver`), or when the
+owner's opt-out is set. Every error in the tracking code is swallowed: it must never break a page.
+
+**Opt-out:** on each browser you use, open the live site, then the developer console, and run
+`localStorage.setItem('lg-notrack', '1')`. It takes effect at once, with no reload. Undo it with
+`localStorage.removeItem('lg-notrack')`.
+
+The Playwright browser sets `navigator.webdriver`, so tracking is off in every test except
+`tests/e2e/tracking.spec.js`, which poses as a person's browser and answers `/api` itself.
 
 ## Conventions
 
@@ -108,9 +130,8 @@ longest), with no `[i18n]` fallback warning in the dev console.
   needs adding there**, or it breaks on staging only. In `public/index.html` use `<%= BASE_URL %>`.
 - `VUE_APP_STAGING=true`: no indexing, and the "staging" pill. **`/api` exists only behind CloudFront,
   so anything that calls it (visitor tracking, #122; comments, #125) must send nothing when
-  `process.env.VUE_APP_STAGING` is set.** The comments do this through `COMMENTS_ENABLED` in
-  `src/blog/comments.js` (#125): staging renders no comment section. Visitor tracking does not exist
-  yet (2026-12-16).
+  `process.env.VUE_APP_STAGING` is set.** Tracking does (`src/tracking.js`). The comments do this
+  through `COMMENTS_ENABLED` in `src/blog/comments.js` (#125): staging renders no comment section.
 
 `tests/staging/` checks the staging build as Pages serves it: `npx playwright test -c
 playwright.staging.config.js` after `build:staging`. `npm test` does not run it; CI does, in
