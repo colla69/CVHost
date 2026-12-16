@@ -5,6 +5,7 @@
 | `deploy.sh` | Publishes the built site. See `DEPLOYMENT.md` |
 | `aws-infra.sh` | Read-only diagnostics of the hosting. See `infra/README.md` |
 | `stats.py` | Visitor stats per page, from an export of the `Visits` table. Read-only |
+| `comments.py` | Lists the pending blog comments, and approves or rejects one. Writes to the `Comments` table |
 
 ## Visitor stats
 
@@ -43,3 +44,28 @@ filter would hide the bots.
 
 The tests run on a made-up export in `fixtures/visits.json`: `python3 -m unittest discover -s scripts`.
 CI runs them.
+
+## Moderating comments
+
+A new blog comment is stored as `pending` and stays off the site until the owner approves it (#125).
+`comments.py` does that with the `aws` CLI and the credentials of the shell it runs in (`aws login`).
+It finds the table through the `CommentsTableName` output of the `CvHostApi` stack, in
+`eu-central-1`; `--table <name>` skips that lookup.
+
+```sh
+python3 scripts/comments.py list                                                  # pending, oldest first
+python3 scripts/comments.py approve first-post '2026-12-02T10:15:00.000Z#a1b2c3'
+python3 scripts/comments.py reject  first-post '2026-12-02T10:15:00.000Z#a1b2c3'
+```
+
+A comment's id is its table key, the article slug and `createdAt`, as `list` prints them on one line.
+Quote `createdAt`: it holds a `#`. Approving or rejecting an id that is not in the table fails and
+writes nothing. Rejected comments stay in the table, and `reject` can be undone with `approve`.
+
+`list` scans the whole table and keeps the pending rows, which costs next to nothing while the table is
+small. Names and texts come from strangers, so it prints them with control characters removed
+(terminal escape codes, bidi overrides), and indents every line of a text so it cannot pass for an id
+line.
+
+**Not run yet:** on 2026-12-16 the stack was not deployed, so the script has not been tried against a
+real table. The tests fake the `aws` calls and read the made-up `fixtures/comments.json`.
