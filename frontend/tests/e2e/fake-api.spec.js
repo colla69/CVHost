@@ -22,4 +22,7 @@ test('the production bundle calls the real /api and holds no fake', () => {
   expect(scripts).toContain('/api/visit/')
   expect(scripts).not.toContain('[fake /api]')
   expect(scripts).not.toContain('Erika Muster')
+  // The admin fake (#174): its sample comment.
+  expect(scripts).toContain('/api/admin')
+  expect(scripts).not.toContain('Is <b>this</b> bold?')
 })
