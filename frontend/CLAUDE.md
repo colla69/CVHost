@@ -19,7 +19,7 @@ page and uses every pattern: `COPY`/`pick`, both content files, `NOW`. For
 | The one list of pages and their labels | `src/nav.js` `PAGES`; `pageLabel(path)` throws on an unknown path |
 | Language module | `src/i18n.js`; rules in `.claude/rules/trilingual-site.md` |
 | Design tokens, fonts, utility classes | `src/app.css`; `lg-page` and `lg-inner` are in the unscoped `<style>` of `App.vue` |
-| Vuetify palettes and component defaults | `src/plugins/vuetify.js`. Components and directives are not listed there: `vite-plugin-vuetify` (`vite.config.mjs`) imports each `<v-*>` a template uses, so a template needs no import, but a component made only in a render function or named in a string would be missing (#152). Icons are MDI SVG paths from `@mdi/js`, used as `icon="$name"`: a new icon needs its import and alias there, or it renders empty (#149) |
+| Vuetify palettes, component defaults and breakpoints | `src/plugins/vuetify.js`. It keeps Vuetify 3's breakpoints (`lg` at 1280px), which `Menu.vue` and `Qualifications.vue` read (#163). Components and directives are not listed there: `vite-plugin-vuetify` (`vite.config.mjs`) imports each `<v-*>` a template uses, so a template needs no import, but a component made only in a render function or named in a string would be missing (#152). Icons are MDI SVG paths from `@mdi/js`, used as `icon="$name"`: a new icon needs its import and alias there, or it renders empty (#149) |
 | Home "Now" cards | `NOW` in `Home.vue`; kept in sync with the GitHub profile README |
 | Newest-first news and projects | `news/news.vue`, `projectInfos/projectInfos.vue`: `data.slice().reverse()` |
 | Certificates | `qualifications` in `data()` of `CV/Qualifications.vue`; `source()` and `thumb()` build the paths |
@@ -164,6 +164,16 @@ playwright.staging.config.js` after `build:staging`. `npm test` does not run it;
 - Vuetify 2 names and slots no longer exist (`v-list-item-content`, `v-expansion-panel-header`, `.sync`),
   nor do Vue 2 idioms (`$listeners`, `$children`, `filters`, `slot=`). The migration is finished, so one in
   a diff is new code repeating an old mistake.
+- Vuetify 4 (#163) puts all its CSS in cascade layers, so any site rule beats it, scoped or not:
+  - A utility class (`mt-2`, `pa-4`) loses to a site rule that sets the same property. Write the
+    spacing in the component's scoped CSS instead.
+  - A site rule now also beats Vuetify's state rules. `.card-toggle`'s `min-height` hid the 64px of an
+    open panel until `projectInfos.vue` restated it.
+  - `main.js` imports the Vuetify plugin before `App.vue`. The first file that names a layer fixes the
+    layer order, and with `App.vue` first the reset outranked `.v-btn`.
+  - Vuetify 4 dropped part of Vuetify 3's reset. `app.css` restores it in the `vuetify-core.reset`
+    layer. Keep it there, or it outranks the components.
+  - `tests/e2e/vuetify.spec.js` checks each of these.
 - A `COPY` key that no template uses, and content that sits in both a JSON file and a template.
 - `this` in an arrow function inside an Options API method. `v-for` without a stable `:key`. `v-model` on
   `v-expansion-panel`: it belongs on `v-expansion-panels`.

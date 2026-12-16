@@ -233,6 +233,12 @@ export default {
   min-height: 44px;
 }
 
+/* Vuetify grows an open title to 64px. Its rule outranked the 44px above until Vuetify 4 moved its CSS
+   into a cascade layer, where any site rule wins (#163), so it is restated here. */
+.v-expansion-panel--active > .card-toggle {
+  min-height: 64px;
+}
+
 .card-desc {
   font-size: 0.875rem;
 }
