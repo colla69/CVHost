@@ -65,6 +65,8 @@ test('a blog post shows sample comments, a sent one appears at once, and nothing
   await expect(comments).toHaveCount(samples + 1)
   await expect(comments.last().locator('.comment-name')).toHaveText('Max')
   await expect(comments.last().locator('.comment-text')).toHaveText('A made-up comment.')
+  // No moderation in the fake, so no note about waiting for approval.
+  await expect(page.locator('main .comments-sent')).toHaveCount(0)
   await page.waitForLoadState('networkidle')
   expect(apiCalls).toEqual([])
 })
@@ -81,7 +83,7 @@ test('a comment that fills the honeypot is dropped silently, as the Lambda does'
   await form.getByLabel('Comment').fill('Buy now')
   await form.getByRole('button', { name: 'Send' }).click()
 
-  await expect(page.locator('main .comments-sent')).toBeVisible()
+  await expect(form).toHaveCount(0)
   await expect(comments).toHaveCount(samples)
 })
 

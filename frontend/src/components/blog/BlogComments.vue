@@ -18,8 +18,9 @@
 
     <!-- Staging and the dev server talk to the in-browser fake of /api (#146), not to the Lambda. -->
     <p v-if="demo" class="lg-prose comments-note comments-demo">{{ t.demo }}</p>
-    <p v-if="sent" class="lg-prose comments-sent" role="status">{{ t.sent }}</p>
-    <form v-else class="comment-form" @submit.prevent="send">
+    <!-- The fake shows a comment at once, so the notes about approval would be wrong there. -->
+    <p v-if="sent && !demo" class="lg-prose comments-sent" role="status">{{ t.sent }}</p>
+    <form v-else-if="!sent" class="comment-form" @submit.prevent="send">
       <label class="field">
         <span class="field-label">{{ t.name }}</span>
         <input v-model="name" name="name" class="field-input" required :maxlength="maxName" autocomplete="name">
@@ -32,7 +33,7 @@
       <div class="honeypot" aria-hidden="true">
         <label>Website <input v-model="website" name="website" tabindex="-1" autocomplete="off"></label>
       </div>
-      <p class="lg-prose comments-note">{{ t.moderated }}</p>
+      <p v-if="!demo" class="lg-prose comments-note">{{ t.moderated }}</p>
       <p v-if="sendFailed" class="lg-prose comments-error" role="alert">{{ t.sendFailed }}</p>
       <button type="submit" class="send" :disabled="sending">{{ t.send }}</button>
     </form>
