@@ -7,49 +7,60 @@
         <p class="lg-prose page-intro">{{ t.intro }}</p>
       </header>
 
-      <div class="grid">
-        <article v-for="item in info" :key="item.id" class="card lg-card">
-          <CoverArt :seed="item.id" kind="project" class="card-cover" />
+      <section
+        v-for="group in groups"
+        :id="group.key"
+        :key="group.key"
+        class="group"
+        :data-group="group.key"
+      >
+        <h2 class="group-head lg-heading lg-dot">{{ group.heading }}</h2>
 
-          <div class="card-body">
-            <p class="card-client">{{ $tr(item.client || item.company_name) }}</p>
-            <h2 class="card-title">{{ $tr(item.Name) }}</h2>
+        <div class="grid">
+          <article v-for="item in group.items" :key="item.id" class="card lg-card">
+            <CoverArt :seed="item.id" kind="project" class="card-cover" />
 
-            <dl class="card-meta">
-              <div>
-                <dt>{{ t.role }}</dt>
-                <dd>{{ $tr(item.role_name) }}</dd>
-              </div>
-              <div>
-                <dt>{{ t.year }}</dt>
-                <dd class="lg-tnum">{{ item.year }}</dd>
-              </div>
-            </dl>
+            <div class="card-body">
+              <p v-if="item.volunteer" class="card-client card-volunteer">{{ t.volunteer }}</p>
+              <p v-else class="card-client">{{ $tr(item.client || item.company_name) }}</p>
+              <h3 class="card-title">{{ $tr(item.Name) }}</h3>
 
-            <p class="card-stack">{{ $tr(item.lang) }}</p>
+              <dl class="card-meta">
+                <div>
+                  <dt>{{ t.role }}</dt>
+                  <dd>{{ $tr(item.role_name) }}</dd>
+                </div>
+                <div>
+                  <dt>{{ t.year }}</dt>
+                  <dd class="lg-tnum">{{ item.year }}</dd>
+                </div>
+              </dl>
 
-            <v-expansion-panels flat class="card-panels">
-              <v-expansion-panel elevation="0">
-                <v-expansion-panel-title class="card-toggle">{{ t.whatIDid }}</v-expansion-panel-title>
-                <v-expansion-panel-text>
-                  <!-- Hand-authored copy from project_infos.json; never external input. -->
-                  <div class="card-desc lg-prose" v-html="$tr(item.description)"></div>
-                  <a
-                    v-if="item.company_link"
-                    :href="item.company_link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="card-link"
-                  >
-                    {{ $tr(item.company_name) }}
-                    <v-icon icon="mdi-open-in-new" size="14"></v-icon>
-                  </a>
-                </v-expansion-panel-text>
-              </v-expansion-panel>
-            </v-expansion-panels>
-          </div>
-        </article>
-      </div>
+              <p class="card-stack">{{ $tr(item.lang) }}</p>
+
+              <v-expansion-panels flat class="card-panels">
+                <v-expansion-panel elevation="0">
+                  <v-expansion-panel-title class="card-toggle">{{ t.whatIDid }}</v-expansion-panel-title>
+                  <v-expansion-panel-text>
+                    <!-- Hand-authored copy from project_infos.json; never external input. -->
+                    <div class="card-desc lg-prose" v-html="$tr(item.description)"></div>
+                    <a
+                      v-if="item.company_link"
+                      :href="item.company_link"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="card-link"
+                    >
+                      {{ $tr(item.company_name) }}
+                      <v-icon icon="$openInNew" size="14"></v-icon>
+                    </a>
+                  </v-expansion-panel-text>
+                </v-expansion-panel>
+              </v-expansion-panels>
+            </div>
+          </article>
+        </div>
+      </section>
     </div>
   </div>
 </template>
@@ -68,6 +79,11 @@ import data from './project_infos.json'
 // every other component that imports it.
 const newestFirst = data.slice().reverse()
 
+// Own projects come first: they are the newest, and they show the agent work
+// (#170). Each entry names its group in the JSON; it is not inferred from
+// company_name, because freunde-sag.org is volunteer work, not a client.
+const GROUP_ORDER = ['own', 'work']
+
 const COPY = {
   en: {
     eyebrow: n => n + ' projects · 2011 to today',
@@ -78,7 +94,10 @@ const COPY = {
       'home too. Those are in here as well.',
     role: 'Role',
     year: 'Year',
-    whatIDid: 'What I did'
+    whatIDid: 'What I did',
+    ownHeading: 'Own projects',
+    workHeading: 'Work',
+    volunteer: 'Volunteer'
   },
   de: {
     eyebrow: n => n + ' Projekte · 2011 bis heute',
@@ -89,7 +108,10 @@ const COPY = {
       'baue ich auch noch Sachen. Die sind hier auch drin.',
     role: 'Rolle',
     year: 'Jahr',
-    whatIDid: 'Was ich gemacht habe'
+    whatIDid: 'Was ich gemacht habe',
+    ownHeading: 'Eigene Projekte',
+    workHeading: 'Beruflich',
+    volunteer: 'Ehrenamt'
   },
   it: {
     eyebrow: n => n + ' progetti · dal 2011 a oggi',
@@ -100,7 +122,10 @@ const COPY = {
       'issue di GitHub. Costruisco ancora cose anche a casa. Ci sono pure quelle.',
     role: 'Ruolo',
     year: 'Anno',
-    whatIDid: 'Cosa ho fatto'
+    whatIDid: 'Cosa ho fatto',
+    ownHeading: 'Progetti personali',
+    workHeading: 'Lavoro',
+    volunteer: 'Volontariato'
   }
 }
 
@@ -115,6 +140,14 @@ export default {
   computed: {
     t () {
       return pick(COPY)
+    },
+    groups () {
+      const headings = { own: this.t.ownHeading, work: this.t.workHeading }
+      return GROUP_ORDER.map(key => ({
+        key,
+        heading: headings[key],
+        items: this.info.filter(item => item.group === key)
+      }))
     }
   }
 }
@@ -136,6 +169,14 @@ export default {
 .page-intro {
   margin: 0;
   font-size: 1.0625rem;
+}
+
+.group + .group {
+  margin-top: 3rem;
+}
+
+.group-head {
+  margin-bottom: 1.25rem;
 }
 
 .grid {
@@ -231,6 +272,12 @@ export default {
   text-transform: uppercase;
   color: var(--lg-accent);
   min-height: 44px;
+}
+
+/* Vuetify grows an open title to 64px. Its rule outranked the 44px above until Vuetify 4 moved its CSS
+   into a cascade layer, where any site rule wins (#163), so it is restated here. */
+.v-expansion-panel--active > .card-toggle {
+  min-height: 64px;
 }
 
 .card-desc {

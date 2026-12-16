@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 
-const THEME_TOGGLE = '.lg-bar button:has(.mdi-weather-night), .lg-bar button:has(.mdi-weather-sunny)'
+const THEME_TOGGLE = '.lg-bar .theme-toggle'
 
 for (const [colorScheme, from, to] of [['light', 'ledgerLight', 'ledgerDark'], ['dark', 'ledgerDark', 'ledgerLight']]) {
   test.describe(`on a ${colorScheme} system`, () => {

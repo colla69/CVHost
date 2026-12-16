@@ -1,0 +1,99 @@
+import { test, expect } from '@playwright/test'
+
+// Playwright's browser reports navigator.webdriver, and the site sends nothing to such a browser.
+// These tests pose as a person's browser, and answer /api themselves: no backend runs in tests.
+async function recordBeacons (page) {
+  const beacons = []
+  await page.addInitScript(() => {
+    Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false })
+  })
+  await page.route('**/api/visit/*', async route => {
+    const request = route.request()
+    beacons.push({ kind: request.url().split('/').pop(), body: JSON.parse(request.postData()) })
+    await route.fulfill({ status: 204 })
+  })
+  return beacons
+}
+
+test('a navigation ends one view and starts the next', async ({ page }) => {
+  const beacons = await recordBeacons(page)
+  await page.goto('/news')
+  await expect.poll(() => beacons.length).toBe(1)
+
+  await page.locator('nav.links a[href="/blog"]').click()
+  await expect.poll(() => beacons.length).toBe(3)
+
+  const [first, exit, second] = beacons
+  // Exact keys: the Lambda answers 400 to any field it does not know.
+  expect(first.kind).toBe('enter')
+  expect(Object.keys(first.body).sort()).toEqual(['id', 'path'])
+  expect(first.body.path).toBe('/news')
+  expect(first.body.id).toMatch(/^[A-Za-z0-9-]{8,64}$/)
+  expect(exit.kind).toBe('exit')
+  expect(Object.keys(exit.body).sort()).toEqual(['id', 'visibleMs'])
+  expect(exit.body.id).toBe(first.body.id)
+  expect(Number.isInteger(exit.body.visibleMs)).toBe(true)
+  expect(second).toEqual({ kind: 'enter', body: { id: second.body.id, path: '/blog' } })
+  expect(second.body.id).not.toBe(first.body.id)
+})
+
+// The browser's own visibility cannot be switched from a test, so the page is told it changed.
+async function setVisibility (page, state) {
+  await page.evaluate(value => {
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => value })
+    document.dispatchEvent(new Event('visibilitychange'))
+  }, state)
+}
+
+test('hiding the tab ends the view, and coming back starts a new one', async ({ page }) => {
+  const beacons = await recordBeacons(page)
+  await page.goto('/news')
+  await expect.poll(() => beacons.length).toBe(1)
+
+  await setVisibility(page, 'hidden')
+  await expect.poll(() => beacons.length).toBe(2)
+  expect(beacons[1]).toEqual({ kind: 'exit', body: { id: beacons[0].body.id, visibleMs: expect.any(Number) } })
+
+  await setVisibility(page, 'visible')
+  await expect.poll(() => beacons.length).toBe(3)
+  expect(beacons[2].body).toEqual({ id: expect.any(String), path: '/news' })
+  expect(beacons[2].body.id).not.toBe(beacons[0].body.id)
+})
+
+test('a tab opened in the background starts its view when it comes to the front', async ({ page }) => {
+  const beacons = await recordBeacons(page)
+  await page.addInitScript(() => {
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' })
+  })
+  await page.goto('/news')
+  await expect(page.locator('main .lg-page').first()).toBeVisible()
+  await page.waitForTimeout(500)
+  expect(beacons).toEqual([])
+
+  await setVisibility(page, 'visible')
+  await expect.poll(() => beacons.length).toBe(1)
+  expect(beacons[0]).toMatchObject({ kind: 'enter', body: { path: '/news' } })
+})
+
+test('nothing is sent with lg-notrack set', async ({ page }) => {
+  const beacons = await recordBeacons(page)
+  await page.addInitScript(() => localStorage.setItem('lg-notrack', '1'))
+  await page.goto('/news')
+  await page.locator('nav.links a[href="/blog"]').click()
+  await expect(page).toHaveURL(/\/blog$/)
+  await page.waitForTimeout(500)
+  expect(beacons).toEqual([])
+})
+
+test('nothing is sent to an automated browser', async ({ page }) => {
+  const beacons = []
+  await page.route('**/api/visit/*', async route => {
+    beacons.push(route.request().url())
+    await route.fulfill({ status: 204 })
+  })
+  await page.goto('/news')
+  await page.locator('nav.links a[href="/blog"]').click()
+  await expect(page).toHaveURL(/\/blog$/)
+  await page.waitForTimeout(500)
+  expect(beacons).toEqual([])
+})

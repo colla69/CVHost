@@ -14,6 +14,11 @@ for (const code of LANGUAGES) {
         await expect(page).toHaveTitle(/\S/)
         await expect(page.locator('html')).toHaveAttribute('lang', code)
         expect(problems).toEqual([])
+        // An unregistered Vuetify component stays in the DOM as its own tag name (#152).
+        const unresolved = await page.locator('body *').evaluateAll(elements => elements
+          .map(element => element.tagName.toLowerCase())
+          .filter(name => name.startsWith('v-')))
+        expect(unresolved).toEqual([])
       })
     }
   })
@@ -47,6 +52,15 @@ for (const path of PATHS) {
     await expect.poll(() => imageProblems(page)).toEqual({ vImgsWithoutImage: 0, broken: [] })
   })
 }
+
+// index.html holds the staging markup between <!-- staging --> marks (#151); every build but
+// build:staging drops it. tests/staging/ checks that the staging build keeps it.
+test('outside staging the page has no staging marker, base tag or noindex', async ({ page }) => {
+  await openSettled(page, '/')
+  await expect(page.locator('[data-test="staging-mark"]')).toHaveCount(0)
+  await expect(page.locator('base')).toHaveCount(0)
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0)
+})
 
 test.describe('in German', () => {
   test.use({ storageState: savedLanguage('de') })

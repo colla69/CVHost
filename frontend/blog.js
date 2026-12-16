@@ -1,0 +1,183 @@
+// The blog's build step (#124). Each post is a markdown file in src/blog/<slug>.md that starts with
+// front matter (title, date, summary). blogPlugin turns them into posts/index.json (the list, newest
+// first) and posts/<slug>.json (one article), emitted beside the app in both `serve` and `build`, so
+// reading a post is one request and the CDN logs count it.
+//
+// The markdown converter is written here rather than pulled in as a library: the posts are the owner's
+// own text, and this small subset covers them. Supported: paragraphs, ## and ### headings, - and 1.
+// lists, > quotes, ``` code blocks, `code`, **bold**, *italic*, [links](url) and images. Everything
+// else is text. All text is HTML-escaped, so a post cannot carry raw markup into the page's v-html.
+//
+// An image (#141) stands on its own line: ![alt text](photo.jpg), or ![alt text](photo.jpg "Caption")
+// for a caption under it. Put the file in public/images/blog/<slug>/ and name only the file: the
+// converter adds the path, with the staging base in front on GitHub Pages. The build stops when the
+// file is missing, the alt text is empty, or the image is a URL: a post loads nothing from another server.
+const fs = require('fs')
+const path = require('path')
+
+const POSTS_DIR = path.join(__dirname, 'src/blog')
+const OUTPUT_DIR = 'posts'
+const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/
+const DATE = /^\d{4}-\d{2}-\d{2}$/
+const FIELDS = ['title', 'date', 'summary']
+const IMAGES_DIR = path.join(__dirname, 'public/images/blog')
+const IMAGES_URL = 'images/blog'
+const IMAGE = /^!\[(.*)\]\((\S+)(?:\s+"(.*)")?\)$/
+const EXTERNAL = /^([a-z][a-z0-9+.-]*:|\/\/)/i
+
+// The Vite plugin. `build` emits the files into dist/posts/; `serve` builds them on each request, so a
+// post edited while the dev server runs shows on the next reload. The base ('/' in production, '/CVHost/'
+// on staging) comes from the Vite config and goes in front of the image paths in a post (#141).
+function blogPlugin () {
+  let base = '/'
+  return {
+    name: 'blog',
+    configResolved (config) {
+      base = config.base
+    },
+    generateBundle () {
+      for (const [fileName, json] of Object.entries(postFiles(base))) {
+        this.emitFile({ type: 'asset', fileName, source: json })
+      }
+    },
+    configureServer (server) {
+      server.middlewares.use((req, res, next) => {
+        const url = req.url.split('?')[0]
+        if (!url.startsWith(`${base}${OUTPUT_DIR}/`)) return next()
+        let files
+        try {
+          files = postFiles(base)
+        } catch (error) {
+          server.config.logger.error(error.message)
+          res.statusCode = 500
+          return res.end(error.message)
+        }
+        const json = files[url.slice(base.length)]
+        if (json === undefined) return next()
+        res.setHeader('Content-Type', 'application/json')
+        res.end(json)
+      })
+    }
+  }
+}
+
+// Every file the blog serves, by its path under the site root: posts/index.json and posts/<slug>.json.
+function postFiles (base) {
+  const posts = readPosts(POSTS_DIR, { base })
+  const index = posts.map(({ html, ...summary }) => summary)
+  const files = { [`${OUTPUT_DIR}/index.json`]: JSON.stringify(index) }
+  for (const post of posts) files[`${OUTPUT_DIR}/${post.slug}.json`] = JSON.stringify(post)
+  return files
+}
+
+// Every post in `dir`, newest first. Stops the build on a post it cannot read correctly.
+// `options` says where the images are, { imagesDir, base }; the tests point it at a scratch folder.
+function readPosts (dir, options) {
+  return fs.readdirSync(dir)
+    .filter(file => file.endsWith('.md'))
+    .map(file => parsePost(file.slice(0, -3), fs.readFileSync(path.join(dir, file), 'utf8'), options))
+    .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
+}
+
+function parsePost (slug, source, { imagesDir = IMAGES_DIR, base = '/' } = {}) {
+  if (!SLUG.test(slug)) throw new Error(`blog: "${slug}.md" is not a valid slug (lowercase letters, digits, hyphens)`)
+  const match = source.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)
+  if (!match) throw new Error(`blog: ${slug}.md has no front matter between --- lines`)
+  const meta = {}
+  for (const line of match[1].split('\n')) {
+    const field = line.match(/^(\w+):\s*(.*)$/)
+    if (field) meta[field[1]] = field[2].trim().replace(/^(['"])(.*)\1$/, '$2')
+  }
+  for (const field of FIELDS) {
+    if (!meta[field]) throw new Error(`blog: ${slug}.md has no "${field}" in its front matter`)
+  }
+  if (!DATE.test(meta.date)) throw new Error(`blog: ${slug}.md has date "${meta.date}"; write it as YYYY-MM-DD`)
+  const images = { slug, dir: path.join(imagesDir, slug), url: `${base}${IMAGES_URL}/${slug}/` }
+  return { slug, title: meta.title, date: meta.date, summary: meta.summary, html: markdownToHtml(match[2], images) }
+}
+
+// `images` is the post's image folder, { slug, dir, url }. Without it, an image stops the build.
+function markdownToHtml (markdown, images) {
+  const lines = markdown.replace(/\r\n/g, '\n').split('\n')
+  const blocks = []
+  let i = 0
+  while (i < lines.length) {
+    const line = lines[i]
+    if (!line.trim()) {
+      i++
+    } else if (line.startsWith('```')) {
+      const code = []
+      for (i++; i < lines.length && !lines[i].startsWith('```'); i++) code.push(lines[i])
+      i++
+      blocks.push(`<pre><code>${escapeHtml(code.join('\n'))}</code></pre>`)
+    } else if (/^#{2,3} /.test(line)) {
+      const level = line.indexOf(' ')
+      blocks.push(`<h${level}>${inline(line.slice(level + 1))}</h${level}>`)
+      i++
+    } else if (/^(- |\d+\. )/.test(line)) {
+      const ordered = /^\d/.test(line)
+      const marker = ordered ? /^\d+\. / : /^- /
+      const items = []
+      while (i < lines.length && marker.test(lines[i])) {
+        // An indented line under an item continues it, as when a long item wraps in the editor.
+        const item = [lines[i].replace(marker, '')]
+        for (i++; i < lines.length && /^\s+\S/.test(lines[i]); i++) item.push(lines[i].trim())
+        items.push(`<li>${inline(item.join(' '))}</li>`)
+      }
+      const tag = ordered ? 'ol' : 'ul'
+      blocks.push(`<${tag}>${items.join('')}</${tag}>`)
+    } else if (line.startsWith('>')) {
+      const quote = []
+      for (; i < lines.length && lines[i].startsWith('>'); i++) quote.push(lines[i].replace(/^> ?/, ''))
+      blocks.push(`<blockquote>${markdownToHtml(quote.join('\n'), images)}</blockquote>`)
+    } else if (line.startsWith('![')) {
+      blocks.push(image(line.trim(), images))
+      i++
+    } else {
+      const text = []
+      for (; i < lines.length && lines[i].trim() && !/^(```|#{2,3} |- |\d+\. |>|!\[)/.test(lines[i]); i++) text.push(lines[i].trim())
+      blocks.push(`<p>${inline(text.join(' '))}</p>`)
+    }
+  }
+  return blocks.join('\n')
+}
+
+function image (line, images) {
+  const where = images ? `${images.slug}.md` : 'a post'
+  const match = line.match(IMAGE)
+  if (!match) throw new Error(`blog: ${where} has "${line}"; write an image on its own line as ![alt text](file.jpg "Caption")`)
+  const [, alt, file, caption] = match
+  if (EXTERNAL.test(file)) throw new Error(`blog: ${where} loads the image "${file}" from another server; put the file in public/images/blog/<slug>/`)
+  if (!alt.trim()) throw new Error(`blog: ${where} has the image "${file}" with no alt text; describe the image between ![ and ]`)
+  if (!images) throw new Error(`blog: ${where} has an image but no image folder`)
+  if (!hasFile(images.dir, file)) {
+    throw new Error(`blog: ${where} shows the image "${file}", which is not in ${path.relative(__dirname, images.dir)}/; name only the file`)
+  }
+  const img = `<img src="${escapeHtml(images.url + file)}" alt="${escapeHtml(alt)}" loading="lazy">`
+  return `<figure>${img}${caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : ''}</figure>`
+}
+
+// The exact name, not fs.existsSync: the Mac's disk ignores case and S3 does not, so "Photo.JPG" for
+// "photo.jpg" would build on the Mac and break in production. Also refuses "..", "." and subfolders.
+function hasFile (dir, name) {
+  return fs.existsSync(dir) && fs.readdirSync(dir, { withFileTypes: true }).some(entry => entry.isFile() && entry.name === name)
+}
+
+// Code spans are set aside behind a marker first, so their content is not read as bold, italic or a
+// link, and put back last, so a code span can still sit inside a link label (#179).
+function inline (text) {
+  const codes = []
+  // The marker is a private-use character, which no post text contains.
+  const marked = text.replace(/`([^`]+)`/g, (all, code) => `${codes.push(`<code>${escapeHtml(code)}</code>`) - 1}`)
+  return escapeHtml(marked)
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (all, label, href) => `<a href="${href}">${label}</a>`)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+    .replace(/(\d+)/g, (all, index) => codes[index])
+}
+
+function escapeHtml (text) {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+}
+
+module.exports = { blogPlugin, readPosts, parsePost, markdownToHtml, POSTS_DIR }

@@ -52,10 +52,10 @@
     </v-menu>
 
     <v-btn
-      :icon="dark ? 'mdi-weather-sunny' : 'mdi-weather-night'"
+      :icon="dark ? '$themeLight' : '$themeDark'"
       variant="text"
       size="small"
-      class="ml-2"
+      class="ml-2 theme-toggle"
       :aria-label="dark ? t.toLight : t.toDark"
       @click="toggleTheme"
     ></v-btn>
@@ -64,7 +64,7 @@
   <v-navigation-drawer v-model="drawer" temporary location="start" width="272">
     <div class="drawer-head">
       <span class="brand-mark">ACT</span>
-      <p class="lg-eyebrow mt-2">{{ t.role }}</p>
+      <p class="lg-eyebrow">{{ t.role }}</p>
     </div>
     <v-list nav density="comfortable">
       <v-list-item
@@ -136,7 +136,7 @@ export default {
     return {
       drawer: false,
       languages: LANGUAGES,
-      links: PAGES,
+      links: PAGES.filter(page => page.menu !== false),
       homeLabel: pageLabel('/')
     }
   },
@@ -258,5 +258,10 @@ export default {
 
 .drawer-head .brand-mark {
   font-size: 1.5rem;
+}
+
+/* Not the mt-2 class: since Vuetify 4 a utility class loses to .lg-eyebrow's margin: 0 (#163). */
+.drawer-head .lg-eyebrow {
+  margin-top: 8px;
 }
 </style>

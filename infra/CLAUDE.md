@@ -25,6 +25,156 @@ www.colarietitosti.info ┘                             └─ CloudFront Functi
 | Stack outputs that `deploy.sh` reads (`BucketName`, `DistributionId`, …) | `site-stack.ts` |
 | Records beyond the two stacks | `zone-records.txt`; empty on purpose, its header says why |
 
+## The backend (decided 2026-12-15, built in #121, not deployed)
+
+The owner decided in #120 to add one backend: a Lambda behind CloudFront at `/api/*`, with DynamoDB,
+for visitor analytics and blog comments. #121 built it as the `CvHostApi` stack (`lib/api-stack.ts`,
+code in `lambda/api/`, resources and the go-live steps in `README.md`). Until the owner deploys it
+and sets `apiOriginDomain` in `cdk.json`, the diagram above is the whole live setup. The boundary:
+
+- One function, one CloudFront behavior (`/api/*`, caching disabled), and DynamoDB: two tables,
+  `Visits` and `Comments`, as #121 asked. No server, no container, no VPC.
+- The function URL is public: CloudFront's origin access control cannot sign a `sendBeacon` POST
+  (it needs a body hash header the browser cannot set). Reserved concurrency caps calls at once,
+  not calls per second, so it does not cap the bill: see `README.md`, Cost.
+- First-party only: no third-party tracker, script, font or pixel, and no data leaves the account.
+- The frontend calls it with `fetch` or `navigator.sendBeacon`. No HTTP client library, no store.
+- Later, out of scope for now: dashboards behind a login. So the table must answer "views of one page
+  over a date range" and "all views on one day" without a scan. For example, key a row by
+  `PAGE#<path>` and an ISO timestamp, with an index on the day.
+
+### What the analytics may store
+
+The owner wants as much as German and EU law allows **without a consent banner**. Two laws apply:
+
+- **§ 25 TDDDG** (the TTDSG, renamed in May 2024). Storing anything on the visitor's device, or
+  reading anything from it, needs consent, whether it is personal data or not. The one exception
+  that matters here is "strictly necessary to provide the service the user asked for" (§ 25(2) Nr. 2).
+  The DSK's *Orientierungshilfe für Anbieter:innen von Telemedien* (Dec 2022) says reach measurement
+  is usually not strictly necessary. So the rule here is: **the analytics script stores nothing on the
+  device, and reads nothing from it beyond what the browser sends anyway.**
+  **This premise is the main uncertainty.** A script sends every beacon. EDPB Guidelines 2/2023 read
+  Art. 5(3) ePrivacy widely: a script that makes the device send data (their tracking-pixel and URL
+  cases) can count as access. If German authorities follow that reading, every row below needs
+  consent, the "fairly sure" ones too. The DSK guidance draws the line more narrowly. The owner
+  accepted that risk (decision 0 below).
+- **GDPR**, for what the Lambda stores: legitimate interest, Art. 6(1)(f), for anonymous-as-possible
+  reach measurement of one's own site, with data minimisation (Art. 5(1)(c)) and storage limitation
+  (Art. 5(1)(e)). Legitimate interest gives visitors a right to object (Art. 21), and the privacy
+  notice must name it (Art. 13).
+
+**Not checked online.** Web search and fetch were blocked in the run that wrote this (2026-12-15), so
+everything in this section comes from the agent's training knowledge, not from a page it read. Each
+source is named so that it can be checked: the § 25 TDDDG text on gesetze-im-internet.de, the DSK
+guidance above, EDPB Guidelines 2/2023 on the technical scope of Art. 5(3) ePrivacy, and the CJEU
+judgments *Planet49* (C-673/17) and *Breyer* (C-582/14). This is not legal advice. Check before
+relying on a "yes".
+
+| Field | Store? | Where it comes from | Basis, and how sure |
+|---|---|---|---|
+| Page path | Yes, without the query string | The router path, sent in the beacon body | Art. 6(1)(f). Fairly sure. Dropping the query string keeps out anything a visitor typed or a link carried |
+| Enter time | Yes | The time the Lambda receives the enter beacon | Art. 6(1)(f). Fairly sure: it is the server's own clock |
+| Exit time | Yes, as the time the exit beacon arrives | A beacon sent on `pagehide` | Art. 6(1)(f). **Uncertain** whether listening for `pagehide` counts as reading from the device. The DSK and EDPB texts above are the place to check |
+| Visible time | Only if the exit time holds | Summed on the device from `visibilitychange` | **Uncertain**, and less sure than the exit time: the value is measured on the device. If in doubt, drop it |
+| Referring site | Domain only, never the full URL | `document.referrer`, cut to the host before sending | Art. 6(1)(f) for the domain. A full URL can carry personal data in its path or query, so minimisation rules it out. **Uncertain** whether reading `document.referrer` with a script is access under § 25 |
+| Browser, OS, device class | Yes, as coarse classes (`Firefox`, `Android`, `mobile`) | Parsed in the Lambda from the `User-Agent` header the beacon carries anyway | Art. 6(1)(f). Fairly sure: the header is sent without a script reading anything |
+| Bot flag, and for a bot its reason | Yes: `bot` (true/false) and `botReason`, the fragment of the user agent that matched, at most 64 characters | Parsed in the Lambda from the `User-Agent` header (`describeVisitor` in `lambda/api/visitor.mjs`) | Art. 6(1)(f), as for the browser class. Marked, never dropped, so a dashboard can hide bot rows. Added to this table on 2026-12-16 (PR #159): the privacy page lists it |
+| Raw user agent | No | – | Not needed once parsed, and fine-grained enough to help fingerprint a visitor. Minimisation says drop it |
+| Browser language | Yes, the primary tag only (`de`) | The `Accept-Language` header, parsed in the Lambda | Art. 6(1)(f). Fairly sure, for the same reason as the user agent. Not `navigator.language`, which a script reads |
+| Screen size | No | Only a script can read it | The DSK guidance names reading the screen resolution with a script as access under § 25, so it needs consent. Fairly sure |
+| Time zone | No | Only a script can read it (`Intl`) | Same reason as the screen size. Fairly sure. Country gives the same insight |
+| Country | Yes | CloudFront's `CloudFront-Viewer-Country` header | Art. 6(1)(f). Fairly sure. CloudFront derives it from the IP, and the IP itself is not kept |
+| Per-tab id in `sessionStorage` | **No** | – | Writing to `sessionStorage` is storage on the device, so § 25(1) applies, personal data or not (*Planet49*). Analytics is not strictly necessary, so it needs consent. Fairly sure. Instead, keep a random id **in a JavaScript variable** for the life of the page, and send it with the enter and exit beacons. **Uncertain** whether the EDPB's wide reading of Art. 5(3) covers memory too; it is the least invasive way to link the two |
+| IP address, raw or truncated | **No** | – | A dynamic IP is personal data (*Breyer*). Once the country is known, analytics has no need for it, so minimisation says don't store it. Logging it briefly for security, for example against comment spam, is a separate question for the comments issue |
+
+### The owner's decisions (2026-12-16, on PR #127)
+
+0. **Consent for a script-sent beacon:** the owner does not mind either way. The build follows the
+   DSK's narrower reading above: no consent banner. The premise stays the main legal uncertainty.
+1. **Privacy notice:** #126 drafts the privacy page in all three languages (what is stored, why, for
+   how long, the right to object, AWS as processor). The owner reads it before tracking goes live. No
+   lawyer check is planned.
+2. **Exit time, visible time and the in-memory id:** kept, as the table above describes them.
+3. **Region:** the analytics and comments tables and the Lambda go in `eu-central-1`, so the data stays
+   in the EU. The existing `CvHostDns` and `CvHostSite` stacks stay in `us-east-1`.
+4. **Retention:** the owner keeps the raw rows with no expiry ("it's not really personal anyway"). No
+   TTL. The GDPR's storage limitation (Art. 5(1)(e)) still applies, so the privacy notice must say the
+   rows are kept without a fixed end, and the owner can revisit this.
+5. **Comments:** their field list belongs to #125, not to this section.
+
+### What a comment stores (#125)
+
+One row in `Comments` per comment: `slug` (the post), `createdAt` (the server's ISO time plus a short
+random suffix), `name` (up to 80 characters), `text` (up to 2000) and `status` (`pending`, then
+`approved` or `rejected` by the owner). No IP address, no user agent, nothing else from the request.
+The form also sends `website`, a hidden honeypot: when it is filled, the Lambda answers `202` like for
+a real comment and stores nothing. Only `approved` comments are served back, as name, text and time.
+
+### The admin API (#173, built 2026-12-16, not deployed)
+
+The owner decided on 2026-12-16 to read the statistics and moderate comments on an `/admin` page.
+The page is public code (a separate issue). Only the data is locked: `/api/admin/*` answers `401`
+unless the request carries `Authorization: Bearer <access token>` from the admin pool.
+
+- **Pool** (`AdminPool` in `lib/api-stack.ts`): Cognito, Essentials tier, self sign-up off, MFA
+  required with an authenticator app (TOTP) only, no SMS and no email codes. Password at least 16
+  characters with all four character classes. Account recovery by email, sent by Cognito's own
+  sender (no SES). `RETAIN`. Sign-in is the classic hosted UI on the prefix domain
+  `cvhost-colarietitosti-admin.auth.eu-central-1.amazoncognito.com`. The newer managed login pages
+  would need a branding resource as well.
+- **App client** `AdminClient`: public, no secret, authorization code flow with PKCE, scopes `openid`
+  and `email`. Callback and sign-out URLs: `https://cv.colarietitosti.info/admin` and
+  `http://localhost:8080/admin`. Access and ID tokens last 1 hour, the refresh token 1 day.
+- **Outputs** for the page: `AdminUserPoolId`, `AdminClientId`, `AdminLoginDomain`. None is a secret.
+- **Token check** (`lambda/api/auth.mjs`): `aws-jwt-verify` checks the signature against the pool's
+  JWKS, plus `iss`, `token_use: access`, `client_id` and expiry. No hand-written JWT code.
+- **Routes** (`lambda/api/app.mjs`):
+  - `GET /api/admin/visits?from=YYYY-MM-DD&to=YYYY-MM-DD`: the raw visit rows of those UTC days,
+    both ends included, at most 31 days. One query per day on the `byDay` index, never a scan.
+  - `GET /api/admin/comments?status=pending|approved|rejected` (default `pending`): full rows, with
+    the `createdAt` suffix that approve and reject need. Read from the `byStatus` index on `Comments`.
+  - `POST /api/admin/comments/approve` and `/reject`, body `{"slug": …, "createdAt": …}`: the same
+    status change as `scripts/comments.py`. `404` when there is no such comment.
+- **CloudFront** forwards `Authorization` on `/api/*` through a custom cache policy `ApiCache`
+  (`apiBehavior` in `lib/site-stack.ts`). Without that, CloudFront strips it from `GET` and the admin
+  reads always answer `401`. CDK refuses `Authorization` in an origin request policy, although the
+  AWS guide lists that way too. A cache key header needs a TTL above 0, so the max TTL is 1 second
+  and the default 0. With the Lambda's `Cache-Control: no-store`, nothing is cached in practice.
+- **Cost** (checked 2026-12-16 on aws.amazon.com/cognito/pricing): Lite and Essentials include 10,000
+  monthly active users free per account, and that free tier does not expire after 12 months. Plus has
+  no free tier. SMS and email codes are billed separately through SNS and SES, so the pool uses TOTP
+  only. For one user the pool costs 0.
+
+**Create the owner's user once, after the first deploy of `CvHostApi`.** No address of the owner is
+in this repo. Fill it in when you run the command, and take the pool id from the `AdminUserPoolId`
+output:
+
+```sh
+aws cognito-idp admin-create-user --region eu-central-1 \
+  --user-pool-id <AdminUserPoolId> --username <your email> \
+  --user-attributes Name=email,Value=<your email> Name=email_verified,Value=true
+```
+
+Cognito emails a temporary password, valid for 3 days. Then open
+`https://<AdminLoginDomain>/login?client_id=<AdminClientId>&response_type=code&scope=openid+email&redirect_uri=http://localhost:8080/admin`
+(or wait for the `/admin` page). Sign in with the temporary password, set a new one, and scan the
+QR code with an authenticator app to enrol TOTP. From then on every sign-in asks for a code. Until
+the `/admin` page exists, the redirect after sign-in lands on a page that does not handle the code
+yet. That is expected.
+
+### Cost guards the infra issue must build
+
+The numbers are suggestions from the agent who wrote this, not measured needs. The owner sets them.
+
+- **Reserved concurrency** on the function, low (for example 5), so a flood of requests is throttled
+  instead of billed.
+- **An AWS Budgets alarm** on the account, for example at 5 USD a month, emailing the owner. It only
+  warns; it stops nothing.
+- **DynamoDB on demand** (`PAY_PER_REQUEST`), so an idle table costs nothing.
+- **No TTL** on raw rows: the owner keeps them (decision 4).
+- A small body-size limit and strict field validation in the Lambda, so nobody can use the table as
+  free storage.
+
 ## Deploying
 
 - **Content** goes out with `scripts/deploy.sh --apply`. It reads the bucket and distribution from the
@@ -45,11 +195,11 @@ www.colarietitosti.info ┘                             └─ CloudFront Functi
 
 ## Gotchas
 
-- This account defaults to `eu-central-1`, but both stacks are pinned to `us-east-1`, so the bucket is
-  there too, although `deploy.sh`'s `AWS_REGION` defaults to `eu-central-1`.
+- This account defaults to `eu-central-1`, but `CvHostDns` and `CvHostSite` are pinned to `us-east-1`,
+  so the bucket is there too (`CvHostApi` is in `eu-central-1`), although `deploy.sh`'s `AWS_REGION` defaults to `eu-central-1`.
 - `createWebHistory` makes `/news` a real URL that must return `index.html`. That is
   `functions/spa-fallback.js`: it rewrites extensionless paths only.
-- The hashed assets are under `/static/` (`assetsDir` in `frontend/vue.config.js`). `index.html` is not
+- The hashed assets are under `/static/` (`build.assetsDir` in `frontend/vite.config.mjs`). `index.html` is not
   hashed. The PDFs under `data/` render in the `/qualifications` iframe, so they need `application/pdf`.
 - The bucket has `RemovalPolicy.DESTROY`.
 - **Don't change a Route 53 record's construct id.** CloudFormation creates the new record before deleting

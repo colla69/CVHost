@@ -1,6 +1,6 @@
 # CVHost
 
-The owner's personal CV / portfolio site: a fully static Vue 3 SPA, live at
+The owner's personal CV / portfolio site: a static Vue 3 SPA, with one small backend planned (see Stack), live at
 https://cv.colarietitosti.info/ and public at github.com/colla69/CVHost. The repo also holds the CV as
 markdown, the CDK code that hosts the site, and the owner's job-search archive. **Everything in it is
 public**: no secret and nothing private about the owner goes in, and `jobs/` is public on purpose.
@@ -10,11 +10,19 @@ Components have their own `CLAUDE.md`, which loads when a file in that folder is
 
 ## Stack
 
-- Vue 3 (Options API), Vuetify 3, vue-router 4, built by vue-cli 5 on webpack. JavaScript, no TypeScript.
-  No backend, no store, no HTTP client: the backend was deleted in `8dd7cd4`, and every byte the site
-  serves ships from this repo.
-- npm, with the lockfile in `frontend/`. No Node version is pinned: no `.nvmrc`, no `engines` field.
-- Infra: AWS CDK v2 in TypeScript (`infra/`). Two stacks, both in `us-east-1`.
+- Vue 3 (Options API), Vuetify 4 (since #163), vue-router 5 (since #162), built by Vite (since #151; vue-cli 5 on webpack before). JavaScript, no TypeScript.
+  No store and no HTTP client library in the frontend.
+- **One backend, by the owner's decision of 2026-12-15 (#120):** a Lambda behind CloudFront at `/api/*`,
+  with DynamoDB, for visitor analytics and blog comments. Don't remove it as a leftover: the old
+  backend was deleted in `8dd7cd4`, and this one is new and intended. Still no server to run, no
+  third-party tracking and no third-party script. The boundary, the analytics field list and the cost
+  guards are in `infra/CLAUDE.md`. Until the follow-up issues ship it, the live site is still static and
+  everything it serves comes from this repo.
+- npm, with the lockfile in `frontend/`. Node 26: `.nvmrc` at the root, and `"engines": { "node": ">=26" }`
+  in `frontend/package.json` and `infra/package.json`. CI sets `node-version: 26` in its workflows by
+  hand, so change both when the version moves.
+- Infra: AWS CDK v2 in TypeScript (`infra/`). Two hosting stacks in `us-east-1`, and `CvHostApi`
+  (the `/api` backend, built in #121, not deployed yet) in `eu-central-1`.
 - Python 3, standard library only, for `jobs/tools/` and `CV/md2typst.py`. The CV PDFs render with typst.
 - Playwright browser tests in `frontend/tests/e2e/`, and no unit tests. CI (`.github/workflows/test.yml`) runs lint, the build and the browser tests on every PR and push to `master`. Deploys are run by hand.
 
@@ -24,7 +32,7 @@ Run npm from the repo root as `npm --prefix frontend run <script>`. No `cd` need
 
 | Task | Command |
 |---|---|
-| Dev server, hot reload, :8080 | `npm --prefix frontend run serve` (not verified) |
+| Dev server, hot reload, :8080 | `npm --prefix frontend run serve` (Vite; the browser tests start it on their own port) |
 | Build into `frontend/dist/` (the gitignored, deployable artifact) | `npm --prefix frontend run build` |
 | Lint, report only | `npm --prefix frontend run lint -- --no-fix` |
 | Lint and **auto-fix** (the default) | `npm --prefix frontend run lint` |
@@ -52,10 +60,6 @@ what failed, so the output stays out of the session.
 
 Docs: `DEPLOYMENT.md` (publish and roll back), `infra/README.md` (architecture), `jobs/README.md`,
 `STRATO-EXIT.md` (the history of leaving the old host).
-
-**Dead weight. Do not run or repair it unless asked:** `frontend/pom.xml` and `frontend/node/`, a Maven
-build wrapper pinned to node v12. Its stale `target/` output and the unused Docker image were deleted on
-2026-10-03.
 
 ## Conventions
 

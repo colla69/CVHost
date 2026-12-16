@@ -1,4 +1,3 @@
-/* eslint-env browser */
 import { test, expect } from '@playwright/test'
 import { savedLanguage } from './helpers'
 

@@ -48,7 +48,7 @@
         <h2 class="lg-heading lg-dot dot">{{ t.workHeading }}</h2>
         <p class="lg-prose work-intro">{{ t.workIntro(yearsConsulting) }}</p>
         <div class="buttons">
-          <v-btn to="/projectInfos" rounded="pill" variant="flat" color="primary">
+          <v-btn to="/projectInfos#work" rounded="pill" variant="flat" color="primary">
             {{ t.seeProjects }}
           </v-btn>
         </div>

@@ -1,10 +1,11 @@
-/* eslint-env browser */
 import { expect } from '@playwright/test'
 import { PAGES } from '../../src/nav'
 import { PORT } from './port'
 
 export const BASE_URL = `http://localhost:${PORT}`
 export const PATHS = PAGES.map(page => page.to)
+// The pages the app bar and the drawer list; the privacy notice is in the footer only.
+export const MENU_PATHS = PAGES.filter(page => page.menu !== false).map(page => page.to)
 export const LANGUAGES = ['en', 'de', 'it']
 
 // What the site's $tr shows for a value in a language: a plain string as it is,
@@ -22,10 +23,14 @@ export function savedLanguage (code) {
   }
 }
 
+// "Failed to resolve component" is only a warning: Vue then renders <v-btn> as an empty unknown
+// tag. Since #152 vite-plugin-vuetify imports each component a template uses, and a template
+// it cannot see through would show up here.
 export function recordProblems (page) {
   const problems = []
   page.on('console', message => {
-    if (message.type() === 'error' || message.text().includes('[i18n]')) {
+    const text = message.text()
+    if (message.type() === 'error' || text.includes('[i18n]') || text.includes('Failed to resolve')) {
       problems.push(`${message.type()}: ${message.text()}`)
     }
   })

@@ -11,9 +11,13 @@ export default defineConfig({
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
     command: `npm run serve -- --port ${PORT}`,
+    // The real /api code path, as in production: the tests answer /api themselves. Without this the
+    // dev server would use the in-browser fake from .env.development (#146).
+    env: { VITE_FAKE_API: 'false' },
     url: `http://localhost:${PORT}`,
     reuseExistingServer: true,
-    // The first webpack compile takes 20-30 s, longer on a busy machine.
+    // Vite starts in a second, but compiles each module on first request, so the
+    // first page is slow; the margin is for a busy machine.
     timeout: 180000
   }
 })

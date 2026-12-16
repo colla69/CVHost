@@ -52,6 +52,34 @@ Rollback: check out the previous commit and re-run `./scripts/deploy.sh --apply`
 versioned, and old versions are kept for 30 days, so a single overwritten file can also be restored
 from its previous version without a rebuild.
 
+## Staging: `dev` on GitHub Pages
+
+Every push to `dev` publishes a staging copy to **https://colla69.github.io/CVHost/**, so `dev` can be
+tried in a browser before a release (#129). `.github/workflows/staging.yml` runs
+`npm --prefix frontend run build:staging`, tests the result with `playwright.staging.config.js`, and
+deploys `frontend/dist/` with `actions/upload-pages-artifact` and `actions/deploy-pages`. On a pull
+request the workflow only builds and tests. `master` and production are untouched: they still deploy by
+hand as above.
+
+The staging build differs from production in these ways only:
+
+- `--base /CVHost/` sets Vite's `base`, a `<base>` tag that vue-router reads its base from, and a
+  build-time rewrite of the root-relative `/img/`, `/data/`, `/posts/` and other `public/` paths in
+  `src/` (`stagingPaths()` in `frontend/vite.config.mjs`).
+- `VITE_STAGING=true` adds `<meta name="robots" content="noindex, nofollow">` and the "staging" pill in
+  the bottom-left corner. The build script also writes a `robots.txt` that disallows everything.
+- `VITE_FAKE_API=true` replaces `/api`, which Pages does not have, with an in-browser fake: sample
+  comments, sent comments shown at once, and tracking beacons logged to the console. It keeps nothing
+  past a reload (`frontend/CLAUDE.md`, Staging build).
+- `404.html` is a copy of `index.html`. Pages has no SPA fallback, so a deep link such as
+  `/CVHost/projectInfos` gets `404.html` (with status 404) and the app routes from there.
+
+Without those settings, `npm run build` gives the production `dist/`, with none of the staging markup
+in `index.html`.
+
+Pages must be on under Settings → Pages, with source "GitHub Actions". `GET repos/colla69/cvhost/pages`
+answers 404 while it is off.
+
 ## Environment traps
 
 **Zscaler TLS interception.** Corporate machines run traffic through Zscaler. macOS trusts its root but
