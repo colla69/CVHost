@@ -824,5 +824,39 @@
     "company_logo": "/img/logo-personal.svg",
     "company_name": "github.com/colla69",
     "company_link": "https://github.com/colla69/minion-army"
+  },
+  {
+    "id": 30,
+    "group": "own",
+    "Name": {
+      "en": "personal-claude-plugin-marketplace — standards for coding agents",
+      "de": "personal-claude-plugin-marketplace — Standards für Coding-Agenten",
+      "it": "personal-claude-plugin-marketplace — standard per agenti di coding"
+    },
+    "client": {
+      "en": "Personal project",
+      "de": "Privates Projekt",
+      "it": "Progetto personale"
+    },
+    "year": 2026,
+    "description": {
+      "en": "<p>Engineering standards for coding agents, written once and installed into every project as Claude Code plugins. Each standard is a skill: how code is written, how work is reported, commit messages, plain writing in English, German and Italian. A steward plugin docks a project: it reads the project, writes a short <code>CLAUDE.md</code> and installs the standards the project needs.</p><p>Every rule is measured. Each skill comes with test tasks that run with the skill and without it, and a rule stays only when it changes the result. A rule the model already follows costs tokens in every session and changes nothing, so it goes. When I correct Claude in a docked project, the correction becomes an issue in the marketplace, and a measured change reaches every docked project. This site is one of them.</p><p>Technologies used:<br>- Claude Code plugins and skills<br>- Measured test tasks</p>",
+      "de": "<p>Entwicklungsstandards für Coding-Agenten, einmal geschrieben und als Claude-Code-Plugins in jedes Projekt installiert. Jeder Standard ist ein Skill: wie Code geschrieben wird, wie über die Arbeit berichtet wird, Commit-Messages, einfache Texte auf Englisch, Deutsch und Italienisch. Ein Steward-Plugin dockt ein Projekt an: Es liest das Projekt, schreibt eine kurze <code>CLAUDE.md</code> und installiert die Standards, die das Projekt braucht.</p><p>Jede Regel wird gemessen. Zu jedem Skill gehören Testaufgaben, die mit dem Skill und ohne ihn laufen, und eine Regel bleibt nur, wenn sie das Ergebnis verändert. Eine Regel, die das Modell ohnehin befolgt, kostet in jeder Session Tokens und ändert nichts, also wird sie gestrichen. Wenn ich Claude in einem angedockten Projekt korrigiere, wird die Korrektur zu einem Issue im Marktplatz, und eine gemessene Änderung erreicht jedes angedockte Projekt. Diese Website ist eines davon.</p><p>Eingesetzte Technologien:<br>- Claude-Code-Plugins und -Skills<br>- Gemessene Testaufgaben</p>",
+      "it": "<p>Standard di sviluppo per agenti di coding, scritti una volta e installati come plugin di Claude Code in ogni progetto. Ogni standard è una skill: come si scrive il codice, come si rende conto del lavoro, i messaggi di commit, testi semplici in inglese, tedesco e italiano. Un plugin steward aggancia un progetto: legge il progetto, scrive un breve <code>CLAUDE.md</code> e installa gli standard di cui il progetto ha bisogno.</p><p>Ogni regola viene misurata. Ogni skill ha dei compiti di test che girano con la skill e senza, e una regola resta solo se cambia il risultato. Una regola che il modello segue già costa token in ogni sessione e non cambia nulla, quindi viene tolta. Quando correggo Claude in un progetto agganciato, la correzione diventa una issue nel marketplace, e una modifica misurata arriva a ogni progetto agganciato. Questo sito è uno di essi.</p><p>Tecnologie utilizzate:<br>- Plugin e skill di Claude Code<br>- Compiti di test misurati</p>"
+    },
+    "role_name": {
+      "en": "Author",
+      "de": "Autor",
+      "it": "Autore"
+    },
+    "lang": {
+      "en": "Claude Code / plugins / skills",
+      "de": "Claude Code / Plugins / Skills",
+      "it": "Claude Code / plugin / skill"
+    },
+    "company": "<a href=\"https://github.com/colla69/personal-claude-plugin-marketplace\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a>",
+    "company_logo": "/img/logo-personal.svg",
+    "company_name": "github.com/colla69",
+    "company_link": "https://github.com/colla69/personal-claude-plugin-marketplace"
   }
 ]
