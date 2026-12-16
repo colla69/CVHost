@@ -5,6 +5,8 @@ import { PORT } from './port'
 
 export const BASE_URL = `http://localhost:${PORT}`
 export const PATHS = PAGES.map(page => page.to)
+// The pages the app bar and the drawer list; the privacy notice is in the footer only.
+export const MENU_PATHS = PAGES.filter(page => page.menu !== false).map(page => page.to)
 export const LANGUAGES = ['en', 'de', 'it']
 
 // What the site's $tr shows for a value in a language: a plain string as it is,
