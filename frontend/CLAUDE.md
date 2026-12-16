@@ -35,7 +35,8 @@ with `{ id, visibleMs }` when the view ends: on a route change, when the tab is 
 whichever comes first. `id` is a random UUID kept in a variable, never stored on the device. `visibleMs`
 counts only the time the tab was in front. `referrer` is the host of an outside site, on the first view
 only. The Lambda rejects any other field, so what is sent is exactly the field list in `infra/CLAUDE.md`.
-A tab that is hidden and comes back starts a new view, because the Lambda takes one exit per view.
+A tab that is hidden and comes back starts a new view, because the Lambda takes one exit per view. A tab
+opened in the background sends its enter only when it first comes to the front.
 
 Nothing is sent from the staging build, from an automated browser (`navigator.webdriver`), or when the
 owner's opt-out is set. Every error in the tracking code is swallowed: it must never break a page.

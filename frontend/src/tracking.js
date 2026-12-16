@@ -15,13 +15,16 @@ export const NO_TRACK_KEY = 'lg-notrack'
 const ENDPOINT = '/api/visit/'
 
 let view = null
+// Sent with the first view only: later views come from this site.
+let referrer
 
 export default function trackVisits (router) {
   if (!trackingPossible()) return
+  referrer = safely(referrerHost)()
   router.afterEach(safely((to, from, failure) => {
     if (failure || (view && view.path === to.path)) return
     endView()
-    startView(to.path, from.matched.length === 0 ? referrerHost() : undefined)
+    startView(to.path)
   }))
   document.addEventListener('visibilitychange', safely(() => {
     if (document.visibilityState === 'hidden') endView()
@@ -35,14 +38,18 @@ function trackingPossible () {
     typeof navigator.sendBeacon === 'function' && typeof crypto.randomUUID === 'function'
 }
 
-function startView (path, referrer) {
-  view = { id: crypto.randomUUID(), path, visibleMs: 0, visibleSince: performance.now() }
+// A tab opened in the background (a middle-click from another site) starts its view only when it
+// first comes to the front, so its hidden time never counts as visible.
+function startView (path) {
+  if (document.visibilityState === 'hidden') return
+  view = { id: crypto.randomUUID(), path, visibleSince: performance.now() }
   send('enter', { id: view.id, path, referrer })
+  referrer = undefined
 }
 
 function endView () {
   if (!view) return
-  const visibleMs = view.visibleMs + Math.round(performance.now() - view.visibleSince)
+  const visibleMs = Math.round(performance.now() - view.visibleSince)
   send('exit', { id: view.id, visibleMs })
   view = null
 }
@@ -64,7 +71,7 @@ function referrerHost () {
 function safely (handler) {
   return (...args) => {
     try {
-      handler(...args)
+      return handler(...args)
     } catch (error) {}
   }
 }
