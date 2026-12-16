@@ -15,6 +15,7 @@
     "zoneDomain": "colarietitosti.info",
     "siteDomain": "cv.colarietitosti.info",
     "cutover": true,
+    "apiOriginDomain": "yncgadkn5ulc7bmsfglohw5q7e0elznn.lambda-url.eu-central-1.on.aws",
     "@aws-cdk/aws-lambda:recognizeLayerVersion": true,
     "@aws-cdk/core:checkSecretUsage": true,
     "@aws-cdk/aws-iam:minimizePolicies": true,
