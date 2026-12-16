@@ -25,14 +25,18 @@ www.colarietitosti.info ┘                             └─ CloudFront Functi
 | Stack outputs that `deploy.sh` reads (`BucketName`, `DistributionId`, …) | `site-stack.ts` |
 | Records beyond the two stacks | `zone-records.txt`; empty on purpose, its header says why |
 
-## The backend (decided 2026-12-15, not built yet)
+## The backend (decided 2026-12-15, built in #121, not deployed)
 
 The owner decided in #120 to add one backend: a Lambda behind CloudFront at `/api/*`, with DynamoDB,
-for visitor analytics and blog comments. The infra issue after #120 builds it. Until then the diagram
-above is the whole live setup. The boundary:
+for visitor analytics and blog comments. #121 built it as the `CvHostApi` stack (`lib/api-stack.ts`,
+code in `lambda/api/`, resources and the go-live steps in `README.md`). Until the owner deploys it
+and sets `apiOriginDomain` in `cdk.json`, the diagram above is the whole live setup. The boundary:
 
-- One function, one table, one CloudFront behavior (`/api/*`, caching disabled). No server, no
-  container, no VPC.
+- One function, one CloudFront behavior (`/api/*`, caching disabled), and DynamoDB: two tables,
+  `Visits` and `Comments`, as #121 asked. No server, no container, no VPC.
+- The function URL is public: CloudFront's origin access control cannot sign a `sendBeacon` POST
+  (it needs a body hash header the browser cannot set). Reserved concurrency caps calls at once,
+  not calls per second, so it does not cap the bill: see `README.md`, Cost.
 - First-party only: no third-party tracker, script, font or pixel, and no data leaves the account.
 - The frontend calls it with `fetch` or `navigator.sendBeacon`. No HTTP client library, no store.
 - Later, out of scope for now: dashboards behind a login. So the table must answer "views of one page
@@ -130,8 +134,8 @@ The numbers are suggestions from the agent who wrote this, not measured needs. T
 
 ## Gotchas
 
-- This account defaults to `eu-central-1`, but both stacks are pinned to `us-east-1`, so the bucket is
-  there too, although `deploy.sh`'s `AWS_REGION` defaults to `eu-central-1`.
+- This account defaults to `eu-central-1`, but `CvHostDns` and `CvHostSite` are pinned to `us-east-1`,
+  so the bucket is there too (`CvHostApi` is in `eu-central-1`), although `deploy.sh`'s `AWS_REGION` defaults to `eu-central-1`.
 - `createWebHistory` makes `/news` a real URL that must return `index.html`. That is
   `functions/spa-fallback.js`: it rewrites extensionless paths only.
 - The hashed assets are under `/static/` (`assetsDir` in `frontend/vue.config.js`). `index.html` is not

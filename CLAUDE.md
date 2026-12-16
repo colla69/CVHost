@@ -19,7 +19,8 @@ Components have their own `CLAUDE.md`, which loads when a file in that folder is
   guards are in `infra/CLAUDE.md`. Until the follow-up issues ship it, the live site is still static and
   everything it serves comes from this repo.
 - npm, with the lockfile in `frontend/`. No Node version is pinned: no `.nvmrc`, no `engines` field.
-- Infra: AWS CDK v2 in TypeScript (`infra/`). Two stacks, both in `us-east-1`.
+- Infra: AWS CDK v2 in TypeScript (`infra/`). Two hosting stacks in `us-east-1`, and `CvHostApi`
+  (the `/api` backend, built in #121, not deployed yet) in `eu-central-1`.
 - Python 3, standard library only, for `jobs/tools/` and `CV/md2typst.py`. The CV PDFs render with typst.
 - Playwright browser tests in `frontend/tests/e2e/`, and no unit tests. CI (`.github/workflows/test.yml`) runs lint, the build and the browser tests on every PR and push to `master`. Deploys are run by hand.
 

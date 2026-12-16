@@ -32,6 +32,8 @@ and its IP goes to someone else. Any other name under the domain now gets NXDOMA
 
 ## Two stacks, and why
 
+This section is about the hosting stacks. The third, `CvHostApi`, has its own section below.
+
 Both are pinned to **us-east-1**. CloudFront reads ACM certificates from that region and
 nowhere else, and keeping both stacks there means no cross-region references — CDK
 implements those with custom resources that complicate a `destroy`. For a static site
@@ -56,6 +58,59 @@ turns that into an explicit gate rather than a mysterious hang.
 
 Once delegation is live, CDK writes the validation record into the zone itself — there is
 no CNAME to paste into the Strato panel, and no collision with the wildcard.
+
+## The /api backend: `CvHostApi` (built in #121, not deployed yet)
+
+The third stack, and the only one in **eu-central-1**, so the analytics and comments data stays in
+the EU (decision 3 in `CLAUDE.md`). It holds:
+
+| Resource | What it is |
+| --- | --- |
+| `Visits` table | DynamoDB, on demand, `RETAIN`, no TTL. One row per page view, keyed by `id`, the random id the page keeps in memory and sends with its enter and exit beacons. Index `byPath` (`path`, `enterAt`) answers "views of one page over a date range"; index `byDay` (`day`, `enterAt`) answers "all views on one day". Other fields: `exitAt`, `visibleMs`, `referrer` (host only), `browser`, `os`, `device`, `lang`, `country`, `bot`, `botReason`. No IP, no raw user agent |
+| `Comments` table | DynamoDB, on demand, `RETAIN`. Key `slug` + `createdAt` (ISO time plus a short random suffix). Fields `name`, `text`, `status` (`pending`, `approved` or `rejected`). New comments are `pending`; approving one is setting `status` by hand for now |
+| `ApiFunction` | One Node 22 Lambda on Arm, 128 MB, 5 s timeout, **reserved concurrency 5**, logs kept one month. Code in `lambda/api/`, bundled by esbuild at synth with `isbot` inside and the AWS SDK left to the runtime |
+| Function URL | Public (auth `NONE`), see below |
+| `CVHost-monthly` budget | AWS Budgets, 5 USD a month on the whole account, emails when the actual or the forecast cost passes it. It warns; it stops nothing |
+
+The routes, all JSON, bodies of at most 1 KB (visits) or 4 KB (comments), unknown fields rejected:
+
+| Route | Body | Answer |
+| --- | --- | --- |
+| `POST /api/visit/enter` | `{ id, path, referrer? }` | 204, or 409 if the id exists |
+| `POST /api/visit/exit` | `{ id, visibleMs? }`, also as `text/plain` from `sendBeacon` | 204, or 404 if no open visit has that id |
+| `POST /api/comments` | `{ slug, name, text }` | 202, stored as `pending` |
+| `GET /api/comments?slug=` | – | 200, the `approved` comments only |
+
+The Lambda parses `User-Agent` into coarse classes and flags bots with the `isbot` patterns
+(marked, never dropped), takes the primary tag of `Accept-Language` and reads
+`CloudFront-Viewer-Country`. It never stores the IP or the raw user agent, and it logs errors
+without the request.
+
+**Function URL, not API Gateway.** A function URL costs nothing beyond the Lambda calls; an HTTP API
+adds a per-request charge. Both are public endpoints. **Origin access control is not used**, because
+for a `POST` it needs the browser to send the body's SHA-256 in `x-amz-content-sha256`, which
+`navigator.sendBeacon` cannot do ([CloudFront docs](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-lambda.html)).
+So anyone who learns the URL can call it directly, and anyone can call `/api` through CloudFront
+anyway. **Reserved concurrency does not cap the bill.** It limits calls running at once, not calls
+per second: five at once still allow a few hundred short requests a second. The validation and the
+1 KB limit keep each row small, but each accepted beacon is still a write. See "Cost" for what a
+flood would cost.
+
+**How CloudFront reaches it.** `CvHostSite` (us-east-1) gets a `/api/*` behaviour: caching
+disabled, no SPA function, all methods, and an origin request policy that forwards only
+`User-Agent`, `Accept-Language`, `Content-Type`, `CloudFront-Viewer-Country` and the query string.
+The behaviour exists only when `apiOriginDomain` is set in `cdk.json`. That is a plain string, not
+a cross-region reference, to keep CDK's custom resources out. Going live takes these steps, in order:
+
+```sh
+# 1. the API; the first deploy needs the budget address, later ones reuse it
+npx cdk deploy CvHostApi --parameters CvHostApi:BudgetEmail=<address>
+# 2. copy its ApiOriginDomain output into cdk.json as "apiOriginDomain"
+# 3. the /api behaviour on the live distribution; read the diff first
+npx cdk diff CvHostSite && npx cdk deploy CvHostSite
+```
+
+Until step 3 the live site is unchanged.
 
 ## Reproducibility
 
@@ -93,6 +148,8 @@ npm --prefix infra run synth          # generate templates, no AWS calls
 npm --prefix infra run diff           # what would change against what is deployed
 npm --prefix infra run deploy:dns     # stack 1
 npm --prefix infra run deploy:site    # stack 2, only after delegation
+npm --prefix infra run deploy:api     # stack 3, eu-central-1; see "The /api backend"
+npm --prefix infra test               # the Lambda's tests, node:test, no AWS
 ```
 
 ## Migration runbook
@@ -188,3 +245,29 @@ Hosted zone $0.50/month. The `.info` registration at Route 53 Domains is roughly
 billed on renewal each August. CloudFront's perpetual free tier covers 1 TB/month and 10 M requests;
 this site won't come close. ACM certificates are free. S3 storage for a ~10 MB site is cents. All in,
 **about $32–35 a year**, nearly all of it the domain and the zone.
+
+`CvHostApi`, estimated on 2026-12-16 for 3,000 page views a month (an assumption, not a measurement).
+The prices are from the agent's training knowledge: the AWS pricing pages could not be fetched in
+that run, so check them on the [Lambda](https://aws.amazon.com/lambda/pricing/),
+[DynamoDB](https://aws.amazon.com/dynamodb/pricing/on-demand/),
+[CloudWatch](https://aws.amazon.com/cloudwatch/pricing/) and
+[Budgets](https://aws.amazon.com/aws-cost-management/aws-budgets/pricing/) pricing pages.
+
+| Item | Use | Cost a month |
+| --- | --- | --- |
+| Lambda | ~6,000 calls (enter + exit), ~100 GB-s | $0: the always-free tier covers 1 M calls and 400,000 GB-s |
+| DynamoDB writes | ~18,000 write units: each put or update also writes both indexes | ~$0.02 at ~$0.76 per million in eu-central-1 |
+| DynamoDB storage | a few MB a year | $0: the first 25 GB are free |
+| CloudWatch Logs | errors only | $0 within the free 5 GB |
+| CloudFront `/api` | ~6,000 requests | $0 within the free 10 M |
+| AWS Budgets | one cost budget, no actions | $0 |
+
+So **about $0.02 a month**. At 100 times the traffic, about $1.50, nearly all DynamoDB writes.
+
+**What abuse could cost.** Nothing in the stack limits requests per second. A script that keeps
+sending valid enter beacons at about 200 a second makes about 520 million calls a month. At
+3 write units each, that is roughly $1,100 of DynamoDB writes and about $100 of Lambda, plus about
+150 GB of new rows a month. This is a rough reviewer estimate from the prices above, not a
+measurement. The 5 USD budget only sends an email, so the owner has to act on it. A real cap is an
+AWS WAF rate-based rule on the distribution, which adds a fixed monthly cost (about $5 for the web
+ACL plus $1 per rule, from training knowledge, unchecked). It is not built here.
