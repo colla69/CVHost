@@ -1,9 +1,11 @@
 # minion-army config for CVHost. Only the settings that differ from project.example/config.sh are here.
 
 # Build, dependency and deploy files, and the .gitignore files that keep secrets out of this public repo.
-# The CLAUDE.md files are not here: the loop merges changes to them. Owner's decision, 2026-12-16.
-# The infra/ part matches every file there except infra/CLAUDE.md.
-OWNER_ONLY_PATHS='^(\.gitignore|.*/\.gitignore|DEPLOYMENT\.md|infra/([^C]|C[^L]|.*/).*|scripts/.*|frontend/(package(-lock)?\.json|vue\.config\.js|babel\.config\.js|\.eslintrc\.js|playwright\.config\.js|pom\.xml))$'
+# The CLAUDE.md files and the two package-lock.json files are not here: the loop merges changes to them
+# after its review. Owner's decisions, 2026-12-16. A package.json change still waits for the owner.
+# The infra/ part names its top-level files one by one, so infra/CLAUDE.md and infra/package-lock.json
+# stay out; every file in an infra/ subfolder is owner-only. A new top-level infra/ file must be added.
+OWNER_ONLY_PATHS='^(\.gitignore|.*/\.gitignore|DEPLOYMENT\.md|infra/(.*/.*|README\.md|cdk\.json|package\.json|tsconfig\.json|zone-records\.txt)|scripts/.*|frontend/(package\.json|vue\.config\.js|babel\.config\.js|\.eslintrc\.js|playwright\.config\.js|pom\.xml))$'
 
 # The checks of CLAUDE.md and CI: lint, build, the Playwright tests, and the CDK type-check.
 # npm install regenerates a lockfile after a package.json edit: on 2026-12-11 the fixer looped five times
