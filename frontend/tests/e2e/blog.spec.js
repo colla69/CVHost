@@ -1,8 +1,8 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from 'fs'
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import path from 'path'
 import { test, expect } from '@playwright/test'
-import { POSTS_DIR, markdownToHtml, parsePost, readPosts } from '../../blog'
+import { POSTS_DIR, feed, markdownToHtml, parsePost, postPage, readPosts } from '../../blog'
 import { BASE_URL, openSettled, pageWidths, recordProblems, savedLanguage } from './helpers'
 
 // The blog (#124): English-only posts written as markdown in src/blog/, built into JSON by blog.js.
@@ -21,6 +21,61 @@ test('the dev server serves the index and every post as JSON', async ({ request 
   for (const post of posts) {
     expect(await (await request.get(`/posts/${post.slug}.json`)).json()).toEqual(post)
   }
+})
+
+// #197: crawlers that build link previews run no JavaScript, so each post has its own HTML page, and
+// readers and cross-posting tools get an RSS feed.
+test('the feed lists every post, newest first, with absolute links', async ({ page, request }) => {
+  const response = await request.get('/feed.xml')
+  expect(response.headers()['content-type']).toContain('xml')
+  const xml = await response.text()
+  // The browser's own XML parser: a feed it cannot parse fails here.
+  const items = await page.evaluate(source => {
+    const doc = new DOMParser().parseFromString(source, 'application/xml')
+    if (doc.querySelector('parsererror')) return null
+    if (doc.documentElement.nodeName !== 'rss' || doc.documentElement.getAttribute('version') !== '2.0') return null
+    return [...doc.querySelectorAll('channel > item')].map(item => ({
+      title: item.querySelector('title').textContent,
+      link: item.querySelector('link').textContent,
+      guid: item.querySelector('guid').textContent,
+      permaLink: item.querySelector('guid').getAttribute('isPermaLink'),
+      pubDate: item.querySelector('pubDate').textContent,
+      description: item.querySelector('description').textContent
+    }))
+  }, xml)
+  expect(items).toEqual(posts.map(post => ({
+    title: post.title,
+    link: `https://cv.colarietitosti.info/blog/${post.slug}`,
+    guid: `https://cv.colarietitosti.info/blog/${post.slug}`,
+    permaLink: 'true',
+    pubDate: new Date(`${post.date}T00:00:00Z`).toUTCString(),
+    description: post.summary
+  })))
+})
+
+test('each post has its own page whose share tags name the post', async ({ request }) => {
+  const html = await (await request.get(`/blog/${first.slug}/index.html`)).text()
+  const url = `https://cv.colarietitosti.info/blog/${first.slug}`
+  const escaped = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+  expect(html).toContain(`<title>${escaped(first.title)} — Andrea Colarieti Tosti</title>`)
+  expect(html).toContain(`<meta property="og:title" content="${escaped(first.title)}">`)
+  expect(html).toContain(`<link rel="canonical" href="${url}">`)
+  expect(html).toContain(`<meta property="og:url" content="${url}">`)
+  expect(html).toContain('<meta property="og:type" content="article">')
+  expect(html).toContain(`<meta property="article:published_time" content="${first.date}">`)
+  expect(html).not.toContain('profile:')
+  expect(html).toContain('<div id="app"></div>')
+})
+
+test('the post page and the feed escape what they take from a post', () => {
+  const post = { slug: 'a-post', title: 'Tom & "Jerry" <b>', date: '2026-01-02', summary: 'Less < more & "quoted"' }
+  const indexHtml = readFileSync(path.join(POSTS_DIR, '../../index.html'), 'utf8')
+  const html = postPage(indexHtml, post)
+  expect(html).toContain('<meta property="og:title" content="Tom &amp; &quot;Jerry&quot; &lt;b&gt;">')
+  expect(html).toContain('<meta property="og:description" content="Less &lt; more &amp; &quot;quoted&quot;">')
+  const xml = feed([post])
+  expect(xml).toContain('<title>Tom &amp; &quot;Jerry&quot; &lt;b&gt;</title>')
+  expect(xml).toContain('<description>Less &lt; more &amp; &quot;quoted&quot;</description>')
 })
 
 test.describe('the build step', () => {

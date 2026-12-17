@@ -12,7 +12,7 @@
   "scripts": {
     "build": "tsc",
     "synth": "cdk synth",
-    "test": "node --test lambda/",
+    "test": "node --test lambda/ functions/",
     "diff": "cdk diff",
     "deploy:dns": "cdk deploy CvHostDns",
     "deploy:site": "cdk deploy CvHostSite",

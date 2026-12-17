@@ -201,7 +201,10 @@ The numbers are suggestions from the agent who wrote this, not measured needs. T
 - This account defaults to `eu-central-1`, but `CvHostDns` and `CvHostSite` are pinned to `us-east-1`,
   so the bucket is there too (`CvHostApi` is in `eu-central-1`), although `deploy.sh`'s `AWS_REGION` defaults to `eu-central-1`.
 - `createWebHistory` makes `/news` a real URL that must return `index.html`. That is
-  `functions/spa-fallback.js`: it rewrites extensionless paths only.
+  `functions/spa-fallback.js`: it rewrites extensionless paths only. Since #197 (2026-12-17) a
+  `/blog/<slug>` path goes to `/blog/<slug>/index.html`, the post's own page with its share tags,
+  before that rule. An unknown slug then gets S3's 403, not the app's "no such post": the function
+  cannot check that the object exists. `functions/spa-fallback.test.mjs` covers the rules.
 - The hashed assets are under `/static/` (`build.assetsDir` in `frontend/vite.config.mjs`). `index.html` is not
   hashed. The PDFs under `data/` render in the `/qualifications` iframe, so they need `application/pdf`.
 - The bucket has `RemovalPolicy.DESTROY`.
