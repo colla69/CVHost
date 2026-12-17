@@ -20,6 +20,23 @@ read is still on me.
 
 But I can get a very good result, even from voice notes.
 
+## Before and after
+
+I had Claude write this article's opening twice. First plain, no skill:
+
+> As AI writing assistants become an integral part of how we work, one challenge keeps coming
+> up: the output is polished and correct, but it rarely sounds like the person behind it.
+> Generic phrasing, predictable structure and a uniform tone make AI-assisted text easy to
+> spot, and they strip away the personality that makes writing worth reading.
+
+Then with the skill, and my corrections on top:
+
+> When Claude helps me write, the text comes out clean, correct, and not mine. You can hear
+> it. Everything is "seamless", every paragraph ends in three bullet points, and nobody I know
+> talks like that.
+
+Same facts. Only one of them is me.
+
 ## What it actually is
 
 The voice is a Claude Code plugin, [`language-voice-colla`](https://github.com/colla69/personal-claude-plugin-marketplace/tree/main/plugins/language-voice-colla), in my public
