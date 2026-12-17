@@ -31,7 +31,7 @@ cp scripts/.env.deploy.example scripts/.env.deploy   # nothing to fill in; see b
 
 `DEPLOY_BUCKET` and `CF_DISTRIBUTION_ID` both come from the `CvHostSite` stack outputs, so
 neither needs setting, and setting `DEPLOY_BUCKET` overrides that. After uploading, the script issues a CloudFront
-invalidation for `/`, `/index.html` and `/data/*`. The hashed assets under `static/` are immutable
+invalidation for `/`, `/index.html`, `/data/*`, `/blog/*` and `/feed.xml`. The hashed assets under `static/` are immutable
 for a year and never need one.
 
 The script builds, then uploads in three passes, deliberately ordered so the live `index.html` never
@@ -41,7 +41,7 @@ references hashed assets that have not landed yet:
 | --- | --- | --- |
 | 1 | `dist/static/*` — content-hashed JS/CSS/fonts | `public,max-age=31536000,immutable` |
 | 2 | `dist/data/*` and everything else | `public,max-age=300` |
-| 3 | `index.html`, last | `no-cache,must-revalidate` |
+| 3 | `blog/<slug>/index.html` (the post pages, #197), then `index.html`, last | `no-cache,must-revalidate` |
 
 Before any `--delete` sync it refuses to continue unless `dist/index.html`, `dist/static/` and a
 non-empty `dist/data/` all exist — a broken or partial build would otherwise delete the certificate PDFs that
