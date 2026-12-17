@@ -19,10 +19,20 @@
 //    still fails instead of being answered with the SPA shell and a misleading
 //    200, which is what a blanket 403-to-index.html error page would do.
 //
+// 3. Article pages (#197, 2026-12-17). Link-preview crawlers run no JavaScript,
+//    so each blog post has its own copy of the shell with the post's share tags,
+//    built to /blog/<slug>/index.html. A /blog/<slug> path goes there instead of
+//    to /index.html; /blog itself still gets the shell. A function cannot ask S3
+//    whether the object exists, so an unknown slug answers with S3's 403 and an
+//    error page, not the app's "no such post". Accepted: article links come from
+//    the post list, so a wrong slug is a typo, not a link the site hands out.
+//
 // SiteStack fills in both placeholders at synth time, from bin/cvhost.ts, and
 // refuses to synth if either is left in.
 var SITE_DOMAIN = '__SITE_DOMAIN__'
 var REDIRECT_HOSTS = __REDIRECT_HOSTS__
+// The slug rule of frontend/blog.js; a trailing slash is allowed.
+var BLOG_POST = /^\/blog\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/
 
 function handler(event) {
   var request = event.request
@@ -37,6 +47,12 @@ function handler(event) {
   }
 
   var uri = request.uri
+
+  var post = uri.match(BLOG_POST)
+  if (post) {
+    request.uri = '/blog/' + post[1] + '/index.html'
+    return request
+  }
 
   if (uri.endsWith('/')) {
     request.uri = '/index.html'
