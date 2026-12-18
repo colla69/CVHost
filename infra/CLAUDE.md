@@ -8,11 +8,18 @@ site offline.
 **Start here:** `bin/cvhost.ts`. Architecture: `README.md`. Publishing and rollback: `../DEPLOYMENT.md`.
 
 ```
-cv.colarietitosti.info ─┐
-colarietitosti.info ────┼─ Route 53 A/AAAA aliases ─ CloudFront ─ OAC ─ private, versioned S3
+colarietitosti.info ────┐
+cv.colarietitosti.info ─┼─ Route 53 A/AAAA aliases ─ CloudFront ─ OAC ─ private, versioned S3
 www.colarietitosti.info ┘                             └─ CloudFront Function (viewer-request):
-                                                         apex, www → 301 to cv; SPA deep links
+                                                         cv, www → 301 to the apex; SPA deep links
 ```
+
+On 2026-12-18 (#201) the site moved from `cv.colarietitosti.info` to the apex, because it is no
+longer only a CV page. `cv.` and `www.` now answer with a 301 to the apex, keeping the path. The
+Route 53 records keep the construct ids they were created under, keyed on the hostname, not the
+role: `cv.` keeps `SiteAlias`, the apex `RedirectApexAlias`, `www` `RedirectWwwAlias`. A swap by
+role would have created the apex record under a new id while the old one still held the name
+(see Gotchas).
 
 ## Map
 
@@ -20,7 +27,7 @@ www.colarietitosti.info ┘                             └─ CloudFront Functi
 |---|---|
 | The two stacks: `CvHostDns` (zone, `RETAIN`, termination-protected) and `CvHostSite` (bucket, certificate, function, distribution, aliases) | `lib/dns-stack.ts`, `lib/site-stack.ts` |
 | The `cutover` gate that keeps the live aliases | read at `bin/cvhost.ts`, used in `site-stack.ts` for the A/AAAA aliases |
-| SPA rewrite and the apex/www 301 | `functions/spa-fallback.js` |
+| SPA rewrite and the cv/www 301 | `functions/spa-fallback.js` |
 | Cache and security headers | `site-stack.ts`: `CACHING_OPTIMIZED` plus the managed security-headers policy (no CSP), `PRICE_CLASS_100` |
 | Stack outputs that `deploy.sh` reads (`BucketName`, `DistributionId`, …) | `site-stack.ts` |
 | Records beyond the two stacks | `zone-records.txt`; empty on purpose, its header says why |
@@ -126,7 +133,7 @@ unless the request carries `Authorization: Bearer <access token>` from the admin
   `cvhost-colarietitosti-admin.auth.eu-central-1.amazoncognito.com`. The newer managed login pages
   would need a branding resource as well.
 - **App client** `AdminClient`: public, no secret, authorization code flow with PKCE, scopes `openid`
-  and `email`. Callback and sign-out URLs: `https://cv.colarietitosti.info/admin` and
+  and `email`. Callback and sign-out URLs: `https://colarietitosti.info/admin` and
   `http://localhost:8080/admin`. Access and ID tokens last 1 hour, the refresh token 1 day.
 - **Outputs** for the page: `AdminUserPoolId`, `AdminClientId`, `AdminLoginDomain`. None is a secret.
 - **Token check** (`lambda/api/auth.mjs`): `aws-jwt-verify` checks the signature against the pool's
@@ -201,7 +208,10 @@ The numbers are suggestions from the agent who wrote this, not measured needs. T
 - This account defaults to `eu-central-1`, but `CvHostDns` and `CvHostSite` are pinned to `us-east-1`,
   so the bucket is there too (`CvHostApi` is in `eu-central-1`), although `deploy.sh`'s `AWS_REGION` defaults to `eu-central-1`.
 - `createWebHistory` makes `/news` a real URL that must return `index.html`. That is
-  `functions/spa-fallback.js`: it rewrites extensionless paths only.
+  `functions/spa-fallback.js`: it rewrites extensionless paths only. Since #197 (2026-12-17) a
+  `/blog/<slug>` path goes to `/blog/<slug>/index.html`, the post's own page with its share tags,
+  before that rule. An unknown slug then gets S3's 403, not the app's "no such post": the function
+  cannot check that the object exists. `functions/spa-fallback.test.mjs` covers the rules.
 - The hashed assets are under `/static/` (`build.assetsDir` in `frontend/vite.config.mjs`). `index.html` is not
   hashed. The PDFs under `data/` render in the `/qualifications` iframe, so they need `application/pdf`.
 - The bucket has `RemovalPolicy.DESTROY`.

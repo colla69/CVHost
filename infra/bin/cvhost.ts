@@ -7,7 +7,10 @@ import { SiteStack } from '../lib/site-stack'
 const app = new cdk.App()
 
 const zoneDomain: string = app.node.tryGetContext('zoneDomain') ?? 'colarietitosti.info'
-const siteDomain: string = app.node.tryGetContext('siteDomain') ?? `cv.${zoneDomain}`
+const siteDomain: string = app.node.tryGetContext('siteDomain') ?? zoneDomain
+// The site moved from cv. to the apex on 2026-12-18 (#201): it is no longer only a CV page.
+// The old cv. host and www answer with a 301 to it, so old links and rankings carry over.
+const redirectDomains = [zoneDomain, `cv.${zoneDomain}`, `www.${zoneDomain}`].filter(d => d !== siteDomain)
 
 // Pinned, not taken from the ambient profile, so a synth always produces the
 // same template no matter whose shell runs it. CloudFront certificates must be
@@ -38,8 +41,7 @@ const cutover = app.node.tryGetContext('cutover') === true ||
 new SiteStack(app, 'CvHostSite', {
   env,
   siteDomain,
-  // The apex and www have no content of their own; they 301 to the CV.
-  redirectDomains: [zoneDomain, `www.${zoneDomain}`],
+  redirectDomains,
   hostedZone: dns.hostedZone,
   cutover,
   // Empty until CvHostApi is deployed and its ApiOriginDomain output is copied into cdk.json.

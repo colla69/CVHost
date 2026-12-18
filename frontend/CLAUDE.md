@@ -132,6 +132,12 @@ Adding a news post or a project is a data edit, and needs all three languages.
   keyed by slug, same rules as the notes; without one it falls back to the dot network.
   The reading time beside a post's date (#192) is `readingMinutes`, computed by the build from the text;
   never write it in the front matter. Its label is the one blog text in three languages, `formatReadingTime` in `src/blog/posts.js`.
+  The plugin also writes **`blog/<slug>/index.html`** and **`feed.xml`** (#197). Link-preview crawlers
+  (LinkedIn, Bluesky, Slack) run no JavaScript, so a shared article needs its own head tags: each post
+  page is the built `index.html` with the post's title, summary, canonical URL and `og:type` `article`.
+  The build stops if `index.html` loses one of the tags it replaces. `feed.xml` is RSS 2.0 for readers
+  and cross-posting tools. Both use absolute URLs on the production origin, `SITE` in `blog.js`, on
+  staging too. CloudFront sends `/blog/<slug>` to the post page (`infra/CLAUDE.md`).
 - **Images** → local under `public/img/`, credited in `public/img/CREDITS.md`. Notes and projects need
   none: since #113 (2026-12-15) their covers are drawn by `src/components/CoverArt.vue`, seeded by `id`.
 - **Certificates** → an entry in `qualifications` needs `filename` (a PDF in `public/data/`), `issuer`,

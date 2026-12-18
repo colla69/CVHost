@@ -1,4 +1,4 @@
-# infra — AWS hosting for cv.colarietitosti.info
+# infra — AWS hosting for colarietitosti.info
 
 A CDK v2 app (TypeScript) that provisions the whole of the site's hosting. It is the
 **only** thing that creates AWS infrastructure for this project. `scripts/aws-infra.sh`
@@ -7,15 +7,15 @@ reads and reports; it does not provision.
 ## What it builds
 
 ```
-     cv.colarietitosti.info    colarietitosti.info    www.colarietitosti.info
+     colarietitosti.info    cv.colarietitosti.info    www.colarietitosti.info
                   \                    |                    /
                    Route 53 A + AAAA aliases, one pair each            CvHostSite
                                        |
                            CloudFront distribution
                            ├─ ACM certificate (us-east-1), all three names
                            ├─ CloudFront Function (viewer-request)
-                           │    apex, www → 301 https://cv.colarietitosti.info/<path>
-                           │    cv        → SPA deep links
+                           │    cv, www → 301 https://colarietitosti.info/<path>
+                           │    apex    → SPA deep links (the site's host since 2026-12-18)
                            ├─ CachingOptimized + SecurityHeaders policies
                            └─ Origin Access Control (SigV4)
                                        |
@@ -184,7 +184,7 @@ above reverses in about three minutes. That is the property that makes step 4 sa
 
 ## What this fixes, beyond moving host
 
-- **Deep links.** `https://cv.colarietitosti.info/qualifications` currently returns **404**:
+- **Deep links.** `/qualifications` on the old `cv.` host returned **404**:
   the Strato nginx passes S3's key-not-found straight through, so a refresh or a shared
   link dies. `functions/spa-fallback.js` rewrites extensionless paths to `/index.html` at
   the edge. It deliberately rewrites *only* extensionless paths, so a genuinely missing

@@ -25,9 +25,21 @@ const IMAGES_URL = 'images/blog'
 const IMAGE = /^!\[(.*)\]\((\S+)(?:\s+"(.*)")?\)$/
 const EXTERNAL = /^([a-z][a-z0-9+.-]*:|\/\/)/i
 
-// The Vite plugin. `build` emits the files into dist/posts/; `serve` builds them on each request, so a
-// post edited while the dev server runs shows on the next reload. The base ('/' in production, '/CVHost/'
+// The production origin, for the absolute URLs of the feed and the share tags (#197). index.html writes
+// the same origin in its canonical link and og: tags. Staging uses it too: a canonical link must point
+// at production.
+const SITE = 'https://colarietitosti.info'
+const AUTHOR = 'Andrea Colarieti Tosti'
+const FEED_FILE = 'feed.xml'
+const POST_PAGE = /^blog\/[a-z0-9]+(-[a-z0-9]+)*\/index\.html$/
+const CONTENT_TYPES = { '.json': 'application/json', '.xml': 'application/rss+xml', '.html': 'text/html' }
+
+// The Vite plugin. `build` emits the files into dist/; `serve` builds them on each request, so a post
+// edited while the dev server runs shows on the next reload. The base ('/' in production, '/CVHost/'
 // on staging) comes from the Vite config and goes in front of the image paths in a post (#141).
+//
+// Besides the JSON the app reads, it writes feed.xml and one blog/<slug>/index.html per post (#197):
+// the crawlers that build link previews run no JavaScript, so a shared article needs its own head tags.
 function blogPlugin () {
   let base = '/'
   return {
@@ -35,39 +47,126 @@ function blogPlugin () {
     configResolved (config) {
       base = config.base
     },
-    generateBundle () {
-      for (const [fileName, json] of Object.entries(postFiles(base))) {
-        this.emitFile({ type: 'asset', fileName, source: json })
+    generateBundle: {
+      // Vite's HTML plugin emits index.html in its own generateBundle; 'post' runs this one after it.
+      order: 'post',
+      handler (options, bundle) {
+        const indexHtml = bundle['index.html']
+        if (!indexHtml) throw new Error('blog: index.html is not in the bundle yet, so the post pages cannot be built')
+        const posts = readPosts(POSTS_DIR, { base })
+        const files = { ...postFiles(posts), ...postPages(posts, String(indexHtml.source)) }
+        for (const [fileName, source] of Object.entries(files)) {
+          this.emitFile({ type: 'asset', fileName, source })
+        }
       }
     },
     configureServer (server) {
-      server.middlewares.use((req, res, next) => {
+      server.middlewares.use(async (req, res, next) => {
         const url = req.url.split('?')[0]
-        if (!url.startsWith(`${base}${OUTPUT_DIR}/`)) return next()
+        if (!url.startsWith(base)) return next()
+        const name = url.slice(base.length)
+        const isPage = POST_PAGE.test(name)
+        if (!isPage && name !== FEED_FILE && !name.startsWith(`${OUTPUT_DIR}/`)) return next()
         let files
         try {
-          files = postFiles(base)
+          const posts = readPosts(POSTS_DIR, { base })
+          files = isPage ? postPages(posts, await devIndexHtml(server, url)) : postFiles(posts)
         } catch (error) {
           server.config.logger.error(error.message)
           res.statusCode = 500
           return res.end(error.message)
         }
-        const json = files[url.slice(base.length)]
-        if (json === undefined) return next()
-        res.setHeader('Content-Type', 'application/json')
-        res.end(json)
+        const source = files[name]
+        if (source === undefined) return next()
+        res.setHeader('Content-Type', CONTENT_TYPES[path.extname(name)])
+        res.end(source)
       })
     }
   }
 }
 
-// Every file the blog serves, by its path under the site root: posts/index.json and posts/<slug>.json.
-function postFiles (base) {
-  const posts = readPosts(POSTS_DIR, { base })
+// index.html as the dev server serves it, so a post page in `serve` boots the app as the built one does.
+async function devIndexHtml (server, url) {
+  const source = fs.readFileSync(path.join(server.config.root, 'index.html'), 'utf8')
+  return server.transformIndexHtml(url, source)
+}
+
+// The files built from the posts alone, by their path under the site root: posts/index.json,
+// posts/<slug>.json and feed.xml.
+function postFiles (posts) {
   const index = posts.map(({ html, ...summary }) => summary)
-  const files = { [`${OUTPUT_DIR}/index.json`]: JSON.stringify(index) }
+  const files = { [`${OUTPUT_DIR}/index.json`]: JSON.stringify(index), [FEED_FILE]: feed(posts) }
   for (const post of posts) files[`${OUTPUT_DIR}/${post.slug}.json`] = JSON.stringify(post)
   return files
+}
+
+// blog/<slug>/index.html for each post: the app's index.html with the post's share tags in its head.
+function postPages (posts, indexHtml) {
+  const files = {}
+  for (const post of posts) files[`blog/${post.slug}/index.html`] = postPage(indexHtml, post)
+  return files
+}
+
+function postPage (indexHtml, post) {
+  const url = escapeHtml(postUrl(post))
+  const title = escapeHtml(post.title)
+  const summary = escapeHtml(post.summary)
+  let html = indexHtml
+  html = replaceOnce(html, /<title>[^<]*<\/title>/, `<title>${title} — ${AUTHOR}</title>`)
+  html = setMeta(html, 'name', 'description', summary)
+  html = replaceOnce(html, /<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">`)
+  html = replaceOnce(html, /<meta property="og:type" content="[^"]*">/,
+    `<meta property="og:type" content="article">\n    <meta property="article:published_time" content="${escapeHtml(post.date)}">`)
+  html = setMeta(html, 'property', 'og:url', url)
+  html = setMeta(html, 'property', 'og:title', title)
+  html = setMeta(html, 'property', 'og:description', summary)
+  html = setMeta(html, 'name', 'twitter:title', `${title} — ${AUTHOR}`)
+  html = setMeta(html, 'name', 'twitter:description', summary)
+  // An article is not a profile: og:type says so above, and these belong to og:type "profile" only.
+  return html.replace(/[ \t]*<meta property="profile:[^"]*" content="[^"]*">\n/g, '')
+}
+
+function setMeta (html, attribute, key, content) {
+  return replaceOnce(html, new RegExp(`<meta ${attribute}="${key}" content="[^"]*">`), `<meta ${attribute}="${key}" content="${content}">`)
+}
+
+// Stops the build when index.html no longer has the tag, so a post page never ships the home page's tags.
+function replaceOnce (html, pattern, replacement) {
+  if (!pattern.test(html)) throw new Error(`blog: index.html has no tag matching ${pattern}, so the post pages cannot be built`)
+  return html.replace(pattern, () => replacement)
+}
+
+// RSS 2.0, newest first, as readPosts sorts them. XML needs the same escapes as HTML here.
+function feed (posts) {
+  const items = posts.map(post => {
+    const url = escapeHtml(postUrl(post))
+    return [
+      '    <item>',
+      `      <title>${escapeHtml(post.title)}</title>`,
+      `      <link>${url}</link>`,
+      `      <guid isPermaLink="true">${url}</guid>`,
+      `      <pubDate>${new Date(`${post.date}T00:00:00Z`).toUTCString()}</pubDate>`,
+      `      <description>${escapeHtml(post.summary)}</description>`,
+      '    </item>'
+    ].join('\n')
+  })
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<rss version="2.0">',
+    '  <channel>',
+    `    <title>${AUTHOR} — Blog</title>`,
+    `    <link>${SITE}/blog</link>`,
+    `    <description>Articles by ${AUTHOR}, a senior IT consultant in Munich.</description>`,
+    '    <language>en</language>',
+    ...items,
+    '  </channel>',
+    '</rss>',
+    ''
+  ].join('\n')
+}
+
+function postUrl (post) {
+  return `${SITE}/blog/${post.slug}`
 }
 
 // Every post in `dir`, newest first. Stops the build on a post it cannot read correctly.
@@ -207,4 +306,4 @@ function escapeHtml (text) {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 }
 
-module.exports = { blogPlugin, readPosts, parsePost, markdownToHtml, POSTS_DIR }
+module.exports = { blogPlugin, readPosts, parsePost, markdownToHtml, postPage, feed, POSTS_DIR }

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Build CVHost and publish it to the S3 bucket behind CloudFront for
-# cv.colarietitosti.info, then invalidate the mutable paths.
+# colarietitosti.info, then invalidate the mutable paths.
 #
 # Usage:
 #   scripts/deploy.sh              # dry run — prints every change, uploads nothing
@@ -120,11 +120,18 @@ aws s3 sync "$DIST/static" "${TARGET}/static" \
 
 say "2/3  Documents and other files (5 min cache)"
 aws s3 sync "$DIST" "$TARGET" \
-  --exclude 'static/*' --exclude 'index.html' \
+  --exclude 'static/*' --exclude 'index.html' --exclude 'blog/*' \
   --cache-control 'public,max-age=300' \
   --delete "${DRY[@]}"
 
-say "3/3  index.html (never cached)"
+# blog/<slug>/index.html (#197) is a copy of index.html with a post's share
+# tags, so it names the same hashed bundles and gets the same treatment: a
+# cached old copy would load bundles that step 1 has just deleted.
+say "3/3  index.html and the post pages under blog/ (never cached)"
+aws s3 sync "$DIST/blog" "${TARGET}/blog" \
+  --cache-control 'no-cache,must-revalidate' \
+  --content-type 'text/html; charset=utf-8' \
+  --delete "${DRY[@]}"
 aws s3 cp "$DIST/index.html" "${TARGET}/index.html" \
   --cache-control 'no-cache,must-revalidate' \
   --content-type 'text/html; charset=utf-8' "${DRY[@]}"
@@ -133,13 +140,14 @@ aws s3 cp "$DIST/index.html" "${TARGET}/index.html" \
 # S3 is the origin, not the thing visitors hit, so a fresh upload is invisible
 # until the edge caches are told. index.html is no-cache and data/ is 5 minutes,
 # but the hashed assets under static/ are immutable-for-a-year, so a targeted
-# invalidation of the two mutable prefixes is enough and stays inside the
-# 1000-free-paths-per-month allowance.
+# invalidation of the mutable paths is enough and stays inside the
+# 1000-free-paths-per-month allowance. blog/* and feed.xml (#197) change with
+# every new post and every new bundle.
 if [ "$APPLY" -eq 1 ] && [ -n "${CF_DISTRIBUTION_ID:-}" ]; then
   say "Invalidating CloudFront ${CF_DISTRIBUTION_ID}"
   inv=$(aws cloudfront create-invalidation \
           --distribution-id "$CF_DISTRIBUTION_ID" \
-          --paths '/' '/index.html' '/data/*' \
+          --paths '/' '/index.html' '/data/*' '/blog/*' '/feed.xml' \
           --query 'Invalidation.Id' --output text)
   echo "invalidation ${inv} submitted; edges typically catch up within a minute"
 elif [ "$APPLY" -eq 1 ]; then
@@ -151,11 +159,11 @@ fi
 
 # --- verify the live site, not the exit code ---------------------------------
 if [ "$APPLY" -eq 1 ]; then
-  say "Verifying https://cv.colarietitosti.info/"
-  curl -sSI --max-time 20 https://cv.colarietitosti.info/ \
+  say "Verifying https://colarietitosti.info/"
+  curl -sSI --max-time 20 https://colarietitosti.info/ \
     | grep -iE '^(HTTP|Last-Modified|Cache-Control|ETag|Content-Type)' || true
 
-  deep=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 https://cv.colarietitosti.info/qualifications || echo "000")
+  deep=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 https://colarietitosti.info/qualifications || echo "000")
   echo
   if [ "$deep" = "200" ]; then
     echo "Deep link /qualifications -> 200"
@@ -164,7 +172,7 @@ if [ "$APPLY" -eq 1 ]; then
     # Whether CloudFront is actually serving this hostname is a property of DNS,
     # not of whether a distribution exists. Ask the response, not the config: a
     # stack can be deployed for days before the cutover record is created.
-    if curl -sI --max-time 20 https://cv.colarietitosti.info/ | grep -qi '^via:.*cloudfront'; then
+    if curl -sI --max-time 20 https://colarietitosti.info/ | grep -qi '^via:.*cloudfront'; then
       echo "      CloudFront IS serving this hostname, so the SpaFallback function should"
       echo "      have rewritten this to /index.html. Check it is still associated with the"
       echo "      default cache behaviour in infra/lib/site-stack.ts."

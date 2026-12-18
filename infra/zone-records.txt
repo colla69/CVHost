@@ -20,4 +20,4 @@
 # for a name under this domain. So none of them may come back, the wildcard least
 # of all: it answered for every name nobody had thought of.
 #
-# The apex and www now redirect to cv at CloudFront; see SiteStack.
+# cv and www redirect to the apex at CloudFront (since 2026-12-18, #201); see SiteStack.
