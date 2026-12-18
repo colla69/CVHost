@@ -45,8 +45,8 @@ test('the feed lists every post, newest first, with absolute links', async ({ pa
   }, xml)
   expect(items).toEqual(posts.map(post => ({
     title: post.title,
-    link: `https://cv.colarietitosti.info/blog/${post.slug}`,
-    guid: `https://cv.colarietitosti.info/blog/${post.slug}`,
+    link: `https://colarietitosti.info/blog/${post.slug}`,
+    guid: `https://colarietitosti.info/blog/${post.slug}`,
     permaLink: 'true',
     pubDate: new Date(`${post.date}T00:00:00Z`).toUTCString(),
     description: post.summary
@@ -55,7 +55,7 @@ test('the feed lists every post, newest first, with absolute links', async ({ pa
 
 test('each post has its own page whose share tags name the post', async ({ request }) => {
   const html = await (await request.get(`/blog/${first.slug}/index.html`)).text()
-  const url = `https://cv.colarietitosti.info/blog/${first.slug}`
+  const url = `https://colarietitosti.info/blog/${first.slug}`
   const escaped = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
   expect(html).toContain(`<title>${escaped(first.title)} — Andrea Colarieti Tosti</title>`)
   expect(html).toContain(`<meta property="og:title" content="${escaped(first.title)}">`)

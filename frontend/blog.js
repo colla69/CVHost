@@ -28,7 +28,7 @@ const EXTERNAL = /^([a-z][a-z0-9+.-]*:|\/\/)/i
 // The production origin, for the absolute URLs of the feed and the share tags (#197). index.html writes
 // the same origin in its canonical link and og: tags. Staging uses it too: a canonical link must point
 // at production.
-const SITE = 'https://cv.colarietitosti.info'
+const SITE = 'https://colarietitosti.info'
 const AUTHOR = 'Andrea Colarieti Tosti'
 const FEED_FILE = 'feed.xml'
 const POST_PAGE = /^blog\/[a-z0-9]+(-[a-z0-9]+)*\/index\.html$/

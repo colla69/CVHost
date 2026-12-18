@@ -79,7 +79,7 @@ export function signOut () {
   window.location.assign('https://' + LOGIN_DOMAIN + '/logout?' + query)
 }
 
-// The callback and sign-out URLs #173 registers: https://cv.colarietitosti.info/admin and
+// The callback and sign-out URLs #173 registers: https://colarietitosti.info/admin and
 // http://localhost:8080/admin.
 function redirectUri () {
   return window.location.origin + '/admin'

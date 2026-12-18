@@ -14,7 +14,7 @@
 #                                          # default file: infra/zone-records.txt
 #
 # Config, from scripts/.env.deploy (git-ignored) or the environment:
-#   SITE_DOMAIN   default cv.colarietitosti.info
+#   SITE_DOMAIN   default colarietitosti.info
 #   ZONE_DOMAIN   default colarietitosti.info
 #   AWS_PROFILE / AWS_REGION   default "default" / eu-central-1
 
@@ -29,7 +29,7 @@ if [ -z "${AWS_CA_BUNDLE:-}" ] && [ -f "$HOME/.aws/corporate-ca.pem" ]; then
   export AWS_CA_BUNDLE="$HOME/.aws/corporate-ca.pem"
 fi
 
-SITE_DOMAIN="${SITE_DOMAIN:-cv.colarietitosti.info}"
+SITE_DOMAIN="${SITE_DOMAIN:-colarietitosti.info}"
 ZONE_DOMAIN="${ZONE_DOMAIN:-colarietitosti.info}"
 export AWS_PROFILE="${AWS_PROFILE:-default}"
 export AWS_REGION="${AWS_REGION:-eu-central-1}"
