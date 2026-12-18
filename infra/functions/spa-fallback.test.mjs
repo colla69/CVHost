@@ -5,12 +5,16 @@ import { readFileSync } from 'node:fs'
 // The function is a plain script for the CloudFront runtime, with two placeholders that SiteStack
 // fills at synth time. Fill them the same way and take out `handler`.
 const source = readFileSync(new URL('./spa-fallback.js', import.meta.url), 'utf8')
-  .replace('__SITE_DOMAIN__', 'cv.example.com')
-  .replace('__REDIRECT_HOSTS__', JSON.stringify(['example.com']))
+  .replace('__SITE_DOMAIN__', 'example.com')
+  .replace('__REDIRECT_HOSTS__', JSON.stringify(['cv.example.com', 'www.example.com']))
 const handler = new Function(`${source}\nreturn handler`)()
 
+function request (host, uri) {
+  return handler({ request: { uri, headers: { host: { value: host } } } })
+}
+
 function rewrite (uri) {
-  return handler({ request: { uri, headers: { host: { value: 'cv.example.com' } } } }).uri
+  return request('example.com', uri).uri
 }
 
 test('a blog post goes to its own page, with or without a trailing slash (#197)', () => {
@@ -33,8 +37,16 @@ test('files keep their path', () => {
   assert.equal(rewrite('/posts/index.json'), '/posts/index.json')
 })
 
-test('the apex still redirects to the CV host', () => {
-  const response = handler({ request: { uri: '/blog/a-post', headers: { host: { value: 'example.com' } } } })
-  assert.equal(response.statusCode, 301)
-  assert.equal(response.headers.location.value, 'https://cv.example.com/blog/a-post')
+test('cv. and www. redirect to the apex and keep the path (#201)', () => {
+  for (const host of ['cv.example.com', 'www.example.com']) {
+    const response = request(host, '/blog/a-post')
+    assert.equal(response.statusCode, 301)
+    assert.equal(response.headers.location.value, 'https://example.com/blog/a-post')
+  }
+})
+
+test('the apex itself is served, not redirected', () => {
+  const response = request('example.com', '/news')
+  assert.equal(response.statusCode, undefined)
+  assert.equal(response.uri, '/index.html')
 })

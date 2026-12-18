@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Build CVHost and publish it to the S3 bucket behind CloudFront for
-# cv.colarietitosti.info, then invalidate the mutable paths.
+# colarietitosti.info, then invalidate the mutable paths.
 #
 # Usage:
 #   scripts/deploy.sh              # dry run — prints every change, uploads nothing
@@ -159,11 +159,11 @@ fi
 
 # --- verify the live site, not the exit code ---------------------------------
 if [ "$APPLY" -eq 1 ]; then
-  say "Verifying https://cv.colarietitosti.info/"
-  curl -sSI --max-time 20 https://cv.colarietitosti.info/ \
+  say "Verifying https://colarietitosti.info/"
+  curl -sSI --max-time 20 https://colarietitosti.info/ \
     | grep -iE '^(HTTP|Last-Modified|Cache-Control|ETag|Content-Type)' || true
 
-  deep=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 https://cv.colarietitosti.info/qualifications || echo "000")
+  deep=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 https://colarietitosti.info/qualifications || echo "000")
   echo
   if [ "$deep" = "200" ]; then
     echo "Deep link /qualifications -> 200"
@@ -172,7 +172,7 @@ if [ "$APPLY" -eq 1 ]; then
     # Whether CloudFront is actually serving this hostname is a property of DNS,
     # not of whether a distribution exists. Ask the response, not the config: a
     # stack can be deployed for days before the cutover record is created.
-    if curl -sI --max-time 20 https://cv.colarietitosti.info/ | grep -qi '^via:.*cloudfront'; then
+    if curl -sI --max-time 20 https://colarietitosti.info/ | grep -qi '^via:.*cloudfront'; then
       echo "      CloudFront IS serving this hostname, so the SpaFallback function should"
       echo "      have rewritten this to /index.html. Check it is still associated with the"
       echo "      default cache behaviour in infra/lib/site-stack.ts."

@@ -69,6 +69,22 @@ jobs:
             const keys = index && Object.fromEntries(index.KeySchema.map(k => [k.KeyType, k.AttributeName]))
             if (!keys || keys.HASH !== "visitId" || keys.RANGE !== "enterAt") throw new Error("Visits has no byVisit index on visitId, enterAt")
           '
+      # A record under a new logical id fails the deploy: CloudFormation creates it while the old
+      # record still holds the name. So each hostname keeps the id it was created under, whatever
+      # its role (#201, when the site moved from cv. to the apex).
+      - name: Each alias record keeps its logical id
+        run: |
+          node -e '
+            const t = require("./cdk.out/CvHostSite.template.json")
+            const want = { "colarietitosti.info.": "RedirectApexAlias", "cv.colarietitosti.info.": "SiteAlias", "www.colarietitosti.info.": "RedirectWwwAlias" }
+            const records = Object.entries(t.Resources).filter(([, r]) => r.Type === "AWS::Route53::RecordSet")
+            if (records.length !== 6) throw new Error(`expected six alias records, found ${records.length}`)
+            for (const [id, r] of records) {
+              const name = r.Properties.Name
+              const prefix = want[name.endsWith(".") ? name : name + "."]
+              if (!prefix || !new RegExp(`^${prefix}${r.Properties.Type}[0-9A-F]{8}$`).test(id)) throw new Error(`${name} ${r.Properties.Type} has logical id ${id}`)
+            }
+          '
       # cdk.json has no apiOriginDomain until CvHostApi is deployed, so the synth above leaves out the
       # /api/* behavior. A made-up function URL host builds it, so CDK validates its policies (#173).
       - run: npx cdk synth --quiet -c apiOriginDomain=example.lambda-url.eu-central-1.on.aws CvHostSite

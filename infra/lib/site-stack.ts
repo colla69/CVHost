@@ -12,8 +12,8 @@ import * as path from 'path'
 export interface SiteStackProps extends cdk.StackProps {
   siteDomain: string
   /**
-   * Hostnames that answer with a 301 to siteDomain, keeping the path -- the
-   * apex and www. They share the certificate and the distribution; the
+   * Hostnames that answer with a 301 to siteDomain, keeping the path -- cv.
+   * (the site's old host) and www. They share the certificate and the distribution; the
    * viewer-request function does the redirecting.
    */
   redirectDomains: string[]
@@ -106,7 +106,7 @@ export class SiteStack extends cdk.Stack {
     const spaFallback = new cloudfront.Function(this, 'SpaFallback', {
       code: cloudfront.FunctionCode.fromInline(functionCode),
       runtime: cloudfront.FunctionRuntime.JS_2_0,
-      comment: 'Redirect apex and www to the CV host; rewrite extensionless paths to /index.html'
+      comment: 'Redirect cv and www to the site host; rewrite extensionless paths to /index.html'
     })
 
     this.distribution = new cloudfront.Distribution(this, 'Distribution', {
@@ -142,9 +142,11 @@ export class SiteStack extends cdk.Stack {
     // A + AAAA aliases for every hostname the distribution answers. Route 53
     // takes a full hostname as the record name, apex included.
     //
-    // The cv records keep their original construct ids: a new id for the same
-    // name and type makes CloudFormation create the replacement before deleting
-    // the old record, and that create fails because the name is taken.
+    // The construct ids are keyed on the hostname, not on its role. A new id for
+    // the same name and type makes CloudFormation create the replacement before
+    // deleting the old record, and that create fails because the name is taken.
+    // So when the site moved from cv. to the apex on 2026-12-18 (#201), every
+    // record kept the id it was created under, whatever role it has now.
     if (props.cutover) {
       const aliasTarget = route53.RecordTarget.fromAlias(new targets.CloudFrontTarget(this.distribution))
       const zoneName = props.hostedZone.zoneName
@@ -153,10 +155,10 @@ export class SiteStack extends cdk.Stack {
         const name = domain.slice(0, -(zoneName.length + 1)).replace(/[^A-Za-z0-9]/g, '')
         return name.charAt(0).toUpperCase() + name.slice(1)
       }
-      const aliases: Array<[string, string]> = [
-        ['SiteAlias', props.siteDomain],
-        ...props.redirectDomains.map((d): [string, string] => [`Redirect${label(d)}Alias`, d])
-      ]
+      // cv. was the site's host when the records were first created.
+      const existingIds: Record<string, string> = { Cv: 'SiteAlias' }
+      const aliasId = (domain: string): string => existingIds[label(domain)] ?? `Redirect${label(domain)}Alias`
+      const aliases = [props.siteDomain, ...props.redirectDomains].map((d): [string, string] => [aliasId(d), d])
 
       aliases.forEach(([id, recordName]) => {
         new route53.ARecord(this, `${id}A`, {

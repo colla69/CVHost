@@ -3,9 +3,9 @@
 // Two jobs, in this order, because a cache behaviour takes only one
 // viewer-request function:
 //
-// 1. Redirect. The apex and www have no content of their own: they answer with a
-//    301 to the CV's hostname, keeping the path, so there is one canonical URL --
-//    the one printed on the CV. Only the hosts listed in REDIRECT_HOSTS redirect,
+// 1. Redirect. cv. and www. answer with a 301 to the site's host, the apex since
+//    2026-12-18 (#201), keeping the path, so there is one canonical URL and the
+//    old cv. links still land on the same page. Only the hosts listed in REDIRECT_HOSTS redirect,
 //    so the distribution's own *.cloudfront.net name keeps serving the site, which
 //    is how a fresh build gets checked before a cutover. The query string is
 //    dropped; nothing on this site reads one.

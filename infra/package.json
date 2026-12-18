@@ -5,7 +5,7 @@
   "engines": {
     "node": ">=26"
   },
-  "description": "CDK app that provisions the AWS hosting for cv.colarietitosti.info",
+  "description": "CDK app that provisions the AWS hosting for colarietitosti.info",
   "bin": {
     "cvhost-infra": "bin/cvhost.js"
   },

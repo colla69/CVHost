@@ -1,15 +1,17 @@
 # Deployment
 
-How cv.colarietitosti.info is actually served, and how to publish to it.
+How colarietitosti.info is actually served, and how to publish to it.
 
 ## Architecture
 
 ```
-cv.colarietitosti.info ─┐
-colarietitosti.info ────┼─ Route 53 aliases ─ CloudFront ─ Origin Access Control ─ private S3 bucket
-www.colarietitosti.info ┘                        └─ CloudFront Function: apex/www → 301 to cv,
+colarietitosti.info ────┐
+cv.colarietitosti.info ─┼─ Route 53 aliases ─ CloudFront ─ Origin Access Control ─ private S3 bucket
+www.colarietitosti.info ┘                        └─ CloudFront Function: cv/www → 301 to the apex,
                                                     extensionless paths → /index.html
 ```
+
+The site moved from `cv.` to the apex on 2026-12-18 (#201). `cv.` stays as a redirect, so old links work.
 
 All of it is CDK v2 in `infra/`. **[`infra/README.md`](infra/README.md) has the architecture, the
 reasoning and the commands.** The domain is registered at Route 53 Domains, with auto-renew,
