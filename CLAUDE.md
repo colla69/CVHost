@@ -16,13 +16,13 @@ Components have their own `CLAUDE.md`, which loads when a file in that folder is
   with DynamoDB, for visitor analytics and blog comments. Don't remove it as a leftover: the old
   backend was deleted in `8dd7cd4`, and this one is new and intended. Still no server to run, no
   third-party tracking and no third-party script. The boundary, the analytics field list and the cost
-  guards are in `infra/CLAUDE.md`. Until the follow-up issues ship it, the live site is still static and
-  everything it serves comes from this repo.
+  guards are in `infra/CLAUDE.md`. It is live: `CvHostApi` was deployed and wired into CloudFront on
+  2026-12-16 (`7298671`).
 - npm, with the lockfile in `frontend/`. Node 26: `.nvmrc` at the root, and `"engines": { "node": ">=26" }`
   in `frontend/package.json` and `infra/package.json`. CI sets `node-version: 26` in its workflows by
   hand, so change both when the version moves.
 - Infra: AWS CDK v2 in TypeScript (`infra/`). Two hosting stacks in `us-east-1`, and `CvHostApi`
-  (the `/api` backend, built in #121, not deployed yet) in `eu-central-1`.
+  (the `/api` backend, built in #121, deployed 2026-12-16) in `eu-central-1`.
 - Python 3, standard library only, for `jobs/tools/` and `CV/md2typst.py`. The CV PDFs render with typst.
 - Playwright browser tests in `frontend/tests/e2e/`, and no unit tests. CI (`.github/workflows/test.yml`) runs lint, the build and the browser tests on every PR and push to `master`. Deploys are run by hand.
 
@@ -129,6 +129,12 @@ depends on how it was made. Claude can only edit a scheduled task that the same 
 
 Whether a task is on, its schedule and its environment are live state that no file here can show: check
 with the scheduled-task tools before saying a run will happen.
+
+## Releasing a blog post
+
+The `release-article` skill (`.claude/skills/release-article/`) drafts a link and one line per site
+for a new post, tagged `?from=<site>`, and logs each release in `writing/releases/`. The site list
+and each site's rules are in its `sites.md`. It drafts only; the owner posts.
 
 ## Agents
 

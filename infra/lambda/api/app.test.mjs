@@ -3,6 +3,7 @@ import { generateKeyPairSync, sign } from 'node:crypto'
 import { describe, it } from 'node:test'
 import { createHandler, MAX_VISIT_BODY, MAX_VISIT_DAYS } from './app.mjs'
 import { adminVerifier } from './auth.mjs'
+import { hasBlockedWord, hasLink, holdReason, isMostlyNonLetters, isMostlyOneCharacter } from './moderation.mjs'
 
 const FIREFOX = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0'
 const IPHONE_SAFARI = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1'
@@ -34,10 +35,10 @@ function fakeStore () {
       visits.set(visit.id, visit)
       return true
     },
-    async exitVisit ({ id, exitAt, visibleMs }) {
+    async exitVisit ({ id, exitAt, visibleMs, maxScroll }) {
       const visit = visits.get(id)
       if (!visit || visit.exitAt) return false
-      Object.assign(visit, { exitAt, visibleMs })
+      Object.assign(visit, { exitAt, visibleMs, maxScroll })
       return true
     },
     async putComment (comment) { comments.push(comment) },
@@ -70,7 +71,7 @@ function get (path, query) {
 describe('POST /api/visit/enter', () => {
   it('stores the coarse visitor fields and nothing that identifies the visitor', async () => {
     const { store, handler } = setup()
-    const res = await handler(post('/api/visit/enter', { id: 'view-0001', path: '/news?q=secret', referrer: 'Example.org' }, {
+    const res = await handler(post('/api/visit/enter', { id: 'view-0001', path: '/news?q=secret', referrer: 'Example.org', from: 'reddit-claudeai' }, {
       'accept-language': 'de-DE,de;q=0.9,en;q=0.8',
       'cloudfront-viewer-country': 'DE'
     }))
@@ -83,6 +84,7 @@ describe('POST /api/visit/enter', () => {
       enterAt: '2026-12-16T10:00:00.000Z',
       day: '2026-12-16',
       referrer: 'example.org',
+      source: 'reddit-claudeai',
       browser: 'Firefox',
       os: 'Windows',
       device: 'desktop',
@@ -101,6 +103,13 @@ describe('POST /api/visit/enter', () => {
     assert.equal(visit.bot, true)
     // isbot reports the part of the user agent its pattern matched.
     assert.ok(visit.botReason && GOOGLEBOT.includes(visit.botReason), visit.botReason)
+  })
+
+  it('stores no source when the beacon has no from tag', async () => {
+    const { store, handler } = setup()
+    await handler(post('/api/visit/enter', { id: 'view-0010', path: '/' }))
+
+    assert.equal(store.visits.get('view-0010').source, undefined)
   })
 
   it('marks a request without a user agent as a bot', async () => {
@@ -124,6 +133,10 @@ describe('POST /api/visit/enter', () => {
       { id: 'view-0005', path: '/', screen: '1920x1080' },
       { id: 'view-0005', path: '/', referrer: 'https://example.org/private?mail=x' },
       { id: 'view-0005', path: '/', referrer: 1 },
+      { id: 'view-0005', path: '/', from: 'HN' },
+      { id: 'view-0005', path: '/', from: 'hn tag' },
+      { id: 'view-0005', path: '/', from: 'a'.repeat(33) },
+      { id: 'view-0005', path: '/', from: 7 },
       { id: 'view-0005', path: 'news' },
       { id: 'view-0005', path: '/' + 'a'.repeat(MAX_VISIT_BODY) },
       '[]',
@@ -200,18 +213,98 @@ describe('POST /api/visit/exit', () => {
     assert.equal((await handler(post('/api/visit/exit', { id: 'view-0012', visibleMs: -1 }))).statusCode, 400)
     assert.equal((await handler(post('/api/visit/exit', { id: 'view-0012' }))).statusCode, 404)
   })
+
+  it('records the scroll depth of a blog post view', async () => {
+    const { store, handler } = setup()
+    await handler(post('/api/visit/enter', { id: 'view-0013', path: '/blog/first-post' }))
+    const res = await handler(post('/api/visit/exit', { id: 'view-0013', visibleMs: 90000, maxScroll: 75 }))
+
+    assert.equal(res.statusCode, 204)
+    assert.equal(store.visits.get('view-0013').maxScroll, 75)
+  })
+
+  it('accepts only 0, 25, 50, 75 or 100 as the scroll depth', async () => {
+    const { store, handler } = setup()
+    await handler(post('/api/visit/enter', { id: 'view-0014', path: '/blog/first-post' }))
+    for (const maxScroll of [-25, 30, 125, 50.5, '50', null]) {
+      assert.equal((await handler(post('/api/visit/exit', { id: 'view-0014', maxScroll }))).statusCode, 400, String(maxScroll))
+    }
+    assert.equal(store.visits.get('view-0014').exitAt, undefined)
+    assert.equal((await handler(post('/api/visit/exit', { id: 'view-0014', maxScroll: 0 }))).statusCode, 204)
+  })
+})
+
+describe('comment rules (#213)', () => {
+  it('passes an ordinary comment', () => {
+    assert.equal(holdReason({ name: 'Erika Muster', text: 'Nice article. I use Vue.js and Node.js too, e.g. at work.' }), undefined)
+    assert.equal(holdReason({ name: 'Mario', text: 'Grazie, è molto utile!' }), undefined)
+    assert.equal(holdReason({ name: 'Max', text: 'Wow' }), undefined)
+  })
+
+  it('finds a link in the text or the name', () => {
+    for (const value of ['see http://spam.example', 'HTTPS://x', 'go to www.spam', 'cheap-pills.com today', 'visit shop.de']) {
+      assert.equal(hasLink(value), true, value)
+    }
+    for (const value of ['Vue.js is fine', 'the end.Then more', 'z.B. so', 'a.computer']) {
+      assert.equal(hasLink(value), false, value)
+    }
+    assert.equal(holdReason({ name: 'spam.com', text: 'Hello there' }), 'link')
+  })
+
+  it('finds a blocked word at the start of a word, in any case', () => {
+    assert.equal(hasBlockedWord('Best CASINOS online'), true)
+    assert.equal(hasBlockedWord('Che cazzo'), true)
+    assert.equal(hasBlockedWord('Du Arschloch'), true)
+    assert.equal(hasBlockedWord('I like Casablanca'), false)
+    assert.equal(holdReason({ name: 'Viagra', text: 'Hello there' }), 'blocked-word')
+  })
+
+  it('finds a text that is mostly one character', () => {
+    assert.equal(isMostlyOneCharacter('aaaaaab'), true)
+    assert.equal(isMostlyOneCharacter('!!!!!!!!'), true)
+    assert.equal(isMostlyOneCharacter('Hmm'), false)
+    assert.equal(isMostlyOneCharacter('Thanks a lot'), false)
+    assert.equal(holdReason({ name: 'Max', text: 'zzzzzzzz' }), 'repeated-character')
+  })
+
+  it('finds a text that is mostly not letters', () => {
+    assert.equal(isMostlyNonLetters('$$$ 100 % 2024 !!'), true)
+    assert.equal(isMostlyNonLetters('Größe 42, très bien'), false)
+    assert.equal(holdReason({ name: 'Max', text: '12345 67890' }), 'non-letters')
+  })
 })
 
 describe('/api/comments', () => {
-  it('stores a new comment as pending', async () => {
+  it('publishes an ordinary comment at once, and stores nothing from the request', async () => {
     const { store, handler } = setup()
     const res = await handler(post('/api/comments', { slug: 'first-post', name: ' Erika ', text: 'Nice article.' }))
 
     assert.equal(res.statusCode, 202)
+    assert.deepEqual(JSON.parse(res.body), { status: 'approved' })
     assert.equal(store.comments.length, 1)
-    assert.equal(store.comments[0].status, 'pending')
+    assert.equal(store.comments[0].status, 'approved')
+    assert.equal(store.comments[0].holdReason, undefined)
     assert.equal(store.comments[0].name, 'Erika')
     assert.doesNotMatch(JSON.stringify(store.comments), /192\.0\.2\.1/)
+  })
+
+  it('holds a comment a rule matches as pending, with the rule', async () => {
+    const { store, handler } = setup()
+    const res = await handler(post('/api/comments', { slug: 'first-post', name: 'Erika', text: 'Look at www.spam.example' }))
+
+    assert.equal(res.statusCode, 202)
+    assert.deepEqual(JSON.parse(res.body), { status: 'pending' })
+    assert.equal(store.comments[0].status, 'pending')
+    assert.equal(store.comments[0].holdReason, 'link')
+  })
+
+  it('serves a held comment only once the owner approves it', async () => {
+    const { store, handler } = setup()
+    await handler(post('/api/comments', { slug: 'first-post', name: 'Erika', text: 'Look at www.spam.example' }))
+    assert.deepEqual(JSON.parse((await handler(get('/api/comments', { slug: 'first-post' }))).body), [])
+
+    await store.setCommentStatus({ ...store.comments[0], status: 'approved' })
+    assert.equal(JSON.parse((await handler(get('/api/comments', { slug: 'first-post' }))).body).length, 1)
   })
 
   it('answers a filled honeypot like a real comment, and stores nothing', async () => {

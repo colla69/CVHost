@@ -22,8 +22,8 @@ referring sites. It reads files only and makes no AWS call, so it cannot write t
    ```
 
    Both calls only read. The scan reads the whole table, which costs next to nothing while the table
-   is small. **Not run yet:** on 2026-12-16 the stack was not deployed, so these two commands have
-   not been tried against a real table. Write the export outside the repo, as here: it is visitor
+   is small. These two commands were written before the stack was deployed (2026-12-16), and no
+   run against the real table is recorded here. Write the export outside the repo, as here: it is visitor
    data, and the repo is public.
 
 2. Print the stats:
@@ -67,5 +67,5 @@ small. Names and texts come from strangers, so it prints them with control chara
 (terminal escape codes, bidi overrides), and indents every line of a text so it cannot pass for an id
 line.
 
-**Not run yet:** on 2026-12-16 the stack was not deployed, so the script has not been tried against a
-real table. The tests fake the `aws` calls and read the made-up `fixtures/comments.json`.
+The script was written before the stack was deployed (2026-12-16), and no run against the real
+table is recorded here. The tests fake the `aws` calls and read the made-up `fixtures/comments.json`.

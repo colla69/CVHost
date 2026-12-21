@@ -116,12 +116,31 @@ const STORED_FIELDS = [
     }
   },
   {
+    id: 'scroll',
+    name: { en: 'Scroll depth', de: 'Scrolltiefe', it: 'Profondità di scorrimento' },
+    detail: {
+      en: 'On a blog post only: how far down the post you scrolled, as 0, 25, 50, 75 or 100 percent, worked out in your browser and sent when you leave.',
+      de: 'Nur bei einem Blogbeitrag: wie weit Sie im Beitrag nach unten gescrollt haben, als 0, 25, 50, 75 oder 100 Prozent, in Ihrem Browser ermittelt und beim Verlassen gesendet.',
+      it: 'Solo per un articolo del blog: fin dove Lei ha fatto scorrere l’articolo, come 0, 25, 50, 75 o 100 per cento, calcolato nel Suo browser e inviato quando Lei lascia la pagina.'
+    }
+  },
+  {
     id: 'referrer',
     name: { en: 'Referring site', de: 'Verweisende Website', it: 'Sito di provenienza' },
     detail: {
       en: 'Only the domain of the site whose link brought you here, such as linkedin.com. Never the full address.',
       de: 'Nur die Domain der Website, über deren Link Sie hierher gekommen sind, etwa linkedin.com. Nie die vollständige Adresse.',
       it: 'Solo il dominio del sito il cui link L’ha portata qui, ad esempio linkedin.com. Mai l’indirizzo completo.'
+    }
+  },
+  {
+    // #215. de and it: written by cv-strategist.
+    id: 'source',
+    name: { en: 'Link source tag', de: 'Herkunftskürzel des Links', it: 'Etichetta di origine del link' },
+    detail: {
+      en: 'When a link I shared ends in ?from= and a short tag, such as ?from=linkedin, that tag, on the first page you open only. Nothing else from the address is stored.',
+      de: 'Wenn ein Link, den ich geteilt habe, auf ?from= und ein kurzes Kürzel endet, etwa ?from=linkedin: dieses Kürzel, nur auf der ersten Seite, die Sie öffnen. Sonst wird nichts aus der Adresse gespeichert.',
+      it: 'Quando un link che ho condiviso termina con ?from= e una breve etichetta, ad esempio ?from=linkedin: quell’etichetta, solo sulla prima pagina che Lei apre. Nient’altro dell’indirizzo viene salvato.'
     }
   },
   {
@@ -281,8 +300,11 @@ const COPY = {
     commentsStored: 'When you write a comment under a note, the site stores the name you enter, ' +
       'your text, the note you commented on, and the time the comment arrived. The name does not ' +
       'have to be your real one.',
-    commentsModeration: 'Every comment waits until I have read it. I publish it or reject it. ' +
-      'Only published comments are shown, together with the name you entered.',
+    commentsModeration: 'A comment is published at once, unless a simple rule holds it back: for ' +
+      'example, when it contains a link or certain words. The rules run in the site’s own backend at ' +
+      'AWS, and no other service reads your comment. A comment held back waits until I have read it, ' +
+      'and the site stores which rule held it. I publish it or reject it. Only published comments ' +
+      'are shown, together with the name you entered.',
     commentsBasis: 'Legal basis: my legitimate interest in letting readers discuss the notes ' +
       'and in keeping the comments free of spam (Art. 6(1)(f) GDPR). A published comment stays ' +
       'until you ask me to delete it. Comments I have not published yet, and comments I reject, are ' +
@@ -353,9 +375,12 @@ const COPY = {
     commentsStored: 'Wenn Sie unter einer Notiz einen Kommentar schreiben, speichert die Website ' +
       'den Namen, den Sie eingeben, Ihren Text, die kommentierte Notiz und den Zeitpunkt, zu dem ' +
       'der Kommentar eingegangen ist. Der Name muss nicht Ihr echter sein.',
-    commentsModeration: 'Jeder Kommentar wartet, bis ich ihn gelesen habe. Ich veröffentliche ihn ' +
-      'oder lehne ihn ab. Angezeigt werden nur veröffentlichte Kommentare, zusammen mit dem ' +
-      'Namen, den Sie eingegeben haben.',
+    commentsModeration: 'Ein Kommentar wird sofort veröffentlicht, außer eine einfache Regel hält ' +
+      'ihn zurück: zum Beispiel, wenn er einen Link oder bestimmte Wörter enthält. Die Regeln laufen ' +
+      'im eigenen Backend der Website bei AWS, und kein anderer Dienst liest Ihren Kommentar. Ein ' +
+      'zurückgehaltener Kommentar wartet, bis ich ihn gelesen habe, und die Website speichert, ' +
+      'welche Regel ihn zurückgehalten hat. Ich veröffentliche ihn oder lehne ihn ab. Angezeigt ' +
+      'werden nur veröffentlichte Kommentare, zusammen mit dem Namen, den Sie eingegeben haben.',
     commentsBasis: 'Rechtsgrundlage: mein berechtigtes Interesse daran, Lesern die Diskussion der ' +
       'Notizen zu ermöglichen und die Kommentare frei von Spam zu halten (Art. 6 Abs. 1 lit. f ' +
       'DSGVO). Ein veröffentlichter Kommentar bleibt bestehen, bis Sie mich bitten, ihn zu löschen. ' +
@@ -430,8 +455,12 @@ const COPY = {
     commentsStored: 'Quando scrive un commento sotto una nota, il sito conserva il nome che ' +
       'inserisce, il Suo testo, la nota commentata e l’ora in cui il commento è arrivato. Il nome ' +
       'non deve per forza essere quello vero.',
-    commentsModeration: 'Ogni commento resta in attesa finché non l’ho letto. Lo pubblico o lo ' +
-      'rifiuto. Vengono mostrati solo i commenti pubblicati, insieme al nome che ha inserito.',
+    commentsModeration: 'Un commento viene pubblicato subito, a meno che una regola semplice non ' +
+      'lo trattenga: per esempio, quando contiene un link o certe parole. Le regole girano nel ' +
+      'backend del sito stesso presso AWS, e nessun altro servizio legge il Suo commento. Un ' +
+      'commento trattenuto resta in attesa finché non l’ho letto, e il sito conserva quale regola ' +
+      'lo ha trattenuto. Lo pubblico o lo rifiuto. Vengono mostrati solo i commenti pubblicati, ' +
+      'insieme al nome che ha inserito.',
     commentsBasis: 'Base giuridica: il mio legittimo interesse a permettere ai lettori di ' +
       'discutere le note e a tenere i commenti liberi dallo spam (art. 6, par. 1, lett. f) GDPR). ' +
       'Un commento pubblicato resta finché Lei non mi chiede di cancellarlo. Anche i commenti che ' +

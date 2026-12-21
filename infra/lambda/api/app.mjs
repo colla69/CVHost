@@ -1,3 +1,4 @@
+import { holdReason } from './moderation.mjs'
 import { describeVisitor } from './visitor.mjs'
 
 // Small on purpose: no body is ever bigger than this, and the limit keeps the tables from becoming
@@ -9,7 +10,12 @@ const VIEW_ID = /^[A-Za-z0-9-]{8,64}$/
 const PAGE_PATH = /^\/[A-Za-z0-9/._~-]{0,199}$/
 const HOST = /^[a-z0-9]([a-z0-9-]{0,62}\.)*[a-z0-9-]{1,63}$/
 const SLUG = /^[a-z0-9][a-z0-9-]{0,99}$/
+// The ?from= tag on a link the owner shared (#215). frontend/src/tracking.js checks the same pattern
+// and sends nothing otherwise, so a link cannot carry free text into the table. Keep the two in step.
+const SOURCE = /^[a-z0-9-]{1,32}$/
 const MAX_VISIBLE_MS = 7 * 24 * 3600 * 1000
+// Quarters only (#207): a finer value would say more about one reader than the dashboard needs.
+const SCROLL_STEPS = [0, 25, 50, 75, 100]
 const DAY = /^\d{4}-\d{2}-\d{2}$/
 const COMMENT_ID = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z#[a-z0-9]{1,8}$/
 const COMMENT_STATUSES = ['pending', 'approved', 'rejected']
@@ -54,7 +60,7 @@ export function createHandler ({ store, now, verifier }) {
 }
 
 async function enterVisit (event, store, now) {
-  const body = readJson(event, MAX_VISIT_BODY, ['id', 'visitId', 'path', 'referrer'])
+  const body = readJson(event, MAX_VISIT_BODY, ['id', 'visitId', 'path', 'referrer', 'from'])
   const enteredAt = now().toISOString()
   const id = required(body.id, VIEW_ID, 'id')
   const visit = {
@@ -65,6 +71,7 @@ async function enterVisit (event, store, now) {
     enterAt: enteredAt,
     day: enteredAt.slice(0, 10),
     referrer: optional(typeof body.referrer === 'string' ? body.referrer.toLowerCase() : body.referrer, HOST, 'referrer'),
+    source: optional(body.from, SOURCE, 'from'),
     ...describeVisitor(event.headers ?? {})
   }
   const created = await store.putVisit(visit)
@@ -72,30 +79,35 @@ async function enterVisit (event, store, now) {
 }
 
 async function exitVisit (event, store, now) {
-  const body = readJson(event, MAX_VISIT_BODY, ['id', 'visibleMs'])
+  const body = readJson(event, MAX_VISIT_BODY, ['id', 'visibleMs', 'maxScroll'])
   const id = required(body.id, VIEW_ID, 'id')
   const visibleMs = body.visibleMs
   if (visibleMs !== undefined && !(Number.isInteger(visibleMs) && visibleMs >= 0 && visibleMs <= MAX_VISIBLE_MS)) {
     throw new BadRequest('visibleMs')
   }
-  const updated = await store.exitVisit({ id, exitAt: now().toISOString(), visibleMs })
+  const maxScroll = body.maxScroll
+  if (maxScroll !== undefined && !SCROLL_STEPS.includes(maxScroll)) throw new BadRequest('maxScroll')
+  const updated = await store.exitVisit({ id, exitAt: now().toISOString(), visibleMs, maxScroll })
   return updated ? reply(204) : reply(404, { error: 'no open visit' })
 }
 
 async function postComment (event, store, now) {
   const body = readJson(event, MAX_COMMENT_BODY, ['slug', 'name', 'text', 'website'])
-  // The form's hidden honeypot (#125): only a bot fills it. It gets the same answer as a person, so
+  // The form's hidden honeypot (#125): only a bot fills it. It gets the answer most people get, so
   // it cannot tell that its comment was dropped.
-  if (body.website) return reply(202, { status: 'pending' })
-  await store.putComment({
+  if (body.website) return reply(202, { status: 'approved' })
+  const comment = {
     slug: required(body.slug, SLUG, 'slug'),
     // A random suffix keeps two comments in the same millisecond from overwriting each other.
     createdAt: `${now().toISOString()}#${Math.random().toString(36).slice(2, 8)}`,
     name: text(body.name, 80, 'name'),
-    text: text(body.text, 2000, 'text'),
-    status: 'pending'
-  })
-  return reply(202, { status: 'pending' })
+    text: text(body.text, 2000, 'text')
+  }
+  // Live at once unless a rule holds it back for the owner (#213, moderation.mjs).
+  const reason = holdReason(comment)
+  const status = reason ? 'pending' : 'approved'
+  await store.putComment({ ...comment, status, holdReason: reason })
+  return reply(202, { status })
 }
 
 async function listComments (event, store) {

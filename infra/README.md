@@ -43,6 +43,7 @@ behind a CDN the origin's region only affects the rare cache miss.
 | --- | --- | --- |
 | `CvHostDns` | Public hosted zone + every record mirrored from Strato | **first**, alone |
 | `CvHostSite` | Bucket, certificate, CloudFront function, distribution, `cv` alias | after delegation |
+| `CvHostApi` | The `/api` Lambda, DynamoDB tables, admin pool (eu-central-1) | any time; deployed 2026-12-16 |
 
 They are split because **delegation is a manual step at the registrar that sits between
 them**:
@@ -59,7 +60,7 @@ turns that into an explicit gate rather than a mysterious hang.
 Once delegation is live, CDK writes the validation record into the zone itself — there is
 no CNAME to paste into the Strato panel, and no collision with the wildcard.
 
-## The /api backend: `CvHostApi` (built in #121, not deployed yet)
+## The /api backend: `CvHostApi` (built in #121, deployed 2026-12-16)
 
 The third stack, and the only one in **eu-central-1**, so the analytics and comments data stays in
 the EU (decision 3 in `CLAUDE.md`). It holds:
@@ -67,7 +68,10 @@ the EU (decision 3 in `CLAUDE.md`). It holds:
 | Resource | What it is |
 | --- | --- |
 | `Visits` table | DynamoDB, on demand, `RETAIN`, no TTL. One row per page view, keyed by `id`, the random id the page keeps in memory and sends with its enter and exit beacons. Index `byPath` (`path`, `enterAt`) answers "views of one page over a date range"; index `byDay` (`day`, `enterAt`) answers "all views on one day"; index `byVisit` (`visitId`, `enterAt`) returns the views of one visit, one page load, in order (#189). Other fields: `visitId` (the view's own `id` when an old bundle sent none), `exitAt`, `visibleMs`, `referrer` (host only), `browser`, `os`, `device`, `lang`, `country`, `bot`, `botReason`. No IP, no raw user agent |
-| `Comments` table | DynamoDB, on demand, `RETAIN`. Key `slug` + `createdAt` (ISO time plus a short random suffix). Fields `name`, `text`, `status` (`pending`, `approved` or `rejected`). New comments are `pending`; `scripts/comments.py` lists them and approves or rejects one |
+| `Comments` table | DynamoDB, on demand, `RETAIN`. Key `slug` + `createdAt` (ISO time plus a short random suffix). Fields `name`, `text`, `status` (`pending`, `approved` or `rejected`), and `holdReason` on a held comment. A new comment is `approved` at once unless a rule in `lambda/api/moderation.mjs` holds it (a link, a blocked word, mostly one character, mostly not letters, #213); a held one is `pending` with the rule's name in `holdReason`. `scripts/comments.py` and `/admin` list the pending ones and approve or reject one |
+| `CommentAlerts` | SNS topic with one email subscription, to the `CommentAlertEmail` stack parameter, kept apart from `BudgetEmail`. **AWS sends a confirmation mail after the first deploy: click its link once**, or no digest arrives |
+| `CommentDigestFunction` | Node 22 Lambda on Arm, 128 MB, 30 s. Counts the `pending` comments through the `byStatus` index (a query, never a scan) and, only if there are any, publishes the count and the `/admin` link to `CommentAlerts`. No comment text goes in the mail. A separate function, so the public `ApiFunction` has no right to publish |
+| `CommentDigestSchedule` | EventBridge rule, every day at 07:00 UTC, runs `CommentDigestFunction` |
 | `ApiFunction` | One Node 22 Lambda on Arm, 128 MB, 5 s timeout, **reserved concurrency 5**, logs kept one month. Code in `lambda/api/`, bundled by esbuild at synth with `isbot` inside and the AWS SDK left to the runtime |
 | Function URL | Public (auth `NONE`), see below |
 | `MonthlyBudget` | AWS Budgets, 5 USD a month on the whole account, emails when the actual or the forecast cost passes it. It warns; it stops nothing. It has no fixed name: CloudFormation generates one, so a new alert address can replace the budget without a name clash (#184) |
@@ -78,7 +82,7 @@ The routes, all JSON, bodies of at most 1 KB (visits) or 4 KB (comments), unknow
 | --- | --- | --- |
 | `POST /api/visit/enter` | `{ id, path, referrer? }` | 204, or 409 if the id exists |
 | `POST /api/visit/exit` | `{ id, visibleMs? }`, also as `text/plain` from `sendBeacon` | 204, or 404 if no open visit has that id |
-| `POST /api/comments` | `{ slug, name, text }` | 202, stored as `pending` |
+| `POST /api/comments` | `{ slug, name, text }` | 202 with `{ status }`: `approved` (published) or `pending` (held by a rule) |
 | `GET /api/comments?slug=` | – | 200, the `approved` comments only |
 
 The Lambda parses `User-Agent` into coarse classes and flags bots with the `isbot` patterns
@@ -103,10 +107,14 @@ The behaviour exists only when `apiOriginDomain` is set in `cdk.json`. That is a
 a cross-region reference, to keep CDK's custom resources out. Going live takes these steps, in order:
 
 ```sh
-# 1. the API; the first deploy needs the budget address, later ones reuse it
-npx cdk deploy CvHostApi --parameters CvHostApi:BudgetEmail=<address>
-#    to change the alert address later, deploy again with
+# 1. the API; the first deploy needs both addresses, later ones reuse them
+npx cdk deploy CvHostApi --parameters CvHostApi:BudgetEmail=<address> \
+  --parameters CvHostApi:CommentAlertEmail=<address>
+#    to change the cost alert address later, deploy again with
 #    --parameters CvHostApi:BudgetEmail=<new address>; that replaces the budget once
+#    CommentAlertEmail gets the comment digest (#213): after the deploy that adds
+#    CommentAlerts, or that changes the address, click the link in AWS's
+#    "Subscription Confirmation" mail once
 # 2. copy its ApiOriginDomain output into cdk.json as "apiOriginDomain"
 # 3. the /api behaviour on the live distribution; read the diff first
 npx cdk diff CvHostSite && npx cdk deploy CvHostSite
@@ -263,6 +271,7 @@ that run, so check them on the [Lambda](https://aws.amazon.com/lambda/pricing/),
 | CloudWatch Logs | errors only | $0 within the free 5 GB |
 | CloudFront `/api` | ~6,000 requests | $0 within the free 10 M |
 | AWS Budgets | one cost budget, no actions | $0 |
+| Comment digest (#213) | 30 Lambda runs, 30 count queries on `byStatus`, at most 30 SNS emails, one EventBridge rule | $0: inside the free tiers (a guess from the same training-knowledge prices, not checked) |
 
 So **about $0.02 a month**. At 100 times the traffic, about $1.50, nearly all DynamoDB writes.
 

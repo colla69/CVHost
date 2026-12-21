@@ -2,7 +2,7 @@
 
 The whole application: the Vue app in `src/`, and everything it serves in `public/`. It is an SPA whose
 pages and content are static, so a "feature" is usually a component or a data edit. Its one backend, a
-Lambda at `/api/*` for visitor analytics and blog comments, is built (#121) but not deployed yet; what
+Lambda at `/api/*` for visitor analytics and blog comments, is built (#121) and live since 2026-12-16; what
 the frontend may send it, and what it may not read from the browser, is in `infra/CLAUDE.md`. Call it
 with `fetch` or `navigator.sendBeacon`, no client library. What a newcomer gets wrong first:
 every text exists in three languages, and the content lives in JSON, not in markup.
@@ -36,22 +36,31 @@ page and uses every pattern: `COPY`/`pick`, both content files, `NOW`. For
 flow and PKCE, by hand with `fetch` and `crypto.subtle`, no auth library. It keeps the access token in
 `sessionStorage` under `lg-admin-*`, the one place the site stores something for a sign-in, and drops it
 on sign-out and on a 401. The refresh token is not kept, so a session lasts the token's hour.
-`VITE_ADMIN_LOGIN_DOMAIN` and `VITE_ADMIN_CLIENT_ID` come from `.env.production`. **The client id is
-empty until `CvHostApi` is deployed**: copy the `AdminClientId` output there, or the page says sign-in
-is not set up. `npm run serve` does not load that file. With the fake on (staging, the dev server) the
+`VITE_ADMIN_LOGIN_DOMAIN` and `VITE_ADMIN_CLIENT_ID` come from `.env.production`. The client id is the
+`AdminClientId` output of `CvHostApi`; while it is empty, the page says sign-in is not set up. `npm run serve` does not load that file. With the fake on (staging, the dev server) the
 page skips the sign-in and `src/fakeApi.js` answers with sample data. Names and texts of comments come
-from strangers: plain `{{ }}`, never `v-html`. `tests/e2e/admin.spec.js` answers `/api/admin` itself.
+from strangers: plain `{{ }}`, never `v-html`. A held comment shows the rule that held it
+(`holdReason`, #213). `tests/e2e/admin.spec.js` answers `/api/admin` itself.
+The reading table per blog post (#206, `readingByPost` in `src/admin/stats.js`) uses `visibleMs` and the
+`words` that `blog.js` writes into `posts/index.json`; its thresholds are named constants there. Its
+"Reached the end" share (#207) counts the views whose `maxScroll` is 100, out of those that have one.
+Its comment count (#211, `commentCounts`) is of all time, not of the range: it counts the rows of
+`GET /api/admin/comments?status=approved` and the pending list by slug, so a post with comments and no
+views in the range still gets a card.
 
 ## Visitor tracking
 
 Since #122 every page view sends two beacons (`navigator.sendBeacon`) to the Lambda: `POST /api/visit/enter`
-with `{ id, visitId, path, referrer }` when a route is entered (the first load included), and `POST /api/visit/exit`
-with `{ id, visibleMs }` when the view ends: on a route change, when the tab is hidden, or on `pagehide`,
+with `{ id, visitId, path, referrer, from }` when a route is entered (the first load included), and `POST /api/visit/exit`
+with `{ id, visibleMs }`, plus `maxScroll` on a blog post (#207: the deepest quarter of the `<article>` on
+screen, 0 to 100), when the view ends: on a route change, when the tab is hidden, or on `pagehide`,
 whichever comes first. `id` is a random UUID kept in a variable, never stored on the device. `visitId`
 is one more, made once per page load and sent with every view of it, so the dashboard counts a visit
 per page load (#189); a reload or a new tab starts a new one. `visibleMs`
 counts only the time the tab was in front. `referrer` is the host of an outside site, on the first view
-only. The Lambda rejects any other field, so what is sent is exactly the field list in `infra/CLAUDE.md`.
+only. `from` (#215) is the `?from=` tag of a link the owner shared, also on the first view only, and
+sent only when it matches `^[a-z0-9-]{1,32}$`; every other query parameter is dropped (decision 7 in
+`infra/CLAUDE.md`). The Lambda rejects any other field, so what is sent is exactly the field list in `infra/CLAUDE.md`.
 A tab that is hidden and comes back starts a new view, because the Lambda takes one exit per view. A tab
 opened in the background sends its enter only when it first comes to the front.
 
@@ -177,8 +186,10 @@ longest), with no `[i18n]` fallback warning in the dev console.
   of it instead (#146), in `src/fakeApi.js`. `.env.development` sets the same flag for `npm run serve`;
   `playwright.config.js` sets it to `false`, because the e2e tests answer `/api` themselves. The fake keeps
   everything in module variables, lost on reload and on every redeploy, and never in storage or cookies.
-  Comments: a few made-up samples per post, and a sent comment shows at once, with no moderation step;
-  it applies `MAX_NAME`, `MAX_TEXT` and the honeypot like the Lambda. A note above the form says the
+  Comments: a few made-up samples per post. A sent comment shows at once unless the Lambda's rules
+  hold it (#213): the fake imports `infra/lambda/api/moderation.mjs` itself, which `server.fs.allow` in
+  `vite.config.mjs` lets the dev server read, and puts a held one in the admin page's pending list.
+  It applies `MAX_NAME`, `MAX_TEXT` and the honeypot like the Lambda. A note above the form says the
   comments are a demo. Tracking: each beacon is logged with `console.info('[fake /api]', …)` instead of
   sent. **Anything new that calls `/api` must go through the fake when the flag is set.** Spell out
   `process.env.VITE_FAKE_API === 'true'` in the `if` and `import()` the fake inside it, as

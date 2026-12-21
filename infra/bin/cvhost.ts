@@ -58,6 +58,7 @@ new ApiStack(app, 'CvHostApi', {
   monthlyBudgetUsd: 5,
   // The /admin page (#173), live and on the dev server.
   adminUrls: [`https://${siteDomain}/admin`, 'http://localhost:8080/admin'],
+  adminPageUrl: `https://${siteDomain}/admin`,
   adminLoginPrefix: 'cvhost-colarietitosti-admin',
   description: 'CVHost - /api Lambda + DynamoDB for visitor analytics and blog comments'
 })

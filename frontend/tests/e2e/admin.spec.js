@@ -30,15 +30,18 @@ async function signedIn (page) {
 }
 
 // Answers the four admin routes and records every call, with its Authorization header.
-async function fakeAdminApi (page, { status = 200 } = {}) {
+async function fakeAdminApi (page, { status = 200, visits = VISITS, pending = pendingComments(), approved = [] } = {}) {
   const calls = []
   await page.route('**/api/admin/**', route => {
     const request = route.request()
     const url = new URL(request.url())
     calls.push({ method: request.method(), path: url.pathname, query: url.search, auth: request.headers().authorization, body: request.postData() })
     if (status !== 200) return route.fulfill({ status, json: { error: 'unauthorized' } })
-    if (url.pathname === '/api/admin/visits') return route.fulfill({ json: VISITS })
-    if (url.pathname === '/api/admin/comments') return route.fulfill({ json: pendingComments() })
+    if (url.pathname === '/api/admin/visits') return route.fulfill({ json: visits })
+    if (url.pathname === '/api/admin/comments') {
+      const byStatus = { pending, approved }[url.searchParams.get('status')]
+      return byStatus ? route.fulfill({ json: byStatus }) : route.fulfill({ status: 400, json: { error: 'status' } })
+    }
     return route.fulfill({ status: 204, body: '' })
   })
   return calls
@@ -91,6 +94,136 @@ test('country, browser and device count visits, each from its first view', async
   await expect(device.nth(1)).toContainText('mobile1')
 })
 
+// #206. long-post has 460 words: 2 minutes at 230 a minute, so a read is 60% of that, 72 s. short-post
+// has 50, about 8 s, so the 30 s floor applies and its 20 s view is no read. quiet-post's one view has
+// no exit beacon. The bot view and the views with no exit beacon are left out of the time, read and
+// bounce figures; a view without a beacon still counts as a view.
+const POST_INDEX = [
+  { slug: 'long-post', title: 'Long', date: '2026-12-01', summary: 's', words: 460, readingMinutes: 3 },
+  { slug: 'short-post', title: 'Short', date: '2026-12-02', summary: 's', words: 50, readingMinutes: 1 },
+  { slug: 'quiet-post', title: 'Quiet', date: '2026-12-03', summary: 's', words: 300, readingMinutes: 2 }
+]
+const blogView = (id, path, visibleMs, extra = {}) =>
+  ({ id, visitId: 'visit-' + id, day: '2026-12-10', enterAt: '2026-12-10T10:00:00.000Z', path, country: 'DE', browser: 'Firefox', os: 'Linux', device: 'desktop', bot: false, visibleMs, ...extra })
+const READING_VISITS = [
+  blogView('1', '/blog/long-post', 5000, { referrer: 'example.org', maxScroll: 25 }),
+  blogView('2', '/blog/long-post', 60000, { referrer: 'example.org', maxScroll: 100 }),
+  blogView('3', '/blog/long-post', 80000, { referrer: 'a.example', maxScroll: 100 }),
+  blogView('4', '/blog/long-post', 100000, { referrer: 'b.example', maxScroll: 100 }),
+  blogView('5', '/blog/long-post', undefined, { referrer: 'c.example' }),
+  blogView('6', '/blog/long-post', 1000, { bot: true, maxScroll: 100 }),
+  blogView('7', '/blog/short-post', 20000),
+  blogView('9', '/blog/quiet-post', undefined),
+  blogView('8', '/', 2000)
+]
+
+test('the reading table gives each post its median time, read rate, bounce rate, referrers and end share', async ({ page }) => {
+  await signedIn(page)
+  await fakeAdminApi(page, { visits: READING_VISITS, pending: [] })
+  await page.route('**/posts/index.json', route => route.fulfill({ json: POST_INDEX }))
+  await page.goto('/admin')
+  await page.locator('input[type="date"]').first().fill('2026-12-10')
+  await page.locator('input[type="date"]').nth(1).fill('2026-12-10')
+  await page.getByRole('button', { name: 'Show' }).click()
+
+  const posts = page.locator('[data-post]')
+  await expect(posts).toHaveCount(3)
+  const long = page.locator('[data-post="long-post"]')
+  await expect(long.locator('[data-figure="views"]')).toHaveText('5')
+  // 5, 60, 80 and 100 s: the median is 70 s.
+  await expect(long.locator('[data-figure="median"]')).toHaveText('1:10 (4 measured)')
+  // 80 and 100 s reach 72 s.
+  await expect(long.locator('[data-figure="read"]')).toHaveText('50%')
+  await expect(long.locator('[data-figure="bounce"]')).toHaveText('25%')
+  await expect(long.locator('[data-figure="referrers"]')).toHaveText('example.org 2, a.example 1, b.example 1')
+  // Scroll depth (#207): 3 of the 4 views with one reached 100; the bot's 100 does not count.
+  await expect(long.locator('[data-figure="end"]')).toHaveText('75% (4 measured)')
+
+  const short = page.locator('[data-post="short-post"]')
+  await expect(short.locator('[data-figure="median"]')).toHaveText('0:20 (1 measured)')
+  await expect(short.locator('[data-figure="read"]')).toHaveText('0%')
+  await expect(short.locator('[data-figure="bounce"]')).toHaveText('0%')
+
+  const quiet = page.locator('[data-post="quiet-post"]')
+  await expect(quiet.locator('[data-figure="views"]')).toHaveText('1')
+  await expect(quiet.locator('[data-figure="median"]')).toHaveText('– (0 measured)')
+  await expect(quiet.locator('[data-figure="read"]')).toHaveText('–')
+  await expect(quiet.locator('[data-figure="bounce"]')).toHaveText('–')
+  await expect(quiet.locator('[data-figure="end"]')).toHaveText('– (0 measured)')
+  await expect(quiet.locator('[data-figure="referrers"]')).toHaveText('None')
+})
+
+// #215: the ?from= tag. Visit 1 has a second view that carries none, as tracking.js sends it, and
+// visit 3 came without a tag. The bot's tag is not counted.
+const SOURCE_VISITS = [
+  blogView('1', '/blog/long-post', 5000, { source: 'hn' }),
+  blogView('1b', '/blog/short-post', 5000, { visitId: 'visit-1', enterAt: '2026-12-10T10:05:00.000Z' }),
+  blogView('2', '/blog/long-post', 5000, { source: 'hn' }),
+  blogView('3', '/blog/long-post', 5000),
+  blogView('4', '/blog/long-post', 5000, { source: 'reddit-claudeai' }),
+  blogView('5', '/blog/long-post', 5000, { source: 'spam', bot: true })
+]
+
+test('the sources table counts visits by their from tag, and each post names its top source', async ({ page }) => {
+  await signedIn(page)
+  await fakeAdminApi(page, { visits: SOURCE_VISITS, pending: [] })
+  await page.route('**/posts/index.json', route => route.fulfill({ json: POST_INDEX }))
+  await page.goto('/admin')
+  await page.locator('input[type="date"]').first().fill('2026-12-10')
+  await page.locator('input[type="date"]').nth(1).fill('2026-12-10')
+  await page.getByRole('button', { name: 'Show' }).click()
+
+  const rows = page.locator('[data-table="source"] tr')
+  await expect(rows).toHaveCount(3)
+  await expect(rows.nth(0)).toContainText('hn2')
+  await expect(rows.filter({ hasText: 'reddit-claudeai' })).toContainText('reddit-claudeai1')
+  await expect(rows.filter({ hasText: '–' })).toContainText('–1')
+  await expect(page.locator('[data-post="long-post"] [data-figure="source"]')).toHaveText('hn 2')
+  await expect(page.locator('[data-post="short-post"] [data-figure="source"]')).toHaveText('None')
+})
+
+// #211: comments of all time, approved and pending apart. talked-post has comments and no view in the
+// range, and still gets a card; short-post has views and no comment.
+const comment = (slug, id, status) => ({ slug, createdAt: '2026-11-0' + id + 'T10:00:00.000Z#' + id, name: 'Test Person', text: 'A comment.', status })
+
+test('the reading table counts each post\'s comments, approved and pending apart', async ({ page }) => {
+  await signedIn(page)
+  await fakeAdminApi(page, {
+    visits: READING_VISITS,
+    approved: [comment('long-post', '1', 'approved'), comment('long-post', '2', 'approved'), comment('talked-post', '3', 'approved')],
+    pending: [comment('long-post', '4', 'pending')]
+  })
+  await page.route('**/posts/index.json', route => route.fulfill({ json: POST_INDEX }))
+  await page.goto('/admin')
+  await page.locator('input[type="date"]').first().fill('2026-12-10')
+  await page.locator('input[type="date"]').nth(1).fill('2026-12-10')
+  await page.getByRole('button', { name: 'Show' }).click()
+
+  await expect(page.locator('[data-post]')).toHaveCount(4)
+  await expect(page.locator('[data-post="long-post"] [data-figure="comments"]')).toHaveText('2 (+1 pending)')
+  await expect(page.locator('[data-post="short-post"] [data-figure="comments"]')).toHaveText('0')
+  const talked = page.locator('[data-post="talked-post"]')
+  await expect(talked.locator('[data-figure="views"]')).toHaveText('0')
+  await expect(talked.locator('[data-figure="comments"]')).toHaveText('1')
+
+  // An approval moves the comment from pending to approved at once.
+  await page.locator('main .comment').getByRole('button', { name: 'Approve' }).click()
+  await expect(page.locator('[data-post="long-post"] [data-figure="comments"]')).toHaveText('3')
+})
+
+test('the reading table fits a 320px screen', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 })
+  await signedIn(page)
+  await fakeAdminApi(page, { visits: READING_VISITS, pending: [] })
+  await page.route('**/posts/index.json', route => route.fulfill({ json: POST_INDEX }))
+  await page.goto('/admin')
+  await page.locator('input[type="date"]').first().fill('2026-12-10')
+  await page.locator('input[type="date"]').nth(1).fill('2026-12-10')
+  await page.getByRole('button', { name: 'Show' }).click()
+  await expect(page.locator('[data-post]')).toHaveCount(3)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+})
+
 test('a range over 31 days is refused before any call', async ({ page }) => {
   await signedIn(page)
   const calls = await fakeAdminApi(page)
@@ -127,6 +260,23 @@ test('a comment holding <b> shows as text, and approve and reject take it off th
     ['/api/admin/comments/approve', { slug: 'sample-post', createdAt: '2026-12-10T10:00:00.000Z#aaa111' }],
     ['/api/admin/comments/reject', { slug: 'sample-post', createdAt: '2026-12-11T10:00:00.000Z#bbb222' }]
   ])
+})
+
+// #213: the rule that held a comment back shows beside it; a comment from before then has none.
+test('a held comment shows the rule that held it, and approving it sends only its id', async ({ page }) => {
+  await signedIn(page)
+  const [plain, markup] = pendingComments()
+  const calls = await fakeAdminApi(page, { pending: [{ ...plain, holdReason: 'link' }, markup] })
+  await page.goto('/admin')
+  const comments = page.locator('main .comment')
+  await expect(comments).toHaveCount(2)
+  await expect(comments.first().locator('.comment-reason')).toHaveText('Held back: a link')
+  await expect(comments.nth(1).locator('.comment-reason')).toHaveCount(0)
+
+  await comments.first().getByRole('button', { name: 'Approve' }).click()
+  await expect(comments).toHaveCount(1)
+  const approve = calls.find(call => call.method === 'POST')
+  expect(JSON.parse(approve.body)).toEqual({ slug: plain.slug, createdAt: plain.createdAt })
 })
 
 test('a 401 drops the token from the tab', async ({ page }) => {

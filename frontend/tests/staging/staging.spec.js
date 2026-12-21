@@ -65,10 +65,31 @@ test('a blog post shows sample comments, a sent one appears at once, and nothing
   await expect(comments).toHaveCount(samples + 1)
   await expect(comments.last().locator('.comment-name')).toHaveText('Max')
   await expect(comments.last().locator('.comment-text')).toHaveText('A made-up comment.')
-  // No moderation in the fake, so no note about waiting for approval.
-  await expect(page.locator('main .comments-sent')).toHaveCount(0)
+  // The fake applies the Lambda's rules (#213), and this comment matches none of them.
+  await expect(page.locator('main .comments-sent')).toHaveText('Thank you. Your comment is published.')
   await page.waitForLoadState('networkidle')
   expect(apiCalls).toEqual([])
+})
+
+test('a comment with a link waits for review, and /admin lists it with the rule', async ({ page }) => {
+  await page.goto('/CVHost/blog/' + readPosts(POSTS_DIR)[0].slug)
+  const comments = page.locator('main .comment')
+  await expect(comments.first()).toBeVisible()
+  const samples = await comments.count()
+
+  const form = page.locator('main .comment-form')
+  await form.getByLabel('Name').fill('Max')
+  await form.getByLabel('Comment').fill('My notes are at www.max.example.test')
+  await form.getByRole('button', { name: 'Send' }).click()
+
+  await expect(page.locator('main .comments-sent')).toHaveText('Thank you. Your comment is waiting for review, and will appear here once I have approved it.')
+  await expect(comments).toHaveCount(samples)
+
+  // The fake lives in this tab's memory, so the move to /admin goes through the router, not a reload.
+  await page.evaluate(() => window.history.pushState({}, '', '/CVHost/admin'))
+  await page.evaluate(() => window.dispatchEvent(new PopStateEvent('popstate')))
+  const held = page.locator('main .comment').filter({ hasText: 'My notes are at www.max.example.test' })
+  await expect(held.locator('.comment-reason')).toHaveText('Held back: a link')
 })
 
 test('a comment that fills the honeypot is dropped silently, as the Lambda does', async ({ page }) => {
@@ -129,6 +150,11 @@ test('/admin shows sample visits and comments, and moderating changes the list',
   await page.goto('/CVHost/admin')
   await expect(page.locator('main .total')).toBeVisible()
   await expect(page.locator('[data-table="day"] tr')).toHaveCount(7)
+  // #206: the sample blog views carry visibleMs, and the post index loads under the base.
+  await expect(page.locator('[data-post] [data-figure="read"]').first()).toHaveText(/\d+%/)
+  // #211: the fake's comments fall on several posts, one of them with no views.
+  await expect(page.locator('[data-post="sounds-like-me-spirit"] [data-figure="comments"]')).toHaveText('2 (+1 pending)')
+  await expect(page.locator('[data-post="placeholder"] [data-figure="comments"]')).toHaveText('1 (+1 pending)')
   const comments = page.locator('main .comment')
   await expect(comments).toHaveCount(2)
   await expect(comments.nth(1).locator('.comment-text')).toHaveText('Is <b>this</b> bold?')

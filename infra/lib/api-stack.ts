@@ -2,9 +2,13 @@ import * as cdk from 'aws-cdk-lib'
 import * as budgets from 'aws-cdk-lib/aws-budgets'
 import * as cognito from 'aws-cdk-lib/aws-cognito'
 import * as dynamodb from 'aws-cdk-lib/aws-dynamodb'
+import * as events from 'aws-cdk-lib/aws-events'
+import * as targets from 'aws-cdk-lib/aws-events-targets'
 import * as lambda from 'aws-cdk-lib/aws-lambda'
 import * as nodejs from 'aws-cdk-lib/aws-lambda-nodejs'
 import * as logs from 'aws-cdk-lib/aws-logs'
+import * as sns from 'aws-cdk-lib/aws-sns'
+import * as subscriptions from 'aws-cdk-lib/aws-sns-subscriptions'
 import { Construct } from 'constructs'
 import * as path from 'path'
 
@@ -15,6 +19,8 @@ export interface ApiStackProps extends cdk.StackProps {
   monthlyBudgetUsd: number
   /** Where the managed login sends the owner back after sign-in and sign-out: the /admin page (#173). */
   adminUrls: string[]
+  /** The live /admin page, linked from the daily mail about held comments (#213). */
+  adminPageUrl: string
   /** The Cognito prefix domain, <prefix>.auth.<region>.amazoncognito.com. Unique per region. */
   adminLoginPrefix: string
 }
@@ -202,6 +208,57 @@ export class ApiStack extends cdk.Stack {
           subscribers
         }
       ]
+    })
+
+    // The daily mail about held comments (#213). Through SNS, not AWS Budgets like the alert above,
+    // so it is new: after the first deploy SNS mails a confirmation link that the owner must click
+    // once (README.md). Its own parameter, not BudgetEmail: the owner named a separate recipient on
+    // #213, and changing BudgetEmail replaces the budget and moves the cost alerts too.
+    //   cdk deploy CvHostApi --parameters CvHostApi:CommentAlertEmail=<address>
+    const commentAlertEmail = new cdk.CfnParameter(this, 'CommentAlertEmail', {
+      type: 'String',
+      description: 'Address that gets the daily mail when blog comments wait for review',
+      noEcho: true
+    })
+    const commentAlerts = new sns.Topic(this, 'CommentAlerts', {
+      displayName: 'CVHost comments'
+    })
+    commentAlerts.addSubscription(new subscriptions.EmailSubscription(commentAlertEmail.valueAsString))
+
+    // Its own small function, so the public API function gets no right to publish.
+    const digestLogGroup = new logs.LogGroup(this, 'DigestLogs', {
+      retention: logs.RetentionDays.ONE_MONTH,
+      removalPolicy: cdk.RemovalPolicy.DESTROY
+    })
+    const digest = new nodejs.NodejsFunction(this, 'CommentDigestFunction', {
+      description: 'CVHost: daily mail when blog comments wait for review',
+      entry: path.join(__dirname, '..', 'lambda', 'api', 'digest-index.mjs'),
+      handler: 'handler',
+      runtime: lambda.Runtime.NODEJS_22_X,
+      architecture: lambda.Architecture.ARM_64,
+      memorySize: 128,
+      // No reserved concurrency: it has no URL, and only the daily rule below invokes it.
+      timeout: cdk.Duration.seconds(30),
+      logGroup: digestLogGroup,
+      environment: {
+        COMMENTS_TABLE: comments.tableName,
+        TOPIC_ARN: commentAlerts.topicArn,
+        ADMIN_URL: props.adminPageUrl
+      },
+      bundling: {
+        format: nodejs.OutputFormat.ESM,
+        minify: true,
+        externalModules: ['@aws-sdk/*']
+      }
+    })
+    comments.grant(digest, 'dynamodb:Query')
+    commentAlerts.grantPublish(digest)
+
+    // 07:00 UTC, 08:00 or 09:00 in Berlin: one run a day.
+    new events.Rule(this, 'CommentDigestSchedule', {
+      description: 'Once a day: mail the owner when blog comments wait for review',
+      schedule: events.Schedule.cron({ minute: '0', hour: '7' }),
+      targets: [new targets.LambdaFunction(digest)]
     })
 
     new cdk.CfnOutput(this, 'ApiOriginDomain', {

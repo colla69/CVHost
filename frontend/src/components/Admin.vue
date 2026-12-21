@@ -47,6 +47,34 @@
           </template>
         </section>
 
+        <section v-if="reading" class="section">
+          <h2 class="section-head lg-heading lg-dot">{{ t.readingHeading }}</h2>
+          <p v-if="reading.length === 0" class="lg-prose">{{ t.noPostViews }}</p>
+          <div class="tables">
+            <div v-for="post in reading" :key="post.slug" class="lg-card stat-card" :data-post="post.slug">
+              <h3 class="lg-eyebrow card-head post-path">/blog/{{ post.slug }}</h3>
+              <dl class="figures">
+                <dt>{{ t.views }}</dt>
+                <dd class="lg-tnum" data-figure="views">{{ post.views }}</dd>
+                <dt>{{ t.medianTime }}</dt>
+                <dd class="lg-tnum" data-figure="median">{{ duration(post.medianMs) }} <span class="measured">{{ t.measured(post.measured) }}</span></dd>
+                <dt>{{ t.readRate }}</dt>
+                <dd class="lg-tnum" data-figure="read">{{ percent(post.readRate) }}</dd>
+                <dt>{{ t.bounceRate }}</dt>
+                <dd class="lg-tnum" data-figure="bounce">{{ percent(post.bounceRate) }}</dd>
+                <dt>{{ t.reachedEnd }}</dt>
+                <dd class="lg-tnum" data-figure="end">{{ percent(post.endRate) }} <span class="measured">{{ t.measured(post.scrollMeasured) }}</span></dd>
+                <dt>{{ t.commentsAllTime }}</dt>
+                <dd class="lg-tnum" data-figure="comments">{{ commentFigure(post.comments) }}</dd>
+                <dt>{{ t.postReferrers }}</dt>
+                <dd data-figure="referrers">{{ post.referrers.length ? post.referrers.map(r => r.key + ' ' + r.count).join(', ') : t.none }}</dd>
+                <dt>{{ t.postSource }}</dt>
+                <dd data-figure="source">{{ post.topSource ? post.topSource.key + ' ' + post.topSource.count : t.none }}</dd>
+              </dl>
+            </div>
+          </div>
+        </section>
+
         <section class="section">
           <h2 class="section-head lg-heading lg-dot">{{ t.commentsHeading }}</h2>
           <p v-if="comments && comments.length === 0" class="lg-prose">{{ t.noPending }}</p>
@@ -58,6 +86,8 @@
                 <span class="lg-eyebrow comment-where">/blog/{{ comment.slug }} · {{ time(comment.createdAt) }}</span>
               </p>
               <p class="lg-prose comment-text">{{ comment.text }}</p>
+              <!-- The rule that held the comment back (#213). Comments from before then have none. -->
+              <p v-if="comment.holdReason" class="lg-eyebrow comment-reason">{{ t.heldFor(holdLabel(comment.holdReason)) }}</p>
               <div class="actions">
                 <v-btn rounded="pill" variant="flat" color="primary" size="small" :disabled="busy" @click="decide('approve', comment)">{{ t.approve }}</v-btn>
                 <v-btn rounded="pill" variant="outlined" color="primary" size="small" :disabled="busy" @click="decide('reject', comment)">{{ t.reject }}</v-btn>
@@ -75,9 +105,18 @@
 <script>
 import { pick } from '@/i18n'
 import { accessToken, finishSignIn, forgetTokens, isConfigured, signIn, signOut } from '@/admin/auth'
-import { Unauthorized, fetchPendingComments, fetchVisits, moderate } from '@/admin/api'
-import { MAX_VISIT_DAYS, dayCount, lastDays, summarize } from '@/admin/stats'
+import { Unauthorized, fetchComments, fetchVisits, moderate } from '@/admin/api'
+import { MAX_VISIT_DAYS, commentCounts, dayCount, lastDays, readingByPost, summarize } from '@/admin/stats'
+import { fetchPostIndex } from '@/blog/posts'
 import { NO_TRACK_KEY } from '@/tracking'
+
+// The holdReason values the Lambda writes (#213), and the COPY key of each.
+const HOLD_REASONS = {
+  link: 'reasonLink',
+  'blocked-word': 'reasonBlockedWord',
+  'repeated-character': 'reasonRepeatedCharacter',
+  'non-letters': 'reasonNonLetters'
+}
 
 const COPY = {
   en: {
@@ -100,12 +139,30 @@ const COPY = {
     perDay: 'Per day',
     perPage: 'Per page',
     referrers: 'Top referring sites',
+    sources: 'Sources (?from= tag)',
     countries: 'Country',
     browsers: 'Browser',
     devices: 'Device',
     none: 'None',
+    readingHeading: 'Reading, per blog post',
+    noPostViews: 'No blog post was viewed in this range.',
+    views: 'Views',
+    medianTime: 'Median time in front',
+    measured: n => '(' + n + ' measured)',
+    readRate: 'Read',
+    bounceRate: 'Left within 10 s',
+    reachedEnd: 'Reached the end',
+    postReferrers: 'Top referrers',
+    postSource: 'Top source',
+    commentsAllTime: 'Comments, all time',
+    pendingCount: n => '(+' + n + ' pending)',
     commentsHeading: 'Comments waiting',
     noPending: 'No comment is waiting.',
+    heldFor: reason => 'Held back: ' + reason,
+    reasonLink: 'a link',
+    reasonBlockedWord: 'a blocked word',
+    reasonRepeatedCharacter: 'mostly one character',
+    reasonNonLetters: 'mostly not letters',
     approve: 'Approve',
     reject: 'Reject'
   },
@@ -129,12 +186,30 @@ const COPY = {
     perDay: 'Pro Tag',
     perPage: 'Pro Seite',
     referrers: 'Häufigste verweisende Websites',
+    sources: 'Quellen (?from=-Kürzel)',
     countries: 'Land',
     browsers: 'Browser',
     devices: 'Gerät',
     none: 'Keine',
+    readingHeading: 'Lektüre pro Blogbeitrag',
+    noPostViews: 'In diesem Zeitraum wurde kein Blogbeitrag aufgerufen.',
+    views: 'Aufrufe',
+    medianTime: 'Mediane Zeit im Vordergrund',
+    measured: n => '(' + n + ' gemessen)',
+    readRate: 'Gelesen',
+    bounceRate: 'Innerhalb von 10 s verlassen',
+    reachedEnd: 'Bis zum Ende gescrollt',
+    postReferrers: 'Häufigste verweisende Websites',
+    postSource: 'Häufigste Quelle',
+    commentsAllTime: 'Kommentare insgesamt',
+    pendingCount: n => '(+' + n + ' wartend)',
     commentsHeading: 'Wartende Kommentare',
     noPending: 'Kein Kommentar wartet.',
+    heldFor: reason => 'Zurückgehalten: ' + reason,
+    reasonLink: 'ein Link',
+    reasonBlockedWord: 'ein gesperrtes Wort',
+    reasonRepeatedCharacter: 'fast nur ein Zeichen',
+    reasonNonLetters: 'fast keine Buchstaben',
     approve: 'Freigeben',
     reject: 'Ablehnen'
   },
@@ -158,12 +233,30 @@ const COPY = {
     perDay: 'Per giorno',
     perPage: 'Per pagina',
     referrers: 'Principali siti di provenienza',
+    sources: 'Fonti (etichetta ?from=)',
     countries: 'Paese',
     browsers: 'Browser',
     devices: 'Dispositivo',
     none: 'Nessuno',
+    readingHeading: 'Lettura per articolo del blog',
+    noPostViews: 'Nessun articolo del blog è stato visto in questo intervallo.',
+    views: 'Visualizzazioni',
+    medianTime: 'Tempo mediano in primo piano',
+    measured: n => '(' + n + ' misurate)',
+    readRate: 'Lette',
+    bounceRate: 'Uscite entro 10 s',
+    reachedEnd: 'Arrivate alla fine',
+    postReferrers: 'Principali siti di provenienza',
+    postSource: 'Fonte principale',
+    commentsAllTime: 'Commenti in totale',
+    pendingCount: n => '(+' + n + ' in attesa)',
     commentsHeading: 'Commenti in attesa',
     noPending: 'Nessun commento in attesa.',
+    heldFor: reason => 'Trattenuto: ' + reason,
+    reasonLink: 'un link',
+    reasonBlockedWord: 'una parola bloccata',
+    reasonRepeatedCharacter: 'quasi solo un carattere',
+    reasonNonLetters: 'quasi nessuna lettera',
     approve: 'Approva',
     reject: 'Rifiuta'
   }
@@ -181,6 +274,7 @@ export default {
       to,
       loaded: null,
       comments: null,
+      approved: null,
       message: '',
       rangeProblem: '',
       busy: false
@@ -193,12 +287,18 @@ export default {
     stats () {
       return this.loaded && summarize(this.loaded.rows, this.loaded.from, this.loaded.to)
     },
+    reading () {
+      // The pending list is the one the page moderates, so a decision updates the counts at once.
+      const counts = this.approved && this.comments && commentCounts(this.approved, this.comments)
+      return this.loaded && readingByPost(this.loaded.rows, this.loaded.posts, counts)
+    },
     tables () {
       const plain = key => key
       return [
         { id: 'day', heading: this.t.perDay, rows: this.stats.byDay, label: day => this.day(day) },
         { id: 'page', heading: this.t.perPage, rows: this.stats.byPage, label: plain },
         { id: 'referrer', heading: this.t.referrers, rows: this.stats.byReferrer, label: plain },
+        { id: 'source', heading: this.t.sources, rows: this.stats.bySource, label: plain },
         { id: 'country', heading: this.t.countries, rows: this.stats.byCountry, label: plain },
         { id: 'browser', heading: this.t.browsers, rows: this.stats.byBrowser, label: plain },
         { id: 'device', heading: this.t.devices, rows: this.stats.byDevice, label: plain }
@@ -209,7 +309,7 @@ export default {
     const { code, state } = this.$route.query
     if (code && !this.fake) await this.finishSignIn(code, state)
     if (this.signedIn) this.optOutOfTracking()
-    if (this.signedIn) await Promise.all([this.loadVisits(), this.loadComments()])
+    if (this.signedIn) await Promise.all([this.loadVisits(), this.loadComments(), this.loadApproved()])
   },
   methods: {
     signIn,
@@ -239,12 +339,21 @@ export default {
       const range = { from: this.from, to: this.to }
       await this.guard(async () => {
         // The range is kept with its rows, so editing the dates does not relabel the shown tables.
-        this.loaded = { ...range, rows: await fetchVisits(range.from, range.to) }
+        // Without the post index only the read rate is missing (#206), so its failure stops nothing.
+        const [rows, posts] = await Promise.all([fetchVisits(range.from, range.to), fetchPostIndex().catch(() => [])])
+        this.loaded = { ...range, rows, posts }
       })
     },
     async loadComments () {
       await this.guard(async () => {
-        this.comments = await fetchPendingComments()
+        this.comments = await fetchComments('pending')
+      })
+    },
+    // Only for the counts in the reading table (#211). It is loaded apart, so that its failure leaves
+    // the pending list working.
+    async loadApproved () {
+      await this.guard(async () => {
+        this.approved = await fetchComments('approved')
       })
     },
     async decide (decision, comment) {
@@ -252,6 +361,7 @@ export default {
       await this.guard(async () => {
         await moderate(decision, comment)
         this.comments = this.comments.filter(c => c !== comment)
+        if (decision === 'approve' && this.approved) this.approved = [...this.approved, comment]
       })
       this.busy = false
     },
@@ -273,8 +383,27 @@ export default {
     day (day) {
       return new Date(day + 'T00:00:00Z').toLocaleDateString(this.$lang.language.dates, { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' })
     },
+    // A rule name from infra/lambda/api/moderation.mjs; a name this page does not know shows as it is.
+    holdLabel (reason) {
+      const key = HOLD_REASONS[reason]
+      return key ? this.t[key] : reason
+    },
     time (createdAt) {
       return new Date(createdAt.split('#')[0]).toLocaleString(this.$lang.language.dates, { dateStyle: 'medium', timeStyle: 'short' })
+    },
+    // m:ss, which reads the same in every language. A dash when no view has a time.
+    duration (ms) {
+      if (ms === null) return '–'
+      const seconds = Math.round(ms / 1000)
+      return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0')
+    },
+    // `4 (+1 pending)`; a dash while the comments are not loaded.
+    commentFigure (counts) {
+      if (!counts) return '–'
+      return counts.pending ? counts.approved + ' ' + this.t.pendingCount(counts.pending) : String(counts.approved)
+    },
+    percent (rate) {
+      return rate === null ? '–' : rate.toLocaleString(this.$lang.language.dates, { style: 'percent' })
     },
     barWidth (count, rows) {
       const most = Math.max(...rows.map(row => row.count))
@@ -386,6 +515,35 @@ export default {
   background: var(--lg-accent);
 }
 
+/* A path is case-sensitive: the eyebrow's capitals would misquote it. */
+.post-path {
+  text-transform: none;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 0.75rem;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.figures dt {
+  color: var(--lg-muted);
+}
+
+.figures dd {
+  margin: 0;
+  color: var(--lg-ink);
+  overflow-wrap: anywhere;
+}
+
+.measured {
+  color: var(--lg-faint);
+}
+
 .comments {
   list-style: none;
   padding: 0;
@@ -416,6 +574,11 @@ export default {
 .comment-where {
   text-transform: none;
   letter-spacing: 0.04em;
+}
+
+.comment-reason {
+  margin: 0 0 0.75rem;
+  color: var(--lg-accent-2);
 }
 
 .comment-text {

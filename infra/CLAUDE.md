@@ -32,14 +32,14 @@ role would have created the apex record under a new id while the old one still h
 | Stack outputs that `deploy.sh` reads (`BucketName`, `DistributionId`, …) | `site-stack.ts` |
 | Records beyond the two stacks | `zone-records.txt`; empty on purpose, its header says why |
 
-## The backend (decided 2026-12-15, built in #121, not deployed)
+## The backend (decided 2026-12-15, built in #121, deployed 2026-12-16)
 
 The owner decided in #120 to add one backend: a Lambda behind CloudFront at `/api/*`, with DynamoDB,
 for visitor analytics and blog comments. #121 built it as the `CvHostApi` stack (`lib/api-stack.ts`,
-code in `lambda/api/`, resources and the go-live steps in `README.md`). Until the owner deploys it
-and sets `apiOriginDomain` in `cdk.json`, the diagram above is the whole live setup. The boundary:
+code in `lambda/api/`, resources and the go-live steps in `README.md`). The owner deployed it on
+2026-12-16 and set `apiOriginDomain` in `cdk.json` (`7298671`), so `/api/*` on the site reaches it. The boundary:
 
-- One function, one CloudFront behavior (`/api/*`, caching disabled), and DynamoDB: two tables,
+- One public function (plus, since #213, the scheduled comment digest, which has no URL), one CloudFront behavior (`/api/*`, caching disabled), and DynamoDB: two tables,
   `Visits` and `Comments`, as #121 asked. No server, no container, no VPC. `Visits` has three
   indexes, all sorted by `enterAt`: `byPath`, `byDay` and `byVisit` (one visit's views, #189).
   DynamoDB adds one index per deploy.
@@ -85,7 +85,9 @@ relying on a "yes".
 | Enter time | Yes | The time the Lambda receives the enter beacon | Art. 6(1)(f). Fairly sure: it is the server's own clock |
 | Exit time | Yes, as the time the exit beacon arrives | A beacon sent on `pagehide` | Art. 6(1)(f). **Uncertain** whether listening for `pagehide` counts as reading from the device. The DSK and EDPB texts above are the place to check |
 | Visible time | Only if the exit time holds | Summed on the device from `visibilitychange` | **Uncertain**, and less sure than the exit time: the value is measured on the device. If in doubt, drop it |
+| Scroll depth | Blog posts only, as `maxScroll`: 0, 25, 50, 75 or 100, the deepest quarter of the post's `<article>` that was on screen | Measured on the device from `scroll` events and sent with the exit beacon (`frontend/src/tracking.js`), kept in a variable only | **Uncertain**, as for the visible time: the value is measured on the device. The owner accepted that (decision 6). Quarters only, so the value says no more than "how far did they read" |
 | Referring site | Domain only, never the full URL | `document.referrer`, cut to the host before sending | Art. 6(1)(f) for the domain. A full URL can carry personal data in its path or query, so minimisation rules it out. **Uncertain** whether reading `document.referrer` with a script is access under § 25 |
+| Source tag (`from`) | Yes, as `source`: the `from` query parameter only, matching `^[a-z0-9-]{1,32}$`, on the first view of a page load. Any other value sends nothing; every other query parameter is still dropped | The page URL the visitor opened (`location.search`), read in `frontend/src/tracking.js` and kept in a variable only. The Lambda checks the same pattern (`SOURCE` in `lambda/api/app.mjs`) | Art. 6(1)(f). The tag is the owner's own link, not something the visitor typed, and the pattern keeps free text out. Added on 2026-12-21 (#215), decision 7. **Uncertain**, as for the referrer, whether a script reading the URL counts as access under § 25 |
 | Browser, OS, device class | Yes, as coarse classes (`Firefox`, `Android`, `mobile`) | Parsed in the Lambda from the `User-Agent` header the beacon carries anyway | Art. 6(1)(f). Fairly sure: the header is sent without a script reading anything |
 | Bot flag, and for a bot its reason | Yes: `bot` (true/false) and `botReason`, the fragment of the user agent that matched, at most 64 characters | Parsed in the Lambda from the `User-Agent` header (`describeVisitor` in `lambda/api/visitor.mjs`) | Art. 6(1)(f), as for the browser class. Marked, never dropped, so a dashboard can hide bot rows. Added to this table on 2026-12-16 (PR #159): the privacy page lists it |
 | Raw user agent | No | – | Not needed once parsed, and fine-grained enough to help fingerprint a visitor. Minimisation says drop it |
@@ -111,16 +113,40 @@ relying on a "yes".
    TTL. The GDPR's storage limitation (Art. 5(1)(e)) still applies, so the privacy notice must say the
    rows are kept without a fixed end, and the owner can revisit this.
 5. **Comments:** their field list belongs to #125, not to this section.
+6. **Scroll depth** (2026-12-21, #207): kept, as the table above describes it. The owner accepts the
+   same § 25 TDDDG uncertainty as for the visible time and decision 0.
+7. **Source tag** (2026-12-21, #215): links the owner shares carry `?from=<tag>`, because Discord and
+   phone apps often send no referrer. The analytics keep `from`, and only `from`, as the table above
+   describes it. The code holds no list of allowed tags: the release skill picks them. Tags in use
+   when this was written, for reference: `hn`, `reddit-claudeai`, `discord`, `linkedin`, `ailounge`.
+   The `CvHostApi` Lambda must be deployed before the site, because the old Lambda answers `400` to
+   the unknown `from` field and that view is lost. The `cv.`/`www.` 301 in `functions/spa-fallback.js`
+   keeps a valid `from` and drops the rest of the query, so an old `cv.` link keeps its tag once
+   `CvHostSite` is deployed. CloudFront's `CACHING_OPTIMIZED` leaves the query out of the cache key,
+   so every tag gets the same cached page.
 
 ### What a comment stores (#125)
 
 One row in `Comments` per comment: `slug` (the post), `createdAt` (the server's ISO time plus a short
-random suffix), `name` (up to 80 characters), `text` (up to 2000) and `status` (`pending`, then
-`approved` or `rejected` by the owner). No IP address, no user agent, nothing else from the request.
-The form also sends `website`, a hidden honeypot: when it is filled, the Lambda answers `202` like for
-a real comment and stores nothing. Only `approved` comments are served back, as name, text and time.
+random suffix), `name` (up to 80 characters), `text` (up to 2000) and `status`. No IP address, no user agent,
+nothing else from the request. Since #213 (2026-12-21) a comment is `approved` at once unless a rule
+in `lambda/api/moderation.mjs` holds it: a link (`http`, `www.`, `word.tld` for a short TLD list), a
+word from a short EN/DE/IT blocklist, a text mostly of one character, or a text mostly of non-letters.
+A held comment is `pending` with `holdReason` (`link`, `blocked-word`, `repeated-character`,
+`non-letters`) until the owner approves or rejects it. No duplicate-text rule: no index on the text
+answers it without a scan. The `202` reply carries `{ status }` so the form can say which. The form
+also sends `website`, a hidden honeypot: when it is filled, the Lambda answers `202` with `approved`,
+the answer most real comments get, and stores nothing. Only `approved` comments are served back, as
+name, text and time. `frontend/src/fakeApi.js` imports the same rules file.
 
-### The admin API (#173, built 2026-12-16, not deployed)
+**Daily digest (#213):** `CommentDigestFunction`, run by an EventBridge rule at 07:00 UTC, counts the
+`pending` rows on `byStatus` (a count query, never a scan) and, when there is at least one, mails the
+count and the `/admin` link through the SNS topic `CommentAlerts`, to the address in the stack parameter `CommentAlertEmail` (its own parameter, not
+`BudgetEmail`, so the cost alerts and the digest can go to different inboxes). No
+comment text goes in the mail. It is a second function beside the API one, so the public function has
+no publish right. SNS sends a confirmation mail after the first deploy; the owner clicks it once.
+
+### The admin API (#173, built and deployed 2026-12-16)
 
 The owner decided on 2026-12-16 to read the statistics and moderate comments on an `/admin` page.
 The page is public code (a separate issue). Only the data is locked: `/api/admin/*` answers `401`
@@ -142,7 +168,7 @@ unless the request carries `Authorization: Bearer <access token>` from the admin
   - `GET /api/admin/visits?from=YYYY-MM-DD&to=YYYY-MM-DD`: the raw visit rows of those UTC days,
     both ends included, at most 31 days. One query per day on the `byDay` index, never a scan.
   - `GET /api/admin/comments?status=pending|approved|rejected` (default `pending`): full rows, with
-    the `createdAt` suffix that approve and reject need. Read from the `byStatus` index on `Comments`.
+    the `createdAt` suffix that approve and reject need, and `holdReason` on a held one (#213). Read from the `byStatus` index on `Comments`.
   - `POST /api/admin/comments/approve` and `/reject`, body `{"slug": …, "createdAt": …}`: the same
     status change as `scripts/comments.py`. `404` when there is no such comment.
 - **CloudFront** forwards `Authorization` on `/api/*` through a custom cache policy `ApiCache`
