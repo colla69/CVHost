@@ -79,7 +79,7 @@ test('a comment with a link waits for review, and /admin lists it with the rule'
 
   const form = page.locator('main .comment-form')
   await form.getByLabel('Name').fill('Max')
-  await form.getByLabel('Comment').fill('More at www.example.test')
+  await form.getByLabel('Comment').fill('My notes are at www.max.example.test')
   await form.getByRole('button', { name: 'Send' }).click()
 
   await expect(page.locator('main .comments-sent')).toHaveText('Thank you. Your comment is waiting for review, and will appear here once I have approved it.')
@@ -88,7 +88,7 @@ test('a comment with a link waits for review, and /admin lists it with the rule'
   // The fake lives in this tab's memory, so the move to /admin goes through the router, not a reload.
   await page.evaluate(() => window.history.pushState({}, '', '/CVHost/admin'))
   await page.evaluate(() => window.dispatchEvent(new PopStateEvent('popstate')))
-  const held = page.locator('main .comment').filter({ hasText: 'More at www.example.test' })
+  const held = page.locator('main .comment').filter({ hasText: 'My notes are at www.max.example.test' })
   await expect(held.locator('.comment-reason')).toHaveText('Held back: a link')
 })
 
