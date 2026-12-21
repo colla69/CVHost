@@ -197,6 +197,7 @@ function parsePost (slug, source, { imagesDir = IMAGES_DIR, base = '/' } = {}) {
     title: meta.title,
     date: meta.date,
     summary: meta.summary,
+    words: wordCount(match[2]),
     readingMinutes: readingMinutes(match[2]),
     html: markdownToHtml(match[2], images)
   }
@@ -209,6 +210,12 @@ function parsePost (slug, source, { imagesDir = IMAGES_DIR, base = '/' } = {}) {
 const WORDS_PER_MINUTE = 200
 
 function readingMinutes (markdown) {
+  return Math.max(1, Math.ceil(wordCount(markdown) / WORDS_PER_MINUTE))
+}
+
+// The words of the text, counted as readingMinutes counts them. index.json carries the count too, so
+// the admin page can tell a read from a glance (#206).
+function wordCount (markdown) {
   const text = []
   let inCode = false
   for (const line of markdown.split(/\r?\n/)) {
@@ -219,7 +226,7 @@ function readingMinutes (markdown) {
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
     .split(/\s+/)
     .filter(word => /[\p{L}\p{N}]/u.test(word))
-  return Math.max(1, Math.ceil(words.length / WORDS_PER_MINUTE))
+  return words.length
 }
 
 // `images` is the post's image folder, { slug, dir, url }. Without it, an image stops the build.

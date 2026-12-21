@@ -29,6 +29,66 @@ export function summarize (rows, from, to) {
   }
 }
 
+// The reading table (#206). A view's visibleMs is the time its tab was in front; a view whose exit
+// beacon never arrived has none, so it counts as a view but not in the time, read and bounce figures.
+//
+// 230 words a minute is a common average for reading on a screen. The site label uses a slower 200
+// (blog.js) so that it never promises a short read; here the middle figure judges what a read is.
+export const READ_WORDS_PER_MINUTE = 230
+// A reader who stayed for 60% of the reading time has read most of the post, or skimmed all of it.
+export const READ_SHARE = 0.6
+// A short post still needs 30 seconds, or a quick glance at it would count as a read.
+export const MIN_READ_MS = 30 * 1000
+// Under 10 seconds the visitor left before reading past the title.
+export const BOUNCE_MS = 10 * 1000
+export const TOP_POST_REFERRERS = 3
+
+const BLOG_PATH = /^\/blog\/([a-z0-9]+(?:-[a-z0-9]+)*)$/
+
+// One entry per blog post with views, most viewed first. `posts` is posts/index.json; a post missing
+// from it (deleted since) has no word count, so its read rate is null. Each rate is a share of the
+// measured views, the ones with a visibleMs, and null when there are none.
+export function readingByPost (rows, posts) {
+  const wordsBySlug = new Map(posts.map(post => [post.slug, post.words]))
+  const viewsBySlug = new Map()
+  for (const row of rows) {
+    const slug = !row.bot && BLOG_PATH.exec(row.path || '')?.[1]
+    if (!slug) continue
+    if (!viewsBySlug.has(slug)) viewsBySlug.set(slug, [])
+    viewsBySlug.get(slug).push(row)
+  }
+  return [...viewsBySlug].map(([slug, views]) => {
+    const times = views.map(view => view.visibleMs).filter(ms => Number.isFinite(ms))
+    const readMs = readThresholdMs(wordsBySlug.get(slug))
+    return {
+      slug,
+      views: views.length,
+      measured: times.length,
+      medianMs: median(times),
+      readRate: readMs === null ? null : share(times, ms => ms >= readMs),
+      bounceRate: share(times, ms => ms < BOUNCE_MS),
+      referrers: countBy(views.filter(view => view.referrer), 'referrer').slice(0, TOP_POST_REFERRERS)
+    }
+  }).sort((a, b) => b.views - a.views || a.slug.localeCompare(b.slug))
+}
+
+// The visible time that counts as a read, or null without a word count.
+export function readThresholdMs (words) {
+  if (!Number.isFinite(words)) return null
+  return Math.max(MIN_READ_MS, READ_SHARE * words / READ_WORDS_PER_MINUTE * 60 * 1000)
+}
+
+function median (values) {
+  if (values.length === 0) return null
+  const sorted = values.slice().sort((a, b) => a - b)
+  const middle = Math.floor(sorted.length / 2)
+  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2
+}
+
+function share (values, test) {
+  return values.length === 0 ? null : values.filter(test).length / values.length
+}
+
 // The default range: the last DEFAULT_DAYS UTC days, today included.
 export function lastDays (now = new Date()) {
   const to = now.toISOString().slice(0, 10)
