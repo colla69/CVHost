@@ -20,8 +20,8 @@ export async function fetchComments (slug) {
 }
 
 // `website` is the hidden honeypot field: the server drops a comment that fills it, with the same
-// answer it gives a real one. The real server shows nothing before moderation; the fake returns the
-// comment so that it shows at once.
+// answer it gives a real one. Returns the status the server gave the comment (#213): 'approved' when
+// it is live at once, 'pending' when a rule held it back for the owner.
 export async function sendComment ({ slug, name, text, website }) {
   if (process.env.VITE_FAKE_API === 'true') return (await import('@/fakeApi')).sendComment({ slug, name, text, website })
   const response = await fetch(COMMENTS, {
@@ -30,4 +30,6 @@ export async function sendComment ({ slug, name, text, website }) {
     body: JSON.stringify({ slug, name, text, website })
   })
   if (!response.ok) throw new Error('comment ' + slug + ': ' + response.status)
+  const { status } = await response.json()
+  return status === 'approved' ? 'approved' : 'pending'
 }

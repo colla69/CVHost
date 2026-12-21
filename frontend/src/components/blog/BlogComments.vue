@@ -18,9 +18,8 @@
 
     <!-- Staging and the dev server talk to the in-browser fake of /api (#146), not to the Lambda. -->
     <p v-if="demo" class="lg-prose comments-note comments-demo">{{ t.demo }}</p>
-    <!-- The fake shows a comment at once, so the notes about approval would be wrong there. -->
-    <p v-if="sent && !demo" class="lg-prose comments-sent" role="status">{{ t.sent }}</p>
-    <form v-else-if="!sent" class="comment-form" @submit.prevent="send">
+    <p v-if="sent" class="lg-prose comments-sent" role="status">{{ sent === 'approved' ? t.published : t.held }}</p>
+    <form v-else class="comment-form" @submit.prevent="send">
       <label class="field">
         <span class="field-label">{{ t.name }}</span>
         <input v-model="name" name="name" class="field-input" required :maxlength="maxName" autocomplete="name">
@@ -33,7 +32,7 @@
       <div class="honeypot" aria-hidden="true">
         <label>Website <input v-model="website" name="website" tabindex="-1" autocomplete="off"></label>
       </div>
-      <p v-if="!demo" class="lg-prose comments-note">{{ t.moderated }}</p>
+      <p class="lg-prose comments-note">{{ t.moderated }}</p>
       <p v-if="sendFailed" class="lg-prose comments-error" role="alert">{{ t.sendFailed }}</p>
       <button type="submit" class="send" :disabled="sending">{{ t.send }}</button>
     </form>
@@ -52,9 +51,10 @@ const COPY = {
     loadFailed: 'The comments could not be loaded.',
     name: 'Name',
     text: 'Comment',
-    moderated: 'I read every comment before it appears here.',
+    moderated: 'Most comments appear at once. A comment with a link or certain words waits until I have read it.',
     send: 'Send',
-    sent: 'Thank you. Your comment will appear here once I have approved it.',
+    published: 'Thank you. Your comment is published.',
+    held: 'Thank you. Your comment is waiting for review, and will appear here once I have approved it.',
     sendFailed: 'Your comment could not be sent. Please try again later.',
     demo: 'This is a demo: comments here go nowhere, and they vanish when you reload the page.'
   },
@@ -64,9 +64,10 @@ const COPY = {
     loadFailed: 'Die Kommentare konnten nicht geladen werden.',
     name: 'Name',
     text: 'Kommentar',
-    moderated: 'Ich lese jeden Kommentar, bevor er hier erscheint.',
+    moderated: 'Die meisten Kommentare erscheinen sofort. Ein Kommentar mit einem Link oder bestimmten Wörtern wartet, bis ich ihn gelesen habe.',
     send: 'Senden',
-    sent: 'Vielen Dank. Ihr Kommentar erscheint hier, sobald ich ihn freigegeben habe.',
+    published: 'Danke. Ihr Kommentar ist veröffentlicht.',
+    held: 'Danke. Ihr Kommentar wartet auf Prüfung und erscheint hier, sobald ich ihn freigegeben habe.',
     sendFailed: 'Ihr Kommentar konnte nicht gesendet werden. Bitte versuchen Sie es später noch einmal.',
     demo: 'Dies ist eine Demo: Kommentare werden hier nirgendwohin gesendet und verschwinden, wenn Sie die Seite neu laden.'
   },
@@ -76,9 +77,10 @@ const COPY = {
     loadFailed: 'Non è stato possibile caricare i commenti.',
     name: 'Nome',
     text: 'Commento',
-    moderated: 'Leggo ogni commento prima che appaia qui.',
+    moderated: 'La maggior parte dei commenti appare subito. Un commento con un link o con certe parole resta in attesa finché non l’ho letto.',
     send: 'Invia',
-    sent: 'Grazie. Il Suo commento apparirà qui dopo che l\'avrò approvato.',
+    published: 'Grazie. Il Suo commento è pubblicato.',
+    held: 'Grazie. Il Suo commento è in attesa di revisione e apparirà qui non appena l’avrò approvato.',
     sendFailed: 'Non è stato possibile inviare il Suo commento. Riprovi più tardi.',
     demo: 'Questa è una demo: qui i commenti non vanno da nessuna parte e scompaiono quando ricarica la pagina.'
   }
@@ -125,17 +127,26 @@ export default {
     async send () {
       this.sending = true
       this.sendFailed = false
+      const slug = this.slug
       try {
-        // Only the fake of /api returns the comment, to show it at once (#146).
-        const shown = await sendComment({ slug: this.slug, name: this.name, text: this.text, website: this.website })
-        if (shown) this.comments.push(shown)
-        this.sent = true
+        // 'approved' or 'pending' (#213): the server publishes a comment at once unless a rule holds it.
+        this.sent = await sendComment({ slug, name: this.name, text: this.text, website: this.website })
         this.name = ''
         this.text = ''
       } catch (error) {
         this.sendFailed = true
       }
       this.sending = false
+      // The list from the server, not a local copy: a comment the honeypot dropped must not show.
+      if (this.sent === 'approved') await this.reload(slug)
+    },
+    async reload (slug) {
+      try {
+        const comments = await fetchComments(slug)
+        if (slug === this.slug) this.comments = comments
+      } catch (error) {
+        // The comment is sent; the old list stays until the next load.
+      }
     },
     formatDate (createdAt) {
       return new Date(createdAt).toLocaleDateString(this.$lang.language.dates, { year: 'numeric', month: 'long', day: 'numeric' })

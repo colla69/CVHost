@@ -84,6 +84,8 @@
                 <span class="lg-eyebrow comment-where">/blog/{{ comment.slug }} · {{ time(comment.createdAt) }}</span>
               </p>
               <p class="lg-prose comment-text">{{ comment.text }}</p>
+              <!-- The rule that held the comment back (#213). Comments from before then have none. -->
+              <p v-if="comment.holdReason" class="lg-eyebrow comment-reason">{{ t.heldFor(holdLabel(comment.holdReason)) }}</p>
               <div class="actions">
                 <v-btn rounded="pill" variant="flat" color="primary" size="small" :disabled="busy" @click="decide('approve', comment)">{{ t.approve }}</v-btn>
                 <v-btn rounded="pill" variant="outlined" color="primary" size="small" :disabled="busy" @click="decide('reject', comment)">{{ t.reject }}</v-btn>
@@ -105,6 +107,14 @@ import { Unauthorized, fetchComments, fetchVisits, moderate } from '@/admin/api'
 import { MAX_VISIT_DAYS, commentCounts, dayCount, lastDays, readingByPost, summarize } from '@/admin/stats'
 import { fetchPostIndex } from '@/blog/posts'
 import { NO_TRACK_KEY } from '@/tracking'
+
+// The holdReason values the Lambda writes (#213), and the COPY key of each.
+const HOLD_REASONS = {
+  link: 'reasonLink',
+  'blocked-word': 'reasonBlockedWord',
+  'repeated-character': 'reasonRepeatedCharacter',
+  'non-letters': 'reasonNonLetters'
+}
 
 const COPY = {
   en: {
@@ -144,6 +154,11 @@ const COPY = {
     pendingCount: n => '(+' + n + ' pending)',
     commentsHeading: 'Comments waiting',
     noPending: 'No comment is waiting.',
+    heldFor: reason => 'Held back: ' + reason,
+    reasonLink: 'a link',
+    reasonBlockedWord: 'a blocked word',
+    reasonRepeatedCharacter: 'mostly one character',
+    reasonNonLetters: 'mostly not letters',
     approve: 'Approve',
     reject: 'Reject'
   },
@@ -184,6 +199,11 @@ const COPY = {
     pendingCount: n => '(+' + n + ' wartend)',
     commentsHeading: 'Wartende Kommentare',
     noPending: 'Kein Kommentar wartet.',
+    heldFor: reason => 'Zurückgehalten: ' + reason,
+    reasonLink: 'ein Link',
+    reasonBlockedWord: 'ein gesperrtes Wort',
+    reasonRepeatedCharacter: 'fast nur ein Zeichen',
+    reasonNonLetters: 'fast keine Buchstaben',
     approve: 'Freigeben',
     reject: 'Ablehnen'
   },
@@ -224,6 +244,11 @@ const COPY = {
     pendingCount: n => '(+' + n + ' in attesa)',
     commentsHeading: 'Commenti in attesa',
     noPending: 'Nessun commento in attesa.',
+    heldFor: reason => 'Trattenuto: ' + reason,
+    reasonLink: 'un link',
+    reasonBlockedWord: 'una parola bloccata',
+    reasonRepeatedCharacter: 'quasi solo un carattere',
+    reasonNonLetters: 'quasi nessuna lettera',
     approve: 'Approva',
     reject: 'Rifiuta'
   }
@@ -348,6 +373,11 @@ export default {
     },
     day (day) {
       return new Date(day + 'T00:00:00Z').toLocaleDateString(this.$lang.language.dates, { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' })
+    },
+    // A rule name from infra/lambda/api/moderation.mjs; a name this page does not know shows as it is.
+    holdLabel (reason) {
+      const key = HOLD_REASONS[reason]
+      return key ? this.t[key] : reason
     },
     time (createdAt) {
       return new Date(createdAt.split('#')[0]).toLocaleString(this.$lang.language.dates, { dateStyle: 'medium', timeStyle: 'short' })
@@ -535,6 +565,11 @@ export default {
 .comment-where {
   text-transform: none;
   letter-spacing: 0.04em;
+}
+
+.comment-reason {
+  margin: 0 0 0.75rem;
+  color: var(--lg-accent-2);
 }
 
 .comment-text {

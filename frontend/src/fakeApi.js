@@ -7,6 +7,9 @@
 // § 25 TDDDG).
 import { MAX_NAME, MAX_TEXT } from '@/blog/comments'
 import { daysBetween } from '@/admin/stats'
+// The one copy of the rules, so staging holds back what the site holds back. vite.config.mjs allows
+// the dev server to serve this one file from outside frontend/.
+import { holdReason } from '../../infra/lambda/api/moderation.mjs'
 
 // Made-up people, the same for every post.
 const SAMPLES = [
@@ -21,13 +24,20 @@ export async function fetchComments (slug) {
   return commentsFor(slug).slice()
 }
 
-// Shows a comment at once, with no moderation step, so the whole flow can be tried. Returns the
-// comment to show, or nothing when the honeypot dropped it, as the Lambda drops it silently.
+// The Lambda's rules (#213), from the Lambda's own module: a comment no rule matches shows at once, a
+// held one goes to the /admin list. Returns the status, as the Lambda does; the honeypot drops the
+// comment silently and answers like for a published one.
 export async function sendComment ({ slug, name, text, website }) {
-  if (website) return undefined
-  const comment = { name: trimmed(name, MAX_NAME, 'name'), text: trimmed(text, MAX_TEXT, 'text'), createdAt: new Date().toISOString() }
-  commentsFor(slug).push(comment)
-  return comment
+  if (website) return 'approved'
+  const createdAt = new Date().toISOString()
+  const comment = { name: trimmed(name, MAX_NAME, 'name'), text: trimmed(text, MAX_TEXT, 'text') }
+  const reason = holdReason(comment)
+  if (reason) {
+    pendingComments.push({ ...comment, slug, createdAt: createdAt + '#fake' + pendingComments.length, status: 'pending', holdReason: reason })
+    return 'pending'
+  }
+  commentsFor(slug).push({ ...comment, createdAt })
+  return 'approved'
 }
 
 export function sendBeacon (url, body) {
@@ -55,9 +65,10 @@ const SAMPLE_VISITS = [
   { visit: 'e', path: '/', country: 'US', browser: 'other', os: 'other', device: 'desktop', bot: true, botReason: 'Googlebot' }
 ]
 
-// Pending comments by made-up people. One holds markup, to show it renders as text.
+// Pending comments by made-up people. The first was held for its link (#213). The second holds
+// markup, to show it renders as text, and has no holdReason, like a comment from before #213.
 let pendingComments = [
-  { slug: SAMPLE_POST.slice('/blog/'.length), createdAt: '2026-12-10T10:00:00.000Z#a1b2c3', name: 'Erika Muster', text: 'Waiting for a decision.', status: 'pending' },
+  { slug: SAMPLE_POST.slice('/blog/'.length), createdAt: '2026-12-10T10:00:00.000Z#a1b2c3', name: 'Erika Muster', text: 'Waiting for a decision. More at www.example.test', status: 'pending', holdReason: 'link' },
   { slug: 'placeholder', createdAt: '2026-12-11T11:30:00.000Z#d4e5f6', name: '<b>Bold</b> Name', text: 'Is <b>this</b> bold?', status: 'pending' }
 ]
 

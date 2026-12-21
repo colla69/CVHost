@@ -290,8 +290,11 @@ const COPY = {
     commentsStored: 'When you write a comment under a note, the site stores the name you enter, ' +
       'your text, the note you commented on, and the time the comment arrived. The name does not ' +
       'have to be your real one.',
-    commentsModeration: 'Every comment waits until I have read it. I publish it or reject it. ' +
-      'Only published comments are shown, together with the name you entered.',
+    commentsModeration: 'A comment is published at once, unless a simple rule holds it back: for ' +
+      'example, when it contains a link or certain words. The rules run in the site’s own backend at ' +
+      'AWS, and no other service reads your comment. A comment held back waits until I have read it, ' +
+      'and the site stores which rule held it. I publish it or reject it. Only published comments ' +
+      'are shown, together with the name you entered.',
     commentsBasis: 'Legal basis: my legitimate interest in letting readers discuss the notes ' +
       'and in keeping the comments free of spam (Art. 6(1)(f) GDPR). A published comment stays ' +
       'until you ask me to delete it. Comments I have not published yet, and comments I reject, are ' +
@@ -362,9 +365,12 @@ const COPY = {
     commentsStored: 'Wenn Sie unter einer Notiz einen Kommentar schreiben, speichert die Website ' +
       'den Namen, den Sie eingeben, Ihren Text, die kommentierte Notiz und den Zeitpunkt, zu dem ' +
       'der Kommentar eingegangen ist. Der Name muss nicht Ihr echter sein.',
-    commentsModeration: 'Jeder Kommentar wartet, bis ich ihn gelesen habe. Ich veröffentliche ihn ' +
-      'oder lehne ihn ab. Angezeigt werden nur veröffentlichte Kommentare, zusammen mit dem ' +
-      'Namen, den Sie eingegeben haben.',
+    commentsModeration: 'Ein Kommentar wird sofort veröffentlicht, außer eine einfache Regel hält ' +
+      'ihn zurück: zum Beispiel, wenn er einen Link oder bestimmte Wörter enthält. Die Regeln laufen ' +
+      'im eigenen Backend der Website bei AWS, und kein anderer Dienst liest Ihren Kommentar. Ein ' +
+      'zurückgehaltener Kommentar wartet, bis ich ihn gelesen habe, und die Website speichert, ' +
+      'welche Regel ihn zurückgehalten hat. Ich veröffentliche ihn oder lehne ihn ab. Angezeigt ' +
+      'werden nur veröffentlichte Kommentare, zusammen mit dem Namen, den Sie eingegeben haben.',
     commentsBasis: 'Rechtsgrundlage: mein berechtigtes Interesse daran, Lesern die Diskussion der ' +
       'Notizen zu ermöglichen und die Kommentare frei von Spam zu halten (Art. 6 Abs. 1 lit. f ' +
       'DSGVO). Ein veröffentlichter Kommentar bleibt bestehen, bis Sie mich bitten, ihn zu löschen. ' +
@@ -439,8 +445,12 @@ const COPY = {
     commentsStored: 'Quando scrive un commento sotto una nota, il sito conserva il nome che ' +
       'inserisce, il Suo testo, la nota commentata e l’ora in cui il commento è arrivato. Il nome ' +
       'non deve per forza essere quello vero.',
-    commentsModeration: 'Ogni commento resta in attesa finché non l’ho letto. Lo pubblico o lo ' +
-      'rifiuto. Vengono mostrati solo i commenti pubblicati, insieme al nome che ha inserito.',
+    commentsModeration: 'Un commento viene pubblicato subito, a meno che una regola semplice non ' +
+      'lo trattenga: per esempio, quando contiene un link o certe parole. Le regole girano nel ' +
+      'backend del sito stesso presso AWS, e nessun altro servizio legge il Suo commento. Un ' +
+      'commento trattenuto resta in attesa finché non l’ho letto, e il sito conserva quale regola ' +
+      'lo ha trattenuto. Lo pubblico o lo rifiuto. Vengono mostrati solo i commenti pubblicati, ' +
+      'insieme al nome che ha inserito.',
     commentsBasis: 'Base giuridica: il mio legittimo interesse a permettere ai lettori di ' +
       'discutere le note e a tenere i commenti liberi dallo spam (art. 6, par. 1, lett. f) GDPR). ' +
       'Un commento pubblicato resta finché Lei non mi chiede di cancellarlo. Anche i commenti che ' +

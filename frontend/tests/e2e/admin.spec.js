@@ -233,6 +233,23 @@ test('a comment holding <b> shows as text, and approve and reject take it off th
   ])
 })
 
+// #213: the rule that held a comment back shows beside it; a comment from before then has none.
+test('a held comment shows the rule that held it, and approving it sends only its id', async ({ page }) => {
+  await signedIn(page)
+  const [plain, markup] = pendingComments()
+  const calls = await fakeAdminApi(page, { pending: [{ ...plain, holdReason: 'link' }, markup] })
+  await page.goto('/admin')
+  const comments = page.locator('main .comment')
+  await expect(comments).toHaveCount(2)
+  await expect(comments.first().locator('.comment-reason')).toHaveText('Held back: a link')
+  await expect(comments.nth(1).locator('.comment-reason')).toHaveCount(0)
+
+  await comments.first().getByRole('button', { name: 'Approve' }).click()
+  await expect(comments).toHaveCount(1)
+  const approve = calls.find(call => call.method === 'POST')
+  expect(JSON.parse(approve.body)).toEqual({ slug: plain.slug, createdAt: plain.createdAt })
+})
+
 test('a 401 drops the token from the tab', async ({ page }) => {
   await signedIn(page)
   await fakeAdminApi(page, { status: 401 })
