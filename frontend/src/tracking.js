@@ -33,10 +33,14 @@ const visitId = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'f
 let view = null
 // Sent with the first view only: later views come from this site.
 let referrer
+// The ?from= tag of a link the owner shared (#215, owner decision of 2026-12-21), first view only,
+// like the referrer. Every other query parameter is still dropped.
+let source
 
 export default function trackVisits (router) {
   if (!trackingPossible()) return
   referrer = safely(referrerHost)()
+  source = safely(sourceTag)()
   router.afterEach(safely((to, from, failure) => {
     if (failure || (view && view.path === to.path)) return
     endView()
@@ -61,8 +65,9 @@ function startView (path) {
   if (document.visibilityState === 'hidden') return
   view = { id: crypto.randomUUID(), path, visibleSince: performance.now() }
   view.blogPost = BLOG_POST.test(path)
-  send('enter', { id: view.id, visitId, path, referrer })
+  send('enter', { id: view.id, visitId, path, referrer, from: source })
   referrer = undefined
+  source = undefined
 }
 
 function endView () {
@@ -104,6 +109,13 @@ function referrerHost () {
   if (!document.referrer) return undefined
   const host = new URL(document.referrer).hostname.toLowerCase()
   return host === location.hostname ? undefined : host
+}
+
+// The same pattern as SOURCE in infra/lambda/api/app.mjs. Any other value sends nothing, so a link
+// cannot carry free text into the table.
+function sourceTag () {
+  const tag = new URLSearchParams(location.search).get('from')
+  return tag !== null && /^[a-z0-9-]{1,32}$/.test(tag) ? tag : undefined
 }
 
 // Tracking must never break a page: any error in it is dropped.
