@@ -53,13 +53,14 @@ export function sendBeacon (url, body) {
 // views apart. A visit's first view carries its referrer. `visibleMs` feeds the reading table (#206):
 // the blog views are a long read, a bounce and one with no exit beacon. They name the one real post,
 // so its word count from posts/index.json gives a read rate; rename them when that post goes. The
-// scroll depth (#207): the long read reached the end, the bounce did not.
+// scroll depth (#207): the long read reached the end, the bounce did not. The source tag (#215): two
+// visits came through a shared link, the others had none.
 const SAMPLE_POST = '/blog/sounds-like-me-spirit'
 const SAMPLE_VISITS = [
-  { visit: 'a', path: '/', referrer: 'linkedin.com', country: 'DE', browser: 'Firefox', os: 'Linux', device: 'desktop', lang: 'de', bot: false, visibleMs: 12000 },
+  { visit: 'a', path: '/', referrer: 'linkedin.com', source: 'linkedin', country: 'DE', browser: 'Firefox', os: 'Linux', device: 'desktop', lang: 'de', bot: false, visibleMs: 12000 },
   { visit: 'b', path: '/', country: 'IT', browser: 'Chrome', os: 'Android', device: 'mobile', lang: 'it', bot: false, visibleMs: 4000 },
   { visit: 'a', path: '/projectInfos', country: 'DE', browser: 'Firefox', os: 'Linux', device: 'desktop', lang: 'de', bot: false, visibleMs: 45000 },
-  { visit: 'c', path: SAMPLE_POST, referrer: 'github.com', country: 'DE', browser: 'Safari', os: 'iOS', device: 'mobile', lang: 'en', bot: false, visibleMs: 3000, maxScroll: 25 },
+  { visit: 'c', path: SAMPLE_POST, referrer: 'github.com', source: 'hn', country: 'DE', browser: 'Safari', os: 'iOS', device: 'mobile', lang: 'en', bot: false, visibleMs: 3000, maxScroll: 25 },
   { visit: 'a', path: SAMPLE_POST, country: 'DE', browser: 'Firefox', os: 'Linux', device: 'desktop', lang: 'de', bot: false, visibleMs: 240000, maxScroll: 100 },
   { visit: 'd', path: SAMPLE_POST, country: 'AT', browser: 'Edge', os: 'Windows', device: 'tablet', lang: 'de', bot: false },
   { visit: 'e', path: '/', country: 'US', browser: 'other', os: 'other', device: 'desktop', bot: true, botReason: 'Googlebot' }

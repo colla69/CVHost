@@ -68,6 +68,8 @@
                 <dd class="lg-tnum" data-figure="comments">{{ commentFigure(post.comments) }}</dd>
                 <dt>{{ t.postReferrers }}</dt>
                 <dd data-figure="referrers">{{ post.referrers.length ? post.referrers.map(r => r.key + ' ' + r.count).join(', ') : t.none }}</dd>
+                <dt>{{ t.postSource }}</dt>
+                <dd data-figure="source">{{ post.topSource ? post.topSource.key + ' ' + post.topSource.count : t.none }}</dd>
               </dl>
             </div>
           </div>
@@ -137,6 +139,7 @@ const COPY = {
     perDay: 'Per day',
     perPage: 'Per page',
     referrers: 'Top referring sites',
+    sources: 'Sources (?from= tag)',
     countries: 'Country',
     browsers: 'Browser',
     devices: 'Device',
@@ -150,6 +153,7 @@ const COPY = {
     bounceRate: 'Left within 10 s',
     reachedEnd: 'Reached the end',
     postReferrers: 'Top referrers',
+    postSource: 'Top source',
     commentsAllTime: 'Comments, all time',
     pendingCount: n => '(+' + n + ' pending)',
     commentsHeading: 'Comments waiting',
@@ -182,6 +186,7 @@ const COPY = {
     perDay: 'Pro Tag',
     perPage: 'Pro Seite',
     referrers: 'Häufigste verweisende Websites',
+    sources: 'Quellen (?from=-Kürzel)',
     countries: 'Land',
     browsers: 'Browser',
     devices: 'Gerät',
@@ -195,6 +200,7 @@ const COPY = {
     bounceRate: 'Innerhalb von 10 s verlassen',
     reachedEnd: 'Bis zum Ende gescrollt',
     postReferrers: 'Häufigste verweisende Websites',
+    postSource: 'Häufigste Quelle',
     commentsAllTime: 'Kommentare insgesamt',
     pendingCount: n => '(+' + n + ' wartend)',
     commentsHeading: 'Wartende Kommentare',
@@ -227,6 +233,7 @@ const COPY = {
     perDay: 'Per giorno',
     perPage: 'Per pagina',
     referrers: 'Principali siti di provenienza',
+    sources: 'Fonti (etichetta ?from=)',
     countries: 'Paese',
     browsers: 'Browser',
     devices: 'Dispositivo',
@@ -240,6 +247,7 @@ const COPY = {
     bounceRate: 'Uscite entro 10 s',
     reachedEnd: 'Arrivate alla fine',
     postReferrers: 'Principali siti di provenienza',
+    postSource: 'Fonte principale',
     commentsAllTime: 'Commenti in totale',
     pendingCount: n => '(+' + n + ' in attesa)',
     commentsHeading: 'Commenti in attesa',
@@ -290,6 +298,7 @@ export default {
         { id: 'day', heading: this.t.perDay, rows: this.stats.byDay, label: day => this.day(day) },
         { id: 'page', heading: this.t.perPage, rows: this.stats.byPage, label: plain },
         { id: 'referrer', heading: this.t.referrers, rows: this.stats.byReferrer, label: plain },
+        { id: 'source', heading: this.t.sources, rows: this.stats.bySource, label: plain },
         { id: 'country', heading: this.t.countries, rows: this.stats.byCountry, label: plain },
         { id: 'browser', heading: this.t.browsers, rows: this.stats.byBrowser, label: plain },
         { id: 'device', heading: this.t.devices, rows: this.stats.byDevice, label: plain }
