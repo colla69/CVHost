@@ -130,6 +130,12 @@ depends on how it was made. Claude can only edit a scheduled task that the same 
 Whether a task is on, its schedule and its environment are live state that no file here can show: check
 with the scheduled-task tools before saying a run will happen.
 
+## Releasing a blog post
+
+The `release-article` skill (`.claude/skills/release-article/`) drafts a link and one line per site
+for a new post, tagged `?from=<site>`, and logs each release in `writing/releases/`. The site list
+and each site's rules are in its `sites.md`. It drafts only; the owner posts.
+
 ## Agents
 
 Changes to the site itself (features, fixes, styling) are made in the main session. Five specialists live in
