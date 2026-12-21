@@ -15,10 +15,11 @@ export async function fetchVisits (from, to) {
   return call('GET', '/visits?' + new URLSearchParams({ from, to }))
 }
 
-// [{ slug, createdAt, name, text, status }], the comments waiting for a decision.
-export async function fetchPendingComments () {
-  if (process.env.VITE_FAKE_API === 'true') return (await import('@/fakeApi')).adminComments()
-  return call('GET', '/comments?status=pending')
+// [{ slug, createdAt, name, text, status }], every comment of one status: 'pending' (the ones waiting
+// for a decision), 'approved' or 'rejected'. The Lambda returns all of them, of every date.
+export async function fetchComments (status) {
+  if (process.env.VITE_FAKE_API === 'true') return (await import('@/fakeApi')).adminComments(status)
+  return call('GET', '/comments?' + new URLSearchParams({ status }))
 }
 
 // `decision` is 'approve' or 'reject'.

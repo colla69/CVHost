@@ -30,7 +30,7 @@ async function signedIn (page) {
 }
 
 // Answers the four admin routes and records every call, with its Authorization header.
-async function fakeAdminApi (page, { status = 200, visits = VISITS } = {}) {
+async function fakeAdminApi (page, { status = 200, visits = VISITS, pending = pendingComments(), approved = [] } = {}) {
   const calls = []
   await page.route('**/api/admin/**', route => {
     const request = route.request()
@@ -38,7 +38,10 @@ async function fakeAdminApi (page, { status = 200, visits = VISITS } = {}) {
     calls.push({ method: request.method(), path: url.pathname, query: url.search, auth: request.headers().authorization, body: request.postData() })
     if (status !== 200) return route.fulfill({ status, json: { error: 'unauthorized' } })
     if (url.pathname === '/api/admin/visits') return route.fulfill({ json: visits })
-    if (url.pathname === '/api/admin/comments') return route.fulfill({ json: pendingComments() })
+    if (url.pathname === '/api/admin/comments') {
+      const byStatus = { pending, approved }[url.searchParams.get('status')]
+      return byStatus ? route.fulfill({ json: byStatus }) : route.fulfill({ status: 400, json: { error: 'status' } })
+    }
     return route.fulfill({ status: 204, body: '' })
   })
   return calls
@@ -116,7 +119,7 @@ const READING_VISITS = [
 
 test('the reading table gives each post its median time, read rate, bounce rate, referrers and end share', async ({ page }) => {
   await signedIn(page)
-  await fakeAdminApi(page, { visits: READING_VISITS })
+  await fakeAdminApi(page, { visits: READING_VISITS, pending: [] })
   await page.route('**/posts/index.json', route => route.fulfill({ json: POST_INDEX }))
   await page.goto('/admin')
   await page.locator('input[type="date"]').first().fill('2026-12-10')
@@ -150,10 +153,39 @@ test('the reading table gives each post its median time, read rate, bounce rate,
   await expect(quiet.locator('[data-figure="referrers"]')).toHaveText('None')
 })
 
+// #211: comments of all time, approved and pending apart. talked-post has comments and no view in the
+// range, and still gets a card; short-post has views and no comment.
+const comment = (slug, id, status) => ({ slug, createdAt: '2026-11-0' + id + 'T10:00:00.000Z#' + id, name: 'Test Person', text: 'A comment.', status })
+
+test('the reading table counts each post\'s comments, approved and pending apart', async ({ page }) => {
+  await signedIn(page)
+  await fakeAdminApi(page, {
+    visits: READING_VISITS,
+    approved: [comment('long-post', '1', 'approved'), comment('long-post', '2', 'approved'), comment('talked-post', '3', 'approved')],
+    pending: [comment('long-post', '4', 'pending')]
+  })
+  await page.route('**/posts/index.json', route => route.fulfill({ json: POST_INDEX }))
+  await page.goto('/admin')
+  await page.locator('input[type="date"]').first().fill('2026-12-10')
+  await page.locator('input[type="date"]').nth(1).fill('2026-12-10')
+  await page.getByRole('button', { name: 'Show' }).click()
+
+  await expect(page.locator('[data-post]')).toHaveCount(4)
+  await expect(page.locator('[data-post="long-post"] [data-figure="comments"]')).toHaveText('2 (+1 pending)')
+  await expect(page.locator('[data-post="short-post"] [data-figure="comments"]')).toHaveText('0')
+  const talked = page.locator('[data-post="talked-post"]')
+  await expect(talked.locator('[data-figure="views"]')).toHaveText('0')
+  await expect(talked.locator('[data-figure="comments"]')).toHaveText('1')
+
+  // An approval moves the comment from pending to approved at once.
+  await page.locator('main .comment').getByRole('button', { name: 'Approve' }).click()
+  await expect(page.locator('[data-post="long-post"] [data-figure="comments"]')).toHaveText('3')
+})
+
 test('the reading table fits a 320px screen', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 })
   await signedIn(page)
-  await fakeAdminApi(page, { visits: READING_VISITS })
+  await fakeAdminApi(page, { visits: READING_VISITS, pending: [] })
   await page.route('**/posts/index.json', route => route.fulfill({ json: POST_INDEX }))
   await page.goto('/admin')
   await page.locator('input[type="date"]').first().fill('2026-12-10')

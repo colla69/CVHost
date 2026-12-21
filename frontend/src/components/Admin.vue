@@ -64,6 +64,8 @@
                 <dd class="lg-tnum" data-figure="bounce">{{ percent(post.bounceRate) }}</dd>
                 <dt>{{ t.reachedEnd }}</dt>
                 <dd class="lg-tnum" data-figure="end">{{ percent(post.endRate) }} <span class="measured">{{ t.measured(post.scrollMeasured) }}</span></dd>
+                <dt>{{ t.commentsAllTime }}</dt>
+                <dd class="lg-tnum" data-figure="comments">{{ commentFigure(post.comments) }}</dd>
                 <dt>{{ t.postReferrers }}</dt>
                 <dd data-figure="referrers">{{ post.referrers.length ? post.referrers.map(r => r.key + ' ' + r.count).join(', ') : t.none }}</dd>
               </dl>
@@ -99,8 +101,8 @@
 <script>
 import { pick } from '@/i18n'
 import { accessToken, finishSignIn, forgetTokens, isConfigured, signIn, signOut } from '@/admin/auth'
-import { Unauthorized, fetchPendingComments, fetchVisits, moderate } from '@/admin/api'
-import { MAX_VISIT_DAYS, dayCount, lastDays, readingByPost, summarize } from '@/admin/stats'
+import { Unauthorized, fetchComments, fetchVisits, moderate } from '@/admin/api'
+import { MAX_VISIT_DAYS, commentCounts, dayCount, lastDays, readingByPost, summarize } from '@/admin/stats'
 import { fetchPostIndex } from '@/blog/posts'
 import { NO_TRACK_KEY } from '@/tracking'
 
@@ -138,6 +140,8 @@ const COPY = {
     bounceRate: 'Left within 10 s',
     reachedEnd: 'Reached the end',
     postReferrers: 'Top referrers',
+    commentsAllTime: 'Comments, all time',
+    pendingCount: n => '(+' + n + ' pending)',
     commentsHeading: 'Comments waiting',
     noPending: 'No comment is waiting.',
     approve: 'Approve',
@@ -176,6 +180,8 @@ const COPY = {
     bounceRate: 'Innerhalb von 10 s verlassen',
     reachedEnd: 'Bis zum Ende gescrollt',
     postReferrers: 'Häufigste verweisende Websites',
+    commentsAllTime: 'Kommentare insgesamt',
+    pendingCount: n => '(+' + n + ' wartend)',
     commentsHeading: 'Wartende Kommentare',
     noPending: 'Kein Kommentar wartet.',
     approve: 'Freigeben',
@@ -214,6 +220,8 @@ const COPY = {
     bounceRate: 'Uscite entro 10 s',
     reachedEnd: 'Arrivate alla fine',
     postReferrers: 'Principali siti di provenienza',
+    commentsAllTime: 'Commenti in totale',
+    pendingCount: n => '(+' + n + ' in attesa)',
     commentsHeading: 'Commenti in attesa',
     noPending: 'Nessun commento in attesa.',
     approve: 'Approva',
@@ -233,6 +241,7 @@ export default {
       to,
       loaded: null,
       comments: null,
+      approved: null,
       message: '',
       rangeProblem: '',
       busy: false
@@ -246,7 +255,9 @@ export default {
       return this.loaded && summarize(this.loaded.rows, this.loaded.from, this.loaded.to)
     },
     reading () {
-      return this.loaded && readingByPost(this.loaded.rows, this.loaded.posts)
+      // The pending list is the one the page moderates, so a decision updates the counts at once.
+      const counts = this.approved && this.comments && commentCounts(this.approved, this.comments)
+      return this.loaded && readingByPost(this.loaded.rows, this.loaded.posts, counts)
     },
     tables () {
       const plain = key => key
@@ -264,7 +275,7 @@ export default {
     const { code, state } = this.$route.query
     if (code && !this.fake) await this.finishSignIn(code, state)
     if (this.signedIn) this.optOutOfTracking()
-    if (this.signedIn) await Promise.all([this.loadVisits(), this.loadComments()])
+    if (this.signedIn) await Promise.all([this.loadVisits(), this.loadComments(), this.loadApproved()])
   },
   methods: {
     signIn,
@@ -301,7 +312,14 @@ export default {
     },
     async loadComments () {
       await this.guard(async () => {
-        this.comments = await fetchPendingComments()
+        this.comments = await fetchComments('pending')
+      })
+    },
+    // Only for the counts in the reading table (#211). It is loaded apart, so that its failure leaves
+    // the pending list working.
+    async loadApproved () {
+      await this.guard(async () => {
+        this.approved = await fetchComments('approved')
       })
     },
     async decide (decision, comment) {
@@ -309,6 +327,7 @@ export default {
       await this.guard(async () => {
         await moderate(decision, comment)
         this.comments = this.comments.filter(c => c !== comment)
+        if (decision === 'approve' && this.approved) this.approved = [...this.approved, comment]
       })
       this.busy = false
     },
@@ -338,6 +357,11 @@ export default {
       if (ms === null) return '–'
       const seconds = Math.round(ms / 1000)
       return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0')
+    },
+    // `4 (+1 pending)`; a dash while the comments are not loaded.
+    commentFigure (counts) {
+      if (!counts) return '–'
+      return counts.pending ? counts.approved + ' ' + this.t.pendingCount(counts.pending) : String(counts.approved)
     },
     percent (rate) {
       return rate === null ? '–' : rate.toLocaleString(this.$lang.language.dates, { style: 'percent' })

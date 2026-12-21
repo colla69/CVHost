@@ -57,8 +57,16 @@ const SAMPLE_VISITS = [
 
 // Pending comments by made-up people. One holds markup, to show it renders as text.
 let pendingComments = [
-  { slug: 'placeholder', createdAt: '2026-12-10T10:00:00.000Z#a1b2c3', name: 'Erika Muster', text: 'Waiting for a decision.', status: 'pending' },
+  { slug: SAMPLE_POST.slice('/blog/'.length), createdAt: '2026-12-10T10:00:00.000Z#a1b2c3', name: 'Erika Muster', text: 'Waiting for a decision.', status: 'pending' },
   { slug: 'placeholder', createdAt: '2026-12-11T11:30:00.000Z#d4e5f6', name: '<b>Bold</b> Name', text: 'Is <b>this</b> bold?', status: 'pending' }
+]
+
+// Approved comments, for the comment counts of the reading table (#211): two on the sample post, which
+// also has one pending, and one on 'placeholder', a post with comments but no views.
+const approvedComments = [
+  { slug: SAMPLE_POST.slice('/blog/'.length), createdAt: '2026-12-01T08:00:00.000Z#111aaa', name: 'Erika Muster', text: 'An approved sample.', status: 'approved' },
+  { slug: SAMPLE_POST.slice('/blog/'.length), createdAt: '2026-12-02T09:30:00.000Z#222bbb', name: 'Mario Rossi', text: 'Another approved sample.', status: 'approved' },
+  { slug: 'placeholder', createdAt: '2026-12-03T10:00:00.000Z#333ccc', name: 'Erika Muster', text: 'On a post with no views.', status: 'approved' }
 ]
 
 export async function adminVisits (from, to) {
@@ -67,8 +75,10 @@ export async function adminVisits (from, to) {
       ({ ...view, id: day + '-' + i, visitId: day + '-' + visit, day, enterAt: day + 'T12:0' + i + ':00.000Z' })))
 }
 
-export async function adminComments () {
-  return pendingComments.map(comment => ({ ...comment }))
+// The rejected ones are not kept: nothing on the page reads them.
+export async function adminComments (status) {
+  const comments = { pending: pendingComments, approved: approvedComments }[status] || []
+  return comments.map(comment => ({ ...comment }))
 }
 
 // An approved comment then shows under its post, as on the real site.
@@ -76,7 +86,9 @@ export async function adminModerate (decision, { slug, createdAt }) {
   const comment = pendingComments.find(c => c.slug === slug && c.createdAt === createdAt)
   if (!comment) throw new Error('admin moderate: no such comment')
   pendingComments = pendingComments.filter(c => c !== comment)
-  if (decision === 'approve') commentsFor(slug).push({ name: comment.name, text: comment.text, createdAt: createdAt.split('#')[0] })
+  if (decision !== 'approve') return
+  approvedComments.push({ ...comment, status: 'approved' })
+  commentsFor(slug).push({ name: comment.name, text: comment.text, createdAt: createdAt.split('#')[0] })
 }
 
 function commentsFor (slug) {
