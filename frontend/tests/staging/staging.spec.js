@@ -131,6 +131,9 @@ test('/admin shows sample visits and comments, and moderating changes the list',
   await expect(page.locator('[data-table="day"] tr')).toHaveCount(7)
   // #206: the sample blog views carry visibleMs, and the post index loads under the base.
   await expect(page.locator('[data-post] [data-figure="read"]').first()).toHaveText(/\d+%/)
+  // #211: the fake's comments fall on several posts, one of them with no views.
+  await expect(page.locator('[data-post="sounds-like-me-spirit"] [data-figure="comments"]')).toHaveText('2 (+1 pending)')
+  await expect(page.locator('[data-post="placeholder"] [data-figure="comments"]')).toHaveText('1 (+1 pending)')
   const comments = page.locator('main .comment')
   await expect(comments).toHaveCount(2)
   await expect(comments.nth(1).locator('.comment-text')).toHaveText('Is <b>this</b> bold?')

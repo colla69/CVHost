@@ -45,12 +45,16 @@ export const TOP_POST_REFERRERS = 3
 
 const BLOG_PATH = /^\/blog\/([a-z0-9]+(?:-[a-z0-9]+)*)$/
 
-// One entry per blog post with views, most viewed first. `posts` is posts/index.json; a post missing
-// from it (deleted since) has no word count, so its read rate is null. Each rate is a share of the
-// measured views, the ones with a visibleMs, and null when there are none.
-export function readingByPost (rows, posts) {
+// One entry per blog post with views or comments, most viewed first. `posts` is posts/index.json; a
+// post missing from it (deleted since) has no word count, so its read rate is null. Each rate is a
+// share of the measured views, the ones with a visibleMs, and null when there are none.
+//
+// `comments` is the result of commentCounts, or null while the comments are not loaded: then each
+// entry's comments are null and only posts with views are listed. The counts are of all time (#211),
+// since the comment rows are not fetched per range.
+export function readingByPost (rows, posts, comments = null) {
   const wordsBySlug = new Map(posts.map(post => [post.slug, post.words]))
-  const viewsBySlug = new Map()
+  const viewsBySlug = new Map([...(comments?.keys() || [])].map(slug => [slug, []]))
   for (const row of rows) {
     const slug = !row.bot && BLOG_PATH.exec(row.path || '')?.[1]
     if (!slug) continue
@@ -72,9 +76,24 @@ export function readingByPost (rows, posts) {
       bounceRate: share(times, ms => ms < BOUNCE_MS),
       endRate: share(depths, depth => depth === 100),
       scrollMeasured: depths.length,
-      referrers: countBy(views.filter(view => view.referrer), 'referrer').slice(0, TOP_POST_REFERRERS)
+      referrers: countBy(views.filter(view => view.referrer), 'referrer').slice(0, TOP_POST_REFERRERS),
+      comments: comments && (comments.get(slug) || { approved: 0, pending: 0 })
     }
   }).sort((a, b) => b.views - a.views || a.slug.localeCompare(b.slug))
+}
+
+// Map slug → { approved, pending }, from the comment rows of GET /api/admin/comments for each status.
+export function commentCounts (approved, pending) {
+  const counts = new Map()
+  const add = (rows, status) => {
+    for (const { slug } of rows) {
+      if (!counts.has(slug)) counts.set(slug, { approved: 0, pending: 0 })
+      counts.get(slug)[status]++
+    }
+  }
+  add(approved, 'approved')
+  add(pending, 'pending')
+  return counts
 }
 
 // The visible time that counts as a read, or null without a word count.
