@@ -60,7 +60,7 @@ function trackingPossible () {
 function startView (path) {
   if (document.visibilityState === 'hidden') return
   view = { id: crypto.randomUUID(), path, visibleSince: performance.now() }
-  if (BLOG_POST.test(path)) view.maxScroll = 0
+  view.blogPost = BLOG_POST.test(path)
   send('enter', { id: view.id, visitId, path, referrer })
   referrer = undefined
 }
@@ -75,15 +75,16 @@ function endView () {
 }
 
 // The share of the article above the bottom of the window, rounded down to a quarter. JSON drops
-// maxScroll while it is undefined, so the view of any other page sends no such field.
+// maxScroll while it is undefined: other pages, and a post that never showed (an unknown slug, a
+// failed fetch, a reader who left before it loaded), send none, so 0 always means a post was seen.
 function measureScroll () {
-  if (!view || view.maxScroll === undefined) return
+  if (!view || !view.blogPost) return
   const article = document.querySelector('article')
   if (!article) return
   const box = article.getBoundingClientRect()
   const seen = box.height > 0 ? (window.innerHeight - box.top) / box.height : 0
   const quarter = Math.floor(Math.min(Math.max(seen, 0), 1) * 4) * 25
-  view.maxScroll = Math.max(view.maxScroll, quarter)
+  view.maxScroll = Math.max(view.maxScroll ?? 0, quarter)
 }
 
 // Read at every send, so setting the key takes effect without a reload.

@@ -122,6 +122,18 @@ test('a blog post view sends the deepest quarter of the article that was on scre
   expect(beacons[3].body).toEqual({ id: beacons[2].body.id, visibleMs: expect.any(Number), maxScroll: 100 })
 })
 
+// A 0 must mean a post was on screen and not read, so an address with no post sends no depth.
+test('a blog address with no post sends no scroll depth', async ({ page }) => {
+  const beacons = await recordBeacons(page)
+  await page.goto('/blog/no-such-post')
+  await expect(page.getByText('There is no post at this address')).toBeVisible()
+  await expect.poll(() => beacons.length).toBe(1)
+
+  await setVisibility(page, 'hidden')
+  await expect.poll(() => beacons.length).toBe(2)
+  expect(Object.keys(beacons[1].body).sort()).toEqual(['id', 'visibleMs'])
+})
+
 test('nothing is sent with lg-notrack set', async ({ page }) => {
   const beacons = await recordBeacons(page)
   await page.addInitScript(() => localStorage.setItem('lg-notrack', '1'))
