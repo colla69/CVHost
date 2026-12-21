@@ -42,7 +42,8 @@ is not set up. `npm run serve` does not load that file. With the fake on (stagin
 page skips the sign-in and `src/fakeApi.js` answers with sample data. Names and texts of comments come
 from strangers: plain `{{ }}`, never `v-html`. `tests/e2e/admin.spec.js` answers `/api/admin` itself.
 The reading table per blog post (#206, `readingByPost` in `src/admin/stats.js`) uses `visibleMs` and the
-`words` that `blog.js` writes into `posts/index.json`; its thresholds are named constants there.
+`words` that `blog.js` writes into `posts/index.json`; its thresholds are named constants there. Its
+"Reached the end" share (#207) counts the views whose `maxScroll` is 100, out of those that have one.
 
 ## Visitor tracking
 

@@ -60,6 +60,9 @@ export function readingByPost (rows, posts) {
   return [...viewsBySlug].map(([slug, views]) => {
     const times = views.map(view => view.visibleMs).filter(ms => Number.isFinite(ms))
     const readMs = readThresholdMs(wordsBySlug.get(slug))
+    // Scroll depth (#207) comes with the exit beacon too, so it has its own measured views: older
+    // rows and views where the post never showed have none.
+    const depths = views.map(view => view.maxScroll).filter(depth => Number.isFinite(depth))
     return {
       slug,
       views: views.length,
@@ -67,6 +70,8 @@ export function readingByPost (rows, posts) {
       medianMs: median(times),
       readRate: readMs === null ? null : share(times, ms => ms >= readMs),
       bounceRate: share(times, ms => ms < BOUNCE_MS),
+      endRate: share(depths, depth => depth === 100),
+      scrollMeasured: depths.length,
       referrers: countBy(views.filter(view => view.referrer), 'referrer').slice(0, TOP_POST_REFERRERS)
     }
   }).sort((a, b) => b.views - a.views || a.slug.localeCompare(b.slug))

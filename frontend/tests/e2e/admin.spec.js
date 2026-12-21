@@ -103,18 +103,18 @@ const POST_INDEX = [
 const blogView = (id, path, visibleMs, extra = {}) =>
   ({ id, visitId: 'visit-' + id, day: '2026-12-10', enterAt: '2026-12-10T10:00:00.000Z', path, country: 'DE', browser: 'Firefox', os: 'Linux', device: 'desktop', bot: false, visibleMs, ...extra })
 const READING_VISITS = [
-  blogView('1', '/blog/long-post', 5000, { referrer: 'example.org' }),
-  blogView('2', '/blog/long-post', 60000, { referrer: 'example.org' }),
-  blogView('3', '/blog/long-post', 80000, { referrer: 'a.example' }),
-  blogView('4', '/blog/long-post', 100000, { referrer: 'b.example' }),
+  blogView('1', '/blog/long-post', 5000, { referrer: 'example.org', maxScroll: 25 }),
+  blogView('2', '/blog/long-post', 60000, { referrer: 'example.org', maxScroll: 100 }),
+  blogView('3', '/blog/long-post', 80000, { referrer: 'a.example', maxScroll: 100 }),
+  blogView('4', '/blog/long-post', 100000, { referrer: 'b.example', maxScroll: 100 }),
   blogView('5', '/blog/long-post', undefined, { referrer: 'c.example' }),
-  blogView('6', '/blog/long-post', 1000, { bot: true }),
+  blogView('6', '/blog/long-post', 1000, { bot: true, maxScroll: 100 }),
   blogView('7', '/blog/short-post', 20000),
   blogView('9', '/blog/quiet-post', undefined),
   blogView('8', '/', 2000)
 ]
 
-test('the reading table gives each post its median time, read rate, bounce rate and referrers', async ({ page }) => {
+test('the reading table gives each post its median time, read rate, bounce rate, referrers and end share', async ({ page }) => {
   await signedIn(page)
   await fakeAdminApi(page, { visits: READING_VISITS })
   await page.route('**/posts/index.json', route => route.fulfill({ json: POST_INDEX }))
@@ -133,6 +133,8 @@ test('the reading table gives each post its median time, read rate, bounce rate 
   await expect(long.locator('[data-figure="read"]')).toHaveText('50%')
   await expect(long.locator('[data-figure="bounce"]')).toHaveText('25%')
   await expect(long.locator('[data-figure="referrers"]')).toHaveText('example.org 2, a.example 1, b.example 1')
+  // Scroll depth (#207): 3 of the 4 views with one reached 100; the bot's 100 does not count.
+  await expect(long.locator('[data-figure="end"]')).toHaveText('75% (4 measured)')
 
   const short = page.locator('[data-post="short-post"]')
   await expect(short.locator('[data-figure="median"]')).toHaveText('0:20 (1 measured)')
@@ -144,6 +146,7 @@ test('the reading table gives each post its median time, read rate, bounce rate 
   await expect(quiet.locator('[data-figure="median"]')).toHaveText('– (0 measured)')
   await expect(quiet.locator('[data-figure="read"]')).toHaveText('–')
   await expect(quiet.locator('[data-figure="bounce"]')).toHaveText('–')
+  await expect(quiet.locator('[data-figure="end"]')).toHaveText('– (0 measured)')
   await expect(quiet.locator('[data-figure="referrers"]')).toHaveText('None')
 })
 
