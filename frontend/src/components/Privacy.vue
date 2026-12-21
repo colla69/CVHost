@@ -134,6 +134,16 @@ const STORED_FIELDS = [
     }
   },
   {
+    // #215. de and it: written by cv-strategist.
+    id: 'source',
+    name: { en: 'Link source tag', de: 'Herkunftskürzel des Links', it: 'Etichetta di origine del link' },
+    detail: {
+      en: 'When a link I shared ends in ?from= and a short tag, such as ?from=linkedin, that tag, on the first page you open only. Nothing else from the address is stored.',
+      de: 'Wenn ein Link, den ich geteilt habe, auf ?from= und ein kurzes Kürzel endet, etwa ?from=linkedin: dieses Kürzel, nur auf der ersten Seite, die Sie öffnen. Sonst wird nichts aus der Adresse gespeichert.',
+      it: 'Quando un link che ho condiviso termina con ?from= e una breve etichetta, ad esempio ?from=linkedin: quell’etichetta, solo sulla prima pagina che Lei apre. Nient’altro dell’indirizzo viene salvato.'
+    }
+  },
+  {
     id: 'browser',
     name: { en: 'Browser, operating system and device type', de: 'Browser, Betriebssystem und Gerätetyp', it: 'Browser, sistema operativo e tipo di dispositivo' },
     detail: {

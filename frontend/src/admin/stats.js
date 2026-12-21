@@ -1,5 +1,5 @@
 // Turns the raw visit rows of GET /api/admin/visits into the admin page's tables (#174). A row has
-// the fields infra/CLAUDE.md lists: visitId, path, day, referrer, country, browser, os, device, lang, bot.
+// the fields infra/CLAUDE.md lists: visitId, path, day, referrer, source, country, browser, os, device, lang, bot.
 // Bot visits are left out of every count and only counted themselves, since a dashboard about people
 // is what the owner reads.
 
@@ -23,6 +23,9 @@ export function summarize (rows, from, to) {
     byDay: daysBetween(from, to).map(day => ({ key: day, count: visits.filter(visit => visit.day === day).length })),
     byPage: countBy(people, 'path'),
     byReferrer: countBy(visits.filter(visit => visit.referrer), 'referrer').slice(0, 10),
+    // The ?from= tag of a shared link (#215). A visit without one counts as NO_SOURCE, so the table
+    // shows how many came in some other way.
+    bySource: countBy(visits.map(visit => ({ source: visit.source || NO_SOURCE })), 'source'),
     byCountry: countBy(visits, 'country'),
     byBrowser: countBy(visits, 'browser'),
     byDevice: countBy(visits, 'device')
@@ -42,6 +45,7 @@ export const MIN_READ_MS = 30 * 1000
 // Under 10 seconds the visitor left before reading past the title.
 export const BOUNCE_MS = 10 * 1000
 export const TOP_POST_REFERRERS = 3
+export const NO_SOURCE = '–'
 
 const BLOG_PATH = /^\/blog\/([a-z0-9]+(?:-[a-z0-9]+)*)$/
 
@@ -77,6 +81,8 @@ export function readingByPost (rows, posts, comments = null) {
       endRate: share(depths, depth => depth === 100),
       scrollMeasured: depths.length,
       referrers: countBy(views.filter(view => view.referrer), 'referrer').slice(0, TOP_POST_REFERRERS),
+      // The source tag only comes with the first view of a load, as the referrer does (#215).
+      topSource: countBy(views.filter(view => view.source), 'source')[0] || null,
       comments: comments && (comments.get(slug) || { approved: 0, pending: 0 })
     }
   }).sort((a, b) => b.views - a.views || a.slug.localeCompare(b.slug))

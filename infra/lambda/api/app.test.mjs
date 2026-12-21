@@ -71,7 +71,7 @@ function get (path, query) {
 describe('POST /api/visit/enter', () => {
   it('stores the coarse visitor fields and nothing that identifies the visitor', async () => {
     const { store, handler } = setup()
-    const res = await handler(post('/api/visit/enter', { id: 'view-0001', path: '/news?q=secret', referrer: 'Example.org' }, {
+    const res = await handler(post('/api/visit/enter', { id: 'view-0001', path: '/news?q=secret', referrer: 'Example.org', from: 'reddit-claudeai' }, {
       'accept-language': 'de-DE,de;q=0.9,en;q=0.8',
       'cloudfront-viewer-country': 'DE'
     }))
@@ -84,6 +84,7 @@ describe('POST /api/visit/enter', () => {
       enterAt: '2026-12-16T10:00:00.000Z',
       day: '2026-12-16',
       referrer: 'example.org',
+      source: 'reddit-claudeai',
       browser: 'Firefox',
       os: 'Windows',
       device: 'desktop',
@@ -102,6 +103,13 @@ describe('POST /api/visit/enter', () => {
     assert.equal(visit.bot, true)
     // isbot reports the part of the user agent its pattern matched.
     assert.ok(visit.botReason && GOOGLEBOT.includes(visit.botReason), visit.botReason)
+  })
+
+  it('stores no source when the beacon has no from tag', async () => {
+    const { store, handler } = setup()
+    await handler(post('/api/visit/enter', { id: 'view-0010', path: '/' }))
+
+    assert.equal(store.visits.get('view-0010').source, undefined)
   })
 
   it('marks a request without a user agent as a bot', async () => {
@@ -125,6 +133,10 @@ describe('POST /api/visit/enter', () => {
       { id: 'view-0005', path: '/', screen: '1920x1080' },
       { id: 'view-0005', path: '/', referrer: 'https://example.org/private?mail=x' },
       { id: 'view-0005', path: '/', referrer: 1 },
+      { id: 'view-0005', path: '/', from: 'HN' },
+      { id: 'view-0005', path: '/', from: 'hn tag' },
+      { id: 'view-0005', path: '/', from: 'a'.repeat(33) },
+      { id: 'view-0005', path: '/', from: 7 },
       { id: 'view-0005', path: 'news' },
       { id: 'view-0005', path: '/' + 'a'.repeat(MAX_VISIT_BODY) },
       '[]',

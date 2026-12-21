@@ -10,6 +10,7 @@ const STORED_FIELDS = [
   'Visible time',
   'Scroll depth',
   'Referring site',
+  'Link source tag',
   'Browser, operating system and device type',
   'Bot',
   'Browser language',

@@ -153,6 +153,35 @@ test('the reading table gives each post its median time, read rate, bounce rate,
   await expect(quiet.locator('[data-figure="referrers"]')).toHaveText('None')
 })
 
+// #215: the ?from= tag. Visit 1 has a second view that carries none, as tracking.js sends it, and
+// visit 3 came without a tag. The bot's tag is not counted.
+const SOURCE_VISITS = [
+  blogView('1', '/blog/long-post', 5000, { source: 'hn' }),
+  blogView('1b', '/blog/short-post', 5000, { visitId: 'visit-1', enterAt: '2026-12-10T10:05:00.000Z' }),
+  blogView('2', '/blog/long-post', 5000, { source: 'hn' }),
+  blogView('3', '/blog/long-post', 5000),
+  blogView('4', '/blog/long-post', 5000, { source: 'reddit-claudeai' }),
+  blogView('5', '/blog/long-post', 5000, { source: 'spam', bot: true })
+]
+
+test('the sources table counts visits by their from tag, and each post names its top source', async ({ page }) => {
+  await signedIn(page)
+  await fakeAdminApi(page, { visits: SOURCE_VISITS, pending: [] })
+  await page.route('**/posts/index.json', route => route.fulfill({ json: POST_INDEX }))
+  await page.goto('/admin')
+  await page.locator('input[type="date"]').first().fill('2026-12-10')
+  await page.locator('input[type="date"]').nth(1).fill('2026-12-10')
+  await page.getByRole('button', { name: 'Show' }).click()
+
+  const rows = page.locator('[data-table="source"] tr')
+  await expect(rows).toHaveCount(3)
+  await expect(rows.nth(0)).toContainText('hn2')
+  await expect(rows.filter({ hasText: 'reddit-claudeai' })).toContainText('reddit-claudeai1')
+  await expect(rows.filter({ hasText: '–' })).toContainText('–1')
+  await expect(page.locator('[data-post="long-post"] [data-figure="source"]')).toHaveText('hn 2')
+  await expect(page.locator('[data-post="short-post"] [data-figure="source"]')).toHaveText('None')
+})
+
 // #211: comments of all time, approved and pending apart. talked-post has comments and no view in the
 // range, and still gets a card; short-post has views and no comment.
 const comment = (slug, id, status) => ({ slug, createdAt: '2026-11-0' + id + 'T10:00:00.000Z#' + id, name: 'Test Person', text: 'A comment.', status })
