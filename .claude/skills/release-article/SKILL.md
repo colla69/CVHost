@@ -5,7 +5,7 @@ description: Help the owner release a blog post. Read the post, say what it is a
 
 # Release a blog post
 
-The owner shares each new post as **a link and one catchy line**, never the full text, so that
+The owner shares each new post as **a link and one catchy line**, never the full text (r/ClaudeAI is the one exception, see `sites.md`), so that
 readers land on the site and the analytics count them. You draft; the owner posts. Never post,
 log in, or contact anyone yourself.
 
@@ -25,10 +25,13 @@ The site list and each site's rules are in `sites.md` next to this file. Read it
    with one reason, based on that site's audience and rules. Don't propose a site because it is
    big: a Claude post on a general site, or a personal story on a link aggregator, gets ignored or
    flagged. Ask the owner which ones to draft. Ask once, with the whole list.
-5. **Draft one message per chosen site**, using the `language-voice-colla:voice-colla` skill (it runs only
-   when named, so name it). Each draft has:
+5. **Draft one message per chosen site** in the owner's voice, with the `language-voice-colla:voice-colla`
+   skill. It sets `disable-model-invocation: true`, so neither Claude nor this skill can load it,
+   even by naming it (tried on 2026-12-21). Ask the owner to type
+   `/language-voice-colla:voice-colla release drafts for <slug>`, and write the drafts once it has
+   loaded. Never imitate the voice without it. Each draft has:
    - the link, built as `https://colarietitosti.info/blog/<slug>?from=<tag>`, with the site's tag from
-     `sites.md`. Without the tag, visits from apps that send no referrer count as direct (CVHost #215);
+     `sites.md` (a site with no tag gets the plain link). Without the tag, visits from apps that send no referrer count as direct (CVHost #215);
    - the text in the site's format: a title only, or a title plus a line, or one short post;
    - no marketing words, no hashtag pile, no emoji unless the site's rules allow them. If a line could
      come from any AI-written promo post, rewrite it.
