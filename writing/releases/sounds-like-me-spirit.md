@@ -9,8 +9,8 @@
 |---|---|---|
 | r/ClaudeAI | none (referral links are forbidden) | posted 2026-12-21, second try |
 | Hacker News | `hn` | drafted |
-| Discord, #agent-skills | `discord` | drafted |
-| LinkedIn | `linkedin` | drafted |
+| Discord, #agent-skills | `discord` | posted 2026-12-21 |
+| LinkedIn | `linkedin` | posted 2026-12-21 |
 
 Read the admin page's Sources table against this. Reddit traffic shows as the referrer host
 `reddit.com`, or as direct from the Reddit app.
