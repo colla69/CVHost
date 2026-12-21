@@ -98,6 +98,28 @@ export function dynamoStore (client, { visitsTable, commentsTable }) {
       return items.map(fromItem)
     },
 
+    // The daily digest's count (#213), on the byStatus index, never a scan. Select COUNT returns no
+    // rows; every page is followed, because the count must be whole. Once a day, so the reads cost
+    // next to nothing even with a flood of held spam.
+    async countByStatus (status) {
+      let count = 0
+      let startKey
+      do {
+        const result = await client.send(new QueryCommand({
+          TableName: commentsTable,
+          IndexName: 'byStatus',
+          KeyConditionExpression: '#status = :status',
+          ExpressionAttributeNames: { '#status': 'status' },
+          ExpressionAttributeValues: { ':status': { S: status } },
+          Select: 'COUNT',
+          ExclusiveStartKey: startKey
+        }))
+        count += result.Count ?? 0
+        startKey = result.LastEvaluatedKey
+      } while (startKey)
+      return count
+    },
+
     // False when there is no such comment: the condition keeps a mistyped id from creating a row
     // that holds only a status, as in scripts/comments.py.
     async setCommentStatus ({ slug, createdAt, status }) {
