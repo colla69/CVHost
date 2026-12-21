@@ -34,10 +34,10 @@ function fakeStore () {
       visits.set(visit.id, visit)
       return true
     },
-    async exitVisit ({ id, exitAt, visibleMs }) {
+    async exitVisit ({ id, exitAt, visibleMs, maxScroll }) {
       const visit = visits.get(id)
       if (!visit || visit.exitAt) return false
-      Object.assign(visit, { exitAt, visibleMs })
+      Object.assign(visit, { exitAt, visibleMs, maxScroll })
       return true
     },
     async putComment (comment) { comments.push(comment) },
@@ -199,6 +199,25 @@ describe('POST /api/visit/exit', () => {
     const { handler } = setup()
     assert.equal((await handler(post('/api/visit/exit', { id: 'view-0012', visibleMs: -1 }))).statusCode, 400)
     assert.equal((await handler(post('/api/visit/exit', { id: 'view-0012' }))).statusCode, 404)
+  })
+
+  it('records the scroll depth of a blog post view', async () => {
+    const { store, handler } = setup()
+    await handler(post('/api/visit/enter', { id: 'view-0013', path: '/blog/first-post' }))
+    const res = await handler(post('/api/visit/exit', { id: 'view-0013', visibleMs: 90000, maxScroll: 75 }))
+
+    assert.equal(res.statusCode, 204)
+    assert.equal(store.visits.get('view-0013').maxScroll, 75)
+  })
+
+  it('accepts only 0, 25, 50, 75 or 100 as the scroll depth', async () => {
+    const { store, handler } = setup()
+    await handler(post('/api/visit/enter', { id: 'view-0014', path: '/blog/first-post' }))
+    for (const maxScroll of [-25, 30, 125, 50.5, '50', null]) {
+      assert.equal((await handler(post('/api/visit/exit', { id: 'view-0014', maxScroll }))).statusCode, 400, String(maxScroll))
+    }
+    assert.equal(store.visits.get('view-0014').exitAt, undefined)
+    assert.equal((await handler(post('/api/visit/exit', { id: 'view-0014', maxScroll: 0 }))).statusCode, 204)
   })
 })
 

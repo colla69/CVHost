@@ -94,6 +94,34 @@ test('a tab opened in the background starts its view when it comes to the front'
   expect(beacons[0]).toMatchObject({ kind: 'enter', body: { path: '/news' } })
 })
 
+// Scroll depth (#207): blog posts only, the deepest quarter of the article reached, never lowered.
+test('a blog post view sends the deepest quarter of the article that was on screen', async ({ page }) => {
+  const beacons = await recordBeacons(page)
+  await page.setViewportSize({ width: 390, height: 500 })
+  await page.goto('/blog/sounds-like-me-spirit')
+  const article = page.locator('article')
+  await expect(article).toBeVisible()
+  await expect.poll(() => beacons.length).toBe(1)
+
+  await setVisibility(page, 'hidden')
+  await expect.poll(() => beacons.length).toBe(2)
+  expect(Object.keys(beacons[1].body).sort()).toEqual(['id', 'maxScroll', 'visibleMs'])
+  expect([0, 25, 50, 75]).toContain(beacons[1].body.maxScroll)
+
+  await setVisibility(page, 'visible')
+  await expect.poll(() => beacons.length).toBe(3)
+  // The scroll event fires with the next frame: wait for it, or the jump back up comes first.
+  await page.evaluate(() => new Promise(resolve => {
+    window.addEventListener('scroll', () => resolve(), { once: true })
+    const box = document.querySelector('article').getBoundingClientRect()
+    window.scrollTo(0, window.scrollY + box.bottom - window.innerHeight + 1)
+  }))
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await setVisibility(page, 'hidden')
+  await expect.poll(() => beacons.length).toBe(4)
+  expect(beacons[3].body).toEqual({ id: beacons[2].body.id, visibleMs: expect.any(Number), maxScroll: 100 })
+})
+
 test('nothing is sent with lg-notrack set', async ({ page }) => {
   const beacons = await recordBeacons(page)
   await page.addInitScript(() => localStorage.setItem('lg-notrack', '1'))

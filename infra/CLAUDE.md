@@ -85,6 +85,7 @@ relying on a "yes".
 | Enter time | Yes | The time the Lambda receives the enter beacon | Art. 6(1)(f). Fairly sure: it is the server's own clock |
 | Exit time | Yes, as the time the exit beacon arrives | A beacon sent on `pagehide` | Art. 6(1)(f). **Uncertain** whether listening for `pagehide` counts as reading from the device. The DSK and EDPB texts above are the place to check |
 | Visible time | Only if the exit time holds | Summed on the device from `visibilitychange` | **Uncertain**, and less sure than the exit time: the value is measured on the device. If in doubt, drop it |
+| Scroll depth | Blog posts only, as `maxScroll`: 0, 25, 50, 75 or 100, the deepest quarter of the post's `<article>` that was on screen | Measured on the device from `scroll` events and sent with the exit beacon (`frontend/src/tracking.js`), kept in a variable only | **Uncertain**, as for the visible time: the value is measured on the device. The owner accepted that (decision 6). Quarters only, so the value says no more than "how far did they read" |
 | Referring site | Domain only, never the full URL | `document.referrer`, cut to the host before sending | Art. 6(1)(f) for the domain. A full URL can carry personal data in its path or query, so minimisation rules it out. **Uncertain** whether reading `document.referrer` with a script is access under § 25 |
 | Browser, OS, device class | Yes, as coarse classes (`Firefox`, `Android`, `mobile`) | Parsed in the Lambda from the `User-Agent` header the beacon carries anyway | Art. 6(1)(f). Fairly sure: the header is sent without a script reading anything |
 | Bot flag, and for a bot its reason | Yes: `bot` (true/false) and `botReason`, the fragment of the user agent that matched, at most 64 characters | Parsed in the Lambda from the `User-Agent` header (`describeVisitor` in `lambda/api/visitor.mjs`) | Art. 6(1)(f), as for the browser class. Marked, never dropped, so a dashboard can hide bot rows. Added to this table on 2026-12-16 (PR #159): the privacy page lists it |
@@ -111,6 +112,8 @@ relying on a "yes".
    TTL. The GDPR's storage limitation (Art. 5(1)(e)) still applies, so the privacy notice must say the
    rows are kept without a fixed end, and the owner can revisit this.
 5. **Comments:** their field list belongs to #125, not to this section.
+6. **Scroll depth** (2026-12-21, #207): kept, as the table above describes it. The owner accepts the
+   same § 25 TDDDG uncertainty as for the visible time and decision 0.
 
 ### What a comment stores (#125)
 

@@ -21,12 +21,16 @@ export function dynamoStore (client, { visitsTable, commentsTable }) {
     },
 
     // False when there is no visit with that id, or it was closed already.
-    async exitVisit ({ id, exitAt, visibleMs }) {
+    async exitVisit ({ id, exitAt, visibleMs, maxScroll }) {
       const values = { ':exitAt': { S: exitAt } }
       let update = 'SET exitAt = :exitAt'
       if (visibleMs !== undefined) {
         values[':visibleMs'] = { N: String(visibleMs) }
         update += ', visibleMs = :visibleMs'
+      }
+      if (maxScroll !== undefined) {
+        values[':maxScroll'] = { N: String(maxScroll) }
+        update += ', maxScroll = :maxScroll'
       }
       return conditional(client.send(new UpdateItemCommand({
         TableName: visitsTable,

@@ -10,6 +10,8 @@ const PAGE_PATH = /^\/[A-Za-z0-9/._~-]{0,199}$/
 const HOST = /^[a-z0-9]([a-z0-9-]{0,62}\.)*[a-z0-9-]{1,63}$/
 const SLUG = /^[a-z0-9][a-z0-9-]{0,99}$/
 const MAX_VISIBLE_MS = 7 * 24 * 3600 * 1000
+// Quarters only (#207): a finer value would say more about one reader than the dashboard needs.
+const SCROLL_STEPS = [0, 25, 50, 75, 100]
 const DAY = /^\d{4}-\d{2}-\d{2}$/
 const COMMENT_ID = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z#[a-z0-9]{1,8}$/
 const COMMENT_STATUSES = ['pending', 'approved', 'rejected']
@@ -72,13 +74,15 @@ async function enterVisit (event, store, now) {
 }
 
 async function exitVisit (event, store, now) {
-  const body = readJson(event, MAX_VISIT_BODY, ['id', 'visibleMs'])
+  const body = readJson(event, MAX_VISIT_BODY, ['id', 'visibleMs', 'maxScroll'])
   const id = required(body.id, VIEW_ID, 'id')
   const visibleMs = body.visibleMs
   if (visibleMs !== undefined && !(Number.isInteger(visibleMs) && visibleMs >= 0 && visibleMs <= MAX_VISIBLE_MS)) {
     throw new BadRequest('visibleMs')
   }
-  const updated = await store.exitVisit({ id, exitAt: now().toISOString(), visibleMs })
+  const maxScroll = body.maxScroll
+  if (maxScroll !== undefined && !SCROLL_STEPS.includes(maxScroll)) throw new BadRequest('maxScroll')
+  const updated = await store.exitVisit({ id, exitAt: now().toISOString(), visibleMs, maxScroll })
   return updated ? reply(204) : reply(404, { error: 'no open visit' })
 }
 

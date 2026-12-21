@@ -46,7 +46,8 @@ from strangers: plain `{{ }}`, never `v-html`. `tests/e2e/admin.spec.js` answers
 
 Since #122 every page view sends two beacons (`navigator.sendBeacon`) to the Lambda: `POST /api/visit/enter`
 with `{ id, visitId, path, referrer }` when a route is entered (the first load included), and `POST /api/visit/exit`
-with `{ id, visibleMs }` when the view ends: on a route change, when the tab is hidden, or on `pagehide`,
+with `{ id, visibleMs }`, plus `maxScroll` on a blog post (#207: the deepest quarter of the `<article>` on
+screen, 0 to 100), when the view ends: on a route change, when the tab is hidden, or on `pagehide`,
 whichever comes first. `id` is a random UUID kept in a variable, never stored on the device. `visitId`
 is one more, made once per page load and sent with every view of it, so the dashboard counts a visit
 per page load (#189); a reload or a new tab starts a new one. `visibleMs`
