@@ -40,14 +40,17 @@ export function sendBeacon (url, body) {
 // The admin routes (#174), for /admin on staging and the dev server, which skip the Cognito sign-in.
 // Made-up views: the same few rows on every day, so a range shows how the tables fill. `visit` names
 // the page load a view belongs to (#189): visit a has three views, so the totals show visits and
-// views apart. A visit's first view carries its referrer.
+// views apart. A visit's first view carries its referrer. `visibleMs` feeds the reading table (#206):
+// the blog views are a long read, a bounce and one with no exit beacon. They name the one real post,
+// so its word count from posts/index.json gives a read rate; rename them when that post goes.
+const SAMPLE_POST = '/blog/sounds-like-me-spirit'
 const SAMPLE_VISITS = [
-  { visit: 'a', path: '/', referrer: 'linkedin.com', country: 'DE', browser: 'Firefox', os: 'Linux', device: 'desktop', lang: 'de', bot: false },
-  { visit: 'b', path: '/', country: 'IT', browser: 'Chrome', os: 'Android', device: 'mobile', lang: 'it', bot: false },
-  { visit: 'a', path: '/projectInfos', country: 'DE', browser: 'Firefox', os: 'Linux', device: 'desktop', lang: 'de', bot: false },
-  { visit: 'c', path: '/projectInfos', referrer: 'github.com', country: 'DE', browser: 'Safari', os: 'iOS', device: 'mobile', lang: 'en', bot: false },
-  { visit: 'a', path: '/blog/placeholder', country: 'DE', browser: 'Firefox', os: 'Linux', device: 'desktop', lang: 'de', bot: false },
-  { visit: 'd', path: '/blog/placeholder', country: 'AT', browser: 'Edge', os: 'Windows', device: 'tablet', lang: 'de', bot: false },
+  { visit: 'a', path: '/', referrer: 'linkedin.com', country: 'DE', browser: 'Firefox', os: 'Linux', device: 'desktop', lang: 'de', bot: false, visibleMs: 12000 },
+  { visit: 'b', path: '/', country: 'IT', browser: 'Chrome', os: 'Android', device: 'mobile', lang: 'it', bot: false, visibleMs: 4000 },
+  { visit: 'a', path: '/projectInfos', country: 'DE', browser: 'Firefox', os: 'Linux', device: 'desktop', lang: 'de', bot: false, visibleMs: 45000 },
+  { visit: 'c', path: SAMPLE_POST, referrer: 'github.com', country: 'DE', browser: 'Safari', os: 'iOS', device: 'mobile', lang: 'en', bot: false, visibleMs: 3000 },
+  { visit: 'a', path: SAMPLE_POST, country: 'DE', browser: 'Firefox', os: 'Linux', device: 'desktop', lang: 'de', bot: false, visibleMs: 240000 },
+  { visit: 'd', path: SAMPLE_POST, country: 'AT', browser: 'Edge', os: 'Windows', device: 'tablet', lang: 'de', bot: false },
   { visit: 'e', path: '/', country: 'US', browser: 'other', os: 'other', device: 'desktop', bot: true, botReason: 'Googlebot' }
 ]
 
