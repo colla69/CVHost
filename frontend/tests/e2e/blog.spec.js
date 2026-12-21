@@ -81,7 +81,7 @@ test('the post page and the feed escape what they take from a post', () => {
 test.describe('the build step', () => {
   test('reads the front matter and turns the markdown into HTML', () => {
     const post = parsePost('a-test-post', '---\ntitle: "A title"\ndate: 2026-01-02\nsummary: Short.\n---\n\nHello **you**.\n')
-    expect(post).toEqual({ slug: 'a-test-post', title: 'A title', date: '2026-01-02', summary: 'Short.', readingMinutes: 1, html: '<p>Hello <strong>you</strong>.</p>' })
+    expect(post).toEqual({ slug: 'a-test-post', title: 'A title', date: '2026-01-02', summary: 'Short.', words: 2, readingMinutes: 1, html: '<p>Hello <strong>you</strong>.</p>' })
   })
 
   // #192: 200 words a minute, rounded up, over the text only.
@@ -95,6 +95,14 @@ test.describe('the build step', () => {
     expect(minutesOf(`## ${words(199)}\n\n- [two words](https://example.com/a/long/url/with/many/parts)`)).toBe(2)
     expect(minutesOf(`${words(200)}\n\n${code}\n\n- one`)).toBe(2)
     expect(minutesOf(`${words(200)}\n\n${code}`)).toBe(1)
+  })
+
+  // #206: the admin page reads the word count from index.json to tell a read from a glance.
+  test('puts the word count of the text in the index', async ({ request }) => {
+    const post = parsePost('a-post', '---\ntitle: t\ndate: 2026-01-02\nsummary: s\n---\n\n## Two words\n\n```\nnot counted\n```\n')
+    expect(post.words).toBe(2)
+    const index = await (await request.get('/posts/index.json')).json()
+    expect(index.every(entry => Number.isInteger(entry.words) && entry.words > 0)).toBe(true)
   })
 
   test('stops on a post it cannot read', () => {

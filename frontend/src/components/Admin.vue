@@ -47,6 +47,28 @@
           </template>
         </section>
 
+        <section v-if="reading" class="section">
+          <h2 class="section-head lg-heading lg-dot">{{ t.readingHeading }}</h2>
+          <p v-if="reading.length === 0" class="lg-prose">{{ t.noPostViews }}</p>
+          <div class="tables">
+            <div v-for="post in reading" :key="post.slug" class="lg-card stat-card" :data-post="post.slug">
+              <h3 class="lg-eyebrow card-head post-path">/blog/{{ post.slug }}</h3>
+              <dl class="figures">
+                <dt>{{ t.views }}</dt>
+                <dd class="lg-tnum" data-figure="views">{{ post.views }}</dd>
+                <dt>{{ t.medianTime }}</dt>
+                <dd class="lg-tnum" data-figure="median">{{ duration(post.medianMs) }} <span class="measured">{{ t.measured(post.measured) }}</span></dd>
+                <dt>{{ t.readRate }}</dt>
+                <dd class="lg-tnum" data-figure="read">{{ percent(post.readRate) }}</dd>
+                <dt>{{ t.bounceRate }}</dt>
+                <dd class="lg-tnum" data-figure="bounce">{{ percent(post.bounceRate) }}</dd>
+                <dt>{{ t.postReferrers }}</dt>
+                <dd data-figure="referrers">{{ post.referrers.length ? post.referrers.map(r => r.key + ' ' + r.count).join(', ') : t.none }}</dd>
+              </dl>
+            </div>
+          </div>
+        </section>
+
         <section class="section">
           <h2 class="section-head lg-heading lg-dot">{{ t.commentsHeading }}</h2>
           <p v-if="comments && comments.length === 0" class="lg-prose">{{ t.noPending }}</p>
@@ -76,7 +98,8 @@
 import { pick } from '@/i18n'
 import { accessToken, finishSignIn, forgetTokens, isConfigured, signIn, signOut } from '@/admin/auth'
 import { Unauthorized, fetchPendingComments, fetchVisits, moderate } from '@/admin/api'
-import { MAX_VISIT_DAYS, dayCount, lastDays, summarize } from '@/admin/stats'
+import { MAX_VISIT_DAYS, dayCount, lastDays, readingByPost, summarize } from '@/admin/stats'
+import { fetchPostIndex } from '@/blog/posts'
 import { NO_TRACK_KEY } from '@/tracking'
 
 const COPY = {
@@ -104,6 +127,14 @@ const COPY = {
     browsers: 'Browser',
     devices: 'Device',
     none: 'None',
+    readingHeading: 'Reading, per blog post',
+    noPostViews: 'No blog post was viewed in this range.',
+    views: 'Views',
+    medianTime: 'Median time in front',
+    measured: n => '(' + n + ' measured)',
+    readRate: 'Read',
+    bounceRate: 'Left within 10 s',
+    postReferrers: 'Top referrers',
     commentsHeading: 'Comments waiting',
     noPending: 'No comment is waiting.',
     approve: 'Approve',
@@ -193,6 +224,9 @@ export default {
     stats () {
       return this.loaded && summarize(this.loaded.rows, this.loaded.from, this.loaded.to)
     },
+    reading () {
+      return this.loaded && readingByPost(this.loaded.rows, this.loaded.posts)
+    },
     tables () {
       const plain = key => key
       return [
@@ -239,7 +273,9 @@ export default {
       const range = { from: this.from, to: this.to }
       await this.guard(async () => {
         // The range is kept with its rows, so editing the dates does not relabel the shown tables.
-        this.loaded = { ...range, rows: await fetchVisits(range.from, range.to) }
+        // Without the post index only the read rate is missing (#206), so its failure stops nothing.
+        const [rows, posts] = await Promise.all([fetchVisits(range.from, range.to), fetchPostIndex().catch(() => [])])
+        this.loaded = { ...range, rows, posts }
       })
     },
     async loadComments () {
@@ -275,6 +311,15 @@ export default {
     },
     time (createdAt) {
       return new Date(createdAt.split('#')[0]).toLocaleString(this.$lang.language.dates, { dateStyle: 'medium', timeStyle: 'short' })
+    },
+    // m:ss, which reads the same in every language. A dash when no view has a time.
+    duration (ms) {
+      if (ms === null) return '–'
+      const seconds = Math.round(ms / 1000)
+      return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0')
+    },
+    percent (rate) {
+      return rate === null ? '–' : rate.toLocaleString(this.$lang.language.dates, { style: 'percent' })
     },
     barWidth (count, rows) {
       const most = Math.max(...rows.map(row => row.count))
@@ -384,6 +429,35 @@ export default {
   height: 0.5rem;
   border-radius: 4px;
   background: var(--lg-accent);
+}
+
+/* A path is case-sensitive: the eyebrow's capitals would misquote it. */
+.post-path {
+  text-transform: none;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 0.75rem;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.figures dt {
+  color: var(--lg-muted);
+}
+
+.figures dd {
+  margin: 0;
+  color: var(--lg-ink);
+  overflow-wrap: anywhere;
+}
+
+.measured {
+  color: var(--lg-faint);
 }
 
 .comments {
