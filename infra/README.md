@@ -43,6 +43,7 @@ behind a CDN the origin's region only affects the rare cache miss.
 | --- | --- | --- |
 | `CvHostDns` | Public hosted zone + every record mirrored from Strato | **first**, alone |
 | `CvHostSite` | Bucket, certificate, CloudFront function, distribution, `cv` alias | after delegation |
+| `CvHostApi` | The `/api` Lambda, DynamoDB tables, admin pool (eu-central-1) | any time; deployed 2026-12-16 |
 
 They are split because **delegation is a manual step at the registrar that sits between
 them**:
@@ -59,7 +60,7 @@ turns that into an explicit gate rather than a mysterious hang.
 Once delegation is live, CDK writes the validation record into the zone itself — there is
 no CNAME to paste into the Strato panel, and no collision with the wildcard.
 
-## The /api backend: `CvHostApi` (built in #121, not deployed yet)
+## The /api backend: `CvHostApi` (built in #121, deployed 2026-12-16)
 
 The third stack, and the only one in **eu-central-1**, so the analytics and comments data stays in
 the EU (decision 3 in `CLAUDE.md`). It holds:
