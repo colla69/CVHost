@@ -3,7 +3,7 @@ import { POSTS_DIR, readPosts } from '../../blog'
 import { MAX_NAME, MAX_TEXT } from '../../src/blog/comments'
 import { recordProblems, savedLanguage } from './helpers'
 
-// Moderated comments under a blog post (#125). /api exists only behind CloudFront, so every test
+// Comments under a blog post (#125), live at once unless a rule holds them back (#213). /api exists only behind CloudFront, so every test
 // answers its requests itself. Names and texts are made up.
 const first = readPosts(POSTS_DIR)[0]
 const API = '**/api/comments*'
@@ -14,15 +14,30 @@ function answerList (page, comments) {
     : route.fallback())
 }
 
-// Records every POST body and answers it like the Lambda does.
-function answerPosts (page, status = 202) {
+const PUBLISHED = 'Thank you. Your comment is published.'
+const HELD = 'Thank you. Your comment is waiting for review, and will appear here once I have approved it.'
+
+// Records every POST body and answers it like the Lambda does: 'approved' when no rule held the
+// comment (#213), 'pending' when one did, or 500 for an error.
+function answerPosts (page, answer = 'approved') {
   const sent = []
   page.route(API, route => {
     if (route.request().method() !== 'POST') return route.fallback()
     sent.push(route.request().postDataJSON())
-    return route.fulfill({ status, json: status === 202 ? { status: 'pending' } : { error: 'internal error' } })
+    return answer === 500
+      ? route.fulfill({ status: 500, json: { error: 'internal error' } })
+      : route.fulfill({ status: 202, json: { status: answer } })
   })
   return sent
+}
+
+// Answers each GET with the next list, the last one again after that, and counts the GETs.
+function answerLists (page, lists) {
+  const gets = { count: 0 }
+  page.route(API, route => route.request().method() === 'GET'
+    ? route.fulfill({ json: lists[Math.min(gets.count++, lists.length - 1)] })
+    : route.fallback())
+  return gets
 }
 
 async function fillForm (page, name, text) {
@@ -64,17 +79,33 @@ test('a list that cannot be loaded says so, and the form still works', async ({ 
   await expect(page.locator('main .comment-form')).toBeVisible()
 })
 
-test('sending a comment posts it and says it shows once approved', async ({ page }) => {
-  await answerList(page, [])
-  const sent = answerPosts(page)
+test('a comment the server publishes says so, and the list reloads with it', async ({ page }) => {
+  const gets = answerLists(page, [[], [{ name: 'Erika Muster', text: 'A made-up comment.', createdAt: '2026-12-21T08:00:00.000Z' }]])
+  const sent = answerPosts(page, 'approved')
   await page.goto(`/blog/${first.slug}`)
+  await expect(page.locator('main .comments-note').first()).toHaveText('No comments yet.')
 
   const form = await fillForm(page, 'Erika Muster', 'A made-up comment.')
   await form.getByRole('button', { name: 'Send' }).click()
 
-  await expect(page.locator('main .comments-sent')).toHaveText('Thank you. Your comment will appear here once I have approved it.')
+  await expect(page.locator('main .comments-sent')).toHaveText(PUBLISHED)
   await expect(page.locator('main .comment-form')).toHaveCount(0)
+  await expect(page.locator('main .comment .comment-text')).toHaveText(['A made-up comment.'])
+  expect(gets.count).toBe(2)
   expect(sent).toEqual([{ slug: first.slug, name: 'Erika Muster', text: 'A made-up comment.', website: '' }])
+})
+
+test('a comment a rule holds back says it waits for review, and the list is not reloaded', async ({ page }) => {
+  const gets = answerLists(page, [[]])
+  answerPosts(page, 'pending')
+  await page.goto(`/blog/${first.slug}`)
+
+  const form = await fillForm(page, 'Erika Muster', 'See www.example.test')
+  await form.getByRole('button', { name: 'Send' }).click()
+
+  await expect(page.locator('main .comments-sent')).toHaveText(HELD)
+  await expect(page.locator('main .comment')).toHaveCount(0)
+  expect(gets.count).toBe(1)
 })
 
 test('the form keeps to the server limits and sends nothing empty', async ({ page }) => {
@@ -116,7 +147,7 @@ test('the honeypot is hidden from people, and a bot that fills it gets the same 
   const form = await fillForm(page, 'Bot', 'Buy now')
   await form.getByRole('button', { name: 'Send' }).click()
 
-  await expect(page.locator('main .comments-sent')).toHaveText('Thank you. Your comment will appear here once I have approved it.')
+  await expect(page.locator('main .comments-sent')).toHaveText(PUBLISHED)
   expect(sent).toEqual([{ slug: first.slug, name: 'Bot', text: 'Buy now', website: 'https://spam.example' }])
 })
 

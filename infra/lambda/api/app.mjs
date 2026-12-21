@@ -1,3 +1,4 @@
+import { holdReason } from './moderation.mjs'
 import { describeVisitor } from './visitor.mjs'
 
 // Small on purpose: no body is ever bigger than this, and the limit keeps the tables from becoming
@@ -88,18 +89,21 @@ async function exitVisit (event, store, now) {
 
 async function postComment (event, store, now) {
   const body = readJson(event, MAX_COMMENT_BODY, ['slug', 'name', 'text', 'website'])
-  // The form's hidden honeypot (#125): only a bot fills it. It gets the same answer as a person, so
+  // The form's hidden honeypot (#125): only a bot fills it. It gets the answer most people get, so
   // it cannot tell that its comment was dropped.
-  if (body.website) return reply(202, { status: 'pending' })
-  await store.putComment({
+  if (body.website) return reply(202, { status: 'approved' })
+  const comment = {
     slug: required(body.slug, SLUG, 'slug'),
     // A random suffix keeps two comments in the same millisecond from overwriting each other.
     createdAt: `${now().toISOString()}#${Math.random().toString(36).slice(2, 8)}`,
     name: text(body.name, 80, 'name'),
-    text: text(body.text, 2000, 'text'),
-    status: 'pending'
-  })
-  return reply(202, { status: 'pending' })
+    text: text(body.text, 2000, 'text')
+  }
+  // Live at once unless a rule holds it back for the owner (#213, moderation.mjs).
+  const reason = holdReason(comment)
+  const status = reason ? 'pending' : 'approved'
+  await store.putComment({ ...comment, status, holdReason: reason })
+  return reply(202, { status })
 }
 
 async function listComments (event, store) {

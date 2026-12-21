@@ -1,10 +1,11 @@
 import { fileURLToPath } from 'url'
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig, loadEnv, searchForWorkspaceRoot } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vuetify from 'vite-plugin-vuetify'
 import { blogPlugin } from './blog.js'
 
 const SRC = fileURLToPath(new URL('./src', import.meta.url))
+const MODERATION = fileURLToPath(new URL('../infra/lambda/api/moderation.mjs', import.meta.url))
 
 // `build:staging` sets both (#129): the GitHub Pages copy lives under /CVHost/ and carries the staging
 // marks of index.html. Without them the build is the production one at '/'.
@@ -50,7 +51,10 @@ export default defineConfig(({ mode }) => ({
   },
   server: {
     port: 8080,
-    allowedHosts: true
+    allowedHosts: true,
+    // The default list, plus the one file outside frontend/ that src/fakeApi.js imports (#213): the
+    // comment rules of the Lambda. Not the whole repo, so the dev server serves nothing else from it.
+    fs: { allow: [searchForWorkspaceRoot(process.cwd()), MODERATION] }
   }
 }))
 
