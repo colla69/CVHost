@@ -32,12 +32,12 @@ role would have created the apex record under a new id while the old one still h
 | Stack outputs that `deploy.sh` reads (`BucketName`, `DistributionId`, …) | `site-stack.ts` |
 | Records beyond the two stacks | `zone-records.txt`; empty on purpose, its header says why |
 
-## The backend (decided 2026-12-15, built in #121, not deployed)
+## The backend (decided 2026-12-15, built in #121, deployed 2026-12-16)
 
 The owner decided in #120 to add one backend: a Lambda behind CloudFront at `/api/*`, with DynamoDB,
 for visitor analytics and blog comments. #121 built it as the `CvHostApi` stack (`lib/api-stack.ts`,
-code in `lambda/api/`, resources and the go-live steps in `README.md`). Until the owner deploys it
-and sets `apiOriginDomain` in `cdk.json`, the diagram above is the whole live setup. The boundary:
+code in `lambda/api/`, resources and the go-live steps in `README.md`). The owner deployed it on
+2026-12-16 and set `apiOriginDomain` in `cdk.json` (`7298671`), so `/api/*` on the site reaches it. The boundary:
 
 - One function, one CloudFront behavior (`/api/*`, caching disabled), and DynamoDB: two tables,
   `Visits` and `Comments`, as #121 asked. No server, no container, no VPC. `Visits` has three
@@ -120,7 +120,7 @@ random suffix), `name` (up to 80 characters), `text` (up to 2000) and `status` (
 The form also sends `website`, a hidden honeypot: when it is filled, the Lambda answers `202` like for
 a real comment and stores nothing. Only `approved` comments are served back, as name, text and time.
 
-### The admin API (#173, built 2026-12-16, not deployed)
+### The admin API (#173, built and deployed 2026-12-16)
 
 The owner decided on 2026-12-16 to read the statistics and moderate comments on an `/admin` page.
 The page is public code (a separate issue). Only the data is locked: `/api/admin/*` answers `401`

@@ -2,7 +2,7 @@
 
 The whole application: the Vue app in `src/`, and everything it serves in `public/`. It is an SPA whose
 pages and content are static, so a "feature" is usually a component or a data edit. Its one backend, a
-Lambda at `/api/*` for visitor analytics and blog comments, is built (#121) but not deployed yet; what
+Lambda at `/api/*` for visitor analytics and blog comments, is built (#121) and live since 2026-12-16; what
 the frontend may send it, and what it may not read from the browser, is in `infra/CLAUDE.md`. Call it
 with `fetch` or `navigator.sendBeacon`, no client library. What a newcomer gets wrong first:
 every text exists in three languages, and the content lives in JSON, not in markup.
@@ -36,9 +36,8 @@ page and uses every pattern: `COPY`/`pick`, both content files, `NOW`. For
 flow and PKCE, by hand with `fetch` and `crypto.subtle`, no auth library. It keeps the access token in
 `sessionStorage` under `lg-admin-*`, the one place the site stores something for a sign-in, and drops it
 on sign-out and on a 401. The refresh token is not kept, so a session lasts the token's hour.
-`VITE_ADMIN_LOGIN_DOMAIN` and `VITE_ADMIN_CLIENT_ID` come from `.env.production`. **The client id is
-empty until `CvHostApi` is deployed**: copy the `AdminClientId` output there, or the page says sign-in
-is not set up. `npm run serve` does not load that file. With the fake on (staging, the dev server) the
+`VITE_ADMIN_LOGIN_DOMAIN` and `VITE_ADMIN_CLIENT_ID` come from `.env.production`. The client id is the
+`AdminClientId` output of `CvHostApi`; while it is empty, the page says sign-in is not set up. `npm run serve` does not load that file. With the fake on (staging, the dev server) the
 page skips the sign-in and `src/fakeApi.js` answers with sample data. Names and texts of comments come
 from strangers: plain `{{ }}`, never `v-html`. `tests/e2e/admin.spec.js` answers `/api/admin` itself.
 
