@@ -92,11 +92,13 @@ test('country, browser and device count visits, each from its first view', async
 })
 
 // #206. long-post has 460 words: 2 minutes at 230 a minute, so a read is 60% of that, 72 s. short-post
-// has 50, under the 30 s floor. The bot view and the view with no exit beacon are left out of the
-// time, read and bounce figures; the view without a beacon still counts as a view.
+// has 50, about 8 s, so the 30 s floor applies and its 20 s view is no read. quiet-post's one view has
+// no exit beacon. The bot view and the views with no exit beacon are left out of the time, read and
+// bounce figures; a view without a beacon still counts as a view.
 const POST_INDEX = [
   { slug: 'long-post', title: 'Long', date: '2026-12-01', summary: 's', words: 460, readingMinutes: 3 },
-  { slug: 'short-post', title: 'Short', date: '2026-12-02', summary: 's', words: 50, readingMinutes: 1 }
+  { slug: 'short-post', title: 'Short', date: '2026-12-02', summary: 's', words: 50, readingMinutes: 1 },
+  { slug: 'quiet-post', title: 'Quiet', date: '2026-12-03', summary: 's', words: 300, readingMinutes: 2 }
 ]
 const blogView = (id, path, visibleMs, extra = {}) =>
   ({ id, visitId: 'visit-' + id, day: '2026-12-10', enterAt: '2026-12-10T10:00:00.000Z', path, country: 'DE', browser: 'Firefox', os: 'Linux', device: 'desktop', bot: false, visibleMs, ...extra })
@@ -107,7 +109,8 @@ const READING_VISITS = [
   blogView('4', '/blog/long-post', 100000, { referrer: 'b.example' }),
   blogView('5', '/blog/long-post', undefined, { referrer: 'c.example' }),
   blogView('6', '/blog/long-post', 1000, { bot: true }),
-  blogView('7', '/blog/short-post', undefined),
+  blogView('7', '/blog/short-post', 20000),
+  blogView('9', '/blog/quiet-post', undefined),
   blogView('8', '/', 2000)
 ]
 
@@ -121,7 +124,7 @@ test('the reading table gives each post its median time, read rate, bounce rate 
   await page.getByRole('button', { name: 'Show' }).click()
 
   const posts = page.locator('[data-post]')
-  await expect(posts).toHaveCount(2)
+  await expect(posts).toHaveCount(3)
   const long = page.locator('[data-post="long-post"]')
   await expect(long.locator('[data-figure="views"]')).toHaveText('5')
   // 5, 60, 80 and 100 s: the median is 70 s.
@@ -132,11 +135,16 @@ test('the reading table gives each post its median time, read rate, bounce rate 
   await expect(long.locator('[data-figure="referrers"]')).toHaveText('example.org 2, a.example 1, b.example 1')
 
   const short = page.locator('[data-post="short-post"]')
-  await expect(short.locator('[data-figure="views"]')).toHaveText('1')
-  await expect(short.locator('[data-figure="median"]')).toHaveText('– (0 measured)')
-  await expect(short.locator('[data-figure="read"]')).toHaveText('–')
-  await expect(short.locator('[data-figure="bounce"]')).toHaveText('–')
-  await expect(short.locator('[data-figure="referrers"]')).toHaveText('None')
+  await expect(short.locator('[data-figure="median"]')).toHaveText('0:20 (1 measured)')
+  await expect(short.locator('[data-figure="read"]')).toHaveText('0%')
+  await expect(short.locator('[data-figure="bounce"]')).toHaveText('0%')
+
+  const quiet = page.locator('[data-post="quiet-post"]')
+  await expect(quiet.locator('[data-figure="views"]')).toHaveText('1')
+  await expect(quiet.locator('[data-figure="median"]')).toHaveText('– (0 measured)')
+  await expect(quiet.locator('[data-figure="read"]')).toHaveText('–')
+  await expect(quiet.locator('[data-figure="bounce"]')).toHaveText('–')
+  await expect(quiet.locator('[data-figure="referrers"]')).toHaveText('None')
 })
 
 test('the reading table fits a 320px screen', async ({ page }) => {
@@ -148,7 +156,7 @@ test('the reading table fits a 320px screen', async ({ page }) => {
   await page.locator('input[type="date"]').first().fill('2026-12-10')
   await page.locator('input[type="date"]').nth(1).fill('2026-12-10')
   await page.getByRole('button', { name: 'Show' }).click()
-  await expect(page.locator('[data-post]')).toHaveCount(2)
+  await expect(page.locator('[data-post]')).toHaveCount(3)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
 })
 
