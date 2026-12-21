@@ -47,4 +47,13 @@ site's own rules page says otherwise, it wins.
 ## AI Lounge
 
 - **tag:** `ailounge`
-- **Where:** link not given yet. Ask the owner, and write it here with the audience and format.
+- **Where:** https://ai.lounge.ai, a community of AI founders and builders (about 20,000 members on
+  2026-12-21, by its front page). Posting needs the owner's login, so its posting format was not
+  seen: ask the owner where on the site the post goes (the feed, a profile, news) and write it here.
+- **Audience:** founders and builders shipping AI products. They care about what was built, what it
+  does for its users, and what it taught the builder, not about the tooling for its own sake.
+- **Fits:** posts about building something with AI agents, or lessons from shipping. Skip posts that
+  only interest Claude users.
+- **Format:** until the owner says otherwise, one catchy line on what was built or learned, then the
+  link. No hype: the front page is full of revenue figures, and the owner has none to show, so don't
+  play that game.
