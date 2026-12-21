@@ -51,14 +51,16 @@ views in the range still gets a card.
 ## Visitor tracking
 
 Since #122 every page view sends two beacons (`navigator.sendBeacon`) to the Lambda: `POST /api/visit/enter`
-with `{ id, visitId, path, referrer }` when a route is entered (the first load included), and `POST /api/visit/exit`
+with `{ id, visitId, path, referrer, from }` when a route is entered (the first load included), and `POST /api/visit/exit`
 with `{ id, visibleMs }`, plus `maxScroll` on a blog post (#207: the deepest quarter of the `<article>` on
 screen, 0 to 100), when the view ends: on a route change, when the tab is hidden, or on `pagehide`,
 whichever comes first. `id` is a random UUID kept in a variable, never stored on the device. `visitId`
 is one more, made once per page load and sent with every view of it, so the dashboard counts a visit
 per page load (#189); a reload or a new tab starts a new one. `visibleMs`
 counts only the time the tab was in front. `referrer` is the host of an outside site, on the first view
-only. The Lambda rejects any other field, so what is sent is exactly the field list in `infra/CLAUDE.md`.
+only. `from` (#215) is the `?from=` tag of a link the owner shared, also on the first view only, and
+sent only when it matches `^[a-z0-9-]{1,32}$`; every other query parameter is dropped (decision 7 in
+`infra/CLAUDE.md`). The Lambda rejects any other field, so what is sent is exactly the field list in `infra/CLAUDE.md`.
 A tab that is hidden and comes back starts a new view, because the Lambda takes one exit per view. A tab
 opened in the background sends its enter only when it first comes to the front.
 
