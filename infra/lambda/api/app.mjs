@@ -10,6 +10,9 @@ const VIEW_ID = /^[A-Za-z0-9-]{8,64}$/
 const PAGE_PATH = /^\/[A-Za-z0-9/._~-]{0,199}$/
 const HOST = /^[a-z0-9]([a-z0-9-]{0,62}\.)*[a-z0-9-]{1,63}$/
 const SLUG = /^[a-z0-9][a-z0-9-]{0,99}$/
+// The ?from= tag on a link the owner shared (#215). frontend/src/tracking.js checks the same pattern
+// and sends nothing otherwise, so a link cannot carry free text into the table. Keep the two in step.
+const SOURCE = /^[a-z0-9-]{1,32}$/
 const MAX_VISIBLE_MS = 7 * 24 * 3600 * 1000
 // Quarters only (#207): a finer value would say more about one reader than the dashboard needs.
 const SCROLL_STEPS = [0, 25, 50, 75, 100]
@@ -57,7 +60,7 @@ export function createHandler ({ store, now, verifier }) {
 }
 
 async function enterVisit (event, store, now) {
-  const body = readJson(event, MAX_VISIT_BODY, ['id', 'visitId', 'path', 'referrer'])
+  const body = readJson(event, MAX_VISIT_BODY, ['id', 'visitId', 'path', 'referrer', 'from'])
   const enteredAt = now().toISOString()
   const id = required(body.id, VIEW_ID, 'id')
   const visit = {
@@ -68,6 +71,7 @@ async function enterVisit (event, store, now) {
     enterAt: enteredAt,
     day: enteredAt.slice(0, 10),
     referrer: optional(typeof body.referrer === 'string' ? body.referrer.toLowerCase() : body.referrer, HOST, 'referrer'),
+    source: optional(body.from, SOURCE, 'from'),
     ...describeVisitor(event.headers ?? {})
   }
   const created = await store.putVisit(visit)
