@@ -41,13 +41,15 @@ on sign-out and on a 401. The refresh token is not kept, so a session lasts the 
 page skips the sign-in and `src/fakeApi.js` answers with sample data. Names and texts of comments come
 from strangers: plain `{{ }}`, never `v-html`. `tests/e2e/admin.spec.js` answers `/api/admin` itself.
 The reading table per blog post (#206, `readingByPost` in `src/admin/stats.js`) uses `visibleMs` and the
-`words` that `blog.js` writes into `posts/index.json`; its thresholds are named constants there.
+`words` that `blog.js` writes into `posts/index.json`; its thresholds are named constants there. Its
+"Reached the end" share (#207) counts the views whose `maxScroll` is 100, out of those that have one.
 
 ## Visitor tracking
 
 Since #122 every page view sends two beacons (`navigator.sendBeacon`) to the Lambda: `POST /api/visit/enter`
 with `{ id, visitId, path, referrer }` when a route is entered (the first load included), and `POST /api/visit/exit`
-with `{ id, visibleMs }` when the view ends: on a route change, when the tab is hidden, or on `pagehide`,
+with `{ id, visibleMs }`, plus `maxScroll` on a blog post (#207: the deepest quarter of the `<article>` on
+screen, 0 to 100), when the view ends: on a route change, when the tab is hidden, or on `pagehide`,
 whichever comes first. `id` is a random UUID kept in a variable, never stored on the device. `visitId`
 is one more, made once per page load and sent with every view of it, so the dashboard counts a visit
 per page load (#189); a reload or a new tab starts a new one. `visibleMs`

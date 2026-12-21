@@ -62,6 +62,8 @@
                 <dd class="lg-tnum" data-figure="read">{{ percent(post.readRate) }}</dd>
                 <dt>{{ t.bounceRate }}</dt>
                 <dd class="lg-tnum" data-figure="bounce">{{ percent(post.bounceRate) }}</dd>
+                <dt>{{ t.reachedEnd }}</dt>
+                <dd class="lg-tnum" data-figure="end">{{ percent(post.endRate) }} <span class="measured">{{ t.measured(post.scrollMeasured) }}</span></dd>
                 <dt>{{ t.postReferrers }}</dt>
                 <dd data-figure="referrers">{{ post.referrers.length ? post.referrers.map(r => r.key + ' ' + r.count).join(', ') : t.none }}</dd>
               </dl>
@@ -134,6 +136,7 @@ const COPY = {
     measured: n => '(' + n + ' measured)',
     readRate: 'Read',
     bounceRate: 'Left within 10 s',
+    reachedEnd: 'Reached the end',
     postReferrers: 'Top referrers',
     commentsHeading: 'Comments waiting',
     noPending: 'No comment is waiting.',
@@ -171,6 +174,7 @@ const COPY = {
     measured: n => '(' + n + ' gemessen)',
     readRate: 'Gelesen',
     bounceRate: 'Innerhalb von 10 s verlassen',
+    reachedEnd: 'Bis zum Ende gescrollt',
     postReferrers: 'Häufigste verweisende Websites',
     commentsHeading: 'Wartende Kommentare',
     noPending: 'Kein Kommentar wartet.',
@@ -208,6 +212,7 @@ const COPY = {
     measured: n => '(' + n + ' misurate)',
     readRate: 'Lette',
     bounceRate: 'Uscite entro 10 s',
+    reachedEnd: 'Arrivate alla fine',
     postReferrers: 'Principali siti di provenienza',
     commentsHeading: 'Commenti in attesa',
     noPending: 'Nessun commento in attesa.',

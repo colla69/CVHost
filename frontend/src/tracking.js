@@ -13,6 +13,11 @@
 // starts a new visit. Nothing is stored on the device for it: no sessionStorage, no localStorage,
 // no cookie.
 //
+// On a blog post the exit beacon also carries maxScroll (#207, owner decision of 2026-12-21): how far
+// down the article the reader got, as 0, 25, 50, 75 or 100. It is measured against the <article>, not
+// the page, so the comments and the footer below it do not count, and it is kept in the view's
+// variable only, like the id.
+//
 // The owner's own visits stay out: localStorage key 'lg-notrack' set means nothing is sent. A sign-in
 // to /admin sets it on that browser (#188); elsewhere the owner sets it by hand in the console.
 // Automated browsers (navigator.webdriver) send nothing either. The staging copy and the dev server
@@ -20,6 +25,7 @@
 
 export const NO_TRACK_KEY = 'lg-notrack'
 const ENDPOINT = '/api/visit/'
+const BLOG_POST = /^\/blog\/[^/]+$/
 
 // Guarded, because an old browser without randomUUID must still load the module; trackingPossible
 // then turns tracking off.
@@ -41,6 +47,7 @@ export default function trackVisits (router) {
     else if (!view) startView(router.currentRoute.value.path)
   }))
   window.addEventListener('pagehide', safely(endView))
+  window.addEventListener('scroll', safely(measureScroll), { passive: true })
 }
 
 function trackingPossible () {
@@ -53,6 +60,7 @@ function trackingPossible () {
 function startView (path) {
   if (document.visibilityState === 'hidden') return
   view = { id: crypto.randomUUID(), path, visibleSince: performance.now() }
+  view.blogPost = BLOG_POST.test(path)
   send('enter', { id: view.id, visitId, path, referrer })
   referrer = undefined
 }
@@ -60,8 +68,23 @@ function startView (path) {
 function endView () {
   if (!view) return
   const visibleMs = Math.round(performance.now() - view.visibleSince)
-  send('exit', { id: view.id, visibleMs })
+  // Measured once more here: a post shorter than the window is read without a single scroll.
+  measureScroll()
+  send('exit', { id: view.id, visibleMs, maxScroll: view.maxScroll })
   view = null
+}
+
+// The share of the article above the bottom of the window, rounded down to a quarter. JSON drops
+// maxScroll while it is undefined: other pages, and a post that never showed (an unknown slug, a
+// failed fetch, a reader who left before it loaded), send none, so 0 always means a post was seen.
+function measureScroll () {
+  if (!view || !view.blogPost) return
+  const article = document.querySelector('article')
+  if (!article) return
+  const box = article.getBoundingClientRect()
+  const seen = box.height > 0 ? (window.innerHeight - box.top) / box.height : 0
+  const quarter = Math.floor(Math.min(Math.max(seen, 0), 1) * 4) * 25
+  view.maxScroll = Math.max(view.maxScroll ?? 0, quarter)
 }
 
 // Read at every send, so setting the key takes effect without a reload.

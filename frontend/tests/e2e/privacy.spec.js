@@ -8,6 +8,7 @@ const STORED_FIELDS = [
   'Arrival time',
   'Leaving time',
   'Visible time',
+  'Scroll depth',
   'Referring site',
   'Browser, operating system and device type',
   'Bot',

@@ -116,6 +116,15 @@ const STORED_FIELDS = [
     }
   },
   {
+    id: 'scroll',
+    name: { en: 'Scroll depth', de: 'Scrolltiefe', it: 'Profondità di scorrimento' },
+    detail: {
+      en: 'On a blog post only: how far down the post you scrolled, as 0, 25, 50, 75 or 100 percent, worked out in your browser and sent when you leave.',
+      de: 'Nur bei einem Blogbeitrag: wie weit Sie im Beitrag nach unten gescrollt haben, als 0, 25, 50, 75 oder 100 Prozent, in Ihrem Browser ermittelt und beim Verlassen gesendet.',
+      it: 'Solo per un articolo del blog: fin dove Lei ha fatto scorrere l’articolo, come 0, 25, 50, 75 o 100 per cento, calcolato nel Suo browser e inviato quando Lei lascia la pagina.'
+    }
+  },
+  {
     id: 'referrer',
     name: { en: 'Referring site', de: 'Verweisende Website', it: 'Sito di provenienza' },
     detail: {
