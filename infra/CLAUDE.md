@@ -131,7 +131,8 @@ name, text and time. `frontend/src/fakeApi.js` imports the same rules file.
 
 **Daily digest (#213):** `CommentDigestFunction`, run by an EventBridge rule at 07:00 UTC, counts the
 `pending` rows on `byStatus` (a count query, never a scan) and, when there is at least one, mails the
-count and the `/admin` link through the SNS topic `CommentAlerts`, to the `BudgetEmail` address. No
+count and the `/admin` link through the SNS topic `CommentAlerts`, to the address in the stack parameter `CommentAlertEmail` (its own parameter, not
+`BudgetEmail`, so the cost alerts and the digest can go to different inboxes). No
 comment text goes in the mail. It is a second function beside the API one, so the public function has
 no publish right. SNS sends a confirmation mail after the first deploy; the owner clicks it once.
 

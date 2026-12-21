@@ -212,11 +212,18 @@ export class ApiStack extends cdk.Stack {
 
     // The daily mail about held comments (#213). Through SNS, not AWS Budgets like the alert above,
     // so it is new: after the first deploy SNS mails a confirmation link that the owner must click
-    // once (README.md). It goes to the BudgetEmail address, so no new parameter is needed.
+    // once (README.md). Its own parameter, not BudgetEmail: the owner named a separate recipient on
+    // #213, and changing BudgetEmail replaces the budget and moves the cost alerts too.
+    //   cdk deploy CvHostApi --parameters CvHostApi:CommentAlertEmail=<address>
+    const commentAlertEmail = new cdk.CfnParameter(this, 'CommentAlertEmail', {
+      type: 'String',
+      description: 'Address that gets the daily mail when blog comments wait for review',
+      noEcho: true
+    })
     const commentAlerts = new sns.Topic(this, 'CommentAlerts', {
       displayName: 'CVHost comments'
     })
-    commentAlerts.addSubscription(new subscriptions.EmailSubscription(budgetEmail.valueAsString))
+    commentAlerts.addSubscription(new subscriptions.EmailSubscription(commentAlertEmail.valueAsString))
 
     // Its own small function, so the public API function gets no right to publish.
     const digestLogGroup = new logs.LogGroup(this, 'DigestLogs', {
