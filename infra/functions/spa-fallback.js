@@ -8,7 +8,8 @@
 //    old cv. links still land on the same page. Only the hosts listed in REDIRECT_HOSTS redirect,
 //    so the distribution's own *.cloudfront.net name keeps serving the site, which
 //    is how a fresh build gets checked before a cutover. The query string is
-//    dropped; nothing on this site reads one.
+//    dropped, except a valid ?from= tag (#215): the analytics read it, and a
+//    shared link on cv. would lose it otherwise.
 //
 // 2. SPA fallback. vue-router runs in createWebHistory mode, so /qualifications
 //    is a real URL that S3 has no object for. Without this the edge returns S3's
@@ -33,16 +34,20 @@ var SITE_DOMAIN = '__SITE_DOMAIN__'
 var REDIRECT_HOSTS = __REDIRECT_HOSTS__
 // The slug rule of frontend/blog.js; a trailing slash is allowed.
 var BLOG_POST = /^\/blog\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/
+// SOURCE in infra/lambda/api/app.mjs and the check in frontend/src/tracking.js.
+var SOURCE = /^[a-z0-9-]{1,32}$/
 
 function handler(event) {
   var request = event.request
   var host = request.headers.host ? request.headers.host.value.toLowerCase() : ''
 
   if (REDIRECT_HOSTS.indexOf(host) !== -1) {
+    var from = request.querystring && request.querystring.from ? request.querystring.from.value : ''
+    var query = SOURCE.test(from) ? '?from=' + from : ''
     return {
       statusCode: 301,
       statusDescription: 'Moved Permanently',
-      headers: { location: { value: 'https://' + SITE_DOMAIN + request.uri } }
+      headers: { location: { value: 'https://' + SITE_DOMAIN + request.uri + query } }
     }
   }
 

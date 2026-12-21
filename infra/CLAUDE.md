@@ -87,6 +87,7 @@ relying on a "yes".
 | Visible time | Only if the exit time holds | Summed on the device from `visibilitychange` | **Uncertain**, and less sure than the exit time: the value is measured on the device. If in doubt, drop it |
 | Scroll depth | Blog posts only, as `maxScroll`: 0, 25, 50, 75 or 100, the deepest quarter of the post's `<article>` that was on screen | Measured on the device from `scroll` events and sent with the exit beacon (`frontend/src/tracking.js`), kept in a variable only | **Uncertain**, as for the visible time: the value is measured on the device. The owner accepted that (decision 6). Quarters only, so the value says no more than "how far did they read" |
 | Referring site | Domain only, never the full URL | `document.referrer`, cut to the host before sending | Art. 6(1)(f) for the domain. A full URL can carry personal data in its path or query, so minimisation rules it out. **Uncertain** whether reading `document.referrer` with a script is access under § 25 |
+| Source tag (`from`) | Yes, as `source`: the `from` query parameter only, matching `^[a-z0-9-]{1,32}$`, on the first view of a page load. Any other value sends nothing; every other query parameter is still dropped | The page URL the visitor opened (`location.search`), read in `frontend/src/tracking.js` and kept in a variable only. The Lambda checks the same pattern (`SOURCE` in `lambda/api/app.mjs`) | Art. 6(1)(f). The tag is the owner's own link, not something the visitor typed, and the pattern keeps free text out. Added on 2026-12-21 (#215), decision 7. **Uncertain**, as for the referrer, whether a script reading the URL counts as access under § 25 |
 | Browser, OS, device class | Yes, as coarse classes (`Firefox`, `Android`, `mobile`) | Parsed in the Lambda from the `User-Agent` header the beacon carries anyway | Art. 6(1)(f). Fairly sure: the header is sent without a script reading anything |
 | Bot flag, and for a bot its reason | Yes: `bot` (true/false) and `botReason`, the fragment of the user agent that matched, at most 64 characters | Parsed in the Lambda from the `User-Agent` header (`describeVisitor` in `lambda/api/visitor.mjs`) | Art. 6(1)(f), as for the browser class. Marked, never dropped, so a dashboard can hide bot rows. Added to this table on 2026-12-16 (PR #159): the privacy page lists it |
 | Raw user agent | No | – | Not needed once parsed, and fine-grained enough to help fingerprint a visitor. Minimisation says drop it |
@@ -114,6 +115,15 @@ relying on a "yes".
 5. **Comments:** their field list belongs to #125, not to this section.
 6. **Scroll depth** (2026-12-21, #207): kept, as the table above describes it. The owner accepts the
    same § 25 TDDDG uncertainty as for the visible time and decision 0.
+7. **Source tag** (2026-12-21, #215): links the owner shares carry `?from=<tag>`, because Discord and
+   phone apps often send no referrer. The analytics keep `from`, and only `from`, as the table above
+   describes it. The code holds no list of allowed tags: the release skill picks them. Tags in use
+   when this was written, for reference: `hn`, `reddit-claudeai`, `discord`, `linkedin`, `ailounge`.
+   The `CvHostApi` Lambda must be deployed before the site, because the old Lambda answers `400` to
+   the unknown `from` field and that view is lost. The `cv.`/`www.` 301 in `functions/spa-fallback.js`
+   keeps a valid `from` and drops the rest of the query, so an old `cv.` link keeps its tag once
+   `CvHostSite` is deployed. CloudFront's `CACHING_OPTIMIZED` leaves the query out of the cache key,
+   so every tag gets the same cached page.
 
 ### What a comment stores (#125)
 
