@@ -13,8 +13,8 @@ site's own rules page says otherwise, it wins.
   without a technical core.
 - **Format:** a title only, at most 80 characters, no marketing words, no clickbait, no emoji.
   Use "Show HN: …" only when the post links something people can try right now (a public repo or
-  tool). Then also draft a first comment from the owner: two to four sentences on why he built it
-  and what he learned.
+  tool). Then also draft a first comment from the owner: two to four sentences on why the owner
+  built it and what they learned.
 - **Note:** one shot per post. A weekday morning, US Eastern time, gets the most readers.
 
 ## Reddit, r/ClaudeAI
