@@ -39,7 +39,7 @@ for visitor analytics and blog comments. #121 built it as the `CvHostApi` stack 
 code in `lambda/api/`, resources and the go-live steps in `README.md`). The owner deployed it on
 2026-12-16 and set `apiOriginDomain` in `cdk.json` (`7298671`), so `/api/*` on the site reaches it. The boundary:
 
-- One function, one CloudFront behavior (`/api/*`, caching disabled), and DynamoDB: two tables,
+- One public function (plus, since #213, the scheduled comment digest, which has no URL), one CloudFront behavior (`/api/*`, caching disabled), and DynamoDB: two tables,
   `Visits` and `Comments`, as #121 asked. No server, no container, no VPC. `Visits` has three
   indexes, all sorted by `enterAt`: `byPath`, `byDay` and `byVisit` (one visit's views, #189).
   DynamoDB adds one index per deploy.
@@ -118,10 +118,22 @@ relying on a "yes".
 ### What a comment stores (#125)
 
 One row in `Comments` per comment: `slug` (the post), `createdAt` (the server's ISO time plus a short
-random suffix), `name` (up to 80 characters), `text` (up to 2000) and `status` (`pending`, then
-`approved` or `rejected` by the owner). No IP address, no user agent, nothing else from the request.
-The form also sends `website`, a hidden honeypot: when it is filled, the Lambda answers `202` like for
-a real comment and stores nothing. Only `approved` comments are served back, as name, text and time.
+random suffix), `name` (up to 80 characters), `text` (up to 2000) and `status`. No IP address, no user agent,
+nothing else from the request. Since #213 (2026-12-21) a comment is `approved` at once unless a rule
+in `lambda/api/moderation.mjs` holds it: a link (`http`, `www.`, `word.tld` for a short TLD list), a
+word from a short EN/DE/IT blocklist, a text mostly of one character, or a text mostly of non-letters.
+A held comment is `pending` with `holdReason` (`link`, `blocked-word`, `repeated-character`,
+`non-letters`) until the owner approves or rejects it. No duplicate-text rule: no index on the text
+answers it without a scan. The `202` reply carries `{ status }` so the form can say which. The form
+also sends `website`, a hidden honeypot: when it is filled, the Lambda answers `202` with `approved`,
+the answer most real comments get, and stores nothing. Only `approved` comments are served back, as
+name, text and time. `frontend/src/fakeApi.js` imports the same rules file.
+
+**Daily digest (#213):** `CommentDigestFunction`, run by an EventBridge rule at 07:00 UTC, counts the
+`pending` rows on `byStatus` (a count query, never a scan) and, when there is at least one, mails the
+count and the `/admin` link through the SNS topic `CommentAlerts`, to the `BudgetEmail` address. No
+comment text goes in the mail. It is a second function beside the API one, so the public function has
+no publish right. SNS sends a confirmation mail after the first deploy; the owner clicks it once.
 
 ### The admin API (#173, built and deployed 2026-12-16)
 
@@ -145,7 +157,7 @@ unless the request carries `Authorization: Bearer <access token>` from the admin
   - `GET /api/admin/visits?from=YYYY-MM-DD&to=YYYY-MM-DD`: the raw visit rows of those UTC days,
     both ends included, at most 31 days. One query per day on the `byDay` index, never a scan.
   - `GET /api/admin/comments?status=pending|approved|rejected` (default `pending`): full rows, with
-    the `createdAt` suffix that approve and reject need. Read from the `byStatus` index on `Comments`.
+    the `createdAt` suffix that approve and reject need, and `holdReason` on a held one (#213). Read from the `byStatus` index on `Comments`.
   - `POST /api/admin/comments/approve` and `/reject`, body `{"slug": …, "createdAt": …}`: the same
     status change as `scripts/comments.py`. `404` when there is no such comment.
 - **CloudFront** forwards `Authorization` on `/api/*` through a custom cache policy `ApiCache`
