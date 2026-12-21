@@ -27,13 +27,26 @@ site's own rules page says otherwise, it wins.
   body text with the link. The subreddit wants a post flair: suggest one.
 - **Note:** Reddit dislikes accounts that only post their own links.
 
-## Discord
+## Discord, the official Claude server
 
 - **tag:** `discord`
-- **Server and channel:** not chosen yet. Ask the owner, and write the answer here.
-- **Audience:** depends on the server.
-- **Format:** two or three casual lines and the link. Discord apps often send no referrer, so the
-  tag is the only way this traffic shows up.
+- **Audience:** Claude users, about 150,000 members (2026-12-21). Discord apps often send no
+  referrer, so the tag is the only way this traffic shows up.
+- **Channels:** pick **one** per post by its content, never several (cross-posting reads as spam).
+  The list comes from the owner's screenshot of 2026-12-21. The forum channels need a post title
+  and a body; the chat channels take a message.
+  - `#built-with-claude` (Projects, forum): something the owner built with Claude that people can
+    look at or try. The default for project posts.
+  - `#agent-skills` (Projects, forum): posts about skills, plugins or agent setups. It looked greyed
+    out in the screenshot, so it may be muted or read-only: ask the owner before choosing it.
+  - `#mcp` (Projects, forum): posts about MCP servers.
+  - `#claude-code-lounge` (Claude Code, chat): Claude Code posts that are a story or a lesson, not a
+    project to try.
+  - `#ai-discussion` (Community, chat): opinion or thinking about AI in general.
+  - Never post in a questions or help channel (`#claude-questions`, `#community-help`,
+    `#claude-code-questions`, `#api-cli-questions`), nor in `#general-chat` or `#claude-lounge`.
+- **Format:** a forum post gets a plain title (what it is, not hype) and two or three casual lines
+  plus the link. A chat message gets two or three casual lines and the link.
 
 ## LinkedIn
 
