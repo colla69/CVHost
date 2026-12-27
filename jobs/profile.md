@@ -19,6 +19,16 @@ Decided with the owner on 2026-09-28.
   quarter), permanent or freelance. 3 or more days a week, or the office in any other city, stays
   `onsite`. A hybrid role scores 1 on `remote`, so at the same fit a fully remote role ranks first. Every
   report shows how often and where the owner would have to be onsite.
+- **Switzerland, explore only** (decided 2026-12-27): the owner wants an idea of what the Swiss market
+  offers, **Ticino preferred** (Lugano, Bellinzona, Locarno, Mendrisio, Chiasso), but anywhere in
+  Switzerland counts. A role located in Switzerland is in scope whether it is remote, hybrid or onsite,
+  in the usual lanes. Record `remote.countries` as `["CH"]` (no `DE`, `EU` or other Germany region,
+  unless the posting really opens it to Germany) and the office city in `remote.office`. These roles are
+  **never shortlisted**: the report lists them in their own section, Ticino first. Score them as usual,
+  with `remote` 0 for onsite and 1 for hybrid. Pay: state the CHF figure in `salary`, and project
+  `pay_estimate` in EUR from Swiss sources (the Lohnrechner of the Swiss Federal Statistical Office,
+  swissdevjobs salary pages); the EUR floor still applies, which Swiss pay almost always clears.
+  Language leverage counts double in Ticino: Italian is the office language there.
 - **Lanes:**
   1. `tech-lead` — tech lead / team lead / lead engineer roles. **No preference over senior IC roles**
      (decided 2026-10-14): a lead title neither adds nor costs points; the label only sorts roles.
@@ -126,6 +136,15 @@ found that way is recorded when it fits a lane, even if its title matched none o
 
 An Italian employer still has to be able to hire from Germany: "remote, Italy only" is `not-germany`.
 
+### Switzerland
+
+Added 2026-12-27 (*Switzerland, explore only*, above). Ticino in Italian, the rest in German or English.
+
+| | Terms |
+| --- | --- |
+| Ticino | `sviluppatore Java Lugano`; `sviluppatore software Ticino`; `tech lead Lugano`; `full stack developer Lugano`; `ingegnere software Bellinzona` / `Mendrisio`; `sviluppatore Java Ticino` + `remoto` |
+| Rest of Switzerland | `Senior Java Entwickler Zürich` / `Bern` / `Basel`; `Tech Lead Schweiz`; `Fullstack Entwickler Java Schweiz`; `Senior Software Engineer Switzerland`; `AI Engineer Zürich` |
+
 ## Scoring
 
 Hard filters first — any one drops the posting, with its `drop_reason`:
@@ -217,6 +236,11 @@ Decided 2026-10-14, when the routine went daily. Every sweep:
   search spent. 7 a night stays inside
   the free plan's 250 searches a month, and the script refuses to go past 240. Log it as source
   `google-jobs`, method `api`, one entry in `queries` per search spent.
+- **Switzerland, 3 queries** (added 2026-12-27): 2 for Ticino and 1 for the rest of Switzerland, with
+  the terms under *Search terms*, *Switzerland*. Use WebSearch on jobs.ch, jobup.ch, swissdevjobs.ch and
+  LinkedIn job pages. `google_jobs.py` always searches from Germany, so it does not serve this
+  section. Arbeitnow page 1 also carries arbeitnow.ch rows: keep the Swiss ones that
+  fit a lane instead of dropping them as `not-germany`.
 - **Retired**, since no posting came of them: Indeed (.de/.it), InfoJobs.it, StepStone and LinkedIn
   aggregate pages through WebSearch. A LinkedIn `/jobs/view/…` link found some other way may still be opened.
 

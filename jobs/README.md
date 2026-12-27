@@ -170,9 +170,13 @@ detail, the report only answers "anything worth my time today?". From top to bot
 3. **Near misses:** kept roles scoring 6 or more, one card each, marked when the posting was not opened.
 4. **AI and vibe coding:** every role in the `ai-eng` lane, apart from the rest (the owner asked for its
    own list on 2026-11-09): shortlisted first, then kept 6+, one card each, then a count of kept below 6.
-   Sections 1–3 and the counts in 5 leave these roles out; the header still counts every role.
-5. **Everything else:** counts of kept below 6, dropped by reason, sources ok and any blocked or failing.
-6. **Open questions** raised by this sweep.
+   Sections 1–3 and the counts in 6 leave these roles out; the header still counts every role.
+5. **Switzerland (explore only):** every kept role in Switzerland that is not open to Germany
+   (`remote.countries` holds `CH` and no Germany region), one card each, Ticino first (an office in
+   Lugano, Bellinzona and the like), then by score. Asked for on 2026-12-27; sections 1–4 leave these
+   roles out, and the header counts them only when there are some.
+6. **Everything else:** counts of kept below 6, dropped by reason, sources ok and any blocked or failing.
+7. **Open questions** raised by this sweep.
 
 ## `postings.jsonl`
 
