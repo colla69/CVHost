@@ -211,6 +211,7 @@ Checked 2026-09-28 from this machine; every sweep also records per-source status
 | HN Who is hiring | `curl 'https://hn.algolia.com/api/v1/search_by_date?tags=story,author_whoishiring&hitsPerPage=3'` → thread id → `…/search?tags=comment,story_<id>&query=remote%20<term>&hitsPerPage=100` | Monthly thread; first line of a comment is usually `Company \| Role \| Location \| Remote` |
 | Employer job boards | WebSearch `site:boards.greenhouse.io`, `site:jobs.lever.co`, `site:jobs.ashbyhq.com`, `site:jobs.personio.de`, `site:join.com` + lane term + remote Germany/EU | Postings straight from the company — the best source for the tech-lead lane |
 | Big boards | WebSearch on LinkedIn job pages, StepStone, XING, Indeed.de, Welcome to the Jungle, Wellfound, EU Remote Jobs, Landing.jobs | Public pages only; many block fetching — then keep the search-result facts and mark `verified: false` |
+| swissdevjobs.ch | `curl https://swissdevjobs.ch/api/jobsLight`, then `…/api/jobWithUrl/<jobUrl>` per match | Switzerland only (added 2026-12-27). About 200 rows with CHF pay stated; the job pages are script-only, so use the API |
 | Freelance | freelancermap.de, GULP, freelance.de, Malt — public listings, via WebSearch or fetch | Not yet checked |
 | Language leverage | WebSearch with the terms above on LinkedIn job pages, StepStone, freelancermap and the employer boards (Greenhouse, Lever, Ashby, Personio, Workable, join.com); plus the description search in every feed | First run 2026-09-28: low yield everywhere; freelancermap found the only real Italian-language engineering project. Indeed returns listing pages only; InfoJobs.it has shut down |
 
@@ -221,6 +222,13 @@ Decided 2026-10-14, when the routine went daily. Every sweep:
 - **Feeds, every day:** Arbeitnow page 1, GermanTechJobs, Himalayas (2–3 lane queries), We Work Remotely
   (both feeds) and the current HN *Who is hiring* thread: one call per source and query, filtered
   locally, repeats skipped as the agent definition says.
+- **swissdevjobs.ch, every day** (added 2026-12-27, the best Swiss source in the first Swiss sweep):
+  one call to `https://swissdevjobs.ch/api/jobsLight`, filtered locally by title, `expLevel` and city
+  (Ticino first), skipping rows already seen. For each match, open
+  `https://swissdevjobs.ch/api/jobWithUrl/<jobUrl>` for the full ad, and drop it when
+  `isDisabledOrOutdated` is true. Its `annualSalaryFrom`/`To` is the stated CHF pay; `redirectJobUrl`
+  is the employer's link. Log it as source `swissdevjobs`, method `api`. These roles go to the
+  Switzerland section.
 - **Mondays only:** Remotive (17 jobs, rarely changes) and Remote OK (untagged feed, titles filtered locally).
 - **WebSearch, 7–9 queries:** 2 on employer boards (Ashby, Lever, Greenhouse, Personio, join.com) for the
   tech-lead and ai-eng lanes, 1–2 on freelancermap, GULP or freelance.de for freelance, 2 on language
@@ -237,8 +245,8 @@ Decided 2026-10-14, when the routine went daily. Every sweep:
   the free plan's 250 searches a month, and the script refuses to go past 240. Log it as source
   `google-jobs`, method `api`, one entry in `queries` per search spent.
 - **Switzerland, 3 queries** (added 2026-12-27): 2 for Ticino and 1 for the rest of Switzerland, with
-  the terms under *Search terms*, *Switzerland*. Use WebSearch on jobs.ch, jobup.ch, swissdevjobs.ch and
-  LinkedIn job pages. `google_jobs.py` always searches from Germany, so it does not serve this
+  the terms under *Search terms*, *Switzerland*. Use WebSearch on jobs.ch, jobup.ch and LinkedIn job
+  pages. `google_jobs.py` always searches from Germany, so it does not serve this
   section. Arbeitnow page 1 also carries arbeitnow.ch rows: keep the Swiss ones that
   fit a lane instead of dropping them as `not-germany`.
 - **Retired**, since no posting came of them: Indeed (.de/.it), InfoJobs.it, StepStone and LinkedIn
