@@ -12,7 +12,7 @@ export function fetchPostIndex () {
   return fetchJson(POSTS + 'index.json')
 }
 
-// { slug, title, date, summary, html }, or null when no post has this slug. Rejects when the post
+// { slug, title, date, summary, words, readingMinutes, html, links }, or null when no post has this slug. Rejects when the post
 // could not be fetched at all (no connection, a server error), so that is not mistaken for "no post".
 // A missing file is a 403 or 404 from S3 behind the CDN, and index.html with 200 from the dev server.
 export async function fetchPost (slug) {

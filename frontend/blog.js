@@ -12,6 +12,9 @@
 // for a caption under it. Put the file in public/images/blog/<slug>/ and name only the file: the
 // converter adds the path, with the staging base in front on GitHub Pages. The build stops when the
 // file is missing, the alt text is empty, or the image is a URL: a post loads nothing from another server.
+//
+// Every post ends with the list of its links, which the post page draws from `links` in posts/<slug>.json.
+// The owner asked for that on 2026-12-30: nobody writes the list by hand, so a post has no "Links" section.
 const fs = require('fs')
 const path = require('path')
 
@@ -94,7 +97,7 @@ async function devIndexHtml (server, url) {
 // The files built from the posts alone, by their path under the site root: posts/index.json,
 // posts/<slug>.json and feed.xml.
 function postFiles (posts) {
-  const index = posts.map(({ html, ...summary }) => summary)
+  const index = posts.map(({ html, links, ...summary }) => summary)
   const files = { [`${OUTPUT_DIR}/index.json`]: JSON.stringify(index), [FEED_FILE]: feed(posts) }
   for (const post of posts) files[`${OUTPUT_DIR}/${post.slug}.json`] = JSON.stringify(post)
   return files
@@ -199,8 +202,35 @@ function parsePost (slug, source, { imagesDir = IMAGES_DIR, base = '/' } = {}) {
     summary: meta.summary,
     words: wordCount(match[2]),
     readingMinutes: readingMinutes(match[2]),
-    html: markdownToHtml(match[2], images)
+    html: markdownToHtml(match[2], images),
+    links: postLinks(match[2])
   }
+}
+
+const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g
+
+// [{ label, url }]: the links of the text in the order they appear, each URL once under its first label.
+// Like the word count, it skips code blocks and image lines. The label is plain text: the page shows it
+// through {{ }}, so the marks for code, bold and italic come off.
+function postLinks (markdown) {
+  const links = new Map()
+  for (const line of textLines(markdown)) {
+    for (const [, label, url] of line.matchAll(LINK)) {
+      if (!links.has(url)) links.set(url, { label: label.replace(/[`*]/g, ''), url })
+    }
+  }
+  return [...links.values()]
+}
+
+// The lines that are text: not inside a code block, and not an image.
+function textLines (markdown) {
+  const text = []
+  let inCode = false
+  for (const line of markdown.split(/\r?\n/)) {
+    if (line.startsWith('```')) inCode = !inCode
+    else if (!inCode && !line.startsWith('![')) text.push(line)
+  }
+  return text
 }
 
 // On 2026-12-16 (#192) the owner asked for a reading time beside each post's date. 200 words a minute
@@ -216,13 +246,7 @@ function readingMinutes (markdown) {
 // The words of the text, counted as readingMinutes counts them. index.json carries the count too, so
 // the admin page can tell a read from a glance (#206).
 function wordCount (markdown) {
-  const text = []
-  let inCode = false
-  for (const line of markdown.split(/\r?\n/)) {
-    if (line.startsWith('```')) inCode = !inCode
-    else if (!inCode && !line.startsWith('![')) text.push(line)
-  }
-  const words = text.join(' ')
+  const words = textLines(markdown).join(' ')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
     .split(/\s+/)
     .filter(word => /[\p{L}\p{N}]/u.test(word))
@@ -303,7 +327,7 @@ function inline (text) {
   // The marker is a private-use character, which no post text contains.
   const marked = text.replace(/`([^`]+)`/g, (all, code) => `${codes.push(`<code>${escapeHtml(code)}</code>`) - 1}`)
   return escapeHtml(marked)
-    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (all, label, href) => `<a href="${href}">${label}</a>`)
+    .replace(LINK, (all, label, href) => `<a href="${href}">${label}</a>`)
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\*([^*]+)\*/g, '<em>$1</em>')
     .replace(/(\d+)/g, (all, index) => codes[index])

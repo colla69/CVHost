@@ -139,6 +139,10 @@ Adding a news post or a project is a data edit, and needs all three languages.
   in front. The build stops when the file is missing, the alt text is empty or the image is a URL: a
   post loads nothing from another server. The image is lazy-loaded and never wider than the text. A post's cover is a drawing in `src/blog/illustrations.js`,
   keyed by slug, same rules as the notes; without one it falls back to the dot network.
+  **Every post ends with a list of its links**, an owner decision of 2026-12-30: `blog.js` collects the
+  links of the text into `links` in `posts/<slug>.json` (each URL once, under its first label) and
+  `BlogPost.vue` draws the list. Never write a "Links" section by hand; give a link a label that makes
+  sense on its own, because the list shows it without the sentence around it.
   The reading time beside a post's date (#192) is `readingMinutes`, computed by the build from the text;
   never write it in the front matter. Its label is the one blog text in three languages, `formatReadingTime` in `src/blog/posts.js`.
   The plugin also writes **`blog/<slug>/index.html`** and **`feed.xml`** (#197). Link-preview crawlers

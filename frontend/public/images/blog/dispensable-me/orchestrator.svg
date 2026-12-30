@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-label="Me and Claude discuss until we are on the same page. The orchestrator turns that into GitHub issues. Each issue runs through its own loop of worker, reviewer and fixer, in parallel. The approved pull requests come back to me.">
+<style>
+.bg{fill:#050a1c} .box{fill:#0b1430;stroke:#2a3a68;stroke-width:1.5} .me{fill:#0f1d40;stroke:#f0a65a;stroke-width:1.5}
+.t{font:600 17px Archivo,system-ui,sans-serif;fill:#e8eefc;text-anchor:middle}
+.s{font:11px "JetBrains Mono",ui-monospace,monospace;fill:#9fb0d4;text-anchor:middle}
+.l{font:12px "JetBrains Mono",ui-monospace,monospace;fill:#8db8ff}
+.a{fill:none;stroke:#8db8ff;stroke-width:1.6;marker-end:url(#h)} .o{stroke:#f0a65a;marker-end:url(#ho)}
+.dot{fill:#f0a65a}
+</style>
+<defs>
+<marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8db8ff"/></marker>
+<marker id="ho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f0a65a"/></marker>
+</defs>
+<rect class="bg" width="800" height="460" rx="14"/>
+<rect class="me" x="200" y="40" width="150" height="64" rx="12"/><text class="t" x="275.0" y="68">Me</text><text class="s" x="275.0" y="87">what I need</text>
+<rect class="box" x="450" y="40" width="150" height="64" rx="12"/><text class="t" x="525.0" y="68">Claude</text><text class="s" x="525.0" y="87">asks back</text>
+<circle class="dot" cx="218" cy="58" r="4"/>
+<path class="a" style="marker-start:url(#h)" d="M354 72H446"/><path class="a" d="M400 74V148"/>
+<text class="l" x="412" y="118">same page</text>
+<rect class="box" x="300" y="150" width="200" height="64" rx="12"/><text class="t" x="400.0" y="178">Orchestrator</text><text class="s" x="400.0" y="197">knows the loop</text>
+<path class="a" d="M340 214L190 258"/>
+<rect class="box" x="110" y="260" width="160" height="58" rx="12"/><text class="t" x="190.0" y="288">Issue</text><text class="s" x="190.0" y="307">agent-ready</text>
+<path class="a" d="M190 318V352"/>
+<rect class="box" x="110" y="354" width="160" height="64" rx="12"/><text class="t" x="190.0" y="382">Minions</text><text class="s" x="190.0" y="401">work · review · fix</text>
+<path class="a" d="M400 214L400 258"/>
+<rect class="box" x="320" y="260" width="160" height="58" rx="12"/><text class="t" x="400.0" y="288">Issue</text><text class="s" x="400.0" y="307">agent-ready</text>
+<path class="a" d="M400 318V352"/>
+<rect class="box" x="320" y="354" width="160" height="64" rx="12"/><text class="t" x="400.0" y="382">Minions</text><text class="s" x="400.0" y="401">work · review · fix</text>
+<path class="a" d="M460 214L610 258"/>
+<rect class="box" x="530" y="260" width="160" height="58" rx="12"/><text class="t" x="610.0" y="288">Issue</text><text class="s" x="610.0" y="307">agent-ready</text>
+<path class="a" d="M610 318V352"/>
+<rect class="box" x="530" y="354" width="160" height="64" rx="12"/><text class="t" x="610.0" y="382">Minions</text><text class="s" x="610.0" y="401">work · review · fix</text>
+<path class="a o" d="M110 386H56V72H198"/>
+<text class="l" transform="translate(46 300) rotate(-90)" style="fill:#f0a65a">approved pull requests</text>
+</svg>
