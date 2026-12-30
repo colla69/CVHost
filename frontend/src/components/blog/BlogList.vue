@@ -97,7 +97,10 @@ export default {
   color: var(--lg-accent);
 }
 
+/* CoverArt's root carries the class "post" too (its kind), so the card's padding above reached the
+   cover and drew it 1rem smaller on every side. A cover that is a picture showed that on 2026-12-30. */
 .post-cover {
+  padding: 0;
   aspect-ratio: 16 / 9;
   border: 1px solid var(--lg-rule);
   border-radius: 3px;

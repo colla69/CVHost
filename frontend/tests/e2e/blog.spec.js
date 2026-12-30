@@ -17,7 +17,7 @@ test('there is at least one post to test against', () => {
 test('the dev server serves the index and every post as JSON', async ({ request }) => {
   const index = await request.get('/posts/index.json')
   expect(index.headers()['content-type']).toContain('application/json')
-  expect(await index.json()).toEqual(posts.map(({ html, ...summary }) => summary))
+  expect(await index.json()).toEqual(posts.map(({ html, links, ...summary }) => summary))
   for (const post of posts) {
     expect(await (await request.get(`/posts/${post.slug}.json`)).json()).toEqual(post)
   }
@@ -81,7 +81,7 @@ test('the post page and the feed escape what they take from a post', () => {
 test.describe('the build step', () => {
   test('reads the front matter and turns the markdown into HTML', () => {
     const post = parsePost('a-test-post', '---\ntitle: "A title"\ndate: 2026-01-02\nsummary: Short.\n---\n\nHello **you**.\n')
-    expect(post).toEqual({ slug: 'a-test-post', title: 'A title', date: '2026-01-02', summary: 'Short.', words: 2, readingMinutes: 1, html: '<p>Hello <strong>you</strong>.</p>' })
+    expect(post).toEqual({ slug: 'a-test-post', title: 'A title', date: '2026-01-02', summary: 'Short.', words: 2, readingMinutes: 1, html: '<p>Hello <strong>you</strong>.</p>', links: [] })
   })
 
   // #192: 200 words a minute, rounded up, over the text only.
@@ -136,6 +136,35 @@ test.describe('the build step', () => {
   test('renders a code span inside a link label, and bold around a link', () => {
     expect(markdownToHtml('[`a*b*`](/x) and **[c](/y)**'))
       .toBe('<p><a href="/x"><code>a*b*</code></a> and <strong><a href="/y">c</a></strong></p>')
+  })
+
+  // 2026-12-30: the owner asked that every article ends with a list of the links it contains.
+  test('collects the links of the text, each URL once, in the order they appear', () => {
+    const imagesDir = mkdtempSync(path.join(tmpdir(), 'blog-images-'))
+    mkdirSync(path.join(imagesDir, 'a-post'))
+    writeFileSync(path.join(imagesDir, 'a-post', 'photo.jpg'), '')
+    const body = [
+      'See [the **army**](https://example.org/army) and [`code`](https://example.org/code).',
+      '',
+      '![A picture [not a link](https://example.org/alt)](photo.jpg)',
+      '',
+      '```',
+      '[not a link](https://example.org/in-code)',
+      '```',
+      '',
+      '- Again [the army, twice](https://example.org/army), and [the notes](/news).'
+    ].join('\n')
+    const post = parsePost('a-post', `---\ntitle: t\ndate: 2026-01-02\nsummary: s\n---\n\n${body}\n`, { imagesDir })
+    expect(post.links).toEqual([
+      { label: 'the army', url: 'https://example.org/army' },
+      { label: 'code', url: 'https://example.org/code' },
+      { label: 'the notes', url: '/news' }
+    ])
+  })
+
+  test('keeps the links out of the index, which only lists the posts', async ({ request }) => {
+    const index = await (await request.get('/posts/index.json')).json()
+    expect(index.every(entry => !('links' in entry) && !('html' in entry))).toBe(true)
   })
 
   test('lists the posts newest first', () => {
@@ -271,6 +300,31 @@ test('a link in a post to a page of the site changes the page without reloading 
   await expect(page).toHaveURL(`${BASE_URL}/news`)
   await expect(page.locator('main article.note').first()).toBeVisible()
   expect(await page.evaluate(() => window.notReloaded)).toBe(true)
+})
+
+test('a post ends with the list of its links, and an outside link opens in a new tab', async ({ page }) => {
+  await page.route(`**/posts/${first.slug}.json`, route => route.fulfill({
+    json: { ...first, links: [{ label: 'An example', url: 'https://example.org/a/page' }, { label: 'the notes', url: '/news' }] }
+  }))
+  await page.goto(`/blog/${first.slug}`)
+  const links = page.locator('main .article-links a')
+  await expect(links).toHaveCount(2)
+  await expect(links.first()).toContainText('An example')
+  await expect(links.first()).toContainText('example.org/a/page')
+  await expect(links.first()).toHaveAttribute('href', 'https://example.org/a/page')
+  await expect(links.first()).toHaveAttribute('target', '_blank')
+  await expect(links.first()).toHaveAttribute('rel', 'noopener')
+  await page.evaluate(() => { window.notReloaded = true })
+  await links.nth(1).click()
+  await expect(page).toHaveURL(`${BASE_URL}/news`)
+  expect(await page.evaluate(() => window.notReloaded)).toBe(true)
+})
+
+test('a post without links shows no links list', async ({ page }) => {
+  await page.route(`**/posts/${first.slug}.json`, route => route.fulfill({ json: { ...first, links: [] } }))
+  await page.goto(`/blog/${first.slug}`)
+  await expect(page.locator('main .article-text')).toBeVisible()
+  await expect(page.locator('main .article-links')).toHaveCount(0)
 })
 
 for (const theme of ['ledgerLight', 'ledgerDark']) {
