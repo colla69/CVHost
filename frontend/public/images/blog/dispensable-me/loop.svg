@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-label="The loop: an issue labelled agent-ready goes to a worker, who opens a pull request. A reviewer checks it. A fixer does what the review asks. The script merges what was approved, and then I try it and release.">
+<style>
+.bg{fill:#050a1c} .box{fill:#0b1430;stroke:#2a3a68;stroke-width:1.5} .me{fill:#0f1d40;stroke:#f0a65a;stroke-width:1.5}
+.t{font:600 17px Archivo,system-ui,sans-serif;fill:#e8eefc;text-anchor:middle}
+.s{font:11px "JetBrains Mono",ui-monospace,monospace;fill:#9fb0d4;text-anchor:middle}
+.l{font:12px "JetBrains Mono",ui-monospace,monospace;fill:#8db8ff}
+.a{fill:none;stroke:#8db8ff;stroke-width:1.6;marker-end:url(#h)} .o{stroke:#f0a65a;marker-end:url(#ho)}
+.dot{fill:#f0a65a}
+</style>
+<defs>
+<marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8db8ff"/></marker>
+<marker id="ho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f0a65a"/></marker>
+</defs>
+<rect class="bg" width="800" height="420" rx="14"/>
+<rect class="box" x="40" y="60" width="150" height="64" rx="12"/><text class="t" x="115.0" y="88">Issue</text><text class="s" x="115.0" y="107">agent-ready</text>
+<rect class="box" x="230" y="60" width="150" height="64" rx="12"/><text class="t" x="305.0" y="88">Worker</text><text class="s" x="305.0" y="107">change + tests</text>
+<rect class="box" x="420" y="60" width="150" height="64" rx="12"/><text class="t" x="495.0" y="88">Pull request</text><text class="s" x="495.0" y="107">into dev</text>
+<rect class="box" x="610" y="60" width="150" height="64" rx="12"/><text class="t" x="685.0" y="88">Reviewer</text><text class="s" x="685.0" y="107">never saw the code</text>
+<rect class="box" x="420" y="190" width="150" height="64" rx="12"/><text class="t" x="495.0" y="218">Fixer</text><text class="s" x="495.0" y="237">what the review asks</text>
+<rect class="box" x="610" y="310" width="150" height="64" rx="12"/><text class="t" x="685.0" y="338">Merge</text><text class="s" x="685.0" y="357">what was approved</text>
+<rect class="me" x="40" y="310" width="150" height="64" rx="12"/><text class="t" x="115.0" y="338">Me</text><text class="s" x="115.0" y="357">try it, release</text>
+<circle class="dot" cx="58" cy="78" r="4"/>
+<path class="a" d="M190 92H228"/><path class="a" d="M380 92H418"/><path class="a" d="M570 92H608"/>
+<path class="a" d="M650 124V222H572"/><path class="a" d="M495 190V126"/>
+<path class="a" d="M725 124V308"/><path class="a o" d="M610 342H192"/><path class="a o" d="M115 310V126"/>
+<text class="l" x="580" y="170" text-anchor="end">changes asked</text><text class="l" x="735" y="225">approved</text><text class="l" x="400" y="332" text-anchor="middle" style="fill:#f0a65a">dev</text><text class="l" x="127" y="222" style="fill:#f0a65a">next idea</text>
+</svg>
