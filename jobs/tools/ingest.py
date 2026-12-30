@@ -384,7 +384,7 @@ def render(run, first_seen):
     postings = run['postings']
     counts = {v: sum(1 for p in postings if p['verdict'] == v) for v in VOCAB['verdict']}
     new = sum(1 for p in postings if p['id'] not in first_seen)
-    ai_count = sum(1 for p in postings if p['lane'] == 'ai-eng' and p['verdict'] != 'dropped')
+    ai_count = sum(1 for p in postings if p['lane'] == 'ai-eng' and p['verdict'] != 'dropped' and not swiss(p))
     lines = [
         f'# Job sweep {run["run_id"]}',
         '',
