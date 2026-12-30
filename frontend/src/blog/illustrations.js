@@ -21,5 +21,12 @@ export const BLOG_ILLUSTRATIONS = {
     <path class="accent-line" d="M194 108c6-8 12 8 18 0s12 8 18 0 12 8 18 0"/>
     <path class="muted-line" d="M194 122h56M194 134h34"/>
     <path class="hot-line" d="M236 134l5 5 9-10"/>
+  `,
+  // Dispensable Me: the owner wanted the post's army picture itself as the cover (2026-12-30), not a
+  // second drawing of it. So this one is the picture file, which is 16:9 like the cover, and the post's
+  // text does not show it again. The rect is what shows until the picture has loaded.
+  'dispensable-me': `
+    <rect class="soft" x="0" y="0" width="320" height="180" stroke="none"/>
+    <image href="/images/blog/dispensable-me/army.svg" x="0" y="0" width="320" height="180"/>
   `
 }

@@ -4,8 +4,6 @@ date: 2026-12-30
 summary: An issue goes in, a reviewed pull request comes out. How I rebuilt a dev team out of agents, and then slowly automated myself as well.
 ---
 
-![Rows of small yellow robots in blue overalls standing in ranks, and one person in front of them.](army.svg)
-
 As a programmer you start by wanting to play Lego. You build and think and build, you get new ideas, you try them out, you build those too. The best way I know is to get an idea of an architecture, put it down on paper, and then work yourself through it like a donkey: frame the single parts, make them, connect them, until you find something that works. Then you sit there, you start testing, and you go, okay, I built something. Does it actually do the thing I wanted it to do? Because my experience taught me that no plan is ever perfect.
 
 And that is the good part. A tested idea turns into experience, the experience makes my next architecture decisions better, and better decisions open up new opportunities for growth.
