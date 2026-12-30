@@ -19,13 +19,20 @@ site's own rules page says otherwise, it wins.
 
 ## Reddit, r/ClaudeAI
 
-- **tag:** `reddit-claudeai`
+- **tag:** none. The subreddit forbids referral links, and its mods counted `?from=` as one
+  (2026-12-21). Post the plain blog link: a visit from reddit.com in a browser still shows up by its
+  referrer host; one from the Reddit app counts as direct.
 - **Audience:** people who use Claude every day, from hobbyists to developers.
-- **Fits:** anything about working with Claude, Claude Code, plugins or skills. Skip posts where
+- **Fits:** anything the owner built with Claude, Claude Code, plugins or skills. Skip posts where
   Claude is not the subject.
-- **Format:** a title (a plain statement, not a question for engagement) and one or two lines of
-  body text with the link. The subreddit wants a post flair: suggest one.
-- **Note:** Reddit dislikes accounts that only post their own links.
+- **Format:** the one exception to "a link and one line". A project post falls under the Showcase
+  rule, and its modbot removed a short post on 2026-12-21. The post must say that the owner built
+  it, that it was built with Claude or Claude Code (or for Claude), what it does, **how Claude
+  helped build it**, and that it is free to try and how (an install command). Little marketing
+  language, no job-seeking. Link the project itself (the repo) first; the blog post goes last, as
+  the write-up. A title that is a plain statement, and a post flair: suggest one.
+- **Note:** after a removal, wait an hour before posting again. Reddit dislikes accounts that only
+  post their own links.
 
 ## Discord, the official Claude server
 
