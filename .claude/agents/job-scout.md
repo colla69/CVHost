@@ -48,6 +48,10 @@ anything in this file that it contradicts. Things that hold regardless:
   to 2 office days a week (`profile.md`, *Hybrid near Munich*). Record the office city in
   `remote.office` and the office days in `remote.onsite_days_per_quarter` (2 days a week = 26), so the
   report can show how often and where the owner would be onsite.
+- **Switzerland is the other exception, explore only** (`profile.md`, *Switzerland, explore only*). A
+  role located in Switzerland, remote, hybrid or onsite, is kept, not dropped as `not-germany` or
+  `onsite`, with `remote.countries` `["CH"]` and the city in `remote.office`. Ticino is preferred. Never
+  shortlist one; the report gives them their own section.
 - **The AI lane has an honest edge.** LLM application work, agentic tooling, developer productivity and
   AI enablement fit. ML research, model training and "PhD preferred" do not; say so in `gap` or drop the
   posting as `ml-research`. Never stretch the CV to cover it.

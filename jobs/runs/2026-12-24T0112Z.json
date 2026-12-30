@@ -1,0 +1,1935 @@
+{
+  "schema": 4,
+  "run_id": "2026-12-24T0112Z",
+  "started_at": "2026-12-24T01:12:00Z",
+  "finished_at": "2026-12-24T01:22:01Z",
+  "trigger": "routine",
+  "agent_sha": "03d1a69",
+  "profile_sha": "f7f96ff",
+  "summary": "Nothing new worth a look tonight: the only fresh matches were onsite (Auxilius Munich, ZAUBAR Berlin), stale (NavVis IVION, first published March and July), leasing software (Sofico) or Swiss client placements (Wavestone). Three HN roles from the December thread are still open and stay kept at 6. Review: 3 links re-checked live via the HN Algolia API, no demotions; the confidential CTO pay projection widened to EUR 112-120k (the linked pastebin states EUR 120k against the comment's USD 120k) and its gap filled with the pastebin's hard requirements.",
+  "open_questions": [],
+  "sources": [
+    {
+      "name": "recheck",
+      "method": "api",
+      "queries": [
+        "7-day recheck of shortlisted/kept 6+ with last_seen 2026-12-17 or older (83 due)"
+      ],
+      "results": 83,
+      "evaluated": 3,
+      "status": "ok",
+      "note": "profile.md unchanged since the last sweep (f7f96ff), so last night's 6+ roles are not due. Of the 83 due, the three HN comments (Distru, the confidential micro-SaaS CTO, Enveritas) were reopened through the Algolia items API and re-recorded. The other 80 are aggregator-only links (Himalayas, WWR, jobleads, jooble, Indeed, LinkedIn, learn4good, zuhausejobs, WeAreDevelopers, recruit.net, Workday) with no employer link to reopen; not re-recorded. Chrono24 was already dropped as closed on 2026-12-19."
+    },
+    {
+      "name": "arbeitnow",
+      "method": "api",
+      "queries": [
+        "https://www.arbeitnow.com/api/job-board-api?page=1"
+      ],
+      "results": 300,
+      "evaluated": 4,
+      "status": "ok",
+      "note": "4 repeats skipped; UK, France, Switzerland, Netherlands, onsite and junior rows counted, not recorded. Italian appears only in sales, translation or non-lane ads (Cloudfactory, Yepoda, ADVIZEO, William Walker, Information Factory, Riverkin)."
+    },
+    {
+      "name": "germantechjobs",
+      "method": "feed",
+      "queries": [
+        "https://germantechjobs.de/job_feed.xml"
+      ],
+      "results": 2029,
+      "evaluated": 2,
+      "status": "ok",
+      "note": "27 repeats skipped; the feed re-dated most rows (564 on 23.12). Munich-area lane rows were SCCM, DevSecOps, defence systems or a consultancy; Italian only in office lists and embedded ads."
+    },
+    {
+      "name": "himalayas",
+      "method": "api",
+      "queries": [
+        "https://himalayas.app/jobs/api/search?q=java&country=Germany",
+        "q=tech%20lead&country=Germany",
+        "q=AI%20engineer&country=Germany",
+        "q=full%20stack&country=Germany"
+      ],
+      "results": 80,
+      "evaluated": 0,
+      "status": "ok",
+      "note": "77 unique, 69 repeats skipped; the rest sales, operations or non-engineering."
+    },
+    {
+      "name": "weworkremotely",
+      "method": "feed",
+      "queries": [
+        "https://weworkremotely.com/categories/remote-full-stack-programming-jobs.rss",
+        "https://weworkremotely.com/categories/remote-back-end-programming-jobs.rss"
+      ],
+      "results": 352,
+      "evaluated": 7,
+      "status": "ok",
+      "note": "New rows were USA-only or PHP; Lemon.io \"Senior React Full-stack Developer\" is a repeat (kept 5, not due). No Italian."
+    },
+    {
+      "name": "hn-whoishiring",
+      "method": "api",
+      "queries": [
+        "https://hn.algolia.com/api/v1/search_by_date?tags=story,author_whoishiring&hitsPerPage=3",
+        "https://hn.algolia.com/api/v1/search_by_date?tags=comment,story_50716606&numericFilters=created_at_i%3E1798074660&hitsPerPage=100"
+      ],
+      "results": 2,
+      "evaluated": 0,
+      "status": "empty",
+      "note": "December thread 50716606: two new comments since the last sweep, both replies rather than jobs."
+    },
+    {
+      "name": "google-jobs",
+      "method": "api",
+      "queries": [
+        "Tech Lead Java remote Deutschland",
+        "Senior Java Angular Entwickler remote Deutschland",
+        "Vibe Coding Entwickler remote Deutschland",
+        "Senior Java Entwickler München hybrid",
+        "Freelance Tech Lead remote Deutschland",
+        "Italienisch Softwareentwickler remote Deutschland",
+        "Italian speaking software engineer remote Germany"
+      ],
+      "results": 4,
+      "evaluated": 2,
+      "status": "ok",
+      "note": "--check: 181 of 240 used before tonight. 5 of 7 queries returned nothing, both Italian ones and the Munich hybrid one included. Repeats skipped: Jobgether Senior Java Engineer (Payments), Energize SAP Payroll. Both Wavestone ads name Einsatzland Schweiz in their text."
+    },
+    {
+      "name": "freelancermap",
+      "method": "fetch",
+      "queries": [
+        "https://www.freelancermap.de/projekte?query=Tech%20Lead%20Java&remoteInPercent=100",
+        "https://www.freelancermap.de/projekte?query=AI%20Engineer%20LLM&remoteInPercent=100",
+        "https://www.freelancermap.de/projekte?query=Italienisch&remoteInPercent=100"
+      ],
+      "results": 31,
+      "evaluated": 12,
+      "status": "ok",
+      "note": "No project posted since 2026-12-22. The AI query surfaced 12 older lane titles not in the history (September to November): recorded as dropped (stale starts, banking, ML, Palantir, Uniface). The Italian query found only SAP HR rollout, payroll and Italian copywriting, none in a lane. AEM back-end project is a repeat."
+    },
+    {
+      "name": "remotive",
+      "method": "api",
+      "queries": [],
+      "results": 0,
+      "evaluated": 0,
+      "status": "empty",
+      "note": "Not run: Remotive is fetched on Mondays only (Daily rotation); 2026-12-24 is a Thursday."
+    },
+    {
+      "name": "remoteok",
+      "method": "api",
+      "queries": [],
+      "results": 0,
+      "evaluated": 0,
+      "status": "empty",
+      "note": "Not run: Remote OK is fetched on Mondays only (Daily rotation); 2026-12-24 is a Thursday."
+    },
+    {
+      "name": "websearch",
+      "method": "websearch",
+      "queries": [
+        "\"Tech Lead\" OR \"Lead Engineer\" remote Germany jobs.ashbyhq.com OR jobs.lever.co OR greenhouse TypeScript Java December 2026",
+        "\"AI Engineer\" LLM agents \"remote\" Deutschland jobs.personio.de OR join.com Festanstellung 2026",
+        "\"Italian speaking\" OR \"fluent Italian and German\" software engineer OR developer remote Germany job",
+        "sviluppatore Java senior full remote tedesco italiano offerta lavoro Germania",
+        "\"AI-native\" engineer \"Claude Code\" OR Cursor remote Germany Festanstellung senior software engineer job",
+        "Senior Fullstack Entwickler Java TypeScript München hybrid \"2 Tage\" Büro Stellenangebot",
+        "\"Implementation Consultant\" OR \"Technical Consultant\" Italienisch Deutsch Software remote Deutschland Stelle",
+        "freelance Projekt Java Angular 100% remote GULP OR freelance.de Januar 2027"
+      ],
+      "results": 150,
+      "evaluated": 13,
+      "status": "ok",
+      "note": "About 15-20 hits per query, not counted exactly. Mostly repeats (Envidual, Orcrist, Sastrify, BRYTER, Synera, MWAY, Device Insight, Proemion, reverse.hr, Falken Group, One Day Ahead) or aggregators. NavVis and Sofico read through the Greenhouse board API. MWAY Personio 2053046 (last sweep's open lead) is still absent from its Personio feed; justaddai's Personio board answers 404. Italian searches found only Italy-based roles or closed ads (INFORM)."
+    }
+  ],
+  "postings": [
+    {
+      "id": "distru--ai-product-engineer",
+      "url": "https://news.ycombinator.com/item?id=50718897",
+      "source": "recheck",
+      "company": "Distru",
+      "title": "AI Product Engineer",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "AMERICAS",
+          "EUROPE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "react",
+        "typescript",
+        "elixir",
+        "graphql",
+        "postgresql",
+        "react-native",
+        "python",
+        "llm",
+        "agents"
+      ],
+      "domain": [
+        "saas",
+        "retail"
+      ],
+      "posted_at": "2026-12-01",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 1,
+        "seniority": 1,
+        "remote": 1,
+        "domain": 1,
+        "company": 2,
+        "total": 6
+      },
+      "why": "AI product engineer at the leading ERP for the US cannabis industry, rebuilding it as an AI-native ERP with MCP, agents and headless integrations; React/TypeScript, Elixir/Phoenix, GraphQL, PostgreSQL, LangGraph.",
+      "gap": "\"REMOTE (Americas & Europe)\" with no country list or employing entity; Elixir/Phoenix back end; customers are US cannabis businesses.",
+      "pay_estimate": {
+        "point": 72000,
+        "min": 60000,
+        "max": 85000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "low",
+        "basis": "No pay stated. StepStone Gehaltsreport 2026 (heise, 2026-01-08): software developers median EUR 65,250; 11-25 years experience EUR 77,750. levels.fyi Software Engineer Germany median EUR 84.8k, p75 EUR 102k (as cited in sweep 2026-11-08T0108Z)."
+      },
+      "link_check": {
+        "checked_at": "2026-12-24T01:22:32Z",
+        "method": "api",
+        "result": "live",
+        "evidence": "Review: 200 https://hn.algolia.com/api/v1/items/50718897: comment intact, parent and story 50716606, created 2026-12-01; 6 replies, all applicants; none says the role is filled"
+      }
+    },
+    {
+      "id": "confidential-hn-poster--cto-profitable-bootstrapped-micro-saas",
+      "url": "https://news.ycombinator.com/item?id=50720857",
+      "source": "recheck",
+      "company": "Confidential (HN poster)",
+      "title": "CTO (profitable bootstrapped micro SaaS)",
+      "lane": "tech-lead",
+      "contract": "permanent",
+      "seniority": "head",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "EU"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": true,
+        "min": 120000,
+        "max": 120000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [],
+      "domain": [
+        "saas"
+      ],
+      "posted_at": "2026-12-01",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 1,
+        "seniority": 2,
+        "remote": 2,
+        "domain": 1,
+        "company": 0,
+        "total": 6
+      },
+      "why": "CTO for a profitable, bootstrapped micro SaaS whose founder steps back: owns the product, works solo or with a small team, talks to customers; stack not stated.",
+      "gap": "Company and product named only after contact; per the linked pastebin, B2B tools for sellers on a large European e-commerce platform. Hard requirements there: \"a senior full-stack engineer with 8+ years of experience\", \"responsible for production systems\", \"owned a live product from end to end\", sole engineer on call (\"If something breaks at 9pm ... you fix it at 9pm. Even on a holiday\"). Stack React, TypeScript, Python/Pyramid, Postgres/SQLAlchemy; \"Fully remote - European timezone\". Employing entity not stated; salary USD 120k in the HN comment, EUR 120k in the pastebin; 10% equity after 1 year.",
+      "pay_estimate": {
+        "point": 116190,
+        "min": 112380,
+        "max": 120000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "medium",
+        "basis": "The HN comment states USD 120,000 plus 10% equity (= EUR 112,380 at 1 USD = 0.936496 EUR, open.er-api.com, 2026-12-24); the pastebin it links (pastebin.com/raw/KkmCaebJ, read 2026-12-24) says \"Salary: €120k a year (before all taxes)\". Review 2026-12-24: range spans the two stated figures, point is the midpoint; confidence medium because the two disagree on currency."
+      },
+      "link_check": {
+        "checked_at": "2026-12-24T01:22:32Z",
+        "method": "api",
+        "result": "live",
+        "evidence": "Review: 200 https://hn.algolia.com/api/v1/items/50720857: comment intact, parent and story 50716606, created 2026-12-01; no replies"
+      }
+    },
+    {
+      "id": "enveritas--backend-software-engineer",
+      "url": "https://news.ycombinator.com/item?id=50759755",
+      "source": "recheck",
+      "company": "Enveritas",
+      "title": "Backend Software Engineer",
+      "lane": "fullstack",
+      "contract": "unknown",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "WORLDWIDE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": false,
+        "office": null
+      },
+      "salary": {
+        "stated": true,
+        "min": 135000,
+        "max": 155000,
+        "currency": "USD",
+        "period": "year"
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "python",
+        "postgresql",
+        "docker",
+        "aws",
+        "terraform"
+      ],
+      "domain": [
+        "climate"
+      ],
+      "posted_at": "2026-12-04",
+      "verified": false,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 0,
+        "seniority": 1,
+        "remote": 2,
+        "domain": 2,
+        "company": 1,
+        "total": 6
+      },
+      "why": "Back end for a non-profit that verifies sustainability practices on coffee farms worldwide; Python, PostgreSQL, AWS.",
+      "gap": "Python back end; contract terms and hiring countries not readable (employer page answers Cloudflare 403)",
+      "pay_estimate": {
+        "point": 124988,
+        "min": 100000,
+        "max": 143505,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "low",
+        "basis": "HN comment states USD 135,000-155,000 (= EUR 124,988-143,505 at the ECB reference rate of 2026-12-04, 1 EUR = 1.0801 USD); a US-dollar band for a worldwide role may not apply to a hire in Germany, so the range is widened downward"
+      },
+      "link_check": {
+        "checked_at": "2026-12-24T01:22:32Z",
+        "method": "api",
+        "result": "live",
+        "evidence": "Review: 200 https://hn.algolia.com/api/v1/items/50759755: comment intact, parent and story 50716606, created 2026-12-04; 3 replies, none says the role is filled"
+      }
+    },
+    {
+      "id": "natuvion--ai-engineer",
+      "url": "https://www.arbeitnow.com/jobs/companies/natuvion-gmbh/remote-ai-engineer-berlin-184216",
+      "source": "arbeitnow",
+      "company": "Natuvion GmbH",
+      "title": "AI Engineer (m/w/d)",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de",
+        "en"
+      ],
+      "stack": [
+        "go",
+        "grpc",
+        "python",
+        "rag",
+        "agents"
+      ],
+      "domain": [
+        "consulting"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "stack-mismatch",
+      "score": null,
+      "why": "AI services for SAP data migration; production services in Go with gRPC, Python, RAG and agents.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "smarobix--ai-engineer-m-f-d",
+      "url": "https://www.arbeitnow.com/jobs/companies/smarobix/ai-engineer-dresden-152417",
+      "source": "arbeitnow",
+      "company": "SMAROBIX",
+      "title": "AI Engineer [M/F/D]",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "onsite",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "Dresden"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [
+        "python"
+      ],
+      "domain": [
+        "industrial-iot"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "ml-research",
+      "score": null,
+      "why": "Robotics start-up in Dresden; model training at the core, onsite.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "motherduck--software-engineer-database",
+      "url": "https://www.arbeitnow.com/jobs/companies/motherduck/software-engineer-database-berlin-334240",
+      "source": "arbeitnow",
+      "company": "Motherduck",
+      "title": "Software Engineer - Database",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "unknown",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "Berlin"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [
+        "cpp"
+      ],
+      "domain": [
+        "devtools"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "stack-mismatch",
+      "score": null,
+      "why": "Cloud analytics database built on DuckDB; database internals in C++, Berlin.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "accenture--consultant-hybrid-cloud-agentic-ai",
+      "url": "https://www.arbeitnow.com/jobs/companies/accenture/consultant-hybrid-cloud-agentic-ai-all-genders-frankfurt-am-main-329602",
+      "source": "arbeitnow",
+      "company": "Accenture",
+      "title": "Consultant Hybrid Cloud & Agentic AI (all genders)",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "hybrid",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "Frankfurt am Main"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [],
+      "domain": [
+        "consulting"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "onsite",
+      "score": null,
+      "why": "Consultancy role on hybrid cloud and agentic AI for clients, based in Frankfurt.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "probat--teamlead-business-solutions-automation-und-ai",
+      "url": "https://germantechjobs.de/jobs/PROBAT-SE-Teamlead-mwd-Business-Solutions-Automation-und-AI",
+      "source": "germantechjobs",
+      "company": "PROBAT SE",
+      "title": "Teamlead (m/w/d) Business Solutions, Automation und AI",
+      "lane": "tech-lead",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "onsite",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "Emmerich am Rhein"
+      },
+      "salary": {
+        "stated": true,
+        "min": 60000,
+        "max": 85000,
+        "currency": "EUR",
+        "period": "year"
+      },
+      "languages": [],
+      "stack": [],
+      "domain": [
+        "industrial-iot"
+      ],
+      "posted_at": "2026-12-23",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "onsite",
+      "score": null,
+      "why": "Coffee-roasting machine maker; team lead for business systems, automation and AI, office in Emmerich am Rhein; EUR 60-85k listed.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "xitaso--senior-software-engineer-augsburg",
+      "url": "https://germantechjobs.de/jobs/XITASO-GmbH-Senior-Software-Engineer-all-genders---Augsburg",
+      "source": "germantechjobs",
+      "company": "XITASO GmbH",
+      "title": "Senior Software Engineer (all genders) - Augsburg",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "unknown",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "Augsburg"
+      },
+      "salary": {
+        "stated": true,
+        "min": 55000,
+        "max": 75000,
+        "currency": "EUR",
+        "period": "year"
+      },
+      "languages": [],
+      "stack": [],
+      "domain": [
+        "consulting"
+      ],
+      "posted_at": "2026-09-20",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "stale",
+      "score": null,
+      "why": "Software consultancy in Augsburg; feed date 2026-09-20, more than 60 days old; EUR 55-75k listed.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "networktigers--senior-php-developer-ai-assisted-part-time-contract",
+      "url": "https://weworkremotely.com/remote-jobs/networktigers-inc-senior-php-developer-ai-assisted-part-time-contract",
+      "source": "weworkremotely",
+      "company": "NetworkTigers, Inc.",
+      "title": "Senior PHP Developer, AI-assisted (part-time contract)",
+      "lane": "ai-eng",
+      "contract": "freelance",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "WORLDWIDE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [
+        "php"
+      ],
+      "domain": [
+        "ecommerce"
+      ],
+      "posted_at": "2026-12-22",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "stack-mismatch",
+      "score": null,
+      "why": "Network-hardware reseller; part-time PHP contract with AI-assisted coding.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "gliacell-technologies--junior-java-software-engineer",
+      "url": "https://weworkremotely.com/remote-jobs/gliacell-technologies-junior-java-software-engineer",
+      "source": "weworkremotely",
+      "company": "GliaCell Technologies",
+      "title": "Junior Java Software Engineer",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "junior",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "US"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [],
+      "domain": [
+        "public-sector"
+      ],
+      "posted_at": "2026-12-23",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "not-germany",
+      "score": null,
+      "why": "US government contractor; junior Java role, USA only.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "unisys--monitoring-and-observability-us-region-software-engineer",
+      "url": "https://weworkremotely.com/remote-jobs/unisys-monitoring-and-observability-us-region-software-engineer",
+      "source": "weworkremotely",
+      "company": "Unisys",
+      "title": "Monitoring and observability - US region - Software Engineer",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "US"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [],
+      "domain": [
+        "consulting"
+      ],
+      "posted_at": "2026-12-23",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "not-germany",
+      "score": null,
+      "why": "IT services group; observability engineering, USA only.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "m-files--ai-solutions-engineer-us",
+      "url": "https://weworkremotely.com/remote-jobs/m-files-ai-solutions-engineer-us",
+      "source": "weworkremotely",
+      "company": "M-Files",
+      "title": "AI Solutions Engineer - US",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "US"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [],
+      "domain": [
+        "saas"
+      ],
+      "posted_at": "2026-12-23",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "not-germany",
+      "score": null,
+      "why": "Document-management software; AI solutions engineering, USA only.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "vultr--forward-deployed-engineer",
+      "url": "https://weworkremotely.com/remote-jobs/vultr-forward-deployed-engineer",
+      "source": "weworkremotely",
+      "company": "Vultr",
+      "title": "Forward Deployed Engineer",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "US"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [],
+      "domain": [
+        "devtools"
+      ],
+      "posted_at": "2026-12-23",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "not-germany",
+      "score": null,
+      "why": "Cloud-infrastructure provider; forward-deployed engineer, USA only.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "vultr--manager-forward-deployed-engineering-operations",
+      "url": "https://weworkremotely.com/remote-jobs/vultr-manager-forward-deployed-engineering-operations",
+      "source": "weworkremotely",
+      "company": "Vultr",
+      "title": "Manager, Forward Deployed Engineering Operations",
+      "lane": "tech-lead",
+      "contract": "permanent",
+      "seniority": "lead",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "US"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [],
+      "domain": [
+        "devtools"
+      ],
+      "posted_at": "2026-12-22",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "not-germany",
+      "score": null,
+      "why": "Cloud-infrastructure provider; manager of forward-deployed engineering operations, USA only.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "tebra--senior-machine-learning-engineer",
+      "url": "https://weworkremotely.com/remote-jobs/tebra-senior-machine-learning-engineer",
+      "source": "weworkremotely",
+      "company": "Tebra",
+      "title": "Senior Machine Learning Engineer",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "US"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [],
+      "domain": [
+        "health"
+      ],
+      "posted_at": "2026-12-23",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "not-germany",
+      "score": null,
+      "why": "Practice-management software for US medical practices; ML engineering, USA only.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "wavestone--senior-applikations-entwickler-java-angular-anlagen-vorsorge-ref-nr-48418",
+      "url": "https://talents.studysmarter.de/companies/wavestone/senior-applikations-entwickler-m-w-d-java-angular-anlagen-vorsorge-ref-nr-48418-50329967/",
+      "source": "google-jobs",
+      "company": "Wavestone",
+      "title": "Senior Applikations-Entwickler (m/w/d) - Java/Angular, Anlagen & Vorsorge (Ref.Nr.: 48418)",
+      "lane": "fullstack",
+      "contract": "unknown",
+      "seniority": "senior",
+      "remote": {
+        "type": "hybrid",
+        "countries": [
+          "CH"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "Bern"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "java",
+        "spring",
+        "angular",
+        "typescript",
+        "azure"
+      ],
+      "domain": [
+        "consulting"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "not-germany",
+      "score": null,
+      "why": "Consultancy placing a Java/Spring/Angular developer at a pensions and investment client; Einsatzland Schweiz.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "wavestone-germany--senior-java-entwickler-spring-angular-zahlungsverkehr-ref-nr-48430",
+      "url": "https://talents.studysmarter.de/companies/wavestone-germany-ag/senior-java-entwickler-m-w-d-spring-angular-zahlungsverkehr-ref-nr-48430-50349768/",
+      "source": "google-jobs",
+      "company": "Wavestone Germany AG",
+      "title": "Senior Java Entwickler (m/w/d) - Spring / Angular / Zahlungsverkehr (Ref.Nr.: 48430)",
+      "lane": "fullstack",
+      "contract": "unknown",
+      "seniority": "senior",
+      "remote": {
+        "type": "hybrid",
+        "countries": [
+          "CH"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "Bern"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "java",
+        "spring",
+        "angular"
+      ],
+      "domain": [
+        "consulting",
+        "payments"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "not-germany",
+      "score": null,
+      "why": "Consultancy placing a Java/Spring/Angular developer on a payments project at a bank; Einsatzland Schweiz.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "ibs-c--palantir-foundry-aip-engineer-remote",
+      "url": "https://www.freelancermap.de/projekt/palantir-foundry-aip-engineer-remote",
+      "source": "freelancermap",
+      "company": "IBS-C",
+      "title": "Palantir Foundry/AIP engineer / Remote",
+      "lane": "ai-eng",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [
+        "python"
+      ],
+      "domain": [
+        "consulting"
+      ],
+      "posted_at": "2026-11-25",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "stack-mismatch",
+      "score": null,
+      "why": "Palantir Foundry/AIP data pipelines and apps; PySpark and Foundry at the core.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "computer-futures-ein-geschaftszweig-der-sthree--data-scientist-genai-machine-learning",
+      "url": "https://www.freelancermap.de/projekt/data-scientist-m-w-d-genai-und-machine-learning",
+      "source": "freelancermap",
+      "company": "Computer Futures, ein Geschäftszweig der SThree GmbH",
+      "title": "Data Scientist (m/w/d) GenAI & Machine Learning",
+      "lane": "ai-eng",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [
+        "python",
+        "llm"
+      ],
+      "domain": [
+        "banking"
+      ],
+      "posted_at": "2026-11-10",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "ml-research",
+      "score": null,
+      "why": "Data science and machine learning for a financial-services client in Frankfurt.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "elevatex--senior-applied-ai-engineer-mlops-agentic-ai-fur-fraud-fruherkennung-python-kubernetes",
+      "url": "https://www.freelancermap.de/projekt/senior-applied-ai-engineer-mlops-m-w-d-agentic-ai-fuer-fraud-frueherkennung-python-kubernetes",
+      "source": "freelancermap",
+      "company": "ElevateX GmbH",
+      "title": "Senior Applied AI Engineer / MLOps (m/w/d) – Agentic AI für Fraud-Früherkennung (Python, Kubernetes)",
+      "lane": "ai-eng",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [
+        "python",
+        "kubernetes",
+        "agents"
+      ],
+      "domain": [
+        "banking"
+      ],
+      "posted_at": "2026-11-09",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "banking",
+      "score": null,
+      "why": "Agentic AI fraud early-warning system for a bank in Germany; Python, Kubernetes.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "red-commerce--ai-data-engineer-januar-monate-remote",
+      "url": "https://www.freelancermap.de/projekt/ai-data-engineer-januar-monate-remote",
+      "source": "freelancermap",
+      "company": "RED Commerce GmbH",
+      "title": "AI Data Engineer / Januar *****+ Monate / Remote",
+      "lane": "ai-eng",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [
+        "python"
+      ],
+      "domain": [
+        "consulting"
+      ],
+      "posted_at": "2026-10-27",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "stack-mismatch",
+      "score": null,
+      "why": "Data engineering for an AI pricing solution; data pipelines at the core.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "amoria-bond--data-scientist-mlops-engineer-ki",
+      "url": "https://www.freelancermap.de/projekt/data-scientist-mlops-engineer-m-w-d-ki",
+      "source": "freelancermap",
+      "company": "Amoria Bond GmbH",
+      "title": "Data Scientist / MLOps Engineer (m/w/d) – KI",
+      "lane": "ai-eng",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [
+        "python"
+      ],
+      "domain": [
+        "banking"
+      ],
+      "posted_at": "2026-10-22",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "ml-research",
+      "score": null,
+      "why": "Data scientist and MLOps for a finance client; machine learning at the core.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "wematch-consulting--externer-uniface-entwickler-gesucht-ai-llm-integration-langfristiges-projekt",
+      "url": "https://www.freelancermap.de/projekt/externer-uniface-entwickler-gesucht-ai-und-llm-integration-langfristiges-projekt",
+      "source": "freelancermap",
+      "company": "WeMatch Consulting GmbH",
+      "title": "Externer Uniface Entwickler gesucht / AI & LLM Integration / langfristiges Projekt",
+      "lane": "ai-eng",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [
+        "llm"
+      ],
+      "domain": [
+        "consulting"
+      ],
+      "posted_at": "2026-09-29",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "stack-mismatch",
+      "score": null,
+      "why": "Uniface application development with LLM integration.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "one-day-ahead--agentic-ai-engineer-mit-llm-multi-agent-erfahrung-100-remote-start-03-11-2026",
+      "url": "https://www.freelancermap.de/projekt/agentic-ai-engineer-mit-llm-multi-agent-erfahrung-m-w-d-100-prozent-remote-start-03-11-2026",
+      "source": "freelancermap",
+      "company": "One Day Ahead GmbH",
+      "title": "Agentic AI Engineer mit LLM/Multi-Agent-Erfahrung (m/w/d) - 100% Remote - Start: 03.11.2026!",
+      "lane": "ai-eng",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [
+        "llm",
+        "agents",
+        "python"
+      ],
+      "domain": [
+        "consulting"
+      ],
+      "posted_at": "2026-09-28",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "stale",
+      "score": null,
+      "why": "Agentic AI and multi-agent LLM project for a Frankfurt client; posted 2026-09-28, start 03.11.2026 has passed.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "one-day-ahead--ai-llm-engineer-mit-aws-bedrock-python-erfahrung-100-remote-start-12-10-2026",
+      "url": "https://www.freelancermap.de/projekt/ai-und-llm-engineer-mit-bedrock-python-erfahrung-m-w-d-100-prozent-remote-start-12-10-2026",
+      "source": "freelancermap",
+      "company": "One Day Ahead GmbH",
+      "title": "AI & LLM Engineer mit AWS Bedrock/Python-Erfahrung (m/w/d) - 100% Remote - Start: 12.10.2026!",
+      "lane": "ai-eng",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [
+        "llm",
+        "python",
+        "aws"
+      ],
+      "domain": [
+        "consulting"
+      ],
+      "posted_at": "2026-09-25",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "stale",
+      "score": null,
+      "why": "LLM engineering on AWS Bedrock with Python for a Frankfurt client; posted 2026-09-25, start 12.10.2026 has passed.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "wematch-consulting--freelance-ai-platform-engineer-gesucht-full-remote-generative-ai-aws-bedrock-java",
+      "url": "https://www.freelancermap.de/projekt/freelance-ai-platform-engineer-m-w-d-gesucht-full-remote-generative-ai-aws-bedrock-java",
+      "source": "freelancermap",
+      "company": "WeMatch Consulting GmbH",
+      "title": "FREELANCE AI Platform Engineer (m/w/d) gesucht – Full Remote / Generative AI / AWS Bedrock / Java",
+      "lane": "ai-eng",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [
+        "java",
+        "aws",
+        "llm"
+      ],
+      "domain": [
+        "banking"
+      ],
+      "posted_at": "2026-09-18",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "banking",
+      "score": null,
+      "why": "GenAI use cases on an existing AI platform for a client in banking and finance; AWS Bedrock, Java.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "simon--automation-gtm-engineer-n8n-clay-llm-apis-komplettes-marketing-outbound-system-fur-b2b-saas",
+      "url": "https://www.freelancermap.de/projekt/automation-gtm-engineer-n8n-clay-llm-apis-komplettes-marketing-und-outbound-system-fuer-b2b-saas",
+      "source": "freelancermap",
+      "company": "Simon",
+      "title": "Automation / GTM Engineer (n8n, Clay, LLM-APIs) komplettes Marketing- & Outbound-System für B2B-SaaS",
+      "lane": "ai-eng",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [
+        "llm"
+      ],
+      "domain": [
+        "saas"
+      ],
+      "posted_at": "2026-09-15",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "off-lane",
+      "score": null,
+      "why": "Marketing and outbound automation for a B2B SaaS with n8n, Clay and LLM APIs.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "one-day-ahead--senior-genai-cloud-engineer-mit-mlops-devops-erfahrung-100-remote-start-01-10-2026",
+      "url": "https://www.freelancermap.de/projekt/senior-genai-und-cloud-engineer-mit-mlops-devops-erfahrung-m-w-d-100-prozent-remote-start-01-10-2026",
+      "source": "freelancermap",
+      "company": "One Day Ahead GmbH",
+      "title": "Senior GenAI & Cloud Engineer mit MLOps/DevOps-Erfahrung (m/w/d) - 100% Remote - Start: 01.10.2026!",
+      "lane": "ai-eng",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [
+        "llm",
+        "aws"
+      ],
+      "domain": [
+        "consulting"
+      ],
+      "posted_at": "2026-09-11",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "stale",
+      "score": null,
+      "why": "GenAI and cloud engineering with MLOps for a Frankfurt client; posted 2026-09-11, start 01.10.2026 has passed.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "zabel--senior-llm-conversational-ai-engineer-chatbot-chat-agents",
+      "url": "https://www.freelancermap.de/projekt/senior-llm-conversational-ai-engineer-chatbot-chat-agents",
+      "source": "freelancermap",
+      "company": "Zabel GmbH",
+      "title": "Senior LLM / Conversational AI Engineer (Chatbot - Chat Agents)",
+      "lane": "ai-eng",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [
+        "llm",
+        "agents"
+      ],
+      "domain": [
+        "consulting"
+      ],
+      "posted_at": "2026-09-02",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "stale",
+      "score": null,
+      "why": "LLM chatbot and chat-agent engineering; posted 2026-09-02, more than 60 days ago.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "navvis--senior-full-stack-software-engineer",
+      "url": "https://job-boards.eu.greenhouse.io/navvis/jobs/4792456101",
+      "source": "websearch",
+      "company": "NavVis",
+      "title": "Senior Full-Stack Software Engineer (F/M/D)",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "hybrid",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "München"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "java",
+        "spring",
+        "angular",
+        "typescript",
+        "postgresql"
+      ],
+      "domain": [
+        "industrial-iot"
+      ],
+      "posted_at": "2026-03-25",
+      "verified": true,
+      "verdict": "dropped",
+      "drop_reason": "stale",
+      "score": null,
+      "why": "Browser-based digital-twin platform (NavVis IVION) for reality capture; Java, Spring, Angular, TypeScript, PostgreSQL/PostGIS; Munich hybrid. Greenhouse first_published 2026-03-25.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "navvis--full-stack-software-engineer",
+      "url": "https://job-boards.eu.greenhouse.io/navvis/jobs/4940422101",
+      "source": "websearch",
+      "company": "NavVis",
+      "title": "Full-Stack Software Engineer (F/M/D)",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "mid",
+      "remote": {
+        "type": "hybrid",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "München"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "java",
+        "spring",
+        "angular",
+        "typescript",
+        "postgresql"
+      ],
+      "domain": [
+        "industrial-iot"
+      ],
+      "posted_at": "2026-07-29",
+      "verified": true,
+      "verdict": "dropped",
+      "drop_reason": "stale",
+      "score": null,
+      "why": "Same IVION team as the senior role, 3+ years asked; Munich hybrid. Greenhouse first_published 2026-07-29.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "sofico--senior-integration-consultant",
+      "url": "https://job-boards.eu.greenhouse.io/soficonv/jobs/4739196101",
+      "source": "websearch",
+      "company": "Sofico",
+      "title": "Senior Integration Consultant (m/f/d)",
+      "lane": "implementation",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "hybrid",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "München"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de",
+        "en"
+      ],
+      "stack": [
+        "java",
+        "kafka"
+      ],
+      "domain": [
+        "leasing",
+        "automotive"
+      ],
+      "posted_at": "2025-12-16",
+      "verified": true,
+      "verdict": "dropped",
+      "drop_reason": "banking",
+      "score": null,
+      "why": "Integration architecture for Miles, leasing and fleet software for automotive and leasing companies; Java, REST, SOAP, Kafka, Camel; Munich hybrid.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "sofico--senior-implementation-consultant",
+      "url": "https://job-boards.eu.greenhouse.io/soficonv/jobs/4643538101",
+      "source": "websearch",
+      "company": "Sofico",
+      "title": "Senior Implementation Consultant (m/f/d)",
+      "lane": "implementation",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "hybrid",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "München"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de",
+        "en"
+      ],
+      "stack": [],
+      "domain": [
+        "leasing",
+        "automotive"
+      ],
+      "posted_at": "2025-07-24",
+      "verified": true,
+      "verdict": "dropped",
+      "drop_reason": "banking",
+      "score": null,
+      "why": "Implementation projects for Miles, leasing and fleet software for automotive and leasing companies; Munich hybrid.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "sofico--implementation-consultant",
+      "url": "https://job-boards.eu.greenhouse.io/soficonv/jobs/4583921101",
+      "source": "websearch",
+      "company": "Sofico",
+      "title": "Implementation Consultant (m/f/d)",
+      "lane": "implementation",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "hybrid",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "München"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de",
+        "en"
+      ],
+      "stack": [],
+      "domain": [
+        "leasing",
+        "automotive"
+      ],
+      "posted_at": "2025-05-05",
+      "verified": true,
+      "verdict": "dropped",
+      "drop_reason": "banking",
+      "score": null,
+      "why": "Configures Miles, leasing and fleet software, at automotive and leasing companies; Munich hybrid.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "auxilius-ai--senior-full-stack-engineer-react-typescript-java",
+      "url": "https://join.com/companies/auxiliusai/17061490-senior-full-stack-engineer-react-typescript-java",
+      "source": "websearch",
+      "company": "Auxilius.ai",
+      "title": "Senior Full-Stack Engineer (React / Typescript / Java)",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "onsite",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "München"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "react",
+        "typescript",
+        "java",
+        "spring-boot",
+        "azure",
+        "kubernetes"
+      ],
+      "domain": [
+        "regtech"
+      ],
+      "posted_at": "2026-10-29",
+      "verified": true,
+      "verdict": "dropped",
+      "drop_reason": "onsite",
+      "score": null,
+      "why": "Governance, risk and compliance software start-up; React, TypeScript, Storybook, Java/Spring Boot on Azure and Kubernetes; join.com marks the workplace ONSITE in Munich and the ad asks for regular in-office work.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "zaubar--full-stack-engineer-ai-native",
+      "url": "https://join.com/companies/zaubar/17049062-full-stack-engineer-ai-native-m-f-d",
+      "source": "websearch",
+      "company": "ZAUBAR",
+      "title": "Full-Stack Engineer (AI-Native) (m/f/d)",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "onsite",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "Berlin"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "agents",
+        "llm"
+      ],
+      "domain": [
+        "ai"
+      ],
+      "posted_at": "2026-12-17",
+      "verified": true,
+      "verdict": "dropped",
+      "drop_reason": "onsite",
+      "score": null,
+      "why": "AR and generative-AI experiences for museums, tourism and brands (MiniLocals); AI-native full-stack work; full-time onsite in Berlin.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "contens-software--senior-full-stack-web-entwickler",
+      "url": "https://join.com/companies/contens/16530654-senior-full-stack-web-entwickler-w-m-d",
+      "source": "websearch",
+      "company": "CONTENS Software GmbH",
+      "title": "Senior Full Stack Web Entwickler (w/m/d)",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "hybrid",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "München"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "typescript",
+        "angular"
+      ],
+      "domain": [
+        "saas"
+      ],
+      "posted_at": null,
+      "verified": true,
+      "verdict": "dropped",
+      "drop_reason": "closed",
+      "score": null,
+      "why": "CMS vendor in Munich; join.com answers 410 and says the ad is archived.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "inform--it-consultant-mit-fokus-auf-kunden-in-italien",
+      "url": "https://career.inform-software.com/jobs/56044097",
+      "source": "websearch",
+      "company": "INFORM GmbH",
+      "title": "IT Consultant (m/w/d) mit Fokus auf Kunden in Italien",
+      "lane": "implementation",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "hybrid",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "Aachen"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de",
+        "it",
+        "en"
+      ],
+      "stack": [],
+      "domain": [
+        "saas"
+      ],
+      "posted_at": null,
+      "verified": true,
+      "verdict": "dropped",
+      "drop_reason": "closed",
+      "score": null,
+      "why": "Optimisation software vendor in Aachen; consultant for customers in Italy; softgarden answers 404, ad deactivated.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "europace--tech-lead-fullstack-angular-java",
+      "url": "https://remotive.com/remote/jobs/software-development/tech-lead-fullstack-angular-java-4246921",
+      "source": "websearch",
+      "company": "Europace AG",
+      "title": "Tech Lead Fullstack (Angular & Java)",
+      "lane": "tech-lead",
+      "contract": "permanent",
+      "seniority": "lead",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [
+        "java",
+        "spring-boot",
+        "angular",
+        "typescript"
+      ],
+      "domain": [
+        "banking"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "banking",
+      "score": null,
+      "why": "Mortgage and consumer-credit marketplace whose customers are banks; Java, Spring Boot, Angular; remote in Germany.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "paylocity--implementation-consultant-german-speaking",
+      "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/3926765",
+      "source": "websearch",
+      "company": "Paylocity",
+      "title": "Implementation Consultant - German Speaking",
+      "lane": "implementation",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de",
+        "en"
+      ],
+      "stack": [],
+      "domain": [
+        "saas"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "off-lane",
+      "score": null,
+      "why": "US payroll and HR software; German-speaking implementation consultant, Munich or Berlin; no Italian asked.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "atoss-software--it-consultant-m-f-d",
+      "url": "https://builtin.com/job/it-consultant-m-f-d/7502417",
+      "source": "websearch",
+      "company": "ATOSS Software",
+      "title": "IT-Consultant m/f/d",
+      "lane": "implementation",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [],
+      "domain": [
+        "saas"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "off-lane",
+      "score": null,
+      "why": "Workforce-management software; rolling it out at customers, remote in Germany or hybrid; no Italian asked.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    }
+  ]
+}

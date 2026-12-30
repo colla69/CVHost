@@ -52,6 +52,9 @@ ESTIMATE_KEYS = ('point', 'min', 'max', 'currency', 'period', 'confidence', 'bas
 # over 200 billable days. Anything projected to pay less is dropped as low-pay, never kept.
 PAY_FLOOR = {'year': 60000, 'month': 5000, 'day': 300, 'hour': 38}
 GERMANY_OK = {'DE', 'EU', 'EEA', 'EUROPE', 'DACH', 'EMEA', 'WORLDWIDE'}
+# The owner asked on 2026-12-27 to see what Switzerland offers, Ticino first, with no pay floor in CHF
+# terms and never on the shortlist (profile.md, *Switzerland*). A Ticino office ranks first in its section.
+TICINO = ('ticino', 'lugano', 'bellinzona', 'locarno', 'mendrisio', 'chiasso', 'manno', 'stabio')
 
 
 def slug(text):
@@ -353,6 +356,16 @@ def salary_text(salary):
     return f'{span} {salary["currency"]}/{salary["period"]}'
 
 
+def swiss(p):
+    """A role in Switzerland that is not open to someone living in Germany: the explore-only section."""
+    countries = set(p['remote']['countries'])
+    return 'CH' in countries and not GERMANY_OK & countries
+
+
+def ticino(p):
+    return any(town in (p['remote'].get('office') or '').lower() for town in TICINO)
+
+
 def language_leverage(p):
     """Italian among the languages a posting asks for: the edge three languages give the owner."""
     return 'it' in p['languages']
@@ -371,7 +384,7 @@ def render(run, first_seen):
     postings = run['postings']
     counts = {v: sum(1 for p in postings if p['verdict'] == v) for v in VOCAB['verdict']}
     new = sum(1 for p in postings if p['id'] not in first_seen)
-    ai_count = sum(1 for p in postings if p['lane'] == 'ai-eng' and p['verdict'] != 'dropped')
+    ai_count = sum(1 for p in postings if p['lane'] == 'ai-eng' and p['verdict'] != 'dropped' and not swiss(p))
     lines = [
         f'# Job sweep {run["run_id"]}',
         '',
@@ -384,6 +397,9 @@ def render(run, first_seen):
         run['summary'].strip(),
         '',
     ]
+    swiss_count = sum(1 for p in postings if p['verdict'] != 'dropped' and swiss(p))
+    if swiss_count:
+        lines.insert(7, f'- **Switzerland:** {swiss_count}, in their own section, explore only')
 
     def seen(p):
         earlier = first_seen.get(p['id'])
@@ -427,8 +443,9 @@ def render(run, first_seen):
     # The owner asked on 2026-11-09 for AI and vibe-coding roles in a list of their own, apart from the
     # rest. The `ai-eng` lane is that list: profile.md files vibe coding under it (since 2026-11-08).
     every = sorted((p for p in postings if p['verdict'] != 'dropped'), key=rank)
-    ai = [p for p in every if p['lane'] == 'ai-eng']
-    listed = [p for p in every if p['lane'] != 'ai-eng']
+    ch = sorted((p for p in every if swiss(p)), key=lambda p: (not ticino(p), rank(p)))
+    ai = [p for p in every if p['lane'] == 'ai-eng' and not swiss(p)]
+    listed = [p for p in every if p['lane'] != 'ai-eng' and not swiss(p)]
     shortlist = [p for p in listed if p['verdict'] == 'shortlisted']
     lines += ['## Shortlist', '']
     if shortlist:
@@ -453,6 +470,11 @@ def render(run, first_seen):
         lines += [x for p in ai_detail for x in block(p)] or ['Nothing scored 6 or more.', '']
         if len(ai) > len(ai_detail):
             lines += [f'Kept below {DETAIL_MIN}: {len(ai) - len(ai_detail)}.', '']
+
+    if ch:
+        lines += ['## Switzerland (explore only)', '',
+                  'Roles located in Switzerland, Ticino first. Never shortlisted; pay is converted to EUR.', '']
+        lines += [x for p in ch for x in block(p)]
 
     tail = []
     below = sum(1 for p in listed if p['verdict'] == 'kept' and not language_leverage(p)

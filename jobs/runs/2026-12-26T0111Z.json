@@ -1,0 +1,1236 @@
+{
+  "schema": 4,
+  "run_id": "2026-12-26T0111Z",
+  "started_at": "2026-12-26T01:11:36Z",
+  "finished_at": "2026-12-26T01:22:11Z",
+  "trigger": "routine",
+  "agent_sha": "03d1a69",
+  "profile_sha": "f7f96ff",
+  "summary": "Four new permanent shortlist entries, all verified on the employer's ATS: tem's Senior Staff Engineer - Agentic (energy, remote across Europe, GBP 117,850 stated) scores 9; Anthropic's Munich FDE manager (hybrid, 25% office, needs 2+ years people management), Cohere's North foundation engineer (Germany, Python plus TypeScript/React) and Scalera's remote backend and AI role (Go and Python) score 7. Freelance: one Randstad rail project (Angular, Spring Boot, Kotlin, 100% remote) kept at 5. No Italian-language role. Review: 2 of 4 shortlisted removed (tem demoted to kept: CV shows no RAG or MCP work, both must-haves; Anthropic dropped as onsite: 25-50% customer travel, and 2+ years people management the CV lacks), tem pay re-converted at the day's rate, Anthropic and Cohere pay bases replaced with Paris and Berlin figures, two fully remote offices cleared.",
+  "open_questions": [],
+  "sources": [
+    {
+      "name": "recheck",
+      "method": "fetch",
+      "queries": [
+        "7-day recheck of shortlisted/kept 6+ with last_seen 2026-12-19 or older (78 due)"
+      ],
+      "results": 78,
+      "evaluated": 0,
+      "status": "ok",
+      "note": "profile.md unchanged since the last sweep (f7f96ff), so nothing is re-judged. All 78 due are aggregator-only links (Himalayas, JobLeads, LinkedIn, bebee, WWR and the like) with no employer posting to reopen; none re-recorded."
+    },
+    {
+      "name": "arbeitnow",
+      "method": "api",
+      "queries": [
+        "https://www.arbeitnow.com/api/job-board-api page 1"
+      ],
+      "results": 300,
+      "evaluated": 15,
+      "status": "ok",
+      "note": "1 repeat skipped. Employer links taken from the /apply redirects (Greenhouse, Ashby) and read through the ATS APIs. tem was new to the history, so its whole Ashby board was read: one role open across Europe, the rest UK-only or over 60 days old. No Italian in any lane row; Se3 (off-lane infrastructure) mentions it."
+    },
+    {
+      "name": "germantechjobs",
+      "method": "feed",
+      "queries": [
+        "https://germantechjobs.de/job_feed.xml"
+      ],
+      "results": 2001,
+      "evaluated": 1,
+      "status": "ok",
+      "note": "23 lane repeats skipped. About 143 new lane-ish rows, none in the Munich area or fully remote; feed re-dated in bulk on 13.12 and 25.12. Only off-lane rows (sysadmin, embedded) mention Italian."
+    },
+    {
+      "name": "himalayas",
+      "method": "api",
+      "queries": [
+        "q=java country=Germany",
+        "q=tech lead country=Germany",
+        "q=AI engineer country=Germany",
+        "q=typescript country=Germany"
+      ],
+      "results": 80,
+      "evaluated": 0,
+      "status": "ok",
+      "note": "79 unique, 68 repeats skipped; the rest are sales, non-engineering or G2i \"AI Task Creation\" contractor gigs (mid-level, off-lane). No Italian."
+    },
+    {
+      "name": "weworkremotely",
+      "method": "feed",
+      "queries": [
+        "full-stack programming RSS",
+        "back-end programming RSS"
+      ],
+      "results": 319,
+      "evaluated": 0,
+      "status": "ok",
+      "note": "314 unique, 38 repeats skipped; the only row new since 2026-12-24 is Mindrift (USA only, data contributor). No Italian."
+    },
+    {
+      "name": "hn-whoishiring",
+      "method": "api",
+      "queries": [
+        "Ask HN: Who is hiring? (December 2026), item 50716606, comments created after the last sweep"
+      ],
+      "results": 0,
+      "evaluated": 0,
+      "status": "empty",
+      "note": "No new comments since the last sweep; no January thread yet."
+    },
+    {
+      "name": "google-jobs",
+      "method": "api",
+      "queries": [
+        "Team Lead Software remote Deutschland",
+        "Senior Java Entwickler React remote Deutschland",
+        "AI-native Engineer remote Deutschland",
+        "Java Entwickler München hybrid",
+        "Freelance Angular Java remote Deutschland",
+        "Deutsch Italienisch Entwickler remote Deutschland",
+        "tech lead italiano remoto Germania"
+      ],
+      "results": 18,
+      "evaluated": 3,
+      "status": "ok",
+      "note": "7 searches (about 202 of 240 this month). Repeats skipped: zollsoft, Buben und Mädchen (2), MAIA, Acture, Redcare, LILT, TechMinds, APRIORI, netlight, vacantum. Checkmk product marketing and accompio SOC lead off-lane, conSALT and Kooku counted only. Both Italian queries and the freelance query returned no results again."
+    },
+    {
+      "name": "freelancermap",
+      "method": "fetch",
+      "queries": [
+        "projekte?query=java&remoteInPercent=100",
+        "projekte?query=typescript&remoteInPercent=100",
+        "projekte?query=tech lead&remoteInPercent=100",
+        "projekte?query=KI&remoteInPercent=100"
+      ],
+      "results": 88,
+      "evaluated": 2,
+      "status": "ok",
+      "note": "78 unique, 31 repeats skipped. New since 2026-12-23 and in a lane: two Randstad rail projects; the rest are sales, Mendix, Camunda consulting, finance-sector low-code and other off-lane work. No Italian."
+    },
+    {
+      "name": "remotive",
+      "method": "api",
+      "queries": [],
+      "results": 0,
+      "evaluated": 0,
+      "status": "empty",
+      "note": "Not run: Mondays only (Daily rotation)."
+    },
+    {
+      "name": "remoteok",
+      "method": "api",
+      "queries": [],
+      "results": 0,
+      "evaluated": 0,
+      "status": "empty",
+      "note": "Not run: Mondays only (Daily rotation)."
+    },
+    {
+      "name": "websearch",
+      "method": "websearch",
+      "queries": [
+        "\"Tech Lead\" OR \"Lead Engineer\" remote Germany TypeScript Java site:jobs.ashbyhq.com OR site:job-boards.greenhouse.io OR site:jobs.lever.co",
+        "\"AI Engineer\" LLM agents remote Germany jobs.personio.de OR join.com OR jobs.lever.co senior 2026",
+        "sviluppatore senior full remote Germania tedesco italiano Java OR TypeScript offerta di lavoro",
+        "Italienisch Softwareentwickler OR \"Tech Lead\" OR \"Implementation Consultant\" remote Deutschland Stellenangebot Dezember 2026",
+        "\"AI-native\" OR \"agentic engineering\" senior software engineer \"Claude Code\" remote Europe Germany job 2026",
+        "Senior Fullstack Entwickler Java Angular München hybrid \"2 Tage\" Produkt Stellenangebot 2026",
+        "freelance Projekt Java Spring React OR Angular \"100% remote\" GULP OR freelance.de Start Januar 2027",
+        "Anthropic Forward Deployed Engineering manager salary range London OR Munich OR Paris 2026",
+        "Cohere senior software engineer salary Berlin OR London levels.fyi"
+      ],
+      "results": 125,
+      "evaluated": 2,
+      "status": "ok",
+      "note": "Seven sweep queries plus two pay look-ups (Anthropic, Cohere). Most hits were repeats (Orcrist, Superchat, Secfix, Europace, Synera, TOWA, envidual, Steadforce, Accso, Falken, Shine, virtual7, One Day Ahead). AutoScout24's tech lead and paiqo's agentic platform role are closed; Makersite's \"Java Engineer\" is no longer on its Recruitee board. Both language queries found only Italy-resident roles or nothing that asks for Italian."
+    }
+  ],
+  "postings": [
+    {
+      "id": "tem--senior-staff-engineer-agentic",
+      "url": "https://jobs.ashbyhq.com/tem/f4d4fad4-532f-4a99-b39e-02d5cc7d4c14",
+      "source": "arbeitnow",
+      "company": "tem",
+      "title": "Senior Staff Engineer - Agentic",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "staff",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "EUROPE",
+          "GB"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": true,
+        "min": 117850,
+        "max": 117850,
+        "currency": "GBP",
+        "period": "year"
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "llm",
+        "agents",
+        "rag"
+      ],
+      "domain": [
+        "energy"
+      ],
+      "posted_at": "2026-11-03",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 1,
+        "seniority": 2,
+        "remote": 2,
+        "domain": 2,
+        "company": 2,
+        "total": 9
+      },
+      "why": "Owns agent delivery inside a UK energy supplier and trading platform: maps business processes, sets the architecture for retrieval, orchestration, MCP tools and evaluation, and ships internal agents; fully remote, \"We can hire remotely across Europe for this role\".",
+      "gap": "\"You've built and maintained production agentic systems with real consequence, including multi-agent systems and MCP servers used by real people for real work\"; \"You have depth in RAG\"; \"You evaluate systematically, with realistic labelled cases\"; \"you already orchestrate several agents in parallel\"; worked \"directly with business stakeholders ... as a technical product lead, tech lead or engineering manager\". Review: the CV shows no RAG or retrieval system, no MCP server and no systematic agent evaluation, all must-haves here, so it is kept, not shortlisted.",
+      "pay_estimate": {
+        "point": 140700,
+        "min": 130000,
+        "max": 141000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "high",
+        "basis": "Stated on the posting: \"our current band for this role is £117,850 or equivalent in local currency\", plus equity (Ashby compensation tier, re-read 2026-12-26). GBP 1 = EUR 1.1942 (open.er-api.com, 2026-12-26) gives EUR 140,740; the lower end allows for the local-currency equivalent, which the posting does not quantify."
+      },
+      "link_check": {
+        "checked_at": "2026-12-26T01:24:05Z",
+        "method": "api",
+        "result": "live",
+        "evidence": "Review re-check: api.ashbyhq.com/posting-api/job-board/tem?includeCompensation=true lists id f4d4fad4-532f-4a99-b39e-02d5cc7d4c14 \"Senior Staff Engineer - Agentic\", isListed true, publishedAt 2026-11-03T15:25:46Z, location United Kingdom, isRemote true, workplaceType Remote, FullTime, Base Salary GBP 117,850."
+      }
+    },
+    {
+      "id": "anthropic--manager-forward-deployed-engineering",
+      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5442048008",
+      "source": "arbeitnow",
+      "company": "Anthropic",
+      "title": "Manager, Forward Deployed Engineering",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "lead",
+      "remote": {
+        "type": "hybrid",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": 16,
+        "eor": null,
+        "office": "Munich"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "llm",
+        "agents"
+      ],
+      "domain": [
+        "ai"
+      ],
+      "posted_at": "2026-11-03",
+      "verified": true,
+      "verdict": "dropped",
+      "drop_reason": "onsite",
+      "score": {
+        "stack": 1,
+        "seniority": 2,
+        "remote": 1,
+        "domain": 1,
+        "company": 2,
+        "total": 7
+      },
+      "why": "Founding manager of the Munich forward-deployed engineering team at Anthropic: leads engineers who embed with strategic enterprise customers to ship production Claude applications; hybrid, offices at least 25% of the time.",
+      "gap": "\"10+ years of experience in software engineering, solutions architecture, or a technical customer-facing role\"; \"2+ years of people management experience within a services/post-sales/FDE organization with a track record of hiring, developing, and retaining strong engineers\"; \"Experience building organizations from 0->1\"; \"we expect all staff to be in one of our offices at least 25% of the time. However, some roles may require more\"; customer visits \"particularly during engagement kickoffs\". Also \"Travel to customer sites as needed (25-50%)\" on top of the 25% office share. Review: travel far beyond a few days a quarter (dropped onsite), and the CV shows technical responsibility for 2-3 developers, not 2+ years of people management with hiring.",
+      "pay_estimate": {
+        "point": 260000,
+        "min": 220000,
+        "max": 300000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "medium",
+        "basis": "No pay stated for Munich. Same company, same title: Anthropic's Paris \"Manager, Forward Deployed Engineering\" states EUR 235,000-295,000 (Greenhouse 5471721008, read 2026-12-26); its London Forward Deployed Engineer states GBP 225,000-255,000 (Greenhouse 5423029008, read 2026-12-26). The London manager job 5183983008 the sweep cited answers 404 on the board API. Munich assumed close to Paris; equity not counted."
+      },
+      "link_check": {
+        "checked_at": "2026-12-26T01:24:05Z",
+        "method": "api",
+        "result": "live",
+        "evidence": "Review re-check: boards-api.greenhouse.io/v1/boards/anthropic/jobs/5442048008: \"Manager, Forward Deployed Engineering\", location \"Munich, Germany\", first_published 2026-11-03, updated_at 2026-12-10."
+      }
+    },
+    {
+      "id": "cohere--senior-software-engineer-north-foundation",
+      "url": "https://jobs.ashbyhq.com/cohere/6986213a-a2c4-4fc4-9679-6c444d37dce3",
+      "source": "arbeitnow",
+      "company": "Cohere",
+      "title": "Senior Software Engineer, North Foundation",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote-first",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "Berlin (optional)"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "python",
+        "typescript",
+        "react"
+      ],
+      "domain": [
+        "ai",
+        "saas"
+      ],
+      "posted_at": "2026-12-24",
+      "verified": true,
+      "verdict": "shortlisted",
+      "drop_reason": null,
+      "score": {
+        "stack": 1,
+        "seniority": 2,
+        "remote": 1,
+        "domain": 1,
+        "company": 2,
+        "total": 7
+      },
+      "why": "Engineer on the foundation of North, Cohere's enterprise AI workspace: admin, identity, permissions, audit and configuration-as-code, end to end from data model to interface; Python back end, TypeScript and React; locations Berlin and Germany, \"remote-friendly\".",
+      "gap": "\"Shipped and operated backend services in production, using Python or a similar language\"; \"Built systems where correctness and security matter, such as authorization, identity, audit, compliance, data protection or billing\"; owns production \"including testing, observability, upgrades and on-call\" across hosted, private-cloud and on-premises deployments. \"This role is only available to candidate in EMEA timezones.\"",
+      "pay_estimate": {
+        "point": 110000,
+        "min": 85000,
+        "max": 140000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "low",
+        "basis": "No pay stated. Germany market: levels.fyi Senior Software Engineer, Berlin, median total compensation EUR 92,332 (p75 EUR 112k, p90 EUR 135k; search snippet, page updated 2025-12-16, read 2026-12-26). Same company, other market: levels.fyi Cohere software engineer median CA$207,308 in Canada (search snippet 2026-12-26) = about EUR 135k at CAD 1 = EUR 0.651 (open.er-api.com, 2026-12-26); not a Germany figure, so it only sets the top of the range."
+      },
+      "link_check": {
+        "checked_at": "2026-12-26T01:24:05Z",
+        "method": "api",
+        "result": "live",
+        "evidence": "Review re-check: api.ashbyhq.com/posting-api/job-board/cohere lists id 6986213a-a2c4-4fc4-9679-6c444d37dce3 \"Senior Software Engineer, North Foundation\", isListed true, publishedAt 2026-12-24T19:54:24Z, location Berlin, secondaryLocations Germany, isRemote true, workplaceType Hybrid, FullTime, no compensation."
+      }
+    },
+    {
+      "id": "scalera--senior-backend-ai-engineer-remote",
+      "url": "https://jobs.ashbyhq.com/scalera/21cf7c42-3a5e-4947-a525-654cda4259a6",
+      "source": "arbeitnow",
+      "company": "Scalera",
+      "title": "Senior Backend & AI Engineer (Remote)",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "EU",
+          "EEA"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en",
+        "de"
+      ],
+      "stack": [
+        "go",
+        "python",
+        "postgresql",
+        "gcp",
+        "llm"
+      ],
+      "domain": [
+        "ai",
+        "saas"
+      ],
+      "posted_at": "2026-11-03",
+      "verified": true,
+      "verdict": "shortlisted",
+      "drop_reason": null,
+      "score": {
+        "stack": 0,
+        "seniority": 2,
+        "remote": 2,
+        "domain": 1,
+        "company": 2,
+        "total": 7
+      },
+      "why": "Backend and AI engineer at an ETH Zurich spin-off whose platform reads construction tenders, catalogues and purchase orders for manufacturers and suppliers in DACH; Go, Python (FastAPI), PostgreSQL, GCP, LLMs; remote within the EU or EEA.",
+      "gap": "\"Design and build backend services in Go and Python\"; \"you're strong in Go or Python and happy to work in both\"; direct customer contact, calls and \"the occasional site visit\"; \"This role is open only to candidates living in the EU or EEA\"; \"German is a plus, not a requirement\".",
+      "pay_estimate": {
+        "point": 85000,
+        "min": 70000,
+        "max": 105000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "low",
+        "basis": "No pay stated. Market comparables for a senior remote role in Germany: Makersite Senior Product Engineer EUR 70,000-100,000 stated (Recruitee offer 2888331, Location EU/UK remote, re-read 2026-12-26); Sergenta Backend Developer Munich EUR 70K-110K (Google Jobs snippet 2026-12-26, not opened). Early-stage startup, equity not counted."
+      },
+      "link_check": {
+        "checked_at": "2026-12-26T01:24:05Z",
+        "method": "api",
+        "result": "live",
+        "evidence": "Review re-check: api.ashbyhq.com/posting-api/job-board/scalera lists id 21cf7c42-3a5e-4947-a525-654cda4259a6 \"Senior Backend & AI Engineer (Remote)\", isListed true, publishedAt 2026-11-03T13:56:29Z, location Zürich, isRemote true, workplaceType Remote, FullTime; ad text: \"Remote within the EU or EEA\"."
+      }
+    },
+    {
+      "id": "randstad-digital-germany-unnamed-client--fullstack-developer-afra-486",
+      "url": "https://www.freelancermap.de/projekt/fullstack-developer-m-w-d-afra-486",
+      "source": "freelancermap",
+      "company": "Randstad Digital Germany (unnamed client)",
+      "title": "Fullstack Developer (m/w/d) – AFRA-486",
+      "lane": "fullstack",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "Frankfurt am Main"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "angular",
+        "typescript",
+        "spring-boot",
+        "kotlin",
+        "gitlab-ci",
+        "aws"
+      ],
+      "domain": [
+        "logistics"
+      ],
+      "posted_at": "2026-12-24",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 1,
+        "remote": 2,
+        "domain": 0,
+        "company": 0,
+        "total": 5
+      },
+      "why": "Agency project for an unnamed rail and logistics group: further development of a central timetable database web application; Angular, TypeScript, Spring Boot, Kotlin, GitLab CI; 100% remote, 18.01.2027 to 31.12.2028, 440 days.",
+      "gap": "\"Angular durchgängig verwendet in den letzten 2 Jahren, in Version 20 oder höher – mind. 5 Jahre\"; \"SpringBoot ... in Version 4 oder höher – mind. 5 Jahre\"; \"Kotlin verwendet in den letzten 2 Jahren – mind. 3 Jahre\"; \"Projektsprache: Deutsch C1/C2\"; years must be \"in den einzelnen Projektreferenzen aufgeführt\".",
+      "pay_estimate": {
+        "point": 720,
+        "min": 640,
+        "max": 800,
+        "currency": "EUR",
+        "period": "day",
+        "confidence": "low",
+        "basis": "No rate in the ad. Market: freelancermap blog \"Stundensatz Softwareentwickler\" (profile data, September 2026, as quoted in sweep 2026-12-20): median EUR 90/h, half of profiles EUR 80-100/h; 8 h a day at the median is EUR 720. Agency margin not known."
+      },
+      "link_check": {
+        "checked_at": "2026-12-26T01:19:41Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://www.freelancermap.de/projekt/fullstack-developer-m-w-d-afra-486"
+      }
+    },
+    {
+      "id": "sergenta--backend-developer-germany",
+      "url": "https://www.jobleads.com/de/job/backend-developer-germany--munchen--e053e4f877acc8288ff988e8e17ae09ce",
+      "source": "google-jobs",
+      "company": "Sergenta",
+      "title": "Backend Developer — Germany",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "unknown",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "Munich"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [
+        "microservices",
+        "rest"
+      ],
+      "domain": [
+        "ai"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 1,
+        "seniority": 1,
+        "remote": 0,
+        "domain": 1,
+        "company": 1,
+        "total": 4
+      },
+      "why": "Backend developer at a Swiss enterprise AI-agent platform company, listed for Munich: APIs, microservices and integrations. Seen only through Google Jobs (via JobLeads), not opened; no employer posting found.",
+      "gap": "Snippet only: location Munich with no remote or hybrid terms, level not stated.",
+      "pay_estimate": {
+        "point": 90000,
+        "min": 70000,
+        "max": 110000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "low",
+        "basis": "Google Jobs snippet (via JobLeads, 2026-12-26, not verified on the employer's page): EUR 70K-110K a year. Midpoint used."
+      },
+      "link_check": null
+    },
+    {
+      "id": "scalera--senior-backend-ai-engineer",
+      "url": "https://www.arbeitnow.ch/jobs/companies/scalera/senior-backend-ai-engineer-zurich-155628",
+      "source": "arbeitnow",
+      "company": "Scalera",
+      "title": "Senior Backend & AI Engineer",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "hybrid",
+        "countries": [
+          "CH"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "Zürich"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [
+        "go",
+        "python"
+      ],
+      "domain": [
+        "ai",
+        "saas"
+      ],
+      "posted_at": "2026-12-25",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "onsite",
+      "score": null,
+      "why": "Zürich-based variant of Scalera's backend and AI role; the Arbeitnow copy asks four office days a week in Zürich.",
+      "gap": "Four days a week in the Zürich office.",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "elastic--principal-java-engineer-distributed-systems-serverless-elasticsearch",
+      "url": "https://jobs.elastic.co/jobs?gh_jid=8352578",
+      "source": "arbeitnow",
+      "company": "Elastic",
+      "title": "Principal Java Engineer - Distributed Systems, Serverless - Elasticsearch",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "principal",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "CH"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [
+        "java",
+        "elasticsearch"
+      ],
+      "domain": [
+        "devtools"
+      ],
+      "posted_at": "2026-11-04",
+      "verified": true,
+      "verdict": "dropped",
+      "drop_reason": "not-germany",
+      "score": null,
+      "why": "Principal engineer on Elasticsearch's serverless distributed-systems core; the Greenhouse entry lists the location as Switzerland only.",
+      "gap": "Location \"Switzerland\"; deep distributed-systems expertise in cluster internals.",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "workato--senior-software-engineer-golang-engine",
+      "url": "https://www.arbeitnow.com/jobs/companies/workato/senior-software-engineer-golang-engine-berlin-frankfurt-munich-319492",
+      "source": "arbeitnow",
+      "company": "Workato",
+      "title": "Senior Software Engineer (GOlang, Engine)",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "unknown",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "Berlin; Frankfurt; Munich"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [
+        "go"
+      ],
+      "domain": [
+        "saas"
+      ],
+      "posted_at": "2026-12-25",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "stack-mismatch",
+      "score": null,
+      "why": "Go engineer on the workflow engine of an integration and automation SaaS.",
+      "gap": "Go is the core language.",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "nebius--senior-backend-engineer",
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/nebius/senior-backend-engineer-25483",
+      "source": "arbeitnow",
+      "company": "Nebius",
+      "title": "Senior Backend Engineer",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "unknown",
+        "countries": [],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [
+        "go"
+      ],
+      "domain": [
+        "ai"
+      ],
+      "posted_at": "2026-12-25",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "stack-mismatch",
+      "score": null,
+      "why": "Backend engineer at an AI cloud provider; the ad says \"a lot of tasks on Golang\".",
+      "gap": "Golang at the core.",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "tacto--forward-deployed-engineer",
+      "url": "https://www.arbeitnow.com/jobs/companies/tacto/forward-deployed-engineer-munich-481751",
+      "source": "arbeitnow",
+      "company": "Tacto",
+      "title": "Forward Deployed Engineer",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "onsite",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "Munich"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [],
+      "domain": [
+        "manufacturing",
+        "saas"
+      ],
+      "posted_at": "2026-12-25",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "onsite",
+      "score": null,
+      "why": "Forward deployed engineer at a Munich procurement SaaS for mid-sized manufacturers.",
+      "gap": "\"> 4 days/week\" in the Munich office.",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "tem--technical-lead",
+      "url": "https://jobs.ashbyhq.com/tem/dab2956e-3f1a-4d7c-9ac3-8953c07660ea",
+      "source": "arbeitnow",
+      "company": "tem",
+      "title": "Technical Lead",
+      "lane": "tech-lead",
+      "contract": "permanent",
+      "seniority": "lead",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "GB"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "London (UK)"
+      },
+      "salary": {
+        "stated": true,
+        "min": 208000,
+        "max": 208000,
+        "currency": "GBP",
+        "period": "year"
+      },
+      "languages": [],
+      "stack": [],
+      "domain": [
+        "energy"
+      ],
+      "posted_at": "2026-12-02",
+      "verified": true,
+      "verdict": "dropped",
+      "drop_reason": "not-germany",
+      "score": null,
+      "why": "Technical lead for tem's partner platform (TPA) on its Rosso energy stack; the Ashby entry lists United Kingdom only and, unlike the agentic role, names no European hiring.",
+      "gap": "Location \"United Kingdom\".",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "tem--senior-staff-full-stack-engineer-sell-side",
+      "url": "https://jobs.ashbyhq.com/tem/30faab11-ba78-42bc-8e0a-6e7315b3f538",
+      "source": "arbeitnow",
+      "company": "tem",
+      "title": "Senior Staff Full Stack Engineer - Sell Side",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "staff",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "GB"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "London (UK)"
+      },
+      "salary": {
+        "stated": true,
+        "min": 117850,
+        "max": 117850,
+        "currency": "GBP",
+        "period": "year"
+      },
+      "languages": [],
+      "stack": [
+        "python",
+        "aws",
+        "dynamodb"
+      ],
+      "domain": [
+        "energy"
+      ],
+      "posted_at": "2026-07-16",
+      "verified": true,
+      "verdict": "dropped",
+      "drop_reason": "not-germany",
+      "score": null,
+      "why": "Full-stack engineer on tem's sell-side energy products; Python, AWS serverless, event-driven.",
+      "gap": "Location \"United Kingdom\"; first published 2026-07-16.",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "tem--product-engineer",
+      "url": "https://jobs.ashbyhq.com/tem/193d4c92-f586-4b56-8a13-6c1704e1e88b",
+      "source": "arbeitnow",
+      "company": "tem",
+      "title": "Product Engineer",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "GB"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "London (UK)"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [],
+      "domain": [
+        "energy"
+      ],
+      "posted_at": "2026-11-26",
+      "verified": true,
+      "verdict": "dropped",
+      "drop_reason": "not-germany",
+      "score": null,
+      "why": "Product engineer at a UK energy supplier and trading platform.",
+      "gap": "Location \"United Kingdom\".",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "tem--staff-backend-engineer-pricing",
+      "url": "https://jobs.ashbyhq.com/tem/374debf0-9651-49bb-88e2-7cf16cd352cf",
+      "source": "arbeitnow",
+      "company": "tem",
+      "title": "Staff Backend Engineer - Pricing",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "staff",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "EUROPE",
+          "GB"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": true,
+        "min": 104000,
+        "max": 104000,
+        "currency": "GBP",
+        "period": "year"
+      },
+      "languages": [],
+      "stack": [
+        "python"
+      ],
+      "domain": [
+        "energy"
+      ],
+      "posted_at": "2026-10-13",
+      "verified": true,
+      "verdict": "dropped",
+      "drop_reason": "stale",
+      "score": null,
+      "why": "Staff backend engineer on tem's energy pricing APIs; location Europe.",
+      "gap": "\"Deep production backend Python\"; first published 2026-10-13, over 60 days ago.",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "tem--senior-backend-engineer-pricing",
+      "url": "https://jobs.ashbyhq.com/tem/1dbe845c-a1ec-4005-92c6-44dec63b2e44",
+      "source": "arbeitnow",
+      "company": "tem",
+      "title": "Senior Backend Engineer - Pricing",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "EUROPE",
+          "GB"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": true,
+        "min": 82700,
+        "max": 82700,
+        "currency": "GBP",
+        "period": "year"
+      },
+      "languages": [],
+      "stack": [
+        "python"
+      ],
+      "domain": [
+        "energy"
+      ],
+      "posted_at": "2026-10-06",
+      "verified": true,
+      "verdict": "dropped",
+      "drop_reason": "stale",
+      "score": null,
+      "why": "Senior backend engineer on tem's energy pricing APIs; Python, FastAPI, SQL; location Europe.",
+      "gap": "\"Production backend Python\"; first published 2026-10-06, over 60 days ago.",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "tem--staff-full-stack-engineer-buy-side-growth",
+      "url": "https://jobs.ashbyhq.com/tem/dfbd9711-af85-4dfa-a50a-f08ea9eb738b",
+      "source": "arbeitnow",
+      "company": "tem",
+      "title": "Staff Full Stack Engineer - Buy-Side Growth",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "staff",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "GB"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [],
+      "domain": [
+        "energy"
+      ],
+      "posted_at": "2025-12-10",
+      "verified": true,
+      "verdict": "dropped",
+      "drop_reason": "stale",
+      "score": null,
+      "why": "Full-stack engineer on tem's buy-side growth products.",
+      "gap": "Location \"United Kingdom\"; first published 2025-12-10.",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "airbus-defence-and-space--senior-generative-ai-agentic-ai-engineer",
+      "url": "https://germantechjobs.de/jobs/E-Airbus-Defence-and-Space-GmbH-Senior-Generative-AIAgentic-AI-Engineer-dfm",
+      "source": "germantechjobs",
+      "company": "Airbus Defence and Space",
+      "title": "Senior Generative AI/Agentic AI Engineer (d/f/m)",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "hybrid",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "Ulm"
+      },
+      "salary": {
+        "stated": true,
+        "min": 70000,
+        "max": 100000,
+        "currency": "EUR",
+        "period": "year"
+      },
+      "languages": [],
+      "stack": [
+        "llm",
+        "agents"
+      ],
+      "domain": [
+        "other"
+      ],
+      "posted_at": "2026-12-23",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "onsite",
+      "score": null,
+      "why": "Generative and agentic AI engineer at Airbus Defence and Space in Ulm; the feed lists 40% mobile work.",
+      "gap": "Office in Ulm, outside the Munich area, about 3 days a week; \"Mindestens 10 Jahre Berufserfahrung\".",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "msg--java-entwickler",
+      "url": "https://bebee.com/de/jobs/java-entwickler-all-genders-msg-munich-bavaria--t7xk-940886024",
+      "source": "google-jobs",
+      "company": "msg",
+      "title": "Java Entwickler (all genders)",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "unknown",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "Munich"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "java",
+        "spring-boot"
+      ],
+      "domain": [
+        "consulting"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "other",
+      "score": null,
+      "why": "Java and Spring Boot developer at an IT consultancy in Munich, seen only on BeBee.",
+      "gap": "msg is the employer the CV names as current; a permanent consultancy role is what the owner is leaving.",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "begun--ai-native-software-engineer-paid-expert-panel-200-hr",
+      "url": "https://de.linkedin.com/jobs/view/ai-native-software-engineer-paid-expert-panel-%24200-hr-at-begun-4497729338",
+      "source": "google-jobs",
+      "company": "Begun",
+      "title": "AI-Native Software Engineer, Paid Expert Panel ($200/hr)",
+      "lane": "ai-eng",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [],
+      "domain": [
+        "ai"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "off-lane",
+      "score": null,
+      "why": "Paid expert-panel interviews about AI coding tools, not an engineering role.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "randstad-digital-germany-unnamed-client--developer-in-anu-afra-487",
+      "url": "https://www.freelancermap.de/projekt/developer-m-w-d-in-anue-afra-487",
+      "source": "freelancermap",
+      "company": "Randstad Digital Germany (unnamed client)",
+      "title": "Developer (m/w/d) in ANÜ– AFRA-487",
+      "lane": "fullstack",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "onsite",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "Frankfurt"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "java",
+        "spring-boot",
+        "microservices"
+      ],
+      "domain": [
+        "logistics"
+      ],
+      "posted_at": "2026-12-24",
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "other",
+      "score": null,
+      "why": "Java backend developer for a rail group via Arbeitnehmerüberlassung (temporary agency employment), 01.03.2027 to 31.12.2028.",
+      "gap": "\"Anstellungsart: Arbeitnehmerüberlassung\"; \"Einsatzort: Frankfurt\"; \"Abgeschlossenes Studium ... (Diplom oder Master)\"; \"Projektsprache: Deutsch C1\".",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "autoscout24--tech-lead-staff-fullstack-engineer",
+      "url": "https://job-boards.greenhouse.io/autoscout24/jobs/6588874003",
+      "source": "websearch",
+      "company": "AutoScout24",
+      "title": "Tech Lead/Staff Fullstack Engineer (m/f/d)",
+      "lane": "tech-lead",
+      "contract": "permanent",
+      "seniority": "lead",
+      "remote": {
+        "type": "unknown",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "Munich"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [
+        "react",
+        "typescript",
+        "node",
+        "java"
+      ],
+      "domain": [
+        "automotive",
+        "ecommerce"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "closed",
+      "score": null,
+      "why": "Tech lead for full-stack teams at a car marketplace in Munich (search snippet).",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": {
+        "checked_at": "2026-12-26T01:19:41Z",
+        "method": "api",
+        "result": "dead",
+        "evidence": "boards-api.greenhouse.io/v1/boards/autoscout24/jobs/6588874003: {\"status\":404,\"error\":\"Job not found\"}; the page redirects to job-boards.greenhouse.io/autoscout24?error=true."
+      }
+    },
+    {
+      "id": "paiqo--agentic-platform-engineer",
+      "url": "https://paiqo.recruitee.com/o/agentic-platform-engineer",
+      "source": "websearch",
+      "company": "paiqo",
+      "title": "Agentic Platform Engineer",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "unknown",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [],
+      "stack": [
+        "agents",
+        "azure"
+      ],
+      "domain": [
+        "consulting"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "closed",
+      "score": null,
+      "why": "Agentic platform engineer at an Azure AI consultancy (search snippet).",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": {
+        "checked_at": "2026-12-26T01:19:41Z",
+        "method": "http",
+        "result": "dead",
+        "evidence": "404 https://paiqo.recruitee.com/o/agentic-platform-engineer; paiqo.recruitee.com/api/offers/ returns no offers."
+      }
+    }
+  ]
+}

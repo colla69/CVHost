@@ -19,6 +19,16 @@ Decided with the owner on 2026-09-28.
   quarter), permanent or freelance. 3 or more days a week, or the office in any other city, stays
   `onsite`. A hybrid role scores 1 on `remote`, so at the same fit a fully remote role ranks first. Every
   report shows how often and where the owner would have to be onsite.
+- **Switzerland, explore only** (decided 2026-12-27): the owner wants an idea of what the Swiss market
+  offers, **Ticino preferred** (Lugano, Bellinzona, Locarno, Mendrisio, Chiasso), but anywhere in
+  Switzerland counts. A role located in Switzerland is in scope whether it is remote, hybrid or onsite,
+  in the usual lanes. Record `remote.countries` as `["CH"]` (no `DE`, `EU` or other Germany region,
+  unless the posting really opens it to Germany) and the office city in `remote.office`. These roles are
+  **never shortlisted**: the report lists them in their own section, Ticino first. Score them as usual,
+  with `remote` 0 for onsite and 1 for hybrid. Pay: state the CHF figure in `salary`, and project
+  `pay_estimate` in EUR from Swiss sources (the Lohnrechner of the Swiss Federal Statistical Office,
+  swissdevjobs salary pages); the EUR floor still applies, which Swiss pay almost always clears.
+  Language leverage counts double in Ticino: Italian is the office language there.
 - **Lanes:**
   1. `tech-lead` — tech lead / team lead / lead engineer roles. **No preference over senior IC roles**
      (decided 2026-10-14): a lead title neither adds nor costs points; the label only sorts roles.
@@ -126,6 +136,15 @@ found that way is recorded when it fits a lane, even if its title matched none o
 
 An Italian employer still has to be able to hire from Germany: "remote, Italy only" is `not-germany`.
 
+### Switzerland
+
+Added 2026-12-27 (*Switzerland, explore only*, above). Ticino in Italian, the rest in German or English.
+
+| | Terms |
+| --- | --- |
+| Ticino | `sviluppatore Java Lugano`; `sviluppatore software Ticino`; `tech lead Lugano`; `full stack developer Lugano`; `ingegnere software Bellinzona` / `Mendrisio`; `sviluppatore Java Ticino` + `remoto` |
+| Rest of Switzerland | `Senior Java Entwickler Zürich` / `Bern` / `Basel`; `Tech Lead Schweiz`; `Fullstack Entwickler Java Schweiz`; `Senior Software Engineer Switzerland`; `AI Engineer Zürich` |
+
 ## Scoring
 
 Hard filters first — any one drops the posting, with its `drop_reason`:
@@ -192,6 +211,7 @@ Checked 2026-09-28 from this machine; every sweep also records per-source status
 | HN Who is hiring | `curl 'https://hn.algolia.com/api/v1/search_by_date?tags=story,author_whoishiring&hitsPerPage=3'` → thread id → `…/search?tags=comment,story_<id>&query=remote%20<term>&hitsPerPage=100` | Monthly thread; first line of a comment is usually `Company \| Role \| Location \| Remote` |
 | Employer job boards | WebSearch `site:boards.greenhouse.io`, `site:jobs.lever.co`, `site:jobs.ashbyhq.com`, `site:jobs.personio.de`, `site:join.com` + lane term + remote Germany/EU | Postings straight from the company — the best source for the tech-lead lane |
 | Big boards | WebSearch on LinkedIn job pages, StepStone, XING, Indeed.de, Welcome to the Jungle, Wellfound, EU Remote Jobs, Landing.jobs | Public pages only; many block fetching — then keep the search-result facts and mark `verified: false` |
+| swissdevjobs.ch | `curl https://swissdevjobs.ch/api/jobsLight`, then `…/api/jobWithUrl/<jobUrl>` per match | Switzerland only (added 2026-12-27). About 200 rows with CHF pay stated; the job pages are script-only, so use the API |
 | Freelance | freelancermap.de, GULP, freelance.de, Malt — public listings, via WebSearch or fetch | Not yet checked |
 | Language leverage | WebSearch with the terms above on LinkedIn job pages, StepStone, freelancermap and the employer boards (Greenhouse, Lever, Ashby, Personio, Workable, join.com); plus the description search in every feed | First run 2026-09-28: low yield everywhere; freelancermap found the only real Italian-language engineering project. Indeed returns listing pages only; InfoJobs.it has shut down |
 
@@ -202,6 +222,13 @@ Decided 2026-10-14, when the routine went daily. Every sweep:
 - **Feeds, every day:** Arbeitnow page 1, GermanTechJobs, Himalayas (2–3 lane queries), We Work Remotely
   (both feeds) and the current HN *Who is hiring* thread: one call per source and query, filtered
   locally, repeats skipped as the agent definition says.
+- **swissdevjobs.ch, every day** (added 2026-12-27, the best Swiss source in the first Swiss sweep):
+  one call to `https://swissdevjobs.ch/api/jobsLight`, filtered locally by title, `expLevel` and city
+  (Ticino first), skipping rows already seen. For each match, open
+  `https://swissdevjobs.ch/api/jobWithUrl/<jobUrl>` for the full ad, and drop it when
+  `isDisabledOrOutdated` is true. Its `annualSalaryFrom`/`To` is the stated CHF pay; `redirectJobUrl`
+  is the employer's link. Log it as source `swissdevjobs`, method `api`. These roles go to the
+  Switzerland section.
 - **Mondays only:** Remotive (17 jobs, rarely changes) and Remote OK (untagged feed, titles filtered locally).
 - **WebSearch, 7–9 queries:** 2 on employer boards (Ashby, Lever, Greenhouse, Personio, join.com) for the
   tech-lead and ai-eng lanes, 1–2 on freelancermap, GULP or freelance.de for freelance, 2 on language
@@ -217,6 +244,11 @@ Decided 2026-10-14, when the routine went daily. Every sweep:
   search spent. 7 a night stays inside
   the free plan's 250 searches a month, and the script refuses to go past 240. Log it as source
   `google-jobs`, method `api`, one entry in `queries` per search spent.
+- **Switzerland, 3 queries** (added 2026-12-27): 2 for Ticino and 1 for the rest of Switzerland, with
+  the terms under *Search terms*, *Switzerland*. Use WebSearch on jobs.ch, jobup.ch and LinkedIn job
+  pages. `google_jobs.py` always searches from Germany, so it does not serve this
+  section. Arbeitnow page 1 also carries arbeitnow.ch rows: keep the Swiss ones that
+  fit a lane instead of dropping them as `not-germany`.
 - **Retired**, since no posting came of them: Indeed (.de/.it), InfoJobs.it, StepStone and LinkedIn
   aggregate pages through WebSearch. A LinkedIn `/jobs/view/…` link found some other way may still be opened.
 
@@ -390,3 +422,10 @@ Kept by the agent: which sources stopped working, changed shape, or proved worth
 - 2026-12-13 — **OnlineDoctor** retitled its AI-enablement ad without a new id (Teamtailor 8292409, RSS pubDate still 2026-08-31) while GermanTechJobs re-dated it 10.12; the Teamtailor RSS pubDate settles the 60-day rule. **remotely.de** pages carry "Diese Stelle ist nicht mehr verfügbar" in the i18n bundle like join.com; read the JSON-LD instead. **Grafana**'s two Germany-remote roles (Greenhouse 6250631004, 6278546004) answer 404 on the board API. **freelancermap** `query=vibe%20coding` returns no cards; SPS ads for the Randstad rail project exclude freelancers. **Jobvite** (NinjaOne) closed ads redirect to a support page with `?invalid=1`. Google Jobs: q4 and q6 "no results", q5 HTTP 503 twice.
 - 2026-12-15 — **Workable**: the widget APIs answer 429, but `apply.workable.com/j/<id>` is a usable http check: a live id lands on `apply.workable.com/<account>/j/<id>` with 200, while an unknown id redirects to `/<account>/?not_found=true`. The page itself renders client-side, so read the ad text from Arbeitnow's copy. **Revieve** posts on Factorial (`revieve.factorial.com/job_posting/…`), readable by curl. **join.com**: a closed ad can redirect to a newer id that answers 410 (Hackstack). **Represent**'s careers hosts are unreachable through the proxy and its Teamtailor RSS is a 404. **Himalayas** job pages answer 403 to curl. **LinkedIn** answered one recheck with 404 and then 429, so a LinkedIn 404 alone does not prove a role closed. Google Jobs: q2 and q5 HTTP 503, each fine on one retry; both Italian queries "no results".
 - 2026-12-16 — **join.com** reposts can move a live ad to a new id while the old link redirects to it with 200 (HappyOps 16995376 → 17037357, Maesn 17004114 → 17037561): record the new URL. join.com company pages show `workplaceType` (Doctario's Munich roles say ONSITE). **Google Jobs**: both hybrid-München queries and both Italian ones returned no results; only the freelance query found jobs. **freelancermap** `query=KI%20Agenten` works and returns about 22 cards.
+- 2026-12-17 — **SmartRecruiters** postings answer on the public API (`api.smartrecruiters.com/v1/companies/<company>/postings/<id>`: `active`, `releasedDate`, `location.remote`) for BoschGroup (which carries spin-offs like Copperdot) and SIXT, so it serves as an `api` link check. **Agile Robots**' Personio XML (`agile-robots-se.jobs.personio.de/xml`) answers 404, so its ads can no longer be checked there. **Google Jobs** answered all 7 calls with no 503; both Italian queries returned no results again. GermanTechJobs re-dated its feed in bulk on 13.12, so its dates say nothing about when an ad was first posted.
+- 2026-12-18 — **freelancermap**'s list pages hold their projects as JSON after `"projects":[{`; raw-decoding from there gives every project with `slug`, `company`, `created` and `projectContractType`, where a regex on the HTML found nothing. **Workable**'s widget API (`apply.workable.com/api/v1/widget/accounts/<acct>`) answered "Too many requests" after a few calls in a minute and worked again after a short pause. **ClickHouse** posts on Ashby (`clickhouse`), not Greenhouse. **Device Insight**'s Breezy board (`device-insight.breezy.hr/json`) is worth reading directly: it held two new roles no feed carried.
+- 2026-12-20 — **freelancermap**'s `projektboerse.html?query=` now redirects to `/projekte` and drops the query (a 282-byte meta refresh); `https://www.freelancermap.de/projekte?query=<q>&remoteInPercent=100` keeps it. **AutoScout24** posts its Munich roles on Greenhouse (`boards-api.greenhouse.io/v1/boards/autoscout24/jobs`); the ads name no office days, but its careers FAQ (`autoscout24.de/as24-career-pages/how-to-join-page/`) asks for at least two a week, "depending on your role". **Google Jobs** returned no results for both Italian queries and the "AI-native ... Claude Code" query; no 503s.
+- 2026-12-21 — **Netlight**'s internal Java role on Lever carries `createdAt` 2022-01-18: an evergreen ad that Arbeitnow shows as new, so read `createdAt` before trusting an aggregator's date. **personio.com/careers** answered 429 to curl and WebFetch, so Personio's own roles cannot be opened (its Greenhouse board `personio` returns no jobs). **Docebo**'s Ashby entry says Remote while the ad text asks three office days a week. Google Jobs: all 7 calls answered, both Italian queries returned no results again.
+- 2026-12-22 — **join.com** reassigns posting ids (pathway, Interactivated, XALT): the old URL redirects to the new id, so take `url_effective` as the link. Its pages, and **remotely.de**'s, carry "no longer available" / "nicht mehr verfügbar" as i18n strings even when the job is live: read `"status":"ONLINE"` (join) or `"status":"active"` (remotely) instead. **Taskdesk** now trades as Dreamshift; `taskdesk.dev/careers-software-engineer.html` redirects to `dreamshift.dev/careers-software-engineer`. **Workday** (SIV) answered 200 today after two 429s, and its CXS JSON gives location, posting age and `canApply`. **StepStone** answers curl with 403, so ads posted only there stay `page`-checked. Google Jobs: both Italian queries returned no results again.
+- 2026-12-27 — **7-day recheck**: `postings.jsonl` `last_seen` holds a run_id (`2026-12-19T0111Z`), so compare it as a run id or by its date prefix; comparing the string with `<= 2026-12-19` skips that day's rows (the 2026-12-26 sweep missed 53). **SmartRecruiters**: Breuninger's company identifier is `EBreuningerGmbHCo`; with it the postings API answers again. **Recruitee** `published_at` exposes evergreen ads (epilot's full-stack role: 2023-10-20). Google Jobs: both Italian queries and "Tech Lead Java remote Deutschland" returned no results.
+- 2026-12-27 (Switzerland) — **swissdevjobs.ch** has public JSON: `https://swissdevjobs.ch/api/jobsLight` (about 200 rows with `annualSalaryFrom`/`To` in CHF, `expLevel`, `workplace`, `activeFrom`) and `https://swissdevjobs.ch/api/jobWithUrl/<jobUrl>` (full ad, `redirectJobUrl` to the employer, `isDisabledOrOutdated`); its job pages are script-only. **jobs.ch** and **jobup.ch** results from WebSearch are mostly old ads answering 404. **Fincons** lists its Lugano roles on JazzHR (`fincons.applytojob.com/apply`). **Duferco**'s Talentics board and WellD's **revolutpeople.com** (403) cannot be read with curl.

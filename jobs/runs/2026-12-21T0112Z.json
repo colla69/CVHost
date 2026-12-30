@@ -1,0 +1,2221 @@
+{
+  "schema": 4,
+  "run_id": "2026-12-21T0112Z",
+  "started_at": "2026-12-21T01:12:12Z",
+  "finished_at": "2026-12-21T01:22:21Z",
+  "trigger": "routine",
+  "agent_sha": "03d1a69",
+  "profile_sha": "6ffc9fb",
+  "summary": "New: notara's Engineering Lead (notary-office SaaS with AI, TypeScript/React/Next.js, 100% remote in Germany, EUR 90-120k, posted yesterday) and a freelance Java/Angular/Kubernetes/Kafka architect project for a public authority via SINC, 94% remote. Last sweep's shortlist is still live. Review: 1 demoted (notara Engineering Lead: asks two years of disciplinary leadership of 3-8 engineers and own hiring, which the CV does not show); all links, Germany terms and pay sources re-checked, SINC gap now names Drupal.",
+  "open_questions": [],
+  "sources": [
+    {
+      "name": "recheck",
+      "method": "api",
+      "queries": [
+        "shortlisted/kept 6+ in 2026-12-20 (8)",
+        "7-day recheck of kept 6+ with last_seen 2026-12-14 or older"
+      ],
+      "results": 9,
+      "evaluated": 9,
+      "status": "ok",
+      "note": "profile.md changed only by a source note since the last sweep (b7e9b9e..6ffc9fb), so last sweep's 8 postings at 6+ carry their facts and scores with today's link checks; all live. Of 69 kept 6+ due for the 7-day recheck, 67 are aggregator links (Himalayas, learn4good, WWR, zuhausejobs, jobleads, jooble, Indeed, LinkedIn) with no employer link to reopen; Docebo reopened on Ashby and dropped (three office days a week)."
+    },
+    {
+      "name": "arbeitnow",
+      "method": "api",
+      "queries": [
+        "https://www.arbeitnow.com/api/job-board-api?page=1"
+      ],
+      "results": 300,
+      "evaluated": 7,
+      "status": "ok",
+      "note": "3 repeats skipped. Italian appears only in non-lane or non-Germany ads (Finom, Relex, Prima, Tebi)."
+    },
+    {
+      "name": "germantechjobs",
+      "method": "feed",
+      "queries": [
+        "https://germantechjobs.de/job_feed.xml"
+      ],
+      "results": 1921,
+      "evaluated": 1,
+      "status": "ok",
+      "note": "173 lane titles, 19 repeats skipped (marpinion's Tech Lead under a new URL counted as a repeat); the rest sysadmin, service desk, academia or SAP. Bulk re-dated 13.12 and 20.12. No Italian in lane ads."
+    },
+    {
+      "name": "himalayas",
+      "method": "api",
+      "queries": [
+        "java",
+        "tech lead",
+        "AI engineer",
+        "typescript"
+      ],
+      "results": 80,
+      "evaluated": 3,
+      "status": "ok",
+      "note": "All with country=Germany. Most rows repeats (Wansom, Recare, Rockstardevelopers). No Italian in new lane rows."
+    },
+    {
+      "name": "weworkremotely",
+      "method": "feed",
+      "queries": [
+        "remote-back-end-programming-jobs.rss",
+        "remote-front-end-programming-jobs.rss",
+        "remote-full-stack-programming-jobs.rss"
+      ],
+      "results": 439,
+      "evaluated": 0,
+      "status": "ok",
+      "note": "60 repeats skipped; the only new Europe row, ClickHouse \"Engineering Manager\" (Europe Only), is the ClickPipes Platform role already recorded. The rest US, Americas or other single-country, or posted before the last sweep. No Italian."
+    },
+    {
+      "name": "hn-whoishiring",
+      "method": "api",
+      "queries": [
+        "hn.algolia.com/api/v1/items/50716606"
+      ],
+      "results": 229,
+      "evaluated": 0,
+      "status": "empty",
+      "note": "No comment since the last sweep (newest 2026-12-16). One mentions Italian; already judged."
+    },
+    {
+      "name": "remotive",
+      "method": "api",
+      "queries": [
+        "https://remotive.com/api/remote-jobs?category=software-dev"
+      ],
+      "results": 14,
+      "evaluated": 0,
+      "status": "ok",
+      "note": "3 repeats skipped; no new lane row open to Germany or Europe. No Italian."
+    },
+    {
+      "name": "remoteok",
+      "method": "api",
+      "queries": [
+        "https://remoteok.com/api"
+      ],
+      "results": 99,
+      "evaluated": 3,
+      "status": "ok",
+      "note": "Titles filtered locally. No Italian."
+    },
+    {
+      "name": "freelancermap",
+      "method": "fetch",
+      "queries": [
+        "projekte?query=Java%20Architekt&remoteInPercent=100",
+        "projekte?query=Tech%20Lead&remoteInPercent=100",
+        "projekte?query=KI%20Agenten%20Entwickler&remoteInPercent=100"
+      ],
+      "results": 43,
+      "evaluated": 2,
+      "status": "ok",
+      "note": "Results are by relevance, not date; 9 repeats skipped, the rest SAP, AEM, Salesforce, sales or older than 60 days. SINC's architect ad is listed twice."
+    },
+    {
+      "name": "google-jobs",
+      "method": "api",
+      "queries": [
+        "Tech Lead Java remote Deutschland",
+        "Senior Java Angular Entwickler remote Deutschland",
+        "AI Engineer LLM remote Deutschland",
+        "Tech Lead München hybrid",
+        "Freelance Java Entwickler remote Deutschland",
+        "Italian speaking software engineer remote Germany",
+        "Softwareentwickler Italienisch remote Deutschland"
+      ],
+      "results": 15,
+      "evaluated": 6,
+      "status": "ok",
+      "note": "9 repeats skipped (Jobgether, Turing, people4project, Sapres, protip on 9am, RED Commerce, Michael Page, Findr, KPS). Both Italian queries returned no results. One query per call, no 503."
+    },
+    {
+      "name": "websearch",
+      "method": "websearch",
+      "queries": [
+        "site:jobs.ashbyhq.com \"Tech Lead\" remote Germany",
+        "site:job-boards.greenhouse.io \"AI Engineer\" LLM remote Germany",
+        "\"Italienisch\" Software Engineer OR Entwickler remote Deutschland Stellenangebot",
+        "\"fluent Italian\" \"German\" implementation consultant OR solutions engineer SaaS remote Germany",
+        "freelance \"vibe coding\" OR \"vibe-coded\" prototype developer remote Germany project 2026",
+        "site:jobs.personio.de \"Tech Lead\" OR \"Lead Developer\" München hybrid Java OR TypeScript",
+        "site:join.com \"Lead\" Engineer TypeScript remote Deutschland unbefristet",
+        "Gridmetry GmbH München \"Technical Operations Lead\" job"
+      ],
+      "results": 150,
+      "evaluated": 6,
+      "status": "ok",
+      "note": "Most hits repeats (Secfix, Sastrify, Bluefish, NFON, TeamViewer, ecosio, Sidestream, APRIORI, Markus Coenen). The Italian searches found nothing new. The last query only looked for Gridmetry's own ad (none)."
+    }
+  ],
+  "postings": [
+    {
+      "id": "autoscout24--principal-engineer",
+      "url": "https://job-boards.greenhouse.io/autoscout24/jobs/8226719003",
+      "source": "recheck",
+      "company": "AutoScout24",
+      "title": "Principal Engineer (m/f/d)",
+      "lane": "tech-lead",
+      "contract": "permanent",
+      "seniority": "principal",
+      "remote": {
+        "type": "hybrid",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": 26,
+        "eor": false,
+        "office": "München"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "java",
+        "kafka",
+        "aws",
+        "microservices",
+        "agents",
+        "llm"
+      ],
+      "domain": [
+        "automotive",
+        "ecommerce"
+      ],
+      "posted_at": "2026-12-18",
+      "verified": true,
+      "verdict": "shortlisted",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 2,
+        "remote": 1,
+        "domain": 2,
+        "company": 2,
+        "total": 9
+      },
+      "why": "Principal engineer for the Seller Success area of the European car marketplace: technical direction across five teams and agentic-first development; Java and Kafka services on AWS.",
+      "gap": "\"You've led significant technical changes or deliveries across multiple teams\"; \"You've used AI agents to ship production software\"; at least two office days a week in Munich, \"depending on your role\" (AutoScout24 careers FAQ; the ad itself names no number). A duplicate ad (Greenhouse 8237876003) carries the same text.",
+      "pay_estimate": {
+        "point": 95000,
+        "min": 70000,
+        "max": 120000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "low",
+        "basis": "No figure in the ad and none found for AutoScout24 (Indeed salary page answered 403). Market: germantechjobs.de RSS re-read by the review 2026-12-20: x1F Senior Software Developer/Architect Java EUR 64-104k, CHECK24 Senior Fullstack Developer KI-Fokus EUR 65-90k, XITASO Senior Software Engineer München EUR 55-75k. Principal level placed above the senior bands, with no principal-level source read, so the range is wide. levels.fyi Germany median EUR 87.1k was not re-read and is left out."
+      },
+      "link_check": {
+        "checked_at": "2026-12-21T01:23:29Z",
+        "method": "api",
+        "result": "live",
+        "evidence": "Greenhouse boards-api autoscout24 job 8226719003 (re-read by review): \"Principal Engineer (m/f/d)\", Munich (Germany), first_published 2026-12-18T07:32:25-05:00, updated_at 2026-12-18T07:32:43-05:00"
+      }
+    },
+    {
+      "id": "autoscout24--senior-ai-engineer-agentic-ai-business-automation",
+      "url": "https://job-boards.greenhouse.io/autoscout24/jobs/8237843003",
+      "source": "recheck",
+      "company": "AutoScout24",
+      "title": "Senior AI Engineer – Agentic AI & Business Automation (m/f/d)",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "hybrid",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": 26,
+        "eor": false,
+        "office": "München"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "llm",
+        "agents",
+        "python",
+        "aws",
+        "crm"
+      ],
+      "domain": [
+        "automotive",
+        "ecommerce"
+      ],
+      "posted_at": "2026-12-17",
+      "verified": true,
+      "verdict": "shortlisted",
+      "drop_reason": null,
+      "score": {
+        "stack": 1,
+        "seniority": 2,
+        "remote": 1,
+        "domain": 2,
+        "company": 2,
+        "total": 8
+      },
+      "why": "Builds GenAI applications and agents that automate business processes at the car marketplace, integrated with its CRM, ERP and HCM systems.",
+      "gap": "\"5+ years\" of engineering; \"Practical GenAI implementation experience (LLM APIs, tool/function calling, agentic workflows)\"; at least two office days a week in Munich, \"depending on your role\" (AutoScout24 careers FAQ; the ad itself names no number).",
+      "pay_estimate": {
+        "point": 80000,
+        "min": 60000,
+        "max": 105000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "low",
+        "basis": "No figure in the ad and none found for AutoScout24 (Indeed salary page answered 403). Market: germantechjobs.de RSS re-read by the review 2026-12-20: x1F Senior Software Developer/Architect Java EUR 64-104k, CHECK24 Senior Fullstack Developer KI-Fokus EUR 65-90k, XITASO Senior Software Engineer München EUR 55-75k; range spans those bands. levels.fyi Germany median EUR 87.1k was not re-read and is left out."
+      },
+      "link_check": {
+        "checked_at": "2026-12-21T01:23:29Z",
+        "method": "api",
+        "result": "live",
+        "evidence": "Greenhouse boards-api autoscout24 job 8237843003 (re-read by review): Munich (Germany), first_published and updated_at 2026-12-17T11:38:07-05:00"
+      }
+    },
+    {
+      "id": "autoscout24--senior-software-engineer-ai-platform-engineering",
+      "url": "https://job-boards.greenhouse.io/autoscout24/jobs/8237779003",
+      "source": "recheck",
+      "company": "AutoScout24",
+      "title": "Senior Software Engineer, AI Platform Engineering (m/f/d)",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "hybrid",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": 26,
+        "eor": false,
+        "office": "München"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "python",
+        "go",
+        "typescript",
+        "aws",
+        "terraform",
+        "ci-cd",
+        "llm",
+        "agents"
+      ],
+      "domain": [
+        "automotive",
+        "ecommerce"
+      ],
+      "posted_at": "2026-12-17",
+      "verified": true,
+      "verdict": "shortlisted",
+      "drop_reason": null,
+      "score": {
+        "stack": 1,
+        "seniority": 2,
+        "remote": 1,
+        "domain": 2,
+        "company": 2,
+        "total": 8
+      },
+      "why": "Internal agentic-coding platform for the car marketplace's engineers (a \"Software Factory\" and an AI gateway); Python, Go and TypeScript on AWS with IaC and CI/CD.",
+      "gap": "\"Practical experience designing agent harnesses\"; \"Hands-on experience building and evaluating with LLM APIs, coding agents\"; at least two office days a week in Munich, \"depending on your role\" (AutoScout24 careers FAQ; the ad itself names no number).",
+      "pay_estimate": {
+        "point": 80000,
+        "min": 60000,
+        "max": 105000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "low",
+        "basis": "No figure in the ad and none found for AutoScout24 (Indeed salary page answered 403). Market: germantechjobs.de RSS re-read by the review 2026-12-20: x1F Senior Software Developer/Architect Java EUR 64-104k, CHECK24 Senior Fullstack Developer KI-Fokus EUR 65-90k, XITASO Senior Software Engineer München EUR 55-75k; range spans those bands. levels.fyi Germany median EUR 87.1k was not re-read and is left out."
+      },
+      "link_check": {
+        "checked_at": "2026-12-21T01:23:29Z",
+        "method": "api",
+        "result": "live",
+        "evidence": "Greenhouse boards-api autoscout24 job 8237779003 (re-read by review): Munich (Germany), first_published 2026-12-17T10:45:48-05:00, updated_at 2026-12-17T10:48:55-05:00"
+      }
+    },
+    {
+      "id": "autoscout24--engineering-manager-business-technology",
+      "url": "https://job-boards.greenhouse.io/autoscout24/jobs/8238503003",
+      "source": "recheck",
+      "company": "AutoScout24",
+      "title": "Engineering Manager, Business Technology (m/f/d)",
+      "lane": "tech-lead",
+      "contract": "permanent",
+      "seniority": "head",
+      "remote": {
+        "type": "hybrid",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": 26,
+        "eor": false,
+        "office": "München"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "crm",
+        "aws",
+        "rest"
+      ],
+      "domain": [
+        "automotive",
+        "ecommerce"
+      ],
+      "posted_at": "2026-12-18",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 1,
+        "seniority": 2,
+        "remote": 1,
+        "domain": 2,
+        "company": 2,
+        "total": 8
+      },
+      "why": "Engineering manager for the car marketplace's internal business systems: ERP, billing, CRM and HRIS integrations.",
+      "gap": "\"10+ years\"; \"Significant engineering management experience\" including performance management of the team; at least two office days a week in Munich, \"depending on your role\" (AutoScout24 careers FAQ; the ad itself names no number). Kept, not shortlisted: the CV shows technical responsibility for 2-3 developers, not engineering management with performance management.",
+      "pay_estimate": {
+        "point": 95000,
+        "min": 70000,
+        "max": 120000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "low",
+        "basis": "No figure in the ad and none found for AutoScout24 (Indeed salary page answered 403). Market: germantechjobs.de RSS re-read by the review 2026-12-20: x1F Senior Software Developer/Architect Java EUR 64-104k, CHECK24 Senior Fullstack Developer KI-Fokus EUR 65-90k, XITASO Senior Software Engineer München EUR 55-75k. Management level placed above the senior bands, with no manager-level source read, so the range is wide. levels.fyi Germany median EUR 87.1k was not re-read and is left out."
+      },
+      "link_check": {
+        "checked_at": "2026-12-21T01:23:29Z",
+        "method": "api",
+        "result": "live",
+        "evidence": "Greenhouse boards-api autoscout24 job 8238503003 (re-read by review): Munich (Germany), first_published and updated_at 2026-12-18T07:23:46-05:00"
+      }
+    },
+    {
+      "id": "voyagu--staff-engineer-voyagu",
+      "url": "https://jobs.ashbyhq.com/hirehire/df88f1b4-5aa1-4f0d-92db-e844ec375b25",
+      "source": "recheck",
+      "company": "Voyagu",
+      "title": "Staff Engineer | Voyagu",
+      "lane": "tech-lead",
+      "contract": "permanent",
+      "seniority": "staff",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "EUROPE"
+        ],
+        "timezone": "European time zone, some US overlap",
+        "onsite_days_per_quarter": null,
+        "eor": true,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "python",
+        "agents",
+        "llm",
+        "rest"
+      ],
+      "domain": [
+        "travel"
+      ],
+      "posted_at": "2026-10-29",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 1,
+        "seniority": 2,
+        "remote": 2,
+        "domain": 1,
+        "company": 1,
+        "total": 7
+      },
+      "why": "Staff engineer for an air-travel agency platform (GDS and airline API integrations, AI agent teams), leading two people and reporting to the CTO; Python first, posted by the hirehire agency for the named employer; offers contractor, payroll-provider or direct employment.",
+      "gap": "\"You have worked in the travel domain, especially on integrations with supply systems. About two or more years is likely enough\" (the CV shows no travel or GDS work, so kept, not shortlisted); \"You understand booking versus ticket\"; staff level; English B2+; \"ideally you are based in Europe\" with some US overlap.",
+      "pay_estimate": {
+        "point": 80000,
+        "min": 60000,
+        "max": 105000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "low",
+        "basis": "No figure in the ad (\"bootstrap scaleup ... money is counted\"). Market: germantechjobs.de RSS re-read by the review 2026-12-20: x1F Senior Software Developer/Architect Java EUR 64-104k, CHECK24 Senior Fullstack Developer KI-Fokus EUR 65-90k, XITASO Senior Software Engineer München EUR 55-75k; staff level, but no staff-level source read. levels.fyi Germany median EUR 87.1k was not re-read and is left out."
+      },
+      "link_check": {
+        "checked_at": "2026-12-21T01:25:00Z",
+        "method": "api",
+        "result": "live",
+        "evidence": "Ashby board hirehire (re-read by review): \"Staff Engineer | Voyagu\", isListed true, publishedAt 2026-10-29T21:05:44Z, location Remote"
+      }
+    },
+    {
+      "id": "gentian-vokri--webanwendung-fur-liefertermin-transparenz-im-maschinenbau-werkvertrag-festpreis",
+      "url": "https://www.freelancermap.de/projekt/webanwendung-fuer-liefertermin-transparenz-im-maschinenbau-werkvertrag-festpreis",
+      "source": "recheck",
+      "company": "Gentian Vokri",
+      "title": "Webanwendung für Liefertermin-Transparenz im Maschinenbau (Werkvertrag, Festpreis)",
+      "lane": "fullstack",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": false,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de",
+        "en"
+      ],
+      "stack": [
+        "typescript",
+        "postgresql"
+      ],
+      "domain": [
+        "saas",
+        "manufacturing"
+      ],
+      "posted_at": "2026-12-19",
+      "verified": true,
+      "verdict": "shortlisted",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 1,
+        "remote": 2,
+        "domain": 1,
+        "company": 1,
+        "total": 7
+      },
+      "why": "First version of a B2B web app for a new software company, giving manufacturers transparency on supplier delivery dates; TypeScript and PostgreSQL suggested, EU hosting, fixed price in four milestones, start in January; posted by the founder on freelancermap, the only place the project is listed.",
+      "gap": "\"Mindestens ein Projekt für einen zahlenden Kunden, bei dem ich anrufen darf. Eigene Portfolioseiten zählen nicht\" and \"Bewerbungen ohne Punkt 3 und 4 sehe ich mir nicht an\" (a client reference to call; the CV's client work was delivered as an employee of msg); fixed-price Werkvertrag for \"Entwickler oder eine kleine Agentur\", with full transfer of code rights and a warranty period, no day rate; start in January.",
+      "pay_estimate": {
+        "point": 640,
+        "min": 560,
+        "max": 800,
+        "currency": "EUR",
+        "period": "day",
+        "confidence": "low",
+        "basis": "No rate in the ad. Market: freelancermap blog \"Stundensatz Softwareentwickler\" (profile data, September 2026, re-read by the review 2026-12-20): median EUR 90/h net, half of profiles EUR 80-100/h, a day at the median about EUR 720. Point set below the median for a fixed-price first version from a newly founded company; the figure is a day-rate equivalent."
+      },
+      "link_check": {
+        "checked_at": "2026-12-21T01:27:00Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://www.freelancermap.de/projekt/webanwendung-fuer-liefertermin-transparenz-im-maschinenbau-werkvertrag-festpreis (review); page JSON \"isArchived\":false, \"active\":true, datePosted 2026-12-19, validThrough 2027-06-19, remoteInPercent 100"
+      }
+    },
+    {
+      "id": "confidential-via-protip-on-9am--ks-21-12-1-lead-entwickler-java-backend-und-1-leadentwickler-webtechnologien-remote-und-teilweise-vor-ort-nach-nurnberg-gesucht",
+      "url": "https://www.9am.works/de/jobs/ks-21-12-1-lead-entwickler-java-backend-und-1-leadentwickler-job_protip_48242",
+      "source": "recheck",
+      "company": "Confidential (via protip on 9am)",
+      "title": "KS 21.12 1 Lead-Entwickler Java Backend und 1 Leadentwickler Webtechnologien remote und teilweise vor Ort nach Nürnberg gesucht",
+      "lane": "tech-lead",
+      "contract": "freelance",
+      "seniority": "lead",
+      "remote": {
+        "type": "hybrid",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": 5,
+        "eor": false,
+        "office": "Nürnberg"
+      },
+      "salary": {
+        "stated": true,
+        "min": 85,
+        "max": 85,
+        "currency": "EUR",
+        "period": "hour"
+      },
+      "languages": [
+        "de",
+        "en"
+      ],
+      "stack": [
+        "java",
+        "kubernetes",
+        "linux"
+      ],
+      "domain": [
+        "public-sector"
+      ],
+      "posted_at": "2026-12-18",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 2,
+        "remote": 1,
+        "domain": 2,
+        "company": 0,
+        "total": 7
+      },
+      "why": "Two lead-developer seats (Java back end and web technologies) for a public-sector client in Nürnberg through the protip agency, Kubernetes and OpenStack platform; 11.01.2027 to 31.12.2027, subject to project approval.",
+      "gap": "\"Zwingend erforderliche Qualifikationen gemäß Skillprofil der Bundesagentur für Arbeit\": for the Java seat Kafka and Cassandra, \"ISTQB Certified Tester Foundation Level\", \"Mindestens 2 Jahre Erfahrung: RKE2, GitHub Actions, CI/CD-Pipelines, IPv6 in Container-, Cloud- oder Plattformumgebungen\", Ansible/AWX and Python as \"Spezialwissen\" (the CV shows no ISTQB, Cassandra, RKE2, IPv6 or Ansible); \"jeweils 1444 Stunden remote und jeweils 152 Stunden vor Ort in Nürnberg\" (about 19 office days a year, outside the Munich area); \"10 % kostenlose Einarbeitung\"; offer deadline \"21.12 ... 14 Uhr\" (the ad prints 2027; the title says KS 21.12); award subject to project approval; client named in the text as the Bundesagentur für Arbeit, the agency is protip.",
+      "pay_estimate": {
+        "point": 680,
+        "min": 680,
+        "max": 680,
+        "currency": "EUR",
+        "period": "day",
+        "confidence": "high",
+        "basis": "Stated in the ad (9am JSON-LD baseSalary EUR 85/h): 8 h a day = EUR 680. The ad asks for 10 % unpaid onboarding (\"10 % kostenlose Einarbeitung\"), which lowers the effective rate to about EUR 612 a day over the contract."
+      },
+      "link_check": {
+        "checked_at": "2026-12-21T01:29:00Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://www.9am.works/de/jobs/ks-21-12-1-lead-entwickler-java-backend-und-1-leadentwickler-job_protip_48242 (review); JSON-LD datePosted 2026-12-18, baseSalary EUR 85/h; offer deadline in the text \"21.12.2027 - 14 Uhr\""
+      }
+    },
+    {
+      "id": "confidential-via-webconia-on-9am--senior-backend-developer-java-remote",
+      "url": "https://www.9am.works/jobs/senior-backend-developer-java-remote-job_nexus-webconia_62027",
+      "source": "recheck",
+      "company": "Confidential (via webconia on 9am)",
+      "title": "Senior Backend Developer (Java) – Remote",
+      "lane": "fullstack",
+      "contract": "freelance",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": false,
+        "office": "Würzburg"
+      },
+      "salary": {
+        "stated": true,
+        "min": 80,
+        "max": 80,
+        "currency": "EUR",
+        "period": "hour"
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "java",
+        "microservices"
+      ],
+      "domain": [
+        "public-sector"
+      ],
+      "posted_at": "2026-12-15",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 2,
+        "remote": 1,
+        "domain": 2,
+        "company": 0,
+        "total": 7
+      },
+      "why": "Java back-end modernisation for a public-sector KRITIS client through the webconia agency, 36 months starting now, WebSphere in the stack.",
+      "gap": "\"Comprehensive understanding of the IT architecture of the German public administration\"; \"Detailed knowledge of KRITIS requirements\"; \"German language skills at C1 level\"; \"Willingness for an extended security check\"; IBM WebSphere, DB2, Tekton in the stack; the text says \"fully remote\" but the project details say \"Remote: onsite, Location: Würzburg, DE\" and 9am labels it On-site; client unnamed.",
+      "pay_estimate": {
+        "point": 640,
+        "min": 640,
+        "max": 640,
+        "currency": "EUR",
+        "period": "day",
+        "confidence": "high",
+        "basis": "Stated in the ad: \"Rate: 80-80 EUR/h\" (8 h a day = EUR 640)."
+      },
+      "link_check": {
+        "checked_at": "2026-12-21T01:29:00Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://www.9am.works/jobs/senior-backend-developer-java-remote-job_nexus-webconia_62027 (review); JSON-LD datePosted 2026-12-15, baseSalary EUR 80/h, no expiry text"
+      }
+    },
+    {
+      "id": "docebo--technical-deployment-manager",
+      "url": "https://jobs.ashbyhq.com/docebo/5a1b64b7-b4ea-4471-b67f-8ef95b2a6b85",
+      "source": "recheck",
+      "company": "Docebo",
+      "title": "Technical Deployment Manager",
+      "lane": "implementation",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "hybrid",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": 39,
+        "eor": null,
+        "office": "München"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en",
+        "de",
+        "it"
+      ],
+      "stack": [
+        "rest"
+      ],
+      "domain": [
+        "education",
+        "saas"
+      ],
+      "posted_at": "2026-11-12",
+      "verified": true,
+      "verdict": "dropped",
+      "drop_reason": "onsite",
+      "score": {
+        "stack": 1,
+        "seniority": 1,
+        "remote": 0,
+        "domain": 1,
+        "company": 2,
+        "total": 5
+      },
+      "why": "Technical rollout of Docebo's learning platform at enterprise customers: integrations, SSO, REST and SQL, iPaaS tools; Munich office.",
+      "gap": "Ashby marks it Remote, but the ad text says \"Our team spends three days a week in the office (Tuesday-Thursday)\": above the 2-day limit for Munich.",
+      "pay_estimate": null,
+      "link_check": {
+        "checked_at": "2026-12-21T01:16:30Z",
+        "method": "api",
+        "result": "live",
+        "evidence": "Ashby board docebo: \"Technical Deployment Manager\", Munich, Germany, isListed true, publishedAt 2026-11-12T14:48:08Z"
+      }
+    },
+    {
+      "id": "notara--engineering-lead-ts-react-next-js-ai-100-remote",
+      "url": "https://join.com/companies/notarpartnerde/17058005-engineering-lead-m-w-d-ts-react-next-js-und-ai-100-remote",
+      "source": "arbeitnow",
+      "company": "notara",
+      "title": "Engineering Lead (m/w/d) TS, React, Next.js & AI 100% Remote",
+      "lane": "tech-lead",
+      "contract": "permanent",
+      "seniority": "lead",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": true,
+        "min": 90000,
+        "max": 120000,
+        "currency": "EUR",
+        "period": "year"
+      },
+      "languages": [
+        "de",
+        "en"
+      ],
+      "stack": [
+        "typescript",
+        "react",
+        "nextjs",
+        "node",
+        "postgresql",
+        "llm"
+      ],
+      "domain": [
+        "saas",
+        "other"
+      ],
+      "posted_at": "2026-12-20",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 2,
+        "remote": 2,
+        "domain": 1,
+        "company": 1,
+        "total": 8
+      },
+      "why": "Digital workspace for German notary offices with an AI assistant; lead a team of 3 and stay hands-on in TypeScript, React, Next.js, Node and PostgreSQL; permanent, 100% remote within Germany.",
+      "gap": "\"mindestens zwei Jahre Führungserfahrung - du hast ein Team von 3 bis 8 Engineers geführt und weiterentwickelt\", leading the team \"fachlich und disziplinarisch\" (1:1s, development); \"Du hast selbst eingestellt: Interviews geführt, Entscheidungen getroffen\"; Next.js \"beherrschst du selbst\"; experience taking a SaaS product through a growth phase; German at C2. Kept, not shortlisted, by the review: the CV shows technical responsibility for 2-3 developers, not two years of disciplinary leadership of 3-8 engineers or hiring.",
+      "pay_estimate": {
+        "point": 105000,
+        "min": 90000,
+        "max": 120000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "high",
+        "basis": "Stated in the ad on join.com, read 2026-12-21: EUR 90,000-120,000 a year; point at the midpoint."
+      },
+      "link_check": {
+        "checked_at": "2026-12-21T01:25:30Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://join.com/companies/notarpartnerde/17058005-engineering-lead-m-w-d-ts-react-next-js-und-ai-100-remote (review); page JSON \"status\":\"ONLINE\", closedAt null, workplaceType REMOTE, remoteType COUNTRY, applicantLocationRequirements Deutschland, contractType \"Unbefristeter Arbeitsvertrag\", salary 90,000-120,000 EUR/year"
+      }
+    },
+    {
+      "id": "notara--junior-product-engineer-ts-react-next-js-ai-100-remote",
+      "url": "https://www.arbeitnow.com/jobs/companies/notara-gmbh/junior-product-engineer-ts-react-nextjs-ai-100-remote-berlin-423653",
+      "source": "arbeitnow",
+      "company": "notara",
+      "title": "Junior Product Engineer (m/w/d) TS, React, Next.js & AI 100% Remote",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "junior",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "typescript",
+        "react",
+        "nextjs"
+      ],
+      "domain": [
+        "saas"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "too-junior",
+      "score": {
+        "stack": 0,
+        "seniority": 0,
+        "remote": 0,
+        "domain": 0,
+        "company": 0,
+        "total": 0
+      },
+      "why": "Junior engineer on the same notary-workspace product as the Engineering Lead ad.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "viatolea--full-stack-entwickler-flutter-java-ki-getriebene-softwareentwicklung",
+      "url": "https://www.arbeitnow.com/jobs/companies/viatolea/full-stack-entwickler-flutter-java-ki-getriebene-softwareentwicklung-nuremberg-416811",
+      "source": "arbeitnow",
+      "company": "viatolea",
+      "title": "Full-Stack Entwickler (m/w/d) – Flutter & Java | KI-getriebene Softwareentwicklung",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "onsite",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": 52,
+        "eor": null,
+        "office": "Nürnberg"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "flutter",
+        "java"
+      ],
+      "domain": [
+        "health"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "onsite",
+      "score": {
+        "stack": 0,
+        "seniority": 0,
+        "remote": 0,
+        "domain": 0,
+        "company": 0,
+        "total": 0
+      },
+      "why": "Medical app start-up building with Flutter and Java and AI-assisted development; office in Nuremberg.",
+      "gap": "Onsite in Nuremberg four days a week.",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "presales-unleashed-se-rockstars--ai-engineer",
+      "url": "https://join.com/companies/serockstarscom/17049348-ai-engineer-m-w-d",
+      "source": "arbeitnow",
+      "company": "Presales Unleashed (SE Rockstars)",
+      "title": "AI Engineer (m/w/d)",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "mid",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de",
+        "en"
+      ],
+      "stack": [
+        "llm",
+        "python"
+      ],
+      "domain": [
+        "ai",
+        "saas"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "too-junior",
+      "score": {
+        "stack": 0,
+        "seniority": 0,
+        "remote": 0,
+        "domain": 0,
+        "company": 0,
+        "total": 0
+      },
+      "why": "AI engineer at a presales-enablement company, part-time 3-5 days a week, remote in Germany.",
+      "gap": "\"Drei bis vier Jahre Erfahrung\" (mid level); EUR 3,400-4,200 a month at four days a week.",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "netlight--backend-developer-java-spring-boot-aws-internal-munich-hybrid",
+      "url": "https://jobs.lever.co/netlight/3b9f4aaa-926e-4723-82ec-396e9197c85b",
+      "source": "arbeitnow",
+      "company": "Netlight",
+      "title": "Backend Developer (Java/Spring Boot, AWS) – Internal (m/f/d) | Munich | Hybrid",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "hybrid",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "München"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "java",
+        "spring-boot",
+        "aws",
+        "terraform",
+        "cdk"
+      ],
+      "domain": [
+        "consulting"
+      ],
+      "posted_at": null,
+      "verified": true,
+      "verdict": "dropped",
+      "drop_reason": "stale",
+      "score": {
+        "stack": 2,
+        "seniority": 1,
+        "remote": 1,
+        "domain": 0,
+        "company": 1,
+        "total": 5
+      },
+      "why": "Internal-tools team of five at an IT consultancy, building its own systems in Java, Spring Boot and AWS; Munich, hybrid.",
+      "gap": "\"IT degree and 2+ years\"; \"based in Munich\"; office days not stated. Lever createdAt 2022-01-18: an evergreen ad, so older than 60 days.",
+      "pay_estimate": null,
+      "link_check": {
+        "checked_at": "2026-12-21T01:16:30Z",
+        "method": "api",
+        "result": "live",
+        "evidence": "Lever api netlight 3b9f4aaa-…: \"Backend Developer (Java/Spring Boot, AWS) – Internal (m/f/d) | Munich | Hybrid\", workplaceType hybrid, createdAt 1642511937452 (2022-01-18)"
+      }
+    },
+    {
+      "id": "duck-duck-go--staff-security-engineer-agentic",
+      "url": "https://www.arbeitnow.com/jobs/companies/duck-duck-go/remote-staff-security-engineer-agentic-16398",
+      "source": "arbeitnow",
+      "company": "Duck Duck Go",
+      "title": "Staff Security Engineer, Agentic",
+      "lane": "other",
+      "contract": "permanent",
+      "seniority": "staff",
+      "remote": {
+        "type": "remote",
+        "countries": [],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "security",
+        "agents"
+      ],
+      "domain": [
+        "security"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "off-lane",
+      "score": {
+        "stack": 0,
+        "seniority": 0,
+        "remote": 0,
+        "domain": 0,
+        "company": 0,
+        "total": 0
+      },
+      "why": "Security engineering for agentic features at a privacy-focused search company.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "ecosio--senior-java-test-automation-engineer",
+      "url": "https://www.arbeitnow.com/jobs/companies/ecosio/remote-senior-java-test-automation-engineer-195679",
+      "source": "arbeitnow",
+      "company": "ecosio",
+      "title": "(Senior) Java Test Automation Engineer (m/f/d)",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote",
+        "countries": [],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "java"
+      ],
+      "domain": [
+        "saas"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "not-germany",
+      "score": {
+        "stack": 0,
+        "seniority": 0,
+        "remote": 0,
+        "domain": 0,
+        "company": 0,
+        "total": 0
+      },
+      "why": "Test automation in Java for an e-invoicing/EDI platform.",
+      "gap": "Location list: Austria, Spain, UK, Italy, Hungary, Portugal, Croatia; Germany not named.",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "rockstar-recruiting-ag-unnamed-client--senior-data-ai-consultant",
+      "url": "https://germantechjobs.de/jobs/Rockstar-Recruiting-AG-Senior-Data--AI-Consultant",
+      "source": "germantechjobs",
+      "company": "Rockstar Recruiting AG (unnamed client)",
+      "title": "Senior Data / AI Consultant",
+      "lane": "other",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "unknown",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "München"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "data-engineering"
+      ],
+      "domain": [
+        "consulting"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "off-lane",
+      "score": {
+        "stack": 0,
+        "seniority": 0,
+        "remote": 0,
+        "domain": 0,
+        "company": 0,
+        "total": 0
+      },
+      "why": "Recruiter ad for a data-platform consultancy role (Databricks-style data engineering), Munich, EUR 90-120k in the feed.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "wansom-ai--senior-full-stack-engineer-next-js-typescript",
+      "url": "https://himalayas.app/companies/wansom-ai/jobs/senior-full-stack-engineer-next-js-typescript",
+      "source": "himalayas",
+      "company": "Wansom AI",
+      "title": "Senior Full-Stack Engineer (Next.js / TypeScript)",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote",
+        "countries": [],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "typescript",
+        "nextjs",
+        "react"
+      ],
+      "domain": [
+        "ai",
+        "saas"
+      ],
+      "posted_at": "2026-12-18",
+      "verified": false,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 2,
+        "remote": 0,
+        "domain": 1,
+        "company": 0,
+        "total": 5
+      },
+      "why": "Full-stack Next.js and TypeScript engineer at an AI start-up; Himalayas lists no location or timezone restriction.",
+      "gap": "Only the Himalayas page (403 to curl); no employer link found, Germany not named, contract read from Himalayas only.",
+      "pay_estimate": {
+        "point": 75000,
+        "min": 60000,
+        "max": 95000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "low",
+        "basis": "No pay in the listing. Market: germantechjobs.de RSS re-read by the review 2026-12-20: x1F Senior Software Developer/Architect Java EUR 64-104k, CHECK24 Senior Fullstack Developer KI-Fokus EUR 65-90k, XITASO Senior Software Engineer München EUR 55-75k."
+      },
+      "link_check": null
+    },
+    {
+      "id": "mai-group--ai-solutions-engineer-digital-marketing",
+      "url": "https://himalayas.app/companies/mai-group/jobs/ai-solutions-engineer-digital-marketing-all-genders",
+      "source": "himalayas",
+      "company": "MAI Group",
+      "title": "AI Solutions Engineer - Digital Marketing (all genders)",
+      "lane": "other",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "llm"
+      ],
+      "domain": [
+        "media"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "off-lane",
+      "score": {
+        "stack": 0,
+        "seniority": 0,
+        "remote": 0,
+        "domain": 0,
+        "company": 0,
+        "total": 0
+      },
+      "why": "Customer-facing AI solutions role for digital-marketing clients, close to pre-sales.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "xperteez-technology--ai-trainer-ml-engineering-remote-contract",
+      "url": "https://himalayas.app/companies/xperteez-technology/jobs/ai-trainer-ml-engineering-remote-contract-9859197544",
+      "source": "himalayas",
+      "company": "Xperteez Technology",
+      "title": "AI Trainer (ML Engineering) | Remote - Contract",
+      "lane": "other",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "ml"
+      ],
+      "domain": [
+        "ai"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "off-lane",
+      "score": {
+        "stack": 0,
+        "seniority": 0,
+        "remote": 0,
+        "domain": 0,
+        "company": 0,
+        "total": 0
+      },
+      "why": "Writing and grading ML-engineering tasks to train AI models, hourly contract.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "gitlab--senior-backend-engineer-python-ai-platform-ai-model-services",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8988355002",
+      "source": "remoteok",
+      "company": "GitLab",
+      "title": "Senior Backend Engineer (Python), AI Platform: AI Model Services",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote",
+        "countries": [],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "python",
+        "llm"
+      ],
+      "domain": [
+        "devtools"
+      ],
+      "posted_at": null,
+      "verified": true,
+      "verdict": "dropped",
+      "drop_reason": "not-germany",
+      "score": {
+        "stack": 0,
+        "seniority": 0,
+        "remote": 0,
+        "domain": 0,
+        "company": 0,
+        "total": 0
+      },
+      "why": "Backend services in Python that serve AI models to GitLab's DevSecOps platform.",
+      "gap": "Greenhouse location: \"Remote, Poland; Remote, United Kingdom\"; Germany not named.",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "ninjaone--senior-software-engineer-ai-enablement",
+      "url": "https://remoteOK.com/remote-jobs/remote-senior-software-engineer-ai-enablement-ninjaone-1139116",
+      "source": "remoteok",
+      "company": "NinjaOne",
+      "title": "Senior Software Engineer AI Enablement",
+      "lane": "ai-eng",
+      "contract": "permanent",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote",
+        "countries": [],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "llm"
+      ],
+      "domain": [
+        "saas"
+      ],
+      "posted_at": "2026-12-18",
+      "verified": false,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 1,
+        "seniority": 2,
+        "remote": 0,
+        "domain": 1,
+        "company": 1,
+        "total": 5
+      },
+      "why": "AI-enablement engineering at an IT-management (RMM) SaaS company.",
+      "gap": "Remote OK gives no location; NinjaOne's Jobvite board returned nothing readable, so Germany and the stack are unconfirmed.",
+      "pay_estimate": {
+        "point": 80000,
+        "min": 60000,
+        "max": 100000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "low",
+        "basis": "No pay in the listing. Market: germantechjobs.de RSS re-read by the review 2026-12-20: x1F Senior Software Developer/Architect Java EUR 64-104k, CHECK24 Senior Fullstack Developer KI-Fokus EUR 65-90k, XITASO Senior Software Engineer München EUR 55-75k."
+      },
+      "link_check": null
+    },
+    {
+      "id": "clickhouse--solutions-architect-sweden",
+      "url": "https://remoteOK.com/remote-jobs/remote-solutions-architect-sweden-clickhouse-1139138",
+      "source": "remoteok",
+      "company": "ClickHouse",
+      "title": "Solutions Architect - Sweden",
+      "lane": "implementation",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [],
+      "domain": [
+        "devtools"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "not-germany",
+      "score": {
+        "stack": 0,
+        "seniority": 0,
+        "remote": 0,
+        "domain": 0,
+        "company": 0,
+        "total": 0
+      },
+      "why": "Customer-facing solutions architect for a database company, hired in Sweden.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "sinc-unnamed-public-sector-client--senior-architekt-anwendungsarchitektur-java-kubernetes-und-kafka",
+      "url": "https://www.freelancermap.de/projekt/senior-architekt-anwendungsarchitektur-java-kubernetes-und-kafka-m-w-d-3073053",
+      "source": "freelancermap",
+      "company": "SINC (unnamed public-sector client)",
+      "title": "Senior-Architekt Anwendungsarchitektur – Java, Kubernetes und Kafka (m/w/d)",
+      "lane": "tech-lead",
+      "contract": "freelance",
+      "seniority": "senior",
+      "remote": {
+        "type": "remote-first",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": 3,
+        "eor": null,
+        "office": "Nürnberg"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "java",
+        "angular",
+        "kubernetes",
+        "kafka",
+        "security",
+        "llm"
+      ],
+      "domain": [
+        "public-sector"
+      ],
+      "posted_at": "2026-11-13",
+      "verified": true,
+      "verdict": "shortlisted",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 2,
+        "remote": 2,
+        "domain": 2,
+        "company": 0,
+        "total": 8
+      },
+      "why": "Application architecture for a public authority's online portal of about 120 web applications; Java back end, Angular front end, Kubernetes, Kafka, Drupal; leads project groups; via SINC, freelance until 30.04.2027.",
+      "gap": "Project experience with \"Kubernetes-Container, Java (Backend), Angular (Frontend) ... Kafka, CMS Drupal\" (the CV shows no Drupal); about 5 onsite days in Nuremberg over the project (\"ca. 94 % remote\"); about 78 person-days at 75-80 % utilisation; start was 07.12.2026, so it may already be filled. The same ad is listed twice on freelancermap.",
+      "pay_estimate": {
+        "point": 720,
+        "min": 640,
+        "max": 800,
+        "currency": "EUR",
+        "period": "day",
+        "confidence": "low",
+        "basis": "No rate in the ad (it asks for the candidate's rate). Market: freelancermap blog \"Stundensatz Softwareentwickler\" (profile data, September 2026, as re-read by the review 2026-12-20): median EUR 90/h net, half of profiles EUR 80-100/h, a day at the median about EUR 720. Point at the median for a senior architect at a public client."
+      },
+      "link_check": {
+        "checked_at": "2026-12-21T01:27:00Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://www.freelancermap.de/projekt/senior-architekt-anwendungsarchitektur-java-kubernetes-und-kafka-m-w-d-3073053 (review); page JSON \"isArchived\":false, \"active\":true, datePosted 2026-11-13, validThrough 2027-05-13. Posted by SINC GmbH itself; jobs.sinc.de lists only employee roles"
+      }
+    },
+    {
+      "id": "montash-unnamed-client--staff-python-engineer-fully-remote-b2b",
+      "url": "https://www.freelancermap.de/projekt/staff-python-engineer-fully-remote-b2b",
+      "source": "freelancermap",
+      "company": "Montash (unnamed client)",
+      "title": "Staff Python Engineer- Fully remote- B2B",
+      "lane": "tech-lead",
+      "contract": "freelance",
+      "seniority": "staff",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "python",
+        "go",
+        "aws"
+      ],
+      "domain": [
+        "security"
+      ],
+      "posted_at": "2026-12-16",
+      "verified": true,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 0,
+        "seniority": 2,
+        "remote": 2,
+        "domain": 1,
+        "company": 0,
+        "total": 5
+      },
+      "why": "Hands-on tech lead, no reports, for a product-security platform at a large technology company: Python services, event-driven AWS, legacy Go; 6 months from 11.01.2027, fully remote.",
+      "gap": "\"Strong commercial Python experience at a senior or staff level. This is the most important skill for the role\"; \"Some commercial Go experience\".",
+      "pay_estimate": {
+        "point": 720,
+        "min": 640,
+        "max": 800,
+        "currency": "EUR",
+        "period": "day",
+        "confidence": "low",
+        "basis": "Rate \"negotiable\" in the ad. Market: freelancermap blog \"Stundensatz Softwareentwickler\" (profile data, September 2026, as re-read by the review 2026-12-20): median EUR 90/h net, half of profiles EUR 80-100/h, a day at the median about EUR 720."
+      },
+      "link_check": {
+        "checked_at": "2026-12-21T01:20:13Z",
+        "method": "http",
+        "result": "live",
+        "evidence": "200 https://www.freelancermap.de/projekt/staff-python-engineer-fully-remote-b2b; page JSON \"isArchived\":false, \"active\":true, datePosted 2026-12-16"
+      }
+    },
+    {
+      "id": "aschert-bohrmann--webentwickler-java",
+      "url": "https://devjobs.de/job/1e351d2e5527764c483238a5da2dd0d5",
+      "source": "google-jobs",
+      "company": "Aschert & Bohrmann",
+      "title": "Webentwickler Java",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "unknown",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "Wuppertal"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "java"
+      ],
+      "domain": [
+        "other"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 1,
+        "remote": 0,
+        "domain": 1,
+        "company": 1,
+        "total": 5
+      },
+      "why": "Java web-application development and interface work at a Wuppertal company; Google Jobs snippet of a devjobs ad.",
+      "gap": "Not opened; level and remote share unclear (\"Home Office\" is listed only as a benefit); Ausbildung or Informatik degree asked.",
+      "pay_estimate": {
+        "point": 62000,
+        "min": 52000,
+        "max": 72000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "low",
+        "basis": "No pay in the snippet. Market: germantechjobs.de RSS re-read by the review 2026-12-20: x1F Senior Software Developer/Architect Java EUR 64-104k, CHECK24 Senior Fullstack Developer KI-Fokus EUR 65-90k, XITASO Senior Software Engineer München EUR 55-75k. Level unclear, so set at the lower bands."
+      },
+      "link_check": null
+    },
+    {
+      "id": "hrlab--ai-engineer-llm-engineer",
+      "url": "https://talents.studysmarter.de/companies/hrlab/ai-engineer-llm-engineer-m-w-d-37170042/",
+      "source": "google-jobs",
+      "company": "HRlab",
+      "title": "AI Engineer / LLM Engineer (m/w/d)",
+      "lane": "ai-eng",
+      "contract": "unknown",
+      "seniority": "unknown",
+      "remote": {
+        "type": "unknown",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "Duisburg"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de"
+      ],
+      "stack": [
+        "llm",
+        "rag",
+        "agents"
+      ],
+      "domain": [
+        "hr",
+        "saas"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 1,
+        "seniority": 1,
+        "remote": 0,
+        "domain": 1,
+        "company": 1,
+        "total": 4
+      },
+      "why": "AI agents, RAG and prompt flows for an enterprise HR and AI platform; office in Duisburg.",
+      "gap": "Not opened; remote share, level and contract not in the snippet.",
+      "pay_estimate": {
+        "point": 70000,
+        "min": 58000,
+        "max": 85000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "low",
+        "basis": "No pay in the snippet. Market: germantechjobs.de RSS re-read by the review 2026-12-20: x1F Senior Software Developer/Architect Java EUR 64-104k, CHECK24 Senior Fullstack Developer KI-Fokus EUR 65-90k, XITASO Senior Software Engineer München EUR 55-75k."
+      },
+      "link_check": null
+    },
+    {
+      "id": "cosmicit--technology-architect-technical-lead-hybrid-germany",
+      "url": "https://www.freelancermap.de/projekt/technology-architect-technical-lead-hybrid-germany",
+      "source": "google-jobs",
+      "company": "CosMicIT",
+      "title": "Technology Architect / Technical Lead - Hybrid-Germany",
+      "lane": "tech-lead",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "hybrid",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "München"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [],
+      "domain": [
+        "other"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "stack-mismatch",
+      "score": {
+        "stack": 0,
+        "seniority": 0,
+        "remote": 0,
+        "domain": 0,
+        "company": 0,
+        "total": 0
+      },
+      "why": "Embedded C/C++ software for optical line systems and DWDM network equipment.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "mrl-consulting-group-unnamed-client--fullstack-team-lead-architect-hybrid-angular-net",
+      "url": "https://de.linkedin.com/jobs/view/fullstack-team-lead-architect-hybrid-angular-net-at-mrl-consulting-group-global-niche-technology-recruitment-4493648032",
+      "source": "google-jobs",
+      "company": "MRL Consulting Group (unnamed client)",
+      "title": "Fullstack Team Lead / Architect - Hybrid - Angular & .Net",
+      "lane": "tech-lead",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "hybrid",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "München"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "angular",
+        "dotnet",
+        "csharp"
+      ],
+      "domain": [
+        "other"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "stack-mismatch",
+      "score": {
+        "stack": 0,
+        "seniority": 0,
+        "remote": 0,
+        "domain": 0,
+        "company": 0,
+        "total": 0
+      },
+      "why": "Recruiter ad: hands-on technical lead for business platforms on .NET, SQL Server and Angular, Munich hybrid.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "gridmetry--technical-operations-lead",
+      "url": "https://talents.studysmarter.de/companies/gridmetry-gmbh/technical-operations-lead-38254990/",
+      "source": "google-jobs",
+      "company": "Gridmetry",
+      "title": "Technical Operations Lead",
+      "lane": "tech-lead",
+      "contract": "permanent",
+      "seniority": "lead",
+      "remote": {
+        "type": "hybrid",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "München"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "python",
+        "go",
+        "postgresql",
+        "aws"
+      ],
+      "domain": [
+        "energy"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "stale",
+      "score": {
+        "stack": 0,
+        "seniority": 0,
+        "remote": 0,
+        "domain": 0,
+        "company": 0,
+        "total": 0
+      },
+      "why": "Operations and backend lead for grid-stabilisation software; Python (FastAPI) and Go; Munich hybrid.",
+      "gap": "JSON-LD datePosted 2026-07-06; no employer posting found.",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "ubique-systems--java-developer",
+      "url": "https://gotthejob.co/job/java-developer",
+      "source": "google-jobs",
+      "company": "Ubique Systems",
+      "title": "Java Developer",
+      "lane": "fullstack",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "unknown",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "Berlin"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "java",
+        "spring-boot",
+        "rest",
+        "ci-cd"
+      ],
+      "domain": [
+        "consulting"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 1,
+        "remote": 0,
+        "domain": 1,
+        "company": 0,
+        "total": 4
+      },
+      "why": "Java and Spring Boot REST services with IBM BPM workflows, at an IT staffing firm; Berlin.",
+      "gap": "Not opened; IBM BPM experience asked; remote share not stated.",
+      "pay_estimate": {
+        "point": 90000,
+        "min": 75000,
+        "max": 90000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "medium",
+        "basis": "The Google Jobs snippet of the gotthejob ad says \"Salary: 90K EUROS/ Annum\"; not read on an opened posting, so not stated pay."
+      },
+      "link_check": null
+    },
+    {
+      "id": "globalization-partners--senior-ai-engineer",
+      "url": "https://job-boards.greenhouse.io/globalizationpartners/jobs/6229058003",
+      "source": "websearch",
+      "company": "Globalization Partners",
+      "title": "Senior AI Engineer",
+      "lane": "ai-eng",
+      "contract": "unknown",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "llm"
+      ],
+      "domain": [
+        "hr"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "closed",
+      "score": {
+        "stack": 0,
+        "seniority": 0,
+        "remote": 0,
+        "domain": 0,
+        "company": 0,
+        "total": 0
+      },
+      "why": "AI engineering at an employer-of-record company; search snippet said Germany (Remote-First).",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": {
+        "checked_at": "2026-12-21T01:20:13Z",
+        "method": "api",
+        "result": "dead",
+        "evidence": "Greenhouse boards-api globalizationpartners job 6229058003: {\"status\":404,\"error\":\"Job not found\"}"
+      }
+    },
+    {
+      "id": "ketryx--ai-engineer-all-levels",
+      "url": "https://job-boards.greenhouse.io/ketryx/jobs/4796961008",
+      "source": "websearch",
+      "company": "Ketryx",
+      "title": "AI Engineer (All Levels)",
+      "lane": "ai-eng",
+      "contract": "unknown",
+      "seniority": "unknown",
+      "remote": {
+        "type": "unknown",
+        "countries": [],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "llm"
+      ],
+      "domain": [
+        "health"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "closed",
+      "score": {
+        "stack": 0,
+        "seniority": 0,
+        "remote": 0,
+        "domain": 0,
+        "company": 0,
+        "total": 0
+      },
+      "why": "AI engineering at a compliance platform for medical-device software.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": {
+        "checked_at": "2026-12-21T01:20:13Z",
+        "method": "api",
+        "result": "dead",
+        "evidence": "Greenhouse boards-api ketryx job 4796961008: {\"status\":404,\"error\":\"Job not found\"}"
+      }
+    },
+    {
+      "id": "sonia-solutions--lead-full-stack-engineer-all-typescript",
+      "url": "https://join.com/companies/sonia/15620267-lead-full-stack-engineer-all-typescript",
+      "source": "websearch",
+      "company": "Sonia Solutions",
+      "title": "Lead Full-Stack Engineer (all) - TypeScript",
+      "lane": "tech-lead",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "typescript"
+      ],
+      "domain": [
+        "saas"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "closed",
+      "score": {
+        "stack": 0,
+        "seniority": 0,
+        "remote": 0,
+        "domain": 0,
+        "company": 0,
+        "total": 0
+      },
+      "why": "Lead full-stack TypeScript engineer; search snippet said hybrid Luxembourg/Berlin or remote in Germany.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": {
+        "checked_at": "2026-12-21T01:20:13Z",
+        "method": "http",
+        "result": "dead",
+        "evidence": "410 https://join.com/companies/sonia/16126198-lead-full-stack-engineer-all-typescript (both join.com ids redirect there)"
+      }
+    },
+    {
+      "id": "personio--senior-staff-software-engineer-l7-tech-lead-developer-experience",
+      "url": "https://www.personio.com/careers/906bc5ad-7c83-4e1c-92a9-5e9ef85c5a3b/",
+      "source": "websearch",
+      "company": "Personio",
+      "title": "Senior Staff Software Engineer / L7 Tech Lead (Developer Experience)",
+      "lane": "tech-lead",
+      "contract": "permanent",
+      "seniority": "staff",
+      "remote": {
+        "type": "hybrid",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "München"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "kotlin",
+        "java",
+        "typescript"
+      ],
+      "domain": [
+        "hr",
+        "saas",
+        "devtools"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "kept",
+      "drop_reason": null,
+      "score": {
+        "stack": 2,
+        "seniority": 2,
+        "remote": 1,
+        "domain": 0,
+        "company": 1,
+        "total": 6
+      },
+      "why": "HR-software company; staff tech lead setting direction for developer productivity across a Kotlin, Java and TypeScript stack; Munich or Dublin.",
+      "gap": "Careers page answered 429 to curl and WebFetch, so not opened; office days, years asked and pay unread. Review 2026-12-21: personio.com/careers answered 429 again, so still unverified.",
+      "pay_estimate": {
+        "point": 110000,
+        "min": 90000,
+        "max": 135000,
+        "currency": "EUR",
+        "period": "year",
+        "confidence": "low",
+        "basis": "No pay seen. Market: germantechjobs.de RSS re-read by the review 2026-12-20: x1F Senior Software Developer/Architect Java EUR 64-104k, CHECK24 Senior Fullstack Developer KI-Fokus EUR 65-90k, XITASO Senior Software Engineer München EUR 55-75k. Staff level placed above the senior bands, with no staff-level source read, so the range is wide."
+      },
+      "link_check": null
+    },
+    {
+      "id": "bookingkit--tech-support-engineer-german-speaking",
+      "url": "https://www.wearedevelopers.com/en/jobs/ext/6386361/tech-support-engineer-german-speaking",
+      "source": "websearch",
+      "company": "bookingkit",
+      "title": "Tech Support Engineer (German-speaking)",
+      "lane": "implementation",
+      "contract": "permanent",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": "Berlin"
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "de",
+        "en",
+        "it"
+      ],
+      "stack": [],
+      "domain": [
+        "travel",
+        "saas"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "off-lane",
+      "score": {
+        "stack": 0,
+        "seniority": 0,
+        "remote": 0,
+        "domain": 0,
+        "company": 0,
+        "total": 0
+      },
+      "why": "Technical support for a booking platform for tour and activity providers; German required, Italian a plus (search snippet).",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    },
+    {
+      "id": "toloka-mindrift--freelance-full-stack-web-app-developer",
+      "url": "https://apply.workable.com/toloka-ai/jobs/view/69423517AB.md",
+      "source": "websearch",
+      "company": "Toloka (Mindrift)",
+      "title": "Freelance Full-Stack Web App Developer",
+      "lane": "fullstack",
+      "contract": "freelance",
+      "seniority": "unknown",
+      "remote": {
+        "type": "remote",
+        "countries": [
+          "DE"
+        ],
+        "timezone": null,
+        "onsite_days_per_quarter": null,
+        "eor": null,
+        "office": null
+      },
+      "salary": {
+        "stated": false
+      },
+      "languages": [
+        "en"
+      ],
+      "stack": [
+        "javascript"
+      ],
+      "domain": [
+        "ai"
+      ],
+      "posted_at": null,
+      "verified": false,
+      "verdict": "dropped",
+      "drop_reason": "off-lane",
+      "score": {
+        "stack": 0,
+        "seniority": 0,
+        "remote": 0,
+        "domain": 0,
+        "company": 0,
+        "total": 0
+      },
+      "why": "Part-time freelance tasks building and grading web apps to produce AI training data.",
+      "gap": "",
+      "pay_estimate": null,
+      "link_check": null
+    }
+  ]
+}
