@@ -15,6 +15,22 @@
         <CoverArt :seed="post.slug" kind="post" class="article-cover" />
         <!-- Built from the owner's own markdown in src/blog/ (blog.js); never external input. -->
         <div class="article-text lg-prose" @click="followSiteLink" v-html="post.html"></div>
+        <!-- Every link of the text once more, collected by blog.js: the owner asked for it on 2026-12-30. -->
+        <section v-if="links.length" class="article-links" aria-labelledby="article-links-title">
+          <h2 id="article-links-title" class="links-title"><span class="lg-dot"></span>Links</h2>
+          <ol class="links-list" @click="followSiteLink">
+            <li v-for="(link, index) in links" :key="link.url">
+              <a class="link" :href="link.url" :target="link.outside ? '_blank' : null" :rel="link.outside ? 'noopener' : null">
+                <span class="link-number lg-tnum">{{ String(index + 1).padStart(2, '0') }}</span>
+                <span class="link-text">
+                  <span class="link-label">{{ link.label }}</span>
+                  <span class="link-address">{{ link.address }}</span>
+                </span>
+                <span class="link-arrow" aria-hidden="true">{{ link.outside ? '↗' : '→' }}</span>
+              </a>
+            </li>
+          </ol>
+        </section>
       </article>
       <BlogComments v-if="post" :slug="post.slug" />
 
@@ -30,6 +46,8 @@ import BlogComments from '@/components/blog/BlogComments.vue'
 import { SITE_NAME } from '@/nav'
 import { fetchPost, formatPostDate, formatReadingTime } from '@/blog/posts'
 
+const OUTSIDE = /^https?:\/\//
+
 export default {
   name: 'BlogPost',
   components: { CoverArt, BlogComments },
@@ -38,6 +56,16 @@ export default {
       post: null,
       missing: false,
       failed: false
+    }
+  },
+  computed: {
+    // A post built before the list existed has no `links`. An outside link opens in a new tab and shows
+    // its address without the scheme; a link to a page of this site goes through the router.
+    links () {
+      return (this.post.links || []).map(({ label, url }) => {
+        const outside = OUTSIDE.test(url)
+        return { label, url, outside, address: outside ? url.replace(OUTSIDE, '').replace(/\/$/, '') : url }
+      })
     }
   },
   watch: {
@@ -195,6 +223,75 @@ export default {
   margin-top: 0.5rem;
   font-size: 0.875rem;
   color: var(--lg-faint);
+}
+
+/* The links of the text as a ruled list, like the rows of a ledger: a number, the label with its
+   address under it, and an arrow. The 1rem it moves up is taken from the 3rem under the text. */
+.article-links {
+  margin-top: -1rem;
+  padding-bottom: 3rem;
+}
+
+.links-title {
+  font-family: var(--lg-display);
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  color: var(--lg-ink);
+  margin: 0 0 0.75rem;
+}
+
+.links-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--lg-rule);
+}
+
+.link {
+  display: flex;
+  align-items: baseline;
+  gap: 0.875rem;
+  padding: 0.75rem 0.25rem;
+  border-bottom: 1px solid var(--lg-rule);
+  color: var(--lg-ink);
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.link:hover,
+.link:focus-visible {
+  background: var(--lg-accent-soft);
+}
+
+.link-number,
+.link-address {
+  font-family: var(--lg-mono);
+  font-size: 0.75rem;
+  color: var(--lg-faint);
+}
+
+/* min-width: 0 lets a long address wrap inside the row instead of widening the page at 320px. */
+.link-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  overflow-wrap: anywhere;
+}
+
+.link-label {
+  font-weight: 600;
+}
+
+.link-arrow {
+  color: var(--lg-accent);
+  transition: transform 0.15s ease;
+}
+
+.link:hover .link-arrow,
+.link:focus-visible .link-arrow {
+  transform: translateX(2px);
 }
 
 .missing {
