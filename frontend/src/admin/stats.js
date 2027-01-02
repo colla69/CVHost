@@ -67,16 +67,22 @@ export const NO_SOURCE = '–'
 
 const BLOG_PATH = /^\/blog\/([a-z0-9]+(?:-[a-z0-9]+)*)$/
 
-// One entry per blog post with views or comments, most viewed first. `posts` is posts/index.json; a
-// post missing from it (deleted since) has no word count, so its read rate is null. Each rate is a
-// share of the measured views, the ones with a visibleMs, and null when there are none.
+// One entry per blog post in `posts` (posts/index.json), and per post with views or comments. A post
+// with no view in the range still gets a card (#229): dispensable-me went live on 2027-01-01 and was
+// missing, since the owner's own views are not counted. Most viewed first, newest first on a tie.
+// A post missing from the index (deleted since) has no word count, so its read rate is null, and no
+// date, so it comes last on a tie. Each rate is a share of the measured views, the ones with a
+// visibleMs, and null when there are none.
 //
 // `comments` is the result of commentCounts, or null while the comments are not loaded: then each
-// entry's comments are null and only posts with views are listed. The counts are of all time (#211),
-// since the comment rows are not fetched per range.
+// entry's comments are null. The counts are of all time (#211), since the comment rows are not
+// fetched per range.
 export function readingByPost (rows, posts, comments = null) {
   const wordsBySlug = new Map(posts.map(post => [post.slug, post.words]))
-  const viewsBySlug = new Map([...(comments?.keys() || [])].map(slug => [slug, []]))
+  const dateBySlug = new Map(posts.map(post => [post.slug, post.date || '']))
+  const viewsBySlug = new Map([...posts.map(post => post.slug), ...(comments?.keys() || [])].map(slug => [slug, []]))
+  // Dates are ISO days, so they sort as strings.
+  const newestFirst = (a, b) => (dateBySlug.get(b.slug) || '').localeCompare(dateBySlug.get(a.slug) || '')
   for (const row of rows) {
     const slug = !row.bot && BLOG_PATH.exec(row.path || '')?.[1]
     if (!slug) continue
@@ -103,7 +109,7 @@ export function readingByPost (rows, posts, comments = null) {
       topSource: countBy(views.filter(view => view.source), 'source')[0] || null,
       comments: comments && (comments.get(slug) || { approved: 0, pending: 0 })
     }
-  }).sort((a, b) => b.views - a.views || a.slug.localeCompare(b.slug))
+  }).sort((a, b) => b.views - a.views || newestFirst(a, b) || a.slug.localeCompare(b.slug))
 }
 
 // Map slug → { approved, pending }, from the comment rows of GET /api/admin/comments for each status.

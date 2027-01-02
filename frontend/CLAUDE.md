@@ -53,7 +53,8 @@ The reading table per blog post (#206, `readingByPost` in `src/admin/stats.js`) 
 "Reached the end" share (#207) counts the views whose `maxScroll` is 100, out of those that have one.
 Its comment count (#211, `commentCounts`) is of all time, not of the range: it counts the rows of
 `GET /api/admin/comments?status=approved` and the pending list by slug, so a post with comments and no
-views in the range still gets a card.
+views in the range still gets a card. Every post in `posts/index.json` gets one too, with 0 views (#229);
+equal views sort newest first.
 
 ## Visitor tracking
 
