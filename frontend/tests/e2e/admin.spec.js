@@ -212,14 +212,15 @@ test('the reading table counts each post\'s comments, approved and pending apart
 })
 
 // #229: a post in the index with no view in the range still gets a card. Posts with equal views come
-// newest first: quiet-post and short-post have one view each, new-post and old-post none.
+// newest first: quiet-post and short-post have one view each, new-post and an-old-post none. By name
+// alone an-old-post would come first.
 test('the reading table lists every post in the index, also without views, newest first on a tie', async ({ page }) => {
   await signedIn(page)
   await fakeAdminApi(page, { visits: READING_VISITS, pending: [] })
   const index = [
     { slug: 'new-post', title: 'New', date: '2026-12-20', summary: 's', words: 300, readingMinutes: 2 },
     ...POST_INDEX,
-    { slug: 'old-post', title: 'Old', date: '2026-11-01', summary: 's', words: 300, readingMinutes: 2 }
+    { slug: 'an-old-post', title: 'Old', date: '2026-11-01', summary: 's', words: 300, readingMinutes: 2 }
   ]
   await page.route('**/posts/index.json', route => route.fulfill({ json: index }))
   await page.goto('/admin')
@@ -230,7 +231,7 @@ test('the reading table lists every post in the index, also without views, newes
   const posts = page.locator('[data-post]')
   await expect(posts).toHaveCount(5)
   expect(await posts.evaluateAll(cards => cards.map(card => card.dataset.post)))
-    .toEqual(['long-post', 'quiet-post', 'short-post', 'new-post', 'old-post'])
+    .toEqual(['long-post', 'quiet-post', 'short-post', 'new-post', 'an-old-post'])
   const unseen = page.locator('[data-post="new-post"]')
   await expect(unseen.locator('[data-figure="views"]')).toHaveText('0')
   await expect(unseen.locator('[data-figure="median"]')).toHaveText('– (0 measured)')
