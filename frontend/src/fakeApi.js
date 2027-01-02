@@ -81,9 +81,12 @@ const approvedComments = [
   { slug: 'placeholder', createdAt: '2026-12-03T10:00:00.000Z#333ccc', name: 'Erika Muster', text: 'On a post with no views.', status: 'approved' }
 ]
 
+// Any range works, as the page splits a long one (#230). The number of views comes from the day
+// itself, not its place in the range, so a day shows the same in every piece and every range; every
+// ninth day has none, so the heatmap shows empty days too.
 export async function adminVisits (from, to) {
-  return daysBetween(from, to).flatMap((day, dayIndex) =>
-    SAMPLE_VISITS.slice(0, 2 + (dayIndex % SAMPLE_VISITS.length)).map(({ visit, ...view }, i) =>
+  return daysBetween(from, to).flatMap(day =>
+    SAMPLE_VISITS.slice(0, (Date.parse(day) / 86400000 * 5) % 9).map(({ visit, ...view }, i) =>
       ({ ...view, id: day + '-' + i, visitId: day + '-' + visit, day, enterAt: day + 'T12:0' + i + ':00.000Z' })))
 }
 

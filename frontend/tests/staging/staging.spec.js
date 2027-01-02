@@ -149,7 +149,7 @@ test('/admin shows sample visits and comments, and moderating changes the list',
   const apiCalls = apiRequests(page)
   await page.goto('/CVHost/admin')
   await expect(page.locator('main .total')).toBeVisible()
-  await expect(page.locator('[data-table="day"] tr')).toHaveCount(7)
+  await expect(page.locator('.heat [data-day]')).toHaveCount(7)
   // #206: the sample blog views carry visibleMs, and the post index loads under the base.
   await expect(page.locator('[data-post] [data-figure="read"]').first()).toHaveText(/\d+%/)
   // #211: the fake's comments fall on several posts, one of them with no views.

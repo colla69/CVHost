@@ -4,8 +4,26 @@
 // is what the owner reads.
 
 // The Lambda's limit on one range (MAX_VISIT_DAYS in infra/lambda/api/app.mjs).
+// The page cuts a longer range into pieces of this size (#230, splitRange).
 export const MAX_VISIT_DAYS = 31
 export const DEFAULT_DAYS = 7
+// The first UTC day a visit could be stored: release 2.0.0 shipped the tracking beacons, and
+// CvHostApi was wired into CloudFront at /api/* the same day (7298671). "All time" starts here (#230).
+export const FIRST_VISIT_DAY = '2026-12-16'
+// The Lambda has a reserved concurrency of 5 (infra/bin/cvhost.ts), shared with the visitors'
+// beacons. A long range takes at most 2 of them at once, so the beacons still get through (#230).
+export const PARALLEL_VISIT_REQUESTS = 2
+// The preset ranges of /admin (#230), in the order of their buttons. `days` counts back from today.
+export const PRESETS = [
+  { id: 'days7', days: 7 },
+  { id: 'days30', days: 30 },
+  { id: 'days90', days: 90 },
+  { id: 'year' },
+  { id: 'all' }
+]
+export const HEAT_LEVELS = 4
+// A month label needs this many week columns before the next one, or the two overlap.
+const MIN_LABEL_WEEKS = 3
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -120,9 +138,58 @@ function share (values, test) {
 }
 
 // The default range: the last DEFAULT_DAYS UTC days, today included.
-export function lastDays (now = new Date()) {
+export function lastDays (now = new Date(), days = DEFAULT_DAYS) {
   const to = now.toISOString().slice(0, 10)
-  return { from: shiftDay(to, -(DEFAULT_DAYS - 1)), to }
+  return { from: shiftDay(to, -(days - 1)), to }
+}
+
+// The { from, to } of one of PRESETS, in UTC days, today included.
+export function presetRange (preset, now = new Date()) {
+  const to = now.toISOString().slice(0, 10)
+  if (preset.id === 'year') return { from: to.slice(0, 4) + '-01-01', to }
+  if (preset.id === 'all') return { from: FIRST_VISIT_DAY, to }
+  return lastDays(now, preset.days)
+}
+
+// [{ from, to }]: the range cut into back-to-back pieces of at most `maxDays`, in order, so that every
+// day is in exactly one piece.
+export function splitRange (from, to, maxDays = MAX_VISIT_DAYS) {
+  const days = daysBetween(from, to)
+  const pieces = []
+  for (let i = 0; i < days.length; i += maxDays) {
+    const piece = days.slice(i, i + maxDays)
+    pieces.push({ from: piece[0], to: piece.at(-1) })
+  }
+  return pieces
+}
+
+// The calendar heatmap (#230), from summarize's byDay. A week starts on Monday. weeks[w] holds week
+// w's squares as { day, count, level, weekday }: only days inside the range, so a day outside it is
+// not drawn. weekday is 0 for Monday; level is 0 with no visit, else 1 to HEAT_LEVELS by the share of
+// the busiest day. months is [{ week, day }]: the column of a month label and a day of its month.
+export function heatmap (byDay) {
+  const most = Math.max(0, ...byDay.map(entry => entry.count))
+  const weeks = []
+  byDay.forEach(({ key: day, count }, i) => {
+    const weekday = (new Date(day + 'T00:00:00Z').getUTCDay() + 6) % 7
+    if (i === 0 || weekday === 0) weeks.push([])
+    const level = count === 0 ? 0 : Math.ceil(count / most * HEAT_LEVELS)
+    weeks.at(-1).push({ day, count, level, weekday })
+  })
+  return { weeks, months: monthLabels(weeks) }
+}
+
+// A label over each week that holds a month's first day, and one over the first week unless the next
+// label sits too close to it.
+function monthLabels (weeks) {
+  const labels = []
+  weeks.forEach((squares, week) => {
+    const first = squares.find(square => square.day.endsWith('-01'))
+    if (first) labels.push({ week, day: first.day })
+    else if (week === 0) labels.push({ week, day: squares[0].day })
+  })
+  if (labels.length > 1 && labels[1].week - labels[0].week < MIN_LABEL_WEEKS) labels.shift()
+  return labels
 }
 
 // The number of days in the range, both ends included; 0 when it is not a valid range.

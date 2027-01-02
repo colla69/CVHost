@@ -19,6 +19,21 @@
       <template v-else>
         <section class="section">
           <h2 class="section-head lg-heading lg-dot">{{ t.visitsHeading }}</h2>
+          <div class="presets" role="group" :aria-label="t.presetsLabel">
+            <v-btn
+              v-for="preset in presets"
+              :key="preset.id"
+              :data-preset="preset.id"
+              :aria-pressed="String(preset.id === activePreset)"
+              :variant="preset.id === activePreset ? 'flat' : 'outlined'"
+              rounded="pill"
+              color="primary"
+              size="small"
+              @click="choosePreset(preset)"
+            >
+              {{ t[preset.id] }}
+            </v-btn>
+          </div>
           <form class="range" @submit.prevent="loadVisits">
             <label>{{ t.from }} <input v-model="from" type="date" required></label>
             <label>{{ t.to }} <input v-model="to" type="date" required></label>
@@ -27,6 +42,58 @@
           <p v-if="rangeProblem" class="lg-prose note" role="alert">{{ rangeProblem }}</p>
           <template v-if="stats">
             <p class="lg-prose total lg-tnum">{{ t.total(stats.visits, stats.views, stats.bots) }}</p>
+            <div class="lg-card stat-card heat-card">
+              <h3 class="lg-eyebrow card-head">{{ t.perDay }}</h3>
+              <div class="heat-scroll">
+                <div
+                  class="heat"
+                  role="group"
+                  :aria-label="t.perDay"
+                  :style="{ gridTemplateColumns: 'auto repeat(' + heat.weeks.length + ', var(--heat-size))' }"
+                  @keydown="moveFocus"
+                >
+                  <span
+                    v-for="month in heat.months"
+                    :key="'m' + month.day"
+                    class="heat-month"
+                    aria-hidden="true"
+                    :style="{ gridColumn: month.week + 2, gridRow: 1 }"
+                  >{{ monthName(month.day) }}</span>
+                  <span
+                    v-for="weekday in [0, 2, 4]"
+                    :key="'w' + weekday"
+                    class="heat-weekday"
+                    aria-hidden="true"
+                    :style="{ gridColumn: 1, gridRow: weekday + 2 }"
+                  >{{ weekdayName(weekday) }}</span>
+                  <template v-for="(squares, week) in heat.weeks" :key="week">
+                    <span
+                      v-for="square in squares"
+                      :key="square.day"
+                      class="heat-day"
+                      role="img"
+                      :data-day="square.day"
+                      :data-level="square.level"
+                      :tabindex="square.day === focusDay ? 0 : -1"
+                      :aria-label="dayFigure(square)"
+                      :title="dayFigure(square)"
+                      :style="{ gridColumn: week + 2, gridRow: square.weekday + 2 }"
+                      @mouseenter="shown = square"
+                      @focus="showAndFocus(square)"
+                      @click="showAndFocus(square)"
+                    />
+                  </template>
+                </div>
+              </div>
+              <div class="heat-foot">
+                <p class="heat-shown lg-tnum" aria-live="polite">{{ shown ? dayFigure(shown) : t.heatHint }}</p>
+                <p class="heat-legend" aria-hidden="true">
+                  {{ t.less }}
+                  <span v-for="level in heatLevels" :key="level" class="heat-day" :data-level="level" />
+                  {{ t.more }}
+                </p>
+              </div>
+            </div>
             <div class="tables">
               <div v-for="table in tables" :key="table.id" class="lg-card stat-card" :data-table="table.id">
                 <h3 class="lg-eyebrow card-head">{{ table.heading }}</h3>
@@ -106,7 +173,7 @@
 import { pick } from '@/i18n'
 import { accessToken, finishSignIn, forgetTokens, isConfigured, signIn, signOut } from '@/admin/auth'
 import { Unauthorized, fetchComments, fetchVisits, moderate } from '@/admin/api'
-import { MAX_VISIT_DAYS, commentCounts, dayCount, lastDays, readingByPost, summarize } from '@/admin/stats'
+import { HEAT_LEVELS, PRESETS, commentCounts, dayCount, heatmap, lastDays, presetRange, readingByPost, summarize } from '@/admin/stats'
 import { fetchPostIndex } from '@/blog/posts'
 import { NO_TRACK_KEY } from '@/tracking'
 
@@ -134,9 +201,19 @@ const COPY = {
     from: 'From',
     to: 'To',
     show: 'Show',
-    badRange: n => 'Choose a range of 1 to ' + n + ' days.',
+    presetsLabel: 'Range',
+    days7: '7 days',
+    days30: '30 days',
+    days90: '90 days',
+    year: 'This year',
+    all: 'All time',
+    badRange: 'The end date is before the start date.',
     total: (visits, views, bots) => visits + ' visits, ' + views + ' page views, not counting ' + bots + ' from bots',
     perDay: 'Per day',
+    dayVisits: (date, n) => date + ': ' + n + (n === 1 ? ' visit' : ' visits'),
+    heatHint: 'Point at a day, or tap it, to see its visits.',
+    less: 'Less',
+    more: 'More',
     perPage: 'Per page',
     referrers: 'Top referring sites',
     sources: 'Sources (?from= tag)',
@@ -181,7 +258,6 @@ const COPY = {
     from: 'Von',
     to: 'Bis',
     show: 'Anzeigen',
-    badRange: n => 'Wählen Sie einen Zeitraum von 1 bis ' + n + ' Tagen.',
     total: (visits, views, bots) => visits + ' Besuche, ' + views + ' Seitenaufrufe, ohne die ' + bots + ' von Bots',
     perDay: 'Pro Tag',
     perPage: 'Pro Seite',
@@ -228,7 +304,6 @@ const COPY = {
     from: 'Dal',
     to: 'Al',
     show: 'Mostra',
-    badRange: n => 'Scelga un intervallo da 1 a ' + n + ' giorni.',
     total: (visits, views, bots) => visits + ' visite, ' + views + ' pagine viste, senza contare le ' + bots + ' dei bot',
     perDay: 'Per giorno',
     perPage: 'Per pagina',
@@ -277,7 +352,12 @@ export default {
       approved: null,
       message: '',
       rangeProblem: '',
-      busy: false
+      busy: false,
+      presets: PRESETS,
+      heatLevels: Array.from({ length: HEAT_LEVELS + 1 }, (_, level) => level),
+      // The heatmap square named below it, and the one square in the tab order (arrow keys move it).
+      shown: null,
+      focusDay: null
     }
   },
   computed: {
@@ -287,6 +367,17 @@ export default {
     stats () {
       return this.loaded && summarize(this.loaded.rows, this.loaded.from, this.loaded.to)
     },
+    heat () {
+      return heatmap(this.stats.byDay)
+    },
+    // The preset whose range the date fields hold, so a hand-edited range marks none.
+    activePreset () {
+      const preset = PRESETS.find(p => {
+        const range = presetRange(p)
+        return range.from === this.from && range.to === this.to
+      })
+      return preset ? preset.id : null
+    },
     reading () {
       // The pending list is the one the page moderates, so a decision updates the counts at once.
       const counts = this.approved && this.comments && commentCounts(this.approved, this.comments)
@@ -295,7 +386,6 @@ export default {
     tables () {
       const plain = key => key
       return [
-        { id: 'day', heading: this.t.perDay, rows: this.stats.byDay, label: day => this.day(day) },
         { id: 'page', heading: this.t.perPage, rows: this.stats.byPage, label: plain },
         { id: 'referrer', heading: this.t.referrers, rows: this.stats.byReferrer, label: plain },
         { id: 'source', heading: this.t.sources, rows: this.stats.bySource, label: plain },
@@ -332,16 +422,28 @@ export default {
         localStorage.setItem(NO_TRACK_KEY, '1')
       } catch {}
     },
+    choosePreset (preset) {
+      Object.assign(this, presetRange(preset))
+      this.loadVisits()
+    },
+    // Any range of at least one day works (#230): fetchVisits splits a long one.
     async loadVisits () {
-      const days = dayCount(this.from, this.to)
-      this.rangeProblem = days < 1 || days > MAX_VISIT_DAYS ? this.t.badRange(MAX_VISIT_DAYS) : ''
+      this.rangeProblem = dayCount(this.from, this.to) < 1 ? this.t.badRange : ''
       if (this.rangeProblem) return
       const range = { from: this.from, to: this.to }
       await this.guard(async () => {
         // The range is kept with its rows, so editing the dates does not relabel the shown tables.
         // Without the post index only the read rate is missing (#206), so its failure stops nothing.
-        const [rows, posts] = await Promise.all([fetchVisits(range.from, range.to), fetchPostIndex().catch(() => [])])
-        this.loaded = { ...range, rows, posts }
+        // A failure drops the old numbers, so none of another range stays under the error (#230).
+        try {
+          const [rows, posts] = await Promise.all([fetchVisits(range.from, range.to), fetchPostIndex().catch(() => [])])
+          this.loaded = { ...range, rows, posts }
+        } catch (error) {
+          this.loaded = null
+          throw error
+        }
+        this.shown = null
+        this.focusDay = range.to
       })
     },
     async loadComments () {
@@ -380,8 +482,30 @@ export default {
         }
       }
     },
-    day (day) {
-      return new Date(day + 'T00:00:00Z').toLocaleDateString(this.$lang.language.dates, { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' })
+    dayFigure (square) {
+      const date = new Date(square.day + 'T00:00:00Z').toLocaleDateString(this.$lang.language.dates, { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })
+      return this.t.dayVisits(date, square.count)
+    },
+    monthName (day) {
+      return new Date(day + 'T00:00:00Z').toLocaleDateString(this.$lang.language.dates, { timeZone: 'UTC', month: 'short' })
+    },
+    // 0 is Monday: 2027-01-04 was one.
+    weekdayName (weekday) {
+      return new Date(Date.UTC(2027, 0, 4 + weekday)).toLocaleDateString(this.$lang.language.dates, { timeZone: 'UTC', weekday: 'short' })
+    },
+    showAndFocus (square) {
+      this.shown = square
+      this.focusDay = square.day
+    },
+    // Arrow keys move along the squares: a day left and right, a week up and down.
+    moveFocus (event) {
+      const step = { ArrowLeft: -7, ArrowRight: 7, ArrowUp: -1, ArrowDown: 1 }[event.key]
+      if (!step) return
+      event.preventDefault()
+      const days = this.stats.byDay
+      const next = days[days.findIndex(entry => entry.key === this.focusDay) + step]
+      if (!next) return
+      this.$el.querySelector('[data-day="' + next.key + '"]').focus()
     },
     // A rule name from infra/lambda/api/moderation.mjs; a name this page does not know shows as it is.
     holdLabel (reason) {
@@ -461,8 +585,92 @@ export default {
   font-size: 0.875rem;
 }
 
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
 .total {
   margin: 1rem 0;
+}
+
+/* The calendar heatmap (#230). A long range scrolls inside its card, never the page. */
+.heat-card {
+  margin-bottom: 1rem;
+  --heat-size: 0.75rem;
+}
+
+.heat-scroll {
+  overflow-x: auto;
+  padding: 2px;
+}
+
+.heat {
+  display: grid;
+  grid-template-rows: auto repeat(7, var(--heat-size));
+  gap: 3px;
+  width: max-content;
+  font-family: var(--lg-mono);
+  font-size: 0.625rem;
+  color: var(--lg-faint);
+}
+
+.heat-month {
+  white-space: nowrap;
+  width: 0;
+}
+
+.heat-weekday {
+  padding-right: 0.375rem;
+  line-height: var(--heat-size);
+}
+
+.heat-day {
+  display: inline-block;
+  width: var(--heat-size);
+  height: var(--heat-size);
+  border-radius: 3px;
+  background: var(--lg-sunk);
+  box-shadow: inset 0 0 0 1px var(--lg-rule);
+}
+
+.heat-day[data-level="1"] { background: color-mix(in srgb, var(--lg-accent) 30%, var(--lg-surface)); }
+.heat-day[data-level="2"] { background: color-mix(in srgb, var(--lg-accent) 55%, var(--lg-surface)); }
+.heat-day[data-level="3"] { background: color-mix(in srgb, var(--lg-accent) 80%, var(--lg-surface)); }
+.heat-day[data-level="4"] { background: var(--lg-accent); }
+
+.heat .heat-day {
+  cursor: pointer;
+}
+
+.heat .heat-day:focus-visible {
+  outline: 2px solid var(--lg-accent-2);
+  outline-offset: 1px;
+}
+
+.heat-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+}
+
+.heat-shown {
+  margin: 0;
+  color: var(--lg-ink);
+}
+
+.heat-legend {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin: 0;
+  font-family: var(--lg-mono);
+  color: var(--lg-faint);
 }
 
 .tables {
