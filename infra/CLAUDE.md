@@ -167,6 +167,10 @@ unless the request carries `Authorization: Bearer <access token>` from the admin
 - **Routes** (`lambda/api/app.mjs`):
   - `GET /api/admin/visits?from=YYYY-MM-DD&to=YYYY-MM-DD`: the raw visit rows of those UTC days,
     both ends included, at most 31 days. One query per day on the `byDay` index, never a scan.
+    The limit stays, because it keeps one request inside the 128 MB and the 5 s timeout. Since #230
+    the admin page asks for any range: it splits a longer one into pieces of 31 days and sends two at a
+    time, so the reserved concurrency of 5 still leaves room for the visitors' beacons
+    (`fetchVisits` in `frontend/src/admin/api.js`).
   - `GET /api/admin/comments?status=pending|approved|rejected` (default `pending`): full rows, with
     the `createdAt` suffix that approve and reject need, and `holdReason` on a held one (#213). Read from the `byStatus` index on `Comments`.
   - `POST /api/admin/comments/approve` and `/reject`, body `{"slug": …, "createdAt": …}`: the same

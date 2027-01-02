@@ -41,6 +41,13 @@ on sign-out and on a 401. The refresh token is not kept, so a session lasts the 
 page skips the sign-in and `src/fakeApi.js` answers with sample data. Names and texts of comments come
 from strangers: plain `{{ }}`, never `v-html`. A held comment shows the rule that held it
 (`holdReason`, #213). `tests/e2e/admin.spec.js` answers `/api/admin` itself.
+The range (#230): preset buttons for 7, 30 and 90 days, this year and all time (`PRESETS` in
+`src/admin/stats.js`), or any range typed into the two date fields; only an end before the start is
+refused. All time starts on `FIRST_VISIT_DAY`, 2026-12-16, the day the tracking went live. The Lambda
+takes at most 31 days per request, so `fetchVisits` in `src/admin/api.js` splits a longer range and
+joins the rows; one failed piece shows the load error and no numbers. The visits per day show as a
+calendar heatmap (`heatmap` in `stats.js`): one column per week from Monday, a square per UTC day of
+the range and none outside it, arrow keys between the squares, and the chosen day's figure below.
 The reading table per blog post (#206, `readingByPost` in `src/admin/stats.js`) uses `visibleMs` and the
 `words` that `blog.js` writes into `posts/index.json`; its thresholds are named constants there. Its
 "Reached the end" share (#207) counts the views whose `maxScroll` is 100, out of those that have one.

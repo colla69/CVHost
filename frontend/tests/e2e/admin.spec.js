@@ -67,7 +67,7 @@ test('shows the visits of the range, bots left out, with the token sent', async 
   await expect(page.locator('[data-table="page"] tr').first()).toContainText('/2')
   await expect(page.locator('[data-table="page"]')).toContainText('/news2')
   await expect(page.locator('[data-table="referrer"]')).toContainText('example.org2')
-  await expect(page.locator('[data-table="day"] tr')).toHaveCount(2)
+  await expect(page.locator('.heat [data-day]')).toHaveCount(2)
 
   const visits = calls.filter(call => call.path === '/api/admin/visits')
   expect(visits.at(-1).query).toBe('?from=2026-12-10&to=2026-12-11')
@@ -253,17 +253,157 @@ test('the reading table fits a 320px screen', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
 })
 
-test('a range over 31 days is refused before any call', async ({ page }) => {
+test('a range that ends before it starts is refused before any call', async ({ page }) => {
   await signedIn(page)
   const calls = await fakeAdminApi(page)
   await page.goto('/admin')
   await expect(page.locator('main .total')).toBeVisible()
   const before = calls.length
-  await page.locator('input[type="date"]').first().fill('2026-10-01')
-  await page.locator('input[type="date"]').nth(1).fill('2026-12-01')
+  await page.locator('input[type="date"]').first().fill('2026-12-10')
+  await page.locator('input[type="date"]').nth(1).fill('2026-12-09')
   await page.getByRole('button', { name: 'Show' }).click()
-  await expect(page.locator('main')).toContainText('Choose a range of 1 to 31 days.')
+  await expect(page.locator('main')).toContainText('The end date is before the start date.')
   expect(calls.length).toBe(before)
+})
+
+// #230. One made-up view per requested day, with its own visit id, so the total counts the days the
+// requests covered: a missing day or one asked twice changes it.
+function oneViewPerDay (url) {
+  const from = Date.parse(url.searchParams.get('from'))
+  const count = daysIn([url.searchParams.get('from'), url.searchParams.get('to')])
+  return Array.from({ length: count }, (_, i) => {
+    const key = new Date(from + i * dayMs).toISOString().slice(0, 10)
+    return { id: key, visitId: 'visit-' + key, day: key, enterAt: key + 'T10:00:00.000Z', path: '/', country: 'DE', browser: 'Firefox', os: 'Linux', device: 'desktop', bot: false }
+  })
+}
+
+async function perDayApi (page, { failFrom } = {}) {
+  const ranges = []
+  await page.route('**/api/admin/**', route => {
+    const url = new URL(route.request().url())
+    if (url.pathname !== '/api/admin/visits') return route.fulfill({ json: [] })
+    ranges.push([url.searchParams.get('from'), url.searchParams.get('to')])
+    if (url.searchParams.get('from') === failFrom) return route.fulfill({ status: 500, json: { error: 'boom' } })
+    return route.fulfill({ json: oneViewPerDay(url) })
+  })
+  return ranges
+}
+
+const dayMs = 24 * 60 * 60 * 1000
+const daysIn = ([from, to]) => (Date.parse(to) - Date.parse(from)) / dayMs + 1
+
+// 2027-03-10: "this year" is 2027-01-01 on, and all time starts on FIRST_VISIT_DAY, 2026-12-16.
+const PRESET_RANGES = [
+  ['7 days', '2027-03-04', 7],
+  ['30 days', '2027-02-09', 30],
+  ['90 days', '2026-12-11', 90],
+  ['This year', '2027-01-01', 69],
+  ['All time', '2026-12-16', 85]
+]
+
+for (const [name, from, days] of PRESET_RANGES) {
+  test(`the preset ${name} loads its range at once and is marked`, async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2027-03-10T12:00:00Z'))
+    await signedIn(page)
+    const ranges = await perDayApi(page)
+    await page.goto('/admin')
+    await expect(page.locator('main .total')).toBeVisible()
+    await page.getByRole('button', { name }).click()
+
+    await expect(page.locator('main .total')).toContainText(days + ' visits, ' + days + ' page views')
+    await expect(page.locator('input[type="date"]').first()).toHaveValue(from)
+    await expect(page.locator('input[type="date"]').nth(1)).toHaveValue('2027-03-10')
+    await expect(page.locator('[aria-pressed="true"]')).toHaveText(name)
+    await expect(page.locator('.heat [data-day]')).toHaveCount(days)
+    // A hand-edited range marks no preset.
+    await page.locator('input[type="date"]').first().fill('2027-03-01')
+    await expect(page.locator('[aria-pressed="true"]')).toHaveCount(0)
+    expect(ranges.every(range => daysIn(range) <= 31)).toBe(true)
+  })
+}
+
+test('a range over 31 days goes out in pieces of at most 31, with no day missing or twice', async ({ page }) => {
+  await signedIn(page)
+  const ranges = await perDayApi(page)
+  await page.goto('/admin')
+  await expect(page.locator('main .total')).toBeVisible()
+  ranges.length = 0
+  await page.locator('input[type="date"]').first().fill('2026-01-15')
+  await page.locator('input[type="date"]').nth(1).fill('2026-04-30')
+  await page.getByRole('button', { name: 'Show' }).click()
+
+  // 2026-01-15 to 2026-04-30 is 106 days.
+  await expect(page.locator('main .total')).toContainText('106 visits, 106 page views')
+  const sorted = ranges.slice().sort()
+  expect(sorted).toEqual([
+    ['2026-01-15', '2026-02-14'],
+    ['2026-02-15', '2026-03-17'],
+    ['2026-03-18', '2026-04-17'],
+    ['2026-04-18', '2026-04-30']
+  ])
+  await expect(page.locator('.heat [data-day]')).toHaveCount(106)
+})
+
+test('one failed piece shows the load error and no numbers', async ({ page }) => {
+  await signedIn(page)
+  await perDayApi(page, { failFrom: '2026-02-15' })
+  await page.goto('/admin')
+  await expect(page.locator('main .total')).toBeVisible()
+  await page.locator('input[type="date"]').first().fill('2026-01-15')
+  await page.locator('input[type="date"]').nth(1).fill('2026-04-30')
+  await page.getByRole('button', { name: 'Show' }).click()
+
+  await expect(page.locator('main')).toContainText('Loading failed. Please try again.')
+  await expect(page.locator('main .total')).toHaveCount(0)
+  await expect(page.locator('.heat')).toHaveCount(0)
+  await expect(page.locator('[data-table]')).toHaveCount(0)
+})
+
+test('the heatmap draws one square per day of the range, with labels, legend and a readout', async ({ page }) => {
+  await signedIn(page)
+  await fakeAdminApi(page)
+  await page.goto('/admin')
+  // Sunday 2026-11-29 to Thursday 2026-12-10: three week columns, of which the first holds one day.
+  await page.locator('input[type="date"]').first().fill('2026-11-29')
+  await page.locator('input[type="date"]').nth(1).fill('2026-12-10')
+  await page.getByRole('button', { name: 'Show' }).click()
+
+  const squares = page.locator('.heat [data-day]')
+  await expect(squares).toHaveCount(12)
+  // VISITS has 2 people on 2026-12-10 and none on the other days of this range.
+  const busy = page.locator('.heat [data-day="2026-12-10"]')
+  await expect(busy).toHaveAttribute('data-level', '4')
+  await expect(busy).toHaveAttribute('aria-label', 'Thu, 10 Dec 2026: 2 visits')
+  await expect(page.locator('.heat [data-day="2026-12-01"]')).toHaveAttribute('data-level', '0')
+  await expect(page.locator('.heat [data-day="2026-12-01"]')).toHaveAttribute('aria-label', 'Tue, 1 Dec 2026: 0 visits')
+  // The first week's label makes room for December's, one column later.
+  await expect(page.locator('.heat-month')).toHaveText(['Dec'])
+  await expect(page.locator('.heat-weekday')).toHaveText(['Mon', 'Wed', 'Fri'])
+  await expect(page.locator('.heat-legend .heat-day')).toHaveCount(5)
+  await expect(page.locator('.heat-legend')).toContainText('Less')
+
+  // Tap, keyboard focus and the arrow keys all name the day below the map.
+  await busy.click()
+  await expect(page.locator('.heat-shown')).toHaveText('Thu, 10 Dec 2026: 2 visits')
+  await page.keyboard.press('ArrowUp')
+  await expect(page.locator('.heat-shown')).toHaveText('Wed, 9 Dec 2026: 0 visits')
+  await page.keyboard.press('ArrowLeft')
+  await expect(page.locator('.heat-shown')).toHaveText('Wed, 2 Dec 2026: 0 visits')
+  await expect(page.locator('.heat [tabindex="0"]')).toHaveCount(1)
+})
+
+test('a long heatmap scrolls inside its card on a 320px screen', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 })
+  await signedIn(page)
+  await perDayApi(page)
+  await page.goto('/admin')
+  await page.locator('input[type="date"]').first().fill('2026-01-01')
+  await page.locator('input[type="date"]').nth(1).fill('2026-12-31')
+  await page.getByRole('button', { name: 'Show' }).click()
+  await expect(page.locator('.heat [data-day]')).toHaveCount(365)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  const scroll = page.locator('.heat-scroll')
+  expect(await scroll.evaluate(el => el.scrollWidth > el.clientWidth)).toBe(true)
 })
 
 test('a comment holding <b> shows as text, and approve and reject take it off the list', async ({ page }) => {
